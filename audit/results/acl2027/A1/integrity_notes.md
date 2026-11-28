@@ -20,7 +20,20 @@ one-pass switch. Both SDs are in `sd_recomputed_all_cells.csv`.
 
 ## 1. Copy bug: `quality|skill|absolute@10%` decisive held-out ppl (patch `97f75d9`)
 
-**What is wrong.** In `stagec/phase2/results.parquet`, the 21 rows of decisive-language held-out
+> **FIXED in `493bdf3` (2026-11-28).**
+> - **How:** `python -m audit.integrity.repair --fix 97f75d9-quality-skill-absolute` restored the
+>   21 rows from `97f75d9^`.
+> - **Result:** decisive macro now reads 33.60 / 33.79 / 33.61. All 990 language-axis rows and
+>   every other row are bit-identical to before. The file is now row-identical to `97f75d9^`.
+> - **Diff:** `A1b_copybug_diff.csv`.
+> - **SD table:** `sd_recomputed_all_cells.csv` regenerated with `python -m audit.integrity.sd_table`.
+>   The row is now read straight from the fixed parquet and flagged `FIXED in 493bdf3`.
+> - **Other files:** no other parquet or summary carried the bad values. `matrix/eval/results.parquet`
+>   and PHASE2_SUMMARY (33.7) were already correct.
+>
+> The text below describes the problem as found.
+
+**What was wrong.** In `stagec/phase2/results.parquet`, the 21 rows of decisive-language held-out
 perplexity (7 languages × 3 seeds, `kind=recovery`, `metric=heldout_ppl`) for
 `quality|skill|absolute@0.1` are an exact copy of `quality|language|absolute@0.1`.
 
@@ -53,8 +66,7 @@ granularity.
 - **Not affected:** §6.6 Claim 1 quotes Gemma `quality` absolute = 27.04 ± 0.26. That is the
   *language*-axis cell, which is correct.
 
-**Fix.** Restore those 21 rows from `97f75d9^`. The parquet has not been edited yet; this needs
-your go-ahead.
+**Fix.** Restored those 21 rows from `97f75d9^` in `493bdf3` (see the box above).
 
 ---
 
@@ -152,14 +164,30 @@ The HumanEval shot count is **unconfirmed**: no log is on disk.
 
 **Could affect:** Table 4, `code_recovery.csv` MBPP rows, and the evaluation-settings appendix.
 
-## 7. Duplicate MURI ids in the 24,477 pool
+## 7. Duplicate example ids (MURI-IT, plus one Tulu row)
 
-5 ids appear on 31 rows; one Breton id appears 21 times. An `id` join inflates counts.
-`rr_24477_trained_subsets.csv` avoids this by using the subset rows' own labels.
+**Not fixed. No data changed.** The full measurement is in `A1b_dupids_rowcount_report.md`.
 
-**Could affect:**
-- the pool description for Tables 3 and 5 ("N = 24,477" counts these rows);
-- any representation ratio on that pool that is computed by an id join.
+Every duplicate is an exact copy of the same example: same id, same content.
+- **10,842 and 24,477 pools:** the same 5 MURI-IT ids, 31 rows, 26 surplus.
+  - Breton ×21 and ×2, Dzongkha ×3 and ×2: tier 1.
+  - Bashkir ×3: tier 2.
+- **37,090 pool:** 1 Tulu hard-coded id ×2, 1 surplus.
+
+**Numbers that would change:**
+- The released audit (`audit_metrics._counts`) marks kept rows with `id.isin(set(selected_ids))`.
+  When a selector keeps one copy of the ×21 Breton id, all 21 count as kept.
+- Deterministic selectors keep or drop all copies together, so their numbers are unchanged.
+- **random** is inflated, and so is **RDS+ at 50%**. 71 of 615 cells in
+  `audit_representation_ratio_N10842.csv` change at 3 dp; 15 of them are plotted in Figures 1–2.
+  - Random tier-1 RR: 1.337 → 1.080 at 5%; 1.433 → 1.054 at 10%.
+  - Random multilingual RR at 5%: 1.056 → 0.999.
+- **Tables 1 and 2** count the 26 surplus rows. Table 2's tier-1 mean could move by −0.14 to
+  +0.06; the judge-score pickle is not on disk.
+- **Tables 3 and 5:** no measured number changes. Round-4 materialization deduplicated ids, so
+  some trained subsets are smaller than k. The worst case is perplexity-high@10%: 2,427 unique
+  rows vs 2,448 selected. The dropped rows are Breton, Dzongkha and Bashkir, none of which is a
+  decisive or control language.
 
 ## 8. `rr_37090_random_b10_regenerated.csv` is rebuilt, not read
 
@@ -170,11 +198,23 @@ the trained files.
 
 **Could affect:** any Stage C representation or accounting numbers in Tables 6–7 that cite it.
 
-## 9. Documentation mismatch: Phase 2 row count
+## 9. Documentation mismatch: Phase 2 row count (2,419 vs 2,239)
 
-PHASE2_SUMMARY says `results.parquet` has 2,419 rows; the local file has 2,239. No table is
-affected directly, but the gap is consistent with server-side rows (for example the reseed) never
-reaching the local parquet.
+**Not fixed. No data changed.** See `A1b_dupids_rowcount_report.md`.
+
+Every committed version of `phase2/results.parquet` has 2,239 rows (`e4954c0`, `97f75d9`,
+`493bdf3`). PHASE2_SUMMARY (`b539d1d`, 2026-08-10) says 2,419. So the summary counted a
+server-side parquet with **180 more rows**, and those rows were never committed.
+
+The 180 rows cannot be identified from disk. The parquet has **no SemDeDup cells**, yet the
+summary prints the SemDeDup GSM8K row, so Wave-2 is the leading candidate.
+
+**Numbers affected:** none would change from fixing the count. But two printed values cannot be
+reproduced from the local parquet:
+- the SemDeDup GSM8K row, 0.297 / 0.390 / 0.302 (Tables 6–7);
+- perplexity-high GSM8K absolute 0.407. Locally it is 0.398; see item 2.
+
+Every other value in the PHASE2 skill-necessity table matches the local parquet.
 
 ## 10. Results that cannot be checked locally (server-only)
 
