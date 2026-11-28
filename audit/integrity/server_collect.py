@@ -77,6 +77,7 @@ class Collector:
     index: list[F] = field(default_factory=list)
     rows: list[dict] = field(default_factory=list)
     done: set = field(default_factory=set)
+    log_cap: int = MAX_COPY          # per-file copy limit for .log/.txt/.out (default = MAX_COPY)
 
     # ------------------------------------------------------------------ index
     def build_index(self, extra_roots: list[str]) -> None:
@@ -124,7 +125,8 @@ class Collector:
                 continue
             self.done.add(f.path)
             dest.parent.mkdir(parents=True, exist_ok=True)
-            if ext in COPYABLE and f.size <= MAX_COPY and not force_summary:
+            cap = min(self.log_cap, MAX_COPY) if ext in {".log", ".txt", ".out"} else MAX_COPY
+            if ext in COPYABLE and f.size <= cap and not force_summary:
                 shutil.copy2(f.abspath, dest)
                 self.row(item, f.path, rel_dest, f.size, "FOUND", iso(f.mtime), note)
             else:
@@ -132,7 +134,7 @@ class Collector:
                 sdest.write_text(json.dumps(self.summarize(f), indent=2), encoding="utf-8")
                 why = ("binary: metadata only" if ext not in COPYABLE else
                        "summary only (head/tail + shot/metric lines); logs too large in total" if force_summary
-                       else "over 50 MB: summary only")
+                       else f"over {cap // (1024 * 1024)} MB: summary only (head/tail + shot/metric lines)")
                 self.row(item, f.path, sdest.relative_to(self.root).as_posix(), f.size,
                          "SUMMARIZED", iso(f.mtime), why)
         return files
@@ -259,7 +261,10 @@ def max_over_queries(obj) -> dict | None:
 
 
 def metadata_with_n_rows(c: Collector, n: int, patterns: tuple[str, ...]) -> F | None:
-    import pyarrow.parquet as pq
+    try:
+        import pyarrow.parquet as pq
+    except ImportError:
+        return None
     cands = []
     for f in c.find(*patterns):
         try:
@@ -273,14 +278,32 @@ def metadata_with_n_rows(c: Collector, n: int, patterns: tuple[str, ...]) -> F |
 
 
 def scores_table(c: Collector, item: str, n_pool: int, md_patterns: tuple[str, ...],
-                 specs: dict[str, tuple[str, ...]], name: str, exclude: tuple[str, ...] = ()) -> None:
+                 specs: dict[str, tuple[str, ...]], name: str, exclude: tuple[str, ...] = (),
+                 jsonl_patterns: tuple[str, ...] = ()) -> None:
     """Find score pickles for a pool of n_pool rows and write pool_row_idx,id,<score cols>."""
     import pandas as pd
+    md, src = None, None
     mdf = metadata_with_n_rows(c, n_pool, md_patterns)
-    if mdf is None:
-        c.missing(item, list(md_patterns), f"needed a metadata parquet with {n_pool} rows and id/pool_row_idx to map score keys to ids;")
+    if mdf is not None:
+        md, src = pd.read_parquet(mdf.abspath, columns=["pool_row_idx", "id"]), mdf.path
+    else:   # no pyarrow, or no matching parquet: map from the pool .jsonl (row i == pool_row_idx i)
+        for f in sorted(c.find(*jsonl_patterns), key=lambda f: -f.mtime):
+            if any(x in f.path for x in ("/subsets", "/selections", "/work", "/eval")) or f.size > 4 * 1024 ** 3:
+                continue
+            recs = []
+            with open(f.abspath, encoding="utf-8") as fh:
+                for i, line in enumerate(fh):
+                    if line.strip():
+                        o = json.loads(line)
+                        recs.append((int(o.get("pool_row_idx", i)), str(o["id"])))
+            if len(recs) == n_pool:
+                md, src = pd.DataFrame(recs, columns=["pool_row_idx", "id"]), f.path
+                break
+    if md is None:
+        c.missing(item, list(md_patterns) + list(jsonl_patterns),
+                  f"needed a pool table with {n_pool} rows (metadata parquet with id/pool_row_idx, or pool .jsonl) to map score keys to ids;")
         return
-    md = pd.read_parquet(mdf.abspath, columns=["pool_row_idx", "id"])
+    mdf = F(src, src, src, 0, 0.0)
     ids = set(md.id)
     table = md.copy()
     sources = [mdf.path]
@@ -483,7 +506,7 @@ def item7(c: Collector):
     it = "7_selection_ids_37090"
     for sel in ("perplexity-low", "perplexity-high", "quality"):
         for bp in ("10", "02"):
-            pats = [f"audit/results/stagec/*subsets*/{sel}__none__b{bp}__s[0-9].jsonl"]
+            pats = [f"audit/results/stagec/*{sel}__none__b{bp}__s[0-9].jsonl"]
             if bp == "10" and sel == "perplexity-low":
                 pats.append(f"{P1}/subsets/perplexity-low__none__s[0-9].jsonl")
             sels = [f"audit/results/stagec/*selections*/{sel}__b0.{'1' if bp == '10' else '02'}*.json"]
@@ -504,7 +527,7 @@ def item7(c: Collector):
                  (f"{P1}/pools/*metadata*.parquet", "audit/results/stagec/*metadata*.parquet"),
                  {"ppl_nll": (f"{P1}/stage_a_work/ppl_work/nlls.pkl", "audit/results/stagec/*ppl_work/nlls.pkl"),
                   "judge_score": ("audit/results/stagec/*quality_work/quality_scores.pkl",)},
-                 "scores_N37090.csv")
+                 "scores_N37090.csv", jsonl_patterns=(f"{P1}/pools/stagec_pool.jsonl",))
 
 
 def item8(c: Collector):
@@ -515,7 +538,8 @@ def item8(c: Collector):
                   "ifd_score": ("audit/*ifd_scores.pkl",),
                   "rds": ("audit/*rds_work/*_cossim.pkl", "audit/*rds_work/*_embedding.pkl")},
                  "scores_N10842.csv",
-                 exclude=("/stagec/", "/crossmodel/", "/stageb/gemma-3-4b-pt/round4/", "/results/dev/"))
+                 exclude=("/stagec/", "/crossmodel/", "/stageb/gemma-3-4b-pt/round4/", "/results/dev/"),
+                 jsonl_patterns=("audit/*pool*.jsonl",))
 
 
 def main() -> None:
@@ -523,6 +547,9 @@ def main() -> None:
     ap.add_argument("--out_dir", default="audit/results/acl2027/A2")
     ap.add_argument("--extra_roots", nargs="*", default=[])
     ap.add_argument("--items", nargs="*", default=["1", "2", "3", "4", "5", "6", "7", "8"])
+    ap.add_argument("--log_cap_mb", type=float, default=50,
+                    help="copy .log/.txt/.out files up to this size; larger ones get a summary "
+                         "(head/tail + n-shot / STAGEB_METRICS / hyper-parameter lines)")
     a = ap.parse_args()
     root = Path.cwd().resolve()
     if not (root / "audit" / "__init__.py").exists():
@@ -531,7 +558,7 @@ def main() -> None:
     if out.exists():
         shutil.rmtree(out)            # output dir only; re-runs start clean
     out.mkdir(parents=True)
-    c = Collector(root, out)
+    c = Collector(root, out, log_cap=int(a.log_cap_mb * 1024 * 1024))
     c.build_index(a.extra_roots)
     funcs = {"1": item1, "2": item2, "3": item3, "4": item4, "5": item5, "6": item6, "7": item7, "8": item8}
     for k in a.items:
@@ -541,7 +568,18 @@ def main() -> None:
             c.row(f"{k}_ERROR", "", "", 0, "MISSING", "", f"collector error: {e!r}")
             print(f"[item {k}] ERROR {e!r}")
     p = c.write_manifest()
-    total = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
+    files_out = [f for f in out.rglob("*") if f.is_file()]
+    total = sum(f.stat().st_size for f in files_out)
+    by_item: dict = {}
+    for r in c.rows:
+        if r["status"] in ("FOUND", "SUMMARIZED") and r["committed_path"] and "already collected" not in r["note"]:
+            q = root / r["committed_path"]
+            if q.is_file():
+                by_item[r["item"]] = by_item.get(r["item"], 0) + q.stat().st_size
+    print("[size] by item: " + ", ".join(f"{k}={v/1e6:.1f}MB" for k, v in sorted(by_item.items(), key=lambda x: -x[1])))
+    print("[size] largest files in A2:")
+    for f in sorted(files_out, key=lambda f: -f.stat().st_size)[:12]:
+        print(f"    {f.stat().st_size/1e6:7.1f} MB  {f.relative_to(out).as_posix()}")
     counts = {s: sum(r["status"] == s for r in c.rows) for s in ("FOUND", "SUMMARIZED", "MISSING")}
     print(f"[done] manifest -> {p.relative_to(root)}  rows={len(c.rows)} {counts}  A2 size={total/1e6:.1f} MB")
     for r in c.rows:
