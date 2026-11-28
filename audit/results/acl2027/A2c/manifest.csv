@@ -1,0 +1,8 @@
+item,server_path,committed_path,size,status,mtime,note
+9_scores_24477,audit/results/quality_work/quality_scores.pkl,,129893,SUMMARIZED,2026-06-24T18:14:55Z,score file covers 10842 of the 24477 pool rows (file has 10842 keys); not used
+9_scores_24477,audit/results/stageb/gemma-3-4b-pt/round4/stage_a_work/quality_work/quality_scores.pkl,,293568,FOUND,2026-07-22T01:30:06Z,used for column 'judge_score' (flat; newest match)
+9_scores_24477,audit/results/ppl_work/nlls.pkl,,129893,SUMMARIZED,2026-06-24T15:46:10Z,score file covers 10842 of the 24477 pool rows (file has 10842 keys); not used
+9_scores_24477,audit/results/stageb/gemma-3-4b-pt/round4/stage_a_work/ppl_work/nlls.pkl,,293568,FOUND,2026-07-21T19:34:17Z,used for column 'ppl_nll' (flat; newest match)
+9_scores_24477,audit/results/ifd_work/ifd_scores.pkl,,129893,SUMMARIZED,2026-06-24T16:40:11Z,score file covers 10842 of the 24477 pool rows (file has 10842 keys); not used
+9_scores_24477,audit/results/stageb/gemma-3-4b-pt/round4/stage_a_work/ifd_work/ifd_scores.pkl,,293568,FOUND,2026-07-21T22:20:32Z,used for column 'ifd_score' (flat; newest match)
+9_scores_24477,audit/results/stageb/gemma-3-4b-pt/round4/pools/concentrated_pool.jsonl + audit/results/stageb/gemma-3-4b-pt/round4/stage_a_work/quality_work/quality_scores.pkl + audit/results/stageb/gemma-3-4b-pt/round4/stage_a_work/ppl_work/nlls.pkl + audit/results/stageb/gemma-3-4b-pt/round4/stage_a_work/ifd_work/ifd_scores.pkl,audit/results/acl2027/A2c/derived/scores_N24477.csv,2039555,FOUND,2026-11-28T21:30:04Z,"derived. ids + score columns only, no text"
