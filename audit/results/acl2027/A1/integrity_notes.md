@@ -265,3 +265,24 @@ Every other value in the PHASE2 skill-necessity table matches the local parquet.
 | C2-Step 9 necessity arm B (isolated kir) | the necessity sub-gate |
 | R4 seed-completion CSVs | see item 4 |
 | Llama-3.1-8B training log (hyperparameters unconfirmed at run time) | §6.6 and the training-settings appendix |
+
+## 11. The quality gate removes corrupted rows by their label (A3, V2)
+`default_quality_gate` rejects `is_noised` rows outright. Its other checks are format/length only
+(non-empty user + assistant turns, 1–500,000 characters). The final gate-ablation corruption,
+`"the "` × 200 (799 characters), passes every content check. So "gate on keeps 0 of 2,310" holds,
+but it shows the cost of admitting bad rows, not that the gate can detect them.
+
+**Could affect:** the gate claim in §6 / Phase 1 Q4 wording. See `../A3/quality_gate.md`.
+
+## 12. "Gemma-3-1B: 0 of 12 above chance" depends on the gate rule (A3, V8)
+The stored rule (one-sided 95%, uncorrected) gives **3/12** for the 1B and 10/12 for the 4B. With
+a Bonferroni correction over 12 languages it gives **0/12** and **7/12**, and the 7 are exactly
+the decisive set.
+
+**Could affect:** the base-model selection text, the above-chance gate description,
+ROUND3_SUMMARY's "10/12", and `above_chance_gate.csv`. See `../A3/base_model_facts.md`.
+
+## 13. Table 2: SD convention and unique-id counting (A3, V3)
+- **SDs:** the released `table2_quality_judge_by_tier.csv` uses **sample** SD (pandas `std`).
+- **Unique-id counting:** tier 1 goes 2.214 → **2.225** (n 500 → 476). Multilingual vs all other
+  skills goes from **3.09** to **3.11**, against 4.04. See `../A3/judge_stats.csv`.
