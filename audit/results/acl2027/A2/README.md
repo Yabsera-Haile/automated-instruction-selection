@@ -9,15 +9,20 @@ every file with its server modification time (git does not keep mtimes).
 rows are explained in their `note`.
 
 - **perplexity-low@2% and perplexity-high@2% plain selections:** never materialized on the
-  server. The Wave-1 matrix built only quality@2%. They will be regenerated locally by
-  `audit.integrity.regen_selections` from the clean-pool scores, once those arrive in A2b.
+  server; the Wave-1 matrix built only quality@2%. **Resolved:** regenerated locally by
+  `audit.integrity.regen_selections` from the clean-pool scores in `../A2b/` (server commit
+  `82cddd3`). The script first reproduced all 4 collected selections exactly (perplexity-low@10%,
+  perplexity-high@10%, quality@10%, quality@2%: same ids, same order).
+  - perplexity-low@2% keeps 0 decisive-language rows (691 of 742 are math);
+  - perplexity-high@2% keeps 705 decisive rows (741 multilingual).
 
 **Corrections made after collection** (each is noted in the manifest):
 - 28 base-model tokenizer files copied out of checkpoint folders were removed. They are not
   results; the collector now skips them.
 - The `ppl_nll` column of `derived/scores_N37090.csv` was dropped. The collector took the
   newest `nlls.pkl`, which is the **noised** gate-ablation pool (same 37,090 size, corrupted
-  rows). The collector is fixed; the clean scores need one more server run (A2b).
+  rows). The collector is fixed, and the clean table (`phase1/stage_a_work/ppl_work/nlls.pkl`
+  plus judge scores) is in **`../A2b/derived/scores_N37090.csv`**. Use that file for A3, A4 and A6.
 
 ## Item by item
 
@@ -32,7 +37,7 @@ rows are explained in their `note`.
 | 5b | HumanEval lm-eval | 45 runs, all **0-shot** (`n-shot` = 0, `num_fewshot` = 0), all 164 problems. |
 | 6 | Base Gemma-3-4B HumanEval | **0.3476** pass@1 in two independent runs (movability 2026-08-17, Part B 2026-08-21). The paper's 0.35 is correct. |
 | 7 | Selection ids, 37,090 pool | Found: perplexity-low@10% (Phase 1), perplexity-high@10%, quality@10% and quality@2% (`derived/selection_ids/`). @2% for perplexity-low/high: see MISSING. |
-| 7b | 37,090 scores | `judge_score` is valid: it reproduces quality@10% and @2% id for id and in order. `ppl_nll` was wrong (noised pool) and has been dropped. |
+| 7b | 37,090 scores | Use `../A2b/derived/scores_N37090.csv`. It reproduces all four collected plain selections id for id and in order. (A2's copy had noised-pool perplexity; that column was dropped.) |
 | 8 | 10,842 scores (`derived/scores_N10842.csv`) | Validated against the released Stage-A selections: ids match the release metadata; perplexity-low @5/25% exact; perplexity-high exact up to the repeated Breton copies; IFD exact at all budgets (IFD < 1 rule); quality keeps only judge = 5; RDS+ round-robin over the per-task maxima reproduces 107/108, 528/542 and 2,532/2,710 at 1/5/25% (the repo's tie handling was not replicated). |
 
 ## Reseeded s1 — what was redone
