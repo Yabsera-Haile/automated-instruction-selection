@@ -27,14 +27,14 @@ source,cell,metric,n,mean,sd_ddof1,sd_ddof0,values,flag
 "Stage C (37,090)",perplexity-high|-|none@0.1,mbpp,3,0.485,0.0132287565553229,0.0108012344973464,0.5 / 0.475 / 0.48,
 "Stage C (37,090)",perplexity-high|skill|absolute@0.1,decisive ppl macro,3,29.40399091530763,2.375639367591116,1.9397014211554515,28.32 / 32.13 / 27.77,PRE-RESEED: s1 is the outlier run; reseeded s1 not on disk (summary reports decisive 27.71±0.63)
 "Stage C (37,090)",perplexity-high|skill|absolute@0.1,control ppl macro,3,30.64148103788549,4.0918658785406565,3.340994499443272,28.29 / 35.37 / 28.27,PRE-RESEED: s1 is the outlier run; reseeded s1 not on disk (summary reports decisive 27.71±0.63)
-"Stage C (37,090)",perplexity-high|skill|absolute@0.1,decisive Belebele macro,3,0.3429629629629629,0.0105437137697676,0.0086089062432959,0.3487 / 0.3308 / 0.3494,
-"Stage C (37,090)",perplexity-high|skill|absolute@0.1,control Belebele macro,3,0.5564814814814816,0.0275439230225698,0.0224895189732647,0.5869 / 0.5333 / 0.5492,
-"Stage C (37,090)",perplexity-high|skill|absolute@0.1,chrF++ eng->xx macro,3,31.625919894665387,0.5799113717924071,0.4734956523096078,32.14 / 31 / 31.74,
-"Stage C (37,090)",perplexity-high|skill|absolute@0.1,chrF++ xx->eng macro,3,50.948544620391175,0.375789685180686,0.3068309930979367,51.34 / 50.91 / 50.59,
-"Stage C (37,090)",perplexity-high|skill|absolute@0.1,mmlu,3,0.606140350877193,0.002300855622562,0.0018786407490302,0.6065 / 0.6037 / 0.6082,
-"Stage C (37,090)",perplexity-high|skill|absolute@0.1,gsm8k,3,0.3983333333333334,0.0125830573921179,0.0102740233382816,0.4 / 0.385 / 0.41,
-"Stage C (37,090)",perplexity-high|skill|absolute@0.1,ifeval,3,0.3683333333333333,0.0225462487641144,0.0184089350286454,0.37 / 0.345 / 0.39,
-"Stage C (37,090)",perplexity-high|skill|absolute@0.1,mbpp,3,0.4833333333333333,0.0115470053837925,0.0094280904158206,0.49 / 0.49 / 0.47,
+"Stage C (37,090)",perplexity-high|skill|absolute@0.1,decisive Belebele macro,3,0.3429629629629629,0.0105437137697676,0.0086089062432959,0.3487 / 0.3308 / 0.3494,PRE-RESEED: s1 comes from the pre-reseed adapter (all s1 metrics); reseeded s1 not on disk
+"Stage C (37,090)",perplexity-high|skill|absolute@0.1,control Belebele macro,3,0.5564814814814816,0.0275439230225698,0.0224895189732647,0.5869 / 0.5333 / 0.5492,PRE-RESEED: s1 comes from the pre-reseed adapter (all s1 metrics); reseeded s1 not on disk
+"Stage C (37,090)",perplexity-high|skill|absolute@0.1,chrF++ eng->xx macro,3,31.625919894665387,0.5799113717924071,0.4734956523096078,32.14 / 31 / 31.74,PRE-RESEED: s1 comes from the pre-reseed adapter (all s1 metrics); reseeded s1 not on disk
+"Stage C (37,090)",perplexity-high|skill|absolute@0.1,chrF++ xx->eng macro,3,50.948544620391175,0.375789685180686,0.3068309930979367,51.34 / 50.91 / 50.59,PRE-RESEED: s1 comes from the pre-reseed adapter (all s1 metrics); reseeded s1 not on disk
+"Stage C (37,090)",perplexity-high|skill|absolute@0.1,mmlu,3,0.606140350877193,0.002300855622562,0.0018786407490302,0.6065 / 0.6037 / 0.6082,PRE-RESEED: s1 comes from the pre-reseed adapter (all s1 metrics); reseeded s1 not on disk
+"Stage C (37,090)",perplexity-high|skill|absolute@0.1,gsm8k,3,0.3983333333333334,0.0125830573921179,0.0102740233382816,0.4 / 0.385 / 0.41,PRE-RESEED: s1 comes from the pre-reseed adapter (all s1 metrics); reseeded s1 not on disk
+"Stage C (37,090)",perplexity-high|skill|absolute@0.1,ifeval,3,0.3683333333333333,0.0225462487641144,0.0184089350286454,0.37 / 0.345 / 0.39,PRE-RESEED: s1 comes from the pre-reseed adapter (all s1 metrics); reseeded s1 not on disk
+"Stage C (37,090)",perplexity-high|skill|absolute@0.1,mbpp,3,0.4833333333333333,0.0115470053837925,0.0094280904158206,0.49 / 0.49 / 0.47,PRE-RESEED: s1 comes from the pre-reseed adapter (all s1 metrics); reseeded s1 not on disk
 "Stage C (37,090)",perplexity-high|skill|proportional@0.1,decisive ppl macro,3,31.52463815240043,0.2125955952903724,0.1735835766748836,31.77 / 31.37 / 31.44,
 "Stage C (37,090)",perplexity-high|skill|proportional@0.1,control ppl macro,3,30.06312725958384,0.4399222915987506,0.3591950469642699,29.89 / 29.74 / 30.56,
 "Stage C (37,090)",perplexity-high|skill|proportional@0.1,decisive Belebele macro,3,0.4061904761904761,0.0031225897734771,0.0025495838736839,0.4095 / 0.4033 / 0.4057,
