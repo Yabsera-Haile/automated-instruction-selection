@@ -166,7 +166,19 @@ The HumanEval shot count is **unconfirmed**: no log is on disk.
 
 ## 7. Duplicate example ids (MURI-IT, plus one Tulu row)
 
-**Not fixed. No data changed.** The full measurement is in `A1b_dupids_rowcount_report.md`.
+> **Counting FIXED in `7ec8c7a` (2026-11-28).**
+> - **Default:** representation ratios now count unique example ids in numerator and denominator
+>   (`audit_metrics` `counting="unique"`).
+> - **Legacy:** row counting is kept as `--counting rows` and reproduces the released table byte
+>   for byte.
+> - **Re-exports** in `../A1c/`: full table, budget-curve PNGs, unique group and subset sizes,
+>   the 49 5%-cells that change at 2 dp, and the 24,477 / 37,090 subset ratios.
+> - **Unchanged:** pools, subsets and selections (SHA-256 manifest in `../A1c/`).
+> - **Random tier 1 at 5%:** 1.132 under this definition, not the 1.080 estimated below.
+>
+> The text below describes the problem as found.
+
+**Pools not deduplicated. No pool or subset changed.** The full measurement is in `A1b_dupids_rowcount_report.md`.
 
 Every duplicate is an exact copy of the same example: same id, same content.
 - **10,842 and 24,477 pools:** the same 5 MURI-IT ids, 31 rows, 26 surplus.
