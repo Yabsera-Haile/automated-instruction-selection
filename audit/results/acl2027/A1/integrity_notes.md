@@ -314,3 +314,17 @@ reaches the trained cells:
 per-language reading at 25%, and Stage C `quality` none cells.
 
 **Fix available:** `run_quality --tie_break random --tie_seed N`. The default stays `pool_order`.
+
+## 15. Tier 0 is partly a default class (A5)
+- **The mechanism:** `ResourceMapper` assigns tier 0 to every GlotLID code missing from
+  `joshi_resource.json`: 500 rows / 121 codes in the 10,842 pool. That includes `und`/`zxx`,
+  Arabic and Chinese dialect codes, and regional languages. All Aya tier-0 rows are tier 0 by this
+  default.
+- **The Tulu-3 rows:** of the 658 Tulu-3 rows in tiers 0–2, 256 are math/code sources, low
+  confidence (< 0.7) or `und`/`zxx`.
+- **Relabelled:** dialects → macrolanguage tier, flagged rows → "unidentified". Tier 0 shrinks from
+  500 to 260, and at 5% the tier-0 ratio changes for perplexity-low (0.84 → 0.00), RDS+
+  (0.88 → 0.15), quality (0.76 → 0.38) and perplexity-high (5.69 → 9.98).
+
+**Could affect:** Figures 1–2, Table 1 tier sizes, Table 2 judge-by-tier, and every tier-0
+statement. See `../A5/SUMMARY.md`.
