@@ -9,8 +9,12 @@ must not penalize non-English text.
 Scoring: batched transformers generation (no vllm dependency). Scores are parsed
 robustly; parse failures are logged and assigned the median of the valid scores.
 
-Selection: keep the top-scoring examples up to each budget (ties broken stably by pool
-order, which is itself a random reservoir sample). -> quality__b{budget}__s0.json
+Selection: keep the top-scoring examples up to each budget. Ties among equal 1-5 ratings are
+broken by `--tie_break` (audit/selectors/tie_break.py):
+  pool_order (default) - equal scores keep pool row order; reproduces every released selection.
+  random --tie_seed N  - equal scores ordered by a seeded random permutation, so pool position
+                         (e.g. MURI-IT rows appended at the end of the pool) cannot decide ties.
+Output: quality__b{budget}__s0.json (pool_order) or quality-randtie__b{budget}__s{seed}.json.
 
 Models: Qwen2.5-7B-Instruct (real, bf16) / Qwen2.5-0.5B-Instruct (dev). Runtime, judge
 model and peak VRAM are recorded in each JSON's meta block.
@@ -31,6 +35,7 @@ import statistics
 
 import pandas as pd
 
+from audit.selectors.tie_break import TIE_BREAKS, rank_by_score
 from audit.common import (QUALITY_DEV_MODEL, QUALITY_REAL_MODEL, VramSampler,
                           announce_dev, results_base, run_meta)
 
@@ -173,7 +178,8 @@ def print_bucket_means(scores: dict, meta_df: pd.DataFrame) -> None:
 
 
 def generate(pool, metadata, out_dir, work_dir, model, dev, dtype="bf16", batch_size=16,
-             max_new_tokens=8, budgets=BUDGETS, force_score=False, limit=None):
+             max_new_tokens=8, budgets=BUDGETS, force_score=False, limit=None,
+             tie_break="pool_order", tie_seed=0):
     meta_df = pd.read_parquet(metadata).sort_values("pool_row_idx").reset_index(drop=True)
     n_pool = len(meta_df)
     idx2id = {int(r): str(i) for r, i in zip(meta_df["pool_row_idx"], meta_df["id"])}
@@ -188,18 +194,21 @@ def generate(pool, metadata, out_dir, work_dir, model, dev, dtype="bf16", batch_
 
     base_meta = run_meta(model, dev, sampler, extra={
         "selector_kind": "llm_quality", "judge_prompt": PROMPT_PATH, "scale": "1-5",
-        "dtype": dtype, "n_scored": len(scores)})
+        "dtype": dtype, "n_scored": len(scores), "tie_break": tie_break,
+        "tie_seed": tie_seed if tie_break == "random" else None})
 
-    # rank by score descending; stable sort keeps pool (random) order within ties
-    ranked = sorted(scores.keys(), key=lambda i: -scores[i])
+    # rank by score descending; ties per tie_break (pool_order == the original stable sort)
+    ranked = rank_by_score(scores, higher_is_better=True, tie_break=tie_break, seed=tie_seed)
+    name = "quality" if tie_break == "pool_order" else "quality-randtie"
+    seed_tag = 0 if tie_break == "pool_order" else tie_seed
     written = []
     for budget in budgets:
         k = round(budget * n_pool)
         chosen = ranked[:k]
         ids = [idx2id[int(i)] for i in chosen if int(i) in idx2id]
-        obj = {"selector": "quality", "budget": budget, "seed": 0,
+        obj = {"selector": name, "budget": budget, "seed": seed_tag,
                "selected_ids": ids, "meta": base_meta}
-        path = os.path.join(out_dir, f"quality__b{budget}__s0.json")
+        path = os.path.join(out_dir, f"{name}__b{budget}__s{seed_tag}.json")
         with open(path, "w", encoding="utf-8") as f:
             json.dump(obj, f)
         written.append(path)
@@ -221,6 +230,9 @@ def main() -> None:
     ap.add_argument("--dev", action="store_true")
     ap.add_argument("--force_score", action="store_true")
     ap.add_argument("--limit", type=int, default=None, help="Score only first N (testing).")
+    ap.add_argument("--tie_break", choices=TIE_BREAKS, default="pool_order",
+                    help="how equal 1-5 ratings are ordered (default pool_order = released selections)")
+    ap.add_argument("--tie_seed", type=int, default=0, help="seed for --tie_break random")
     args = ap.parse_args()
 
     announce_dev(args.dev, logger)
@@ -232,7 +244,7 @@ def main() -> None:
     paths = generate(args.pool, args.metadata, out_dir, work_dir, model, args.dev,
                      dtype=args.dtype, batch_size=args.batch_size,
                      max_new_tokens=args.max_new_tokens, force_score=args.force_score,
-                     limit=args.limit)
+                     limit=args.limit, tie_break=args.tie_break, tie_seed=args.tie_seed)
     logger.info("Wrote %d quality selection files to %s", len(paths), out_dir)
 
 

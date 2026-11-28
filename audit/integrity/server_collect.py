@@ -28,6 +28,7 @@ Items (see the A2 request):
   6  Base-model (Gemma-3-4B) HumanEval.
   7  Selection id lists (ids only) for perplexity-low / perplexity-high / quality @10% and 2% on
      the 37,090 pool, plus the 37,090 score caches as id + score columns.
+  9  (A4b) per-example judge / perplexity / IFD scores for the 24,477 Round-4 pool (--items 9).
   8  Per-example judge / perplexity / IFD / RDS+ max-similarity scores for the 10,842 pool,
      as pool_row_idx + id + score columns.
 """
@@ -547,6 +548,18 @@ def item8(c: Collector):
                  jsonl_patterns=("audit/*pool*.jsonl",))
 
 
+def item9(c: Collector):
+    """A4b: per-example scores for the 24,477 Round-4 language pool (ids + score columns)."""
+    scores_table(c, "9_scores_24477", 24477,
+                 (f"{R4}/pools/*metadata*.parquet",),
+                 {"judge_score": ("audit/*quality_scores.pkl",),
+                  "ppl_nll": ("audit/*nlls.pkl",),
+                  "ifd_score": ("audit/*ifd_scores.pkl",)},
+                 "scores_N24477.csv",
+                 exclude=("/stagec/", "/crossmodel/", "/results/dev/", "noised"),
+                 jsonl_patterns=(f"{R4}/pools/concentrated_pool.jsonl",))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out_dir", default="audit/results/acl2027/A2")
@@ -565,7 +578,7 @@ def main() -> None:
     out.mkdir(parents=True)
     c = Collector(root, out, log_cap=int(a.log_cap_mb * 1024 * 1024))
     c.build_index(a.extra_roots)
-    funcs = {"1": item1, "2": item2, "3": item3, "4": item4, "5": item5, "6": item6, "7": item7, "8": item8}
+    funcs = {"1": item1, "2": item2, "3": item3, "4": item4, "5": item5, "6": item6, "7": item7, "8": item8, "9": item9}
     for k in a.items:
         try:
             funcs[k](c)
