@@ -50,6 +50,10 @@ from pathlib import Path
 MAX_COPY = 50 * 1024 * 1024
 COPYABLE = {".json", ".csv", ".parquet", ".log", ".txt", ".md", ".yaml", ".yml", ".out"}
 SKIP_DIRS = {".git", "__pycache__", "node_modules", ".ipynb_checkpoints", "wandb"}
+# Base-model tokenizer files saved next to every adapter: identical across checkpoints, not results.
+SKIP_FILE = re.compile(r"^(tokenizer(_config)?\.json|special_tokens_map\.json|added_tokens\.json|"
+                       r"chat_template\.(json|jinja)|vocab\.(json|txt)|merges\.txt|tokenizer\.model|"
+                       r"preprocessor_config\.json|processor_config\.json)$")
 R4 = "audit/results/stageb/gemma-3-4b-pt/round4"
 P1 = "audit/results/stagec/phase1"
 P2 = "audit/results/stagec/phase2"
@@ -118,7 +122,7 @@ class Collector:
             dest = self.out / "files" / f.path.lstrip("/")
             ext = Path(f.path).suffix.lower()
             rel_dest = dest.relative_to(self.root).as_posix() if dest.is_relative_to(self.root) else str(dest)
-            if ext == ".jsonl":
+            if ext == ".jsonl" or SKIP_FILE.match(Path(f.path).name):
                 continue
             if f.path in self.done:
                 self.row(item, f.path, rel_dest, f.size, "FOUND", iso(f.mtime), "already collected (see earlier row)")
