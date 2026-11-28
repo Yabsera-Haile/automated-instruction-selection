@@ -531,7 +531,8 @@ def item7(c: Collector):
                  (f"{P1}/pools/*metadata*.parquet", "audit/results/stagec/*metadata*.parquet"),
                  {"ppl_nll": (f"{P1}/stage_a_work/ppl_work/nlls.pkl", "audit/results/stagec/*ppl_work/nlls.pkl"),
                   "judge_score": ("audit/results/stagec/*quality_work/quality_scores.pkl",)},
-                 "scores_N37090.csv", jsonl_patterns=(f"{P1}/pools/stagec_pool.jsonl",))
+                 "scores_N37090.csv", jsonl_patterns=(f"{P1}/pools/stagec_pool.jsonl",),
+                 exclude=("noised",))   # the gate-ablation pool has the same size but corrupted rows
 
 
 def item8(c: Collector):
@@ -542,7 +543,7 @@ def item8(c: Collector):
                   "ifd_score": ("audit/*ifd_scores.pkl",),
                   "rds": ("audit/*rds_work/*_cossim.pkl", "audit/*rds_work/*_embedding.pkl")},
                  "scores_N10842.csv",
-                 exclude=("/stagec/", "/crossmodel/", "/stageb/gemma-3-4b-pt/round4/", "/results/dev/"),
+                 exclude=("/stagec/", "/crossmodel/", "/stageb/gemma-3-4b-pt/round4/", "/results/dev/", "noised"),
                  jsonl_patterns=("audit/*pool*.jsonl",))
 
 

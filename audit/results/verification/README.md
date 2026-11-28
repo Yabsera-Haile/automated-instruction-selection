@@ -20,4 +20,4 @@ See `../acl2027/A1/integrity_notes.md` for the full list of known problems.
   copy of `quality|language|absolute@0.1` (27.04), a side effect of patch `97f75d9`. The values here
   (33.60 / 33.79 / 33.61) come from `phase2/matrix/eval/results.parquet`. The parquet itself is not yet fixed.
 - `perplexity-high|skill|absolute@0.1`, all 10 metric rows: s1 is the **pre-reseed** outlier run. The
-  reseeded s1 is not on disk; PHASE2_SUMMARY reports decisive 27.71 ± 0.63.
+  reseeded s1 was collected in A2 and applied: decisive 27.71 ± 0.51 (population SD; 0.63 is the sample SD). See ../acl2027/A2/README.md.

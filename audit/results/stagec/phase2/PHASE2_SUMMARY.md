@@ -58,7 +58,7 @@ at acceptable cost.
 | selector | skill | none | proportional | absolute | **winner** |
 |---|---|---|---|---|---|
 | perplexity-low | IFEval (0.155→0.395) | 0.158 | 0.218 | **0.357** | **absolute** — fair-share (96) below threshold |
-| perplexity-high | IFEval | 0.113 | 0.303 | **0.368** | **absolute** |
+| perplexity-high | IFEval | 0.113 | 0.303 | **0.367** | **absolute** |
 | quality | IFEval | 0.302 | 0.245 | **0.367** | **absolute** |
 | perplexity-high | GSM8K (0.335→0.400) | **0.268** | 0.402 | 0.407 | **either** — dense skill; any floor prevents deletion |
 | semdedup | GSM8K | **0.297** | **0.390** | 0.302 | **proportional** — 150-floor insufficient (thins-not-zeros) |
@@ -186,4 +186,7 @@ and Phase 2 locates precisely the harder cases where it doesn't.
   claim there is "no within-2%-budget fair-share allocation recovers these languages."
 - **Wave 2 was scoped to SemDeDup** (the one mechanistically-distinct selector); perplexity-mid / IFD
   / RDS+ are descriptive coverage that the gate judged would not change a conclusion. `perplexity-
-  high__skill__absolute__s1` was reseeded (its inflated language-side SD is gone).
+  high__skill__absolute__s1` was reseeded (its inflated language-side SD is gone). *Updated 2026-11-28 (A2):*
+  the reseeded s1 was collected from the server; this cell now reads IFEval 0.367 (was 0.368, pre-reseed
+  s1), GSM8K 0.407, decisive ppl 27.71 (population SD 0.51). Belebele/chrF++/language-eval MMLU for s1 were
+  never re-run after the reseed and still come from the original s1 adapter.

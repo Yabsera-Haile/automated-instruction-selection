@@ -16,6 +16,34 @@ from the named source would carry the problem. It does not mean the printed tabl
 SD convention for all numbers below: **population SD (ddof=0)**, matching the paper until the
 one-pass switch. Both SDs are in `sd_recomputed_all_cells.csv`.
 
+
+## Status after A2 (2026-11-28, server collection — see `../A2/README.md`)
+
+- **Item 2: FIXED for held-out ppl and GSM8K/IFEval/MBPP**, using the reseeded s1 collected from the
+  server (`repair --fix A2-reseed-ppl-high-skill-abs-s1`). Three local tables are updated:
+  `phase2/results.parquet` (14 rows), `matrix/eval` (22) and `matrix/eval_skill` (3). Both
+  summaries now agree:
+  - decisive ppl **27.71 ± 0.51**;
+  - IFEval **0.367 ± 0.020**;
+  - GSM8K **0.407 ± 0.005**.
+
+  **Still open:** Belebele, chrF++ and language-eval MMLU for s1 were never re-run after the
+  reseed (server evals dated 5–6 Aug, adapter retrained 8 Aug). They are flagged `PRE-RESEED s1`
+  in the SD table, and an eval-only rerun on the server would close this.
+- **Item 4: the seed-completion batch is now local.** quality, perplexity-high @10/25% and full
+  all have 3 seeds (`../A2/derived/round4_seed_cells_existence.csv`). Tables 3 and 5 can report
+  real SDs for these rows.
+- **Item 6:** HumanEval confirmed 0-shot (all 45 runs). Base Gemma HumanEval = 0.3476.
+- **Item 9: partly explained.** The server's `results.parquet` also has 2,239 rows. The server's
+  matrix parquets hold the 9 SemDeDup Wave-2 cells: 144 consolidated rows, and their GSM8K
+  reproduces PHASE2_SUMMARY's 0.297 / 0.390 / 0.302. That accounts for 2,383 of the summary's
+  2,419; **36 rows remain unexplained**.
+- **Item 10:** SemDeDup Wave-2, the gate ablation (27.32 ± 0.12 vs 30.89 ± 0.28, reproduced) and
+  the R4 seed batch are now local. The Llama training logs were collected (3 epochs, batch 64,
+  LR 1e-4). C2-9 arm B (isolated kir) held-out ppl was also collected.
+- **New:** perplexity-low|-|none@10% decisive ppl has only s0 (36.30) at 10%. The s1/s2 models
+  exist (Part B trained them) but were never evaluated on held-out ppl.
+
 ---
 
 ## 1. Copy bug: `quality|skill|absolute@10%` decisive held-out ppl (patch `97f75d9`)

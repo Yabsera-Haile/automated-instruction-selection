@@ -76,7 +76,7 @@ IFEval prompt-strict accuracy (↑ better), mean ± SD. Base IFEval: Gemma 0.155
 | selector | floor | Gemma-4B | Llama-8B | abs − prop |
 |---|---|---|---|---|
 | perplexity-low | none / prop / **abs** | 0.158 / 0.218 / **0.357 ± .026** | 0.165 / 0.297 / **0.327 ± .017** | Gemma +0.14 · Llama +0.03 |
-| perplexity-high | none / prop / **abs** | 0.113 / 0.303 / **0.368 ± .018** | 0.170 / 0.240 / **0.328 ± .012** | Gemma +0.07 · Llama +0.09 |
+| perplexity-high | none / prop / **abs** | 0.113 / 0.303 / **0.367 ± .020** | 0.170 / 0.240 / **0.328 ± .012** | Gemma +0.06 · Llama +0.09 |
 | quality | none / prop / abs | 0.302 / — / — (keeps IF, no erosion) | 0.305 / 0.292 / 0.310 (flat) | ≈0 both |
 
 **Both bases, same pattern:** for the two selectors that *starve* IF (`perplexity-low`,
@@ -100,7 +100,7 @@ GSM8K strict accuracy (↑ better), mean ± SD. Base GSM8K: Gemma 0.335, Llama 0
 
 | base | ppl-high none | vs base | math-absolute floor | vs base |
 |---|---|---|---|---|
-| **Gemma-4B** | 0.268 ± 0.006 | **−0.067 (erodes below base)** | 0.398 ± 0.010 | +0.063 |
+| **Gemma-4B** | 0.268 ± 0.006 | **−0.067 (erodes below base)** | 0.407 ± 0.005 | +0.072 |
 | **Llama-8B** | 0.488 ± 0.010 | −0.012 (≈ base, within noise) | 0.582 ± 0.012 | +0.082 |
 
 On Gemma, deleting math pushes GSM8K **below base** (0.335 → 0.268) — a real erosion the floor

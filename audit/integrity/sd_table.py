@@ -26,9 +26,11 @@ CTL = ["eng", "spa", "cmn", "arb"]
 # Known-problem flags (see audit/results/acl2027/A1/integrity_notes.md). Keyed by (cell, metric);
 # metric None = every metric of the cell.
 FLAGS = {
-    ("perplexity-high|skill|absolute@0.1", None):
-        "PRE-RESEED: s1 comes from the pre-reseed adapter (all s1 metrics); reseeded s1 not on disk "
-        "(PHASE2_SUMMARY reports decisive 27.71±0.63)",
+    **{("perplexity-high|skill|absolute@0.1", m):
+        "PRE-RESEED s1: this metric was not re-run after the s1 reseed (server eval dated 2026-08-05/06, "
+        "adapter retrained 2026-08-08); held-out ppl and GSM8K/IFEval/MBPP use the reseeded s1 (A2)"
+       for m in ["decisive Belebele macro", "control Belebele macro", "chrF++ eng->xx macro",
+                 "chrF++ xx->eng macro", "mmlu"]},
     ("quality|skill|absolute@0.1", "decisive ppl macro"):
         "FIXED in 493bdf3: phase2/results.parquet rows restored from 97f75d9^ (were a copy of "
         "quality|language|absolute@0.1)",
