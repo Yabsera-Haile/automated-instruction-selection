@@ -74,3 +74,42 @@ def test_edge_case_empty_group():
     sel_ent, pool_ent = m.group_entropy(df, selected_ids, "grp")
     assert pool_ent >= sel_ent  # pool is 3 equal groups; selection is only 2
     assert 0.0 <= m.gini(df, selected_ids, "grp") <= 1.0
+
+
+def _dup_df():
+    """Group A: 10 unique ids, one of them ('A-0') repeated on 21 rows. Group B: 10 unique ids."""
+    rows = [{"id": "A-0", "grp": "A"} for _ in range(21)]
+    rows += [{"id": f"A-{i}", "grp": "A"} for i in range(1, 10)]
+    rows += [{"id": f"B-{i}", "grp": "B"} for i in range(10)]
+    return pd.DataFrame(rows)
+
+
+def test_unique_counting_is_default_and_counts_ids_once():
+    df = _dup_df()
+    sel = ["A-0", "B-0"]                       # one A example, one B example
+    pool_u, kept_u = m._counts(df, sel, "grp")
+    assert pool_u["A"] == 10 and pool_u["B"] == 10
+    assert kept_u["A"] == 1 and kept_u["B"] == 1
+    rr = m.representation_ratio(df, sel, "grp")
+    assert rr["A"] == 1.0 and rr["B"] == 1.0   # (1/2)/(10/20)
+
+
+def test_unique_counting_ignores_repeated_selected_entries():
+    df = _dup_df()
+    assert m.representation_ratio(df, ["A-0"] * 21 + ["B-0"], "grp") == \
+        m.representation_ratio(df, ["A-0", "B-0"], "grp")
+
+
+def test_rows_counting_reproduces_legacy_overcount():
+    df = _dup_df()
+    pool_r, kept_r = m._counts(df, ["A-0", "B-0"], "grp", counting="rows")
+    assert pool_r["A"] == 30 and kept_r["A"] == 21 and kept_r["B"] == 1
+
+
+def test_unique_counting_rejects_conflicting_labels():
+    import pytest
+    df = pd.DataFrame([{"id": "x", "grp": "A"}, {"id": "x", "grp": "B"}])
+    with pytest.raises(ValueError):
+        m._counts(df, ["x"], "grp")
+    with pytest.raises(ValueError):
+        m._counts(df, ["x"], "grp", counting="bogus")

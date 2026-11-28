@@ -39,7 +39,7 @@ OKABE_ITO = [
 ]
 
 TIDY_COLUMNS = [
-    "selector", "budget", "seed", "group_col", "group",
+    "selector", "budget", "seed", "counting", "group_col", "group",
     "pool_count", "pool_share", "kept_count", "kept_share",
     "retention_rate", "representation_ratio",
 ]
@@ -54,6 +54,9 @@ def parse_args():
     p.add_argument("--output_dir", default=None,
                    help="Where audit_results.parquet and plots/ go (default: <base>).")
     p.add_argument("--group_cols", nargs="+", default=["resource_bucket", "skill_label"])
+    p.add_argument("--counting", choices=list(M.COUNTING_MODES), default=M.DEFAULT_COUNTING,
+                   help="unique (default): ratios over unique example ids. rows: legacy row "
+                        "counting that reproduces the originally released tables.")
     p.add_argument("--dev", action="store_true",
                    help="Use audit/results/dev/ for selections + output.")
     args = p.parse_args()
@@ -90,14 +93,15 @@ def load_selection(path: str, idx2id: dict) -> dict:
     }
 
 
-def build_tidy(df: pd.DataFrame, selections: list[dict], group_cols: list[str]) -> pd.DataFrame:
+def build_tidy(df: pd.DataFrame, selections: list[dict], group_cols: list[str],
+               counting: str = M.DEFAULT_COUNTING) -> pd.DataFrame:
     rows = []
     for sel in selections:
         for group_col in group_cols:
             if group_col not in df.columns:
                 logger.warning("group_col %r not in metadata; skipping.", group_col)
                 continue
-            summary = M.summarise(df, sel["selected_ids"], group_col)
+            summary = M.summarise(df, sel["selected_ids"], group_col, counting)
             # to_dict('records') preserves per-column dtypes; iterrows() would upcast
             # the int resource_bucket group to float ("0" -> "0.0").
             for r in summary.to_dict("records"):
@@ -105,6 +109,7 @@ def build_tidy(df: pd.DataFrame, selections: list[dict], group_cols: list[str]) 
                     "selector": sel["selector"],
                     "budget": sel["budget"],
                     "seed": sel["seed"],
+                    "counting": counting,
                     "group_col": group_col,
                     # stringify: group ids are heterogeneous across group_cols
                     # (int resource_bucket vs str skill_label) -> keep one dtype.
@@ -191,7 +196,8 @@ def main() -> None:
     logger.info("Loaded %d selection(s): %s",
                 len(selections), [s["selector"] for s in selections])
 
-    tidy = build_tidy(df, selections, args.group_cols)
+    logger.info("Counting mode: %s", args.counting)
+    tidy = build_tidy(df, selections, args.group_cols, args.counting)
     os.makedirs(args.output_dir, exist_ok=True)
     out_parquet = os.path.join(args.output_dir, "audit_results.parquet")
     tidy.to_parquet(out_parquet, index=False)

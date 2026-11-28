@@ -1,0 +1,11 @@
+selector,budget,seed,selected_entries,unique_selected_ids,repeated_entries,kept_rows_legacy
+ifd,0.05,0,542,539,3,542
+perplexity-high,0.05,0,542,521,21,542
+perplexity-low,0.05,0,542,542,0,542
+perplexity-mid,0.05,0,542,542,0,542
+quality,0.05,0,542,542,0,542
+random,0.05,0,542,542,0,542
+random,0.05,1,542,542,0,542
+random,0.05,2,542,542,0,563
+rdsplus,0.05,0,542,542,0,542
+semdedup,0.05,0,542,542,0,542
