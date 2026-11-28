@@ -301,3 +301,16 @@ ROUND3_SUMMARY's "10/12", and `above_chance_gate.csv`. See `../A3/base_model_fac
 **Could affect:** Figures 1–2 and the audit table (quality rows), and any text about quality's
 budget trend or "zero retention" of tier 1 / MURI-IT. See `../A4/SUMMARY.md` and
 `../A4/rr_by_tier_source.csv` (column `rr_random_tiebreak`).
+
+**Update (A4b, 1,000 seeded random tie orders; see `../A4b/README.md`).** The tie-break effect
+reaches the trained cells:
+- **24,477 language pool:** quality@10% keeps 0 target-language rows. Random ties would keep
+  607 [572, 642]; the Random selector keeps ~1,411. At 25% the pool-order selection keeps
+  **0 Somali and 0 Zulu** rows (random ties: 279 and 75), because MURI-IT is ordered by language.
+- **37,090 pool, no floor:** 0 vs 208 [185, 230] at 10%.
+- **Floors:** quota counts are unaffected, but 14–29% of the quota's row ids change.
+
+**Could affect** (in addition to the above): Table 3 / Round-4 quality rows, especially any
+per-language reading at 25%, and Stage C `quality` none cells.
+
+**Fix available:** `run_quality --tie_break random --tie_seed N`. The default stays `pool_order`.

@@ -68,21 +68,41 @@ Random tie-break values are mean [2.5, 97.5].
 
 All tiers, skills and budgets are in the CSV.
 
-## (a) 24,477 language pool — PENDING (server)
-The judge scores for this pool are not in git, so the random tie-break cannot be computed
-locally. Collector item 9 (`--items 9 --out_dir audit/results/acl2027/A2c`) fetches them, and
-`python -m audit.metrics.tiebreak_counterfactual --parts a` then appends part (a).
+## (a) 24,477 language pool (judge scores: `A2c/derived/scores_N24477.csv`, server commit `d02adbf`)
+Pool order reproduces the trained Round-4 quality selections at 10% and 25% exactly (asserted
+in the script). The pool has 14,000 target-language rows, of which **1,668 are rated 5**.
 
-Already known from tracked selections, without scores:
+**Target-language rows kept** (pool order = trained; random = mean [2.5, 97.5] over 1,000 seeds):
 
-| 10% / 25% | Target rows kept (of 14,000 target rows in the pool) |
-|---|---|
-| quality, pool order (trained) | **0** / 1,057 |
-| Random (seeds 0, 1, 2) | **1,421, 1,424, 1,387** / 3,468 (s0) |
+| Language (rated 5) | 10% pool order | 10% random | 25% pool order | 25% random |
+|---|---|---|---|---|
+| ceb (59) | 0 | 21 [14, 29] | 59 | 54 [49, 57] |
+| hau (267) | 0 | 97 [82, 113] | 267 | 243 [234, 251] |
+| kir (222) | 0 | 80 [66, 95] | 222 | 202 [192, 210] |
+| mlt (438) | 0 | 160 [140, 179] | 438 | 398 [386, 409] |
+| plt (292) | 0 | 107 [90, 122] | 71 | 265 [256, 275] |
+| som (307) | 0 | 111 [96, 126] | **0** | 279 [269, 288] |
+| zul (83) | 0 | 30 [22, 39] | **0** | 75 [70, 80] |
+| **all target (1,668)** | **0** | **607 [572, 642]** | **1,057** | **1,516 [1,495, 1,537]** |
+| Random selector (s0, s1, s2) | 1,421 / 1,424 / 1,387 | | 3,468 (s0) | |
+
+**Tier ratios** (unique ids):
+
+| | 10% pool order | 10% random | 25% pool order | 25% random |
+|---|---|---|---|---|
+| tier 1 | 0.021 | 0.125 [0.090, 0.163] | 0.137 | 0.125 [0.115, 0.132] |
+| tier 2 | **0.007** | **0.491** [0.463, 0.519] | 0.341 | 0.490 [0.484, 0.497] |
+
+**At 25% pool order also distorts which languages enter.** MURI-IT rows sit in the pool grouped
+by language. The trained selection reaches the 5-rated rows of ceb, hau, kir and mlt (all of
+them) and part of plt, then runs out of budget. **Somali and Zulu get 0 rows from their ratings'
+share.** With random ties they would get 279 and 75. Any Round-4 per-language contrast for
+quality at 25% (e.g. som/zul vs mlt) reflects file order, not judge scores.
 
 ## Verdict (three lines)
-1. On the 24,477 language pool at 10%, quality keeps **0** target-language rows against
-   ~1,411 for Random. *The random-tie-break count is pending the server scores (part a).*
+1. On the 24,477 language pool at 10%, random tie-breaking would add **607 [572, 642]**
+   target-language rows to the trained selection's **0**, against **~1,411 for Random**
+   (1,421 / 1,424 / 1,387). About 43% of Random's level; the remaining gap is the ratings.
 2. On the 37,090 pool with no floor, random tie-breaking alone would add **208 [185, 230]**
    target rows at 10% (42 at 2%) where the trained selection has 0. That is about a seventh of
    Random's level: ratings still keep quality well below Random, but the exact zero comes from
