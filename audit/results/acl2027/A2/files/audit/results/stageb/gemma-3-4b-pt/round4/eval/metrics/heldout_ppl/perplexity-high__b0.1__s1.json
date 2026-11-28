@@ -1,0 +1,51 @@
+{
+  "condition": "perplexity-high__b0.1__s1",
+  "base_model": "google/gemma-3-4b-pt",
+  "adapter": "audit/results/stageb/gemma-3-4b-pt/round4/checkpoints/perplexity-high__b0.1__s1",
+  "prompt": "",
+  "split": "devtest",
+  "languages": {
+    "ceb": {
+      "nll": 3.376166378929259,
+      "ppl": 29.258390256730593,
+      "n_tokens": 47981,
+      "n_sentences": 1012
+    },
+    "hau": {
+      "nll": 3.6682113409576256,
+      "ppl": 39.1817603358717,
+      "n_tokens": 46889,
+      "n_sentences": 1012
+    },
+    "kir": {
+      "nll": 2.9222326943669983,
+      "ppl": 18.582730735683544,
+      "n_tokens": 52647,
+      "n_sentences": 1012
+    },
+    "mlt": {
+      "nll": 2.7394677509662353,
+      "ppl": 15.478744356743865,
+      "n_tokens": 58723,
+      "n_sentences": 1012
+    },
+    "plt": {
+      "nll": 3.3108017242342664,
+      "ppl": 27.407089594060505,
+      "n_tokens": 55907,
+      "n_sentences": 1012
+    },
+    "som": {
+      "nll": 3.8178113090371504,
+      "ppl": 45.50450395305507,
+      "n_tokens": 52374,
+      "n_sentences": 1012
+    },
+    "zul": {
+      "nll": 3.538420893932459,
+      "ppl": 34.41253521996375,
+      "n_tokens": 53556,
+      "n_sentences": 1012
+    }
+  }
+}

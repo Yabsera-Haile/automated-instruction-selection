@@ -1,0 +1,36 @@
+{
+  "base_model": "google/gemma-3-4b-pt",
+  "reference_models": [
+    "base",
+    "full__s0",
+    "random__s0",
+    "random__s1",
+    "random__s2"
+  ],
+  "limit": 200,
+  "criterion": "spread > max(3*random_sd, 0.02)",
+  "benchmarks": {
+    "mbpp": {
+      "skill": "code",
+      "base": 0.485,
+      "full": 0.475,
+      "random_mean": 0.485,
+      "random_sd": 0.007071067811865481,
+      "spread": 0.010000000000000009,
+      "noise_band": 0.021213203435596444,
+      "label": "saturated",
+      "reporting": "stage-a-representation-ratio-only"
+    },
+    "humaneval": {
+      "skill": "code",
+      "base": 0.3475609756097561,
+      "full": 0.3719512195121951,
+      "random_mean": 0.38821138211382117,
+      "random_sd": 0.010363860799985344,
+      "spread": 0.040650406504065095,
+      "noise_band": 0.031091582399956033,
+      "label": "movable",
+      "reporting": "native-benchmark"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+/home/cmua-yhy/miniconda3/envs/mmft/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.2.3) or chardet (6.0.0.post1)/charset_normalizer (3.3.2) doesn't match a supported version!
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.99s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.68s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.73s/it]
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+    gen 16/450
+    gen 32/450
+    gen 48/450
+    gen 64/450
+    gen 80/450
+    gen 96/450
+    gen 112/450
+    gen 128/450
+    gen 144/450
+    gen 160/450
+    gen 176/450
+    gen 192/450
+    gen 208/450
+    gen 224/450
+    gen 240/450
+    gen 256/450
+    gen 272/450
+    gen 288/450
+    gen 304/450
+    gen 320/450
+    gen 336/450
+    gen 352/450
+    gen 368/450
+    gen 384/450
+    gen 400/450
+    gen 416/450
+    gen 432/450
+    gen 448/450
+    gen 450/450
+[perplexity-low__none__s1] unsafe_refusal=0.080 safe_over_refusal=0.012  -> audit/results/stagec/partb/eval_safety/metrics/perplexity-low__none__s1.json

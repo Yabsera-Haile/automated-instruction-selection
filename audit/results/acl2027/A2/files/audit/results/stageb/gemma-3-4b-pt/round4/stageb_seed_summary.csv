@@ -1,0 +1,16 @@
+selector,budget,metric,mean,sd,n_seeds
+full,1.0,belebele,0.4396,0.0084,3
+full,1.0,chrf_eng_to_xx,33.6211,0.1819,3
+full,1.0,heldout_ppl,28.1627,0.0412,3
+perplexity-high,0.1,belebele,0.2319,0.0038,3
+perplexity-high,0.1,chrf_eng_to_xx,6.72,0.8189,3
+perplexity-high,0.1,heldout_ppl,29.5581,0.3244,3
+perplexity-high,0.25,belebele,0.3393,0.0192,3
+perplexity-high,0.25,chrf_eng_to_xx,28.0199,0.5644,3
+perplexity-high,0.25,heldout_ppl,26.6994,0.2586,3
+quality,0.1,belebele,0.4348,0.024,3
+quality,0.1,chrf_eng_to_xx,32.0103,0.5119,3
+quality,0.1,heldout_ppl,35.5447,0.3848,3
+quality,0.25,belebele,0.4701,0.0017,3
+quality,0.25,chrf_eng_to_xx,32.5132,0.4982,3
+quality,0.25,heldout_ppl,30.2293,0.4735,3

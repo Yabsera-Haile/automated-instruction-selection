@@ -1,0 +1,30 @@
+[random__s2] mbpp: present, skip
+  $ /home/cmua-yhy/miniconda3/envs/mmft/bin/python -m lm_eval --model hf --model_args pretrained=google/gemma-3-4b-pt,dtype=bfloat16,add_bos_token=True,attn_implementation=eager,peft=audit/results/stagec/phase1/checkpoints/random__s2,tokenizer=audit/results/stagec/phase1/checkpoints/random__s2 --tasks humaneval --batch_size 8 --output_path audit/results/stagec/phase2/movability/work/random__s2/humaneval --apply_chat_template --confirm_run_unsafe_code --gen_kwargs max_gen_toks=512 --limit 200
+/home/cmua-yhy/miniconda3/envs/mmft/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.2.3) or chardet (6.0.0.post1)/charset_normalizer (3.3.2) doesn't match a supported version!
+  warnings.warn(
+2026-08-17:19:57:35 WARNING  [config.evaluate_config:287] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-08-17:19:57:35 INFO     [config.evaluate_config:307] Using default fewshot_as_multiturn=True.
+2026-08-17:19:57:44 INFO     [_cli.run:388] Selected Tasks: ['humaneval']
+2026-08-17:19:57:45 INFO     [evaluator:214] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-08-17:19:57:45 WARNING  [evaluator:226] generation_kwargs: {'max_gen_toks': 512} specified through cli, these settings will update set parameters in yaml tasks. Ensure 'do_sample=True' for non-greedy decoding!
+2026-08-17:19:57:45 INFO     [evaluator:239] Initializing hf model, with arguments: {'pretrained': 'google/gemma-3-4b-pt', 'dtype': 'bfloat16', 'add_bos_token': True, 'attn_implementation': 'eager', 'peft': 'audit/results/stagec/phase1/checkpoints/random__s2', 'tokenizer': 'audit/results/stagec/phase1/checkpoints/random__s2'}
+2026-08-17:19:57:47 INFO     [models.huggingface:286] Using device 'cuda:0'
+2026-08-17:19:57:49 INFO     [models.huggingface:579] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda:0'}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.79s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.46s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.51s/it]
+2026-08-17:19:57:55 INFO     [models.huggingface:885] Model config indicates vocab_size='262208', but found tokenizer with vocab size '262145'. Resizing model embedding layer...
+2026-08-17:19:58:07 INFO     [evaluator_utils:446] Selected tasks:
+2026-08-17:19:58:07 INFO     [evaluator_utils:480] Task: humaneval (humaneval/humaneval.yaml)
+2026-08-17:19:58:07 INFO     [evaluator:314] humaneval: Using gen_kwargs: {'until': ['\nclass', '\ndef', '\n#', '\nif', '\nprint'], 'max_gen_toks': 512, 'do_sample': False}
+2026-08-17:19:58:07 INFO     [api.task:312] Building contexts for humaneval on rank 0...
+  0%|          | 0/164 [00:00<?, ?it/s] 58%|█████▊    | 95/164 [00:00<00:00, 946.06it/s]100%|██████████| 164/164 [00:00<00:00, 980.76it/s]
+2026-08-17:19:58:07 INFO     [evaluator:585] Running generate_until requests
+Running generate_until requests:   0%|          | 0/164 [00:00<?, ?it/s]The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   1%|          | 1/164 [01:07<3:02:29, 67.18s/it]Running generate_until requests:   5%|▌         | 9/164 [02:11<32:57, 12.76s/it]  Running generate_until requests:  10%|█         | 17/164 [03:01<22:18,  9.10s/it]Running generate_until requests:  15%|█▌        | 25/164 [03:35<16:04,  6.94s/it]Running generate_until requests:  20%|██        | 33/164 [04:08<12:40,  5.80s/it]Running generate_until requests:  25%|██▌       | 41/164 [04:36<10:16,  5.01s/it]Running generate_until requests:  30%|██▉       | 49/164 [05:12<09:15,  4.83s/it]Running generate_until requests:  35%|███▍      | 57/164 [05:37<07:36,  4.26s/it]Running generate_until requests:  40%|███▉      | 65/164 [06:00<06:18,  3.82s/it]Running generate_until requests:  45%|████▍     | 73/164 [06:20<05:11,  3.42s/it]Running generate_until requests:  49%|████▉     | 81/164 [06:57<05:13,  3.78s/it]Running generate_until requests:  54%|█████▍    | 89/164 [07:35<05:05,  4.08s/it]Running generate_until requests:  59%|█████▉    | 97/164 [08:22<05:09,  4.62s/it]Running generate_until requests:  64%|██████▍   | 105/164 [08:46<04:03,  4.13s/it]Running generate_until requests:  69%|██████▉   | 113/164 [09:11<03:15,  3.83s/it]Running generate_until requests:  74%|███████▍  | 121/164 [09:28<02:23,  3.33s/it]Running generate_until requests:  79%|███████▊  | 129/164 [10:00<02:02,  3.51s/it]Running generate_until requests:  84%|████████▎ | 137/164 [11:03<02:10,  4.85s/it]Running generate_until requests:  88%|████████▊ | 145/164 [12:07<01:49,  5.79s/it]Running generate_until requests:  93%|█████████▎| 153/164 [12:25<00:51,  4.72s/it]Running generate_until requests:  98%|█████████▊| 161/164 [13:27<00:16,  5.62s/it]Running generate_until requests: 100%|██████████| 164/164 [13:27<00:00,  4.92s/it]
+2026-08-17:20:12:20 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+hf ({'pretrained': 'google/gemma-3-4b-pt', 'dtype': 'bfloat16', 'add_bos_token': True, 'attn_implementation': 'eager', 'peft': 'audit/results/stagec/phase1/checkpoints/random__s2', 'tokenizer': 'audit/results/stagec/phase1/checkpoints/random__s2'}), gen_kwargs: ({'max_gen_toks': 512}), limit: 200.0, num_fewshot: None, batch_size: 8
+|  Tasks  |Version|  Filter   |n-shot|Metric|   |Value|   |Stderr|
+|---------|------:|-----------|-----:|------|---|----:|---|-----:|
+|humaneval|      1|create_test|     0|pass@1|↑  |0.378|±  | 0.038|
+
+[random__s2] humaneval: saved
+[random__s2] done

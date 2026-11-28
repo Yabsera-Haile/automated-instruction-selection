@@ -1,0 +1,29 @@
+[base] mbpp: present, skip
+  $ /home/cmua-yhy/miniconda3/envs/mmft/bin/python -m lm_eval --model hf --model_args pretrained=google/gemma-3-4b-pt,dtype=bfloat16,add_bos_token=True,attn_implementation=eager --tasks humaneval --batch_size 8 --output_path audit/results/stagec/phase2/movability/work/base/humaneval --confirm_run_unsafe_code --gen_kwargs max_gen_toks=512 --limit 200
+/home/cmua-yhy/miniconda3/envs/mmft/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.2.3) or chardet (6.0.0.post1)/charset_normalizer (3.3.2) doesn't match a supported version!
+  warnings.warn(
+2026-08-17:19:46:50 WARNING  [config.evaluate_config:287] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-08-17:19:46:58 INFO     [_cli.run:388] Selected Tasks: ['humaneval']
+2026-08-17:19:47:00 INFO     [evaluator:214] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-08-17:19:47:00 WARNING  [evaluator:226] generation_kwargs: {'max_gen_toks': 512} specified through cli, these settings will update set parameters in yaml tasks. Ensure 'do_sample=True' for non-greedy decoding!
+2026-08-17:19:47:00 INFO     [evaluator:239] Initializing hf model, with arguments: {'pretrained': 'google/gemma-3-4b-pt', 'dtype': 'bfloat16', 'add_bos_token': True, 'attn_implementation': 'eager'}
+2026-08-17:19:47:02 INFO     [models.huggingface:286] Using device 'cuda:0'
+2026-08-17:19:47:05 INFO     [models.huggingface:579] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda:0'}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.94s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.06s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.20s/it]
+Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 13914.55 examples/s]
+2026-08-17:19:47:22 INFO     [evaluator_utils:446] Selected tasks:
+2026-08-17:19:47:22 INFO     [evaluator_utils:480] Task: humaneval (humaneval/humaneval.yaml)
+2026-08-17:19:47:22 INFO     [evaluator:314] humaneval: Using gen_kwargs: {'until': ['\nclass', '\ndef', '\n#', '\nif', '\nprint'], 'max_gen_toks': 512, 'do_sample': False}
+2026-08-17:19:47:22 INFO     [api.task:312] Building contexts for humaneval on rank 0...
+  0%|          | 0/164 [00:00<?, ?it/s] 68%|██████▊   | 112/164 [00:00<00:00, 1116.57it/s]100%|██████████| 164/164 [00:00<00:00, 1135.97it/s]
+2026-08-17:19:47:22 INFO     [evaluator:585] Running generate_until requests
+Running generate_until requests:   0%|          | 0/164 [00:00<?, ?it/s]The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Running generate_until requests:   1%|          | 1/164 [00:33<1:30:19, 33.25s/it]Running generate_until requests:   5%|▌         | 9/164 [00:46<10:55,  4.23s/it]  Running generate_until requests:  10%|█         | 17/164 [01:18<10:00,  4.09s/it]Running generate_until requests:  15%|█▌        | 25/164 [01:27<06:20,  2.74s/it]Running generate_until requests:  20%|██        | 33/164 [01:58<06:59,  3.20s/it]Running generate_until requests:  25%|██▌       | 41/164 [02:30<07:06,  3.46s/it]Running generate_until requests:  30%|██▉       | 49/164 [03:01<06:56,  3.62s/it]Running generate_until requests:  35%|███▍      | 57/164 [03:33<06:39,  3.73s/it]Running generate_until requests:  40%|███▉      | 65/164 [04:04<06:15,  3.79s/it]Running generate_until requests:  45%|████▍     | 73/164 [04:36<05:49,  3.84s/it]Running generate_until requests:  49%|████▉     | 81/164 [05:07<05:20,  3.87s/it]Running generate_until requests:  54%|█████▍    | 89/164 [05:38<04:51,  3.89s/it]Running generate_until requests:  59%|█████▉    | 97/164 [06:10<04:21,  3.90s/it]Running generate_until requests:  64%|██████▍   | 105/164 [06:41<03:50,  3.91s/it]Running generate_until requests:  69%|██████▉   | 113/164 [07:13<03:19,  3.91s/it]Running generate_until requests:  74%|███████▍  | 121/164 [07:44<02:48,  3.92s/it]Running generate_until requests:  79%|███████▊  | 129/164 [08:16<02:17,  3.92s/it]Running generate_until requests:  84%|████████▎ | 137/164 [08:49<01:47,  3.98s/it]Running generate_until requests:  88%|████████▊ | 145/164 [09:20<01:15,  3.98s/it]Running generate_until requests:  93%|█████████▎| 153/164 [09:54<00:44,  4.05s/it]Running generate_until requests:  98%|█████████▊| 161/164 [10:26<00:12,  4.03s/it]Running generate_until requests: 100%|██████████| 164/164 [10:26<00:00,  3.82s/it]
+2026-08-17:19:58:37 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
+hf ({'pretrained': 'google/gemma-3-4b-pt', 'dtype': 'bfloat16', 'add_bos_token': True, 'attn_implementation': 'eager'}), gen_kwargs: ({'max_gen_toks': 512}), limit: 200.0, num_fewshot: None, batch_size: 8
+|  Tasks  |Version|  Filter   |n-shot|Metric|   |Value |   |Stderr|
+|---------|------:|-----------|-----:|------|---|-----:|---|-----:|
+|humaneval|      1|create_test|     0|pass@1|↑  |0.3476|±  |0.0373|
+
+[base] humaneval: saved
+[base] done

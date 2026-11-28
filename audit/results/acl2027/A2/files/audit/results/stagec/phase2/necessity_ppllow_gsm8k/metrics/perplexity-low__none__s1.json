@@ -1,0 +1,11 @@
+{
+  "gsm8k": {
+    "name": "gsm8k",
+    "alias": "gsm8k",
+    "sample_len": 200,
+    "exact_match,strict-match": 0.4,
+    "exact_match_stderr,strict-match": 0.0347279448103939,
+    "exact_match,flexible-extract": 0.405,
+    "exact_match_stderr,flexible-extract": 0.034798414450104
+  }
+}

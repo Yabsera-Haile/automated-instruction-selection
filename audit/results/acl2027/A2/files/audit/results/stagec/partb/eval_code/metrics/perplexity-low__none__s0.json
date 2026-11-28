@@ -1,0 +1,16 @@
+{
+  "humaneval": {
+    "name": "humaneval",
+    "alias": "humaneval",
+    "sample_len": 164,
+    "pass@1,create_test": 0.3902439024390244,
+    "pass@1_stderr,create_test": 0.03820782682868088
+  },
+  "mbpp": {
+    "name": "mbpp",
+    "alias": "mbpp",
+    "sample_len": 200,
+    "pass_at_1,none": 0.51,
+    "pass_at_1_stderr,none": 0.035436970729343674
+  }
+}

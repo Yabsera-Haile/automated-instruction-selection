@@ -1,0 +1,134 @@
+{
+  "perplexity-low__absolute-gateon__s0": {
+    "total": 3709,
+    "decisive": {
+      "ceb": 500,
+      "hau": 500,
+      "kir": 500,
+      "mlt": 500,
+      "plt": 500,
+      "som": 500,
+      "zul": 500
+    },
+    "noised_kept": {
+      "ceb": 0,
+      "hau": 0,
+      "kir": 0,
+      "mlt": 0,
+      "plt": 0,
+      "som": 0,
+      "zul": 0
+    },
+    "noised_kept_total": 0
+  },
+  "perplexity-low__absolute-gateon__s1": {
+    "total": 3709,
+    "decisive": {
+      "ceb": 500,
+      "hau": 500,
+      "kir": 500,
+      "mlt": 500,
+      "plt": 500,
+      "som": 500,
+      "zul": 500
+    },
+    "noised_kept": {
+      "ceb": 0,
+      "hau": 0,
+      "kir": 0,
+      "mlt": 0,
+      "plt": 0,
+      "som": 0,
+      "zul": 0
+    },
+    "noised_kept_total": 0
+  },
+  "perplexity-low__absolute-gateon__s2": {
+    "total": 3709,
+    "decisive": {
+      "ceb": 500,
+      "hau": 500,
+      "kir": 500,
+      "mlt": 500,
+      "plt": 500,
+      "som": 500,
+      "zul": 500
+    },
+    "noised_kept": {
+      "ceb": 0,
+      "hau": 0,
+      "kir": 0,
+      "mlt": 0,
+      "plt": 0,
+      "som": 0,
+      "zul": 0
+    },
+    "noised_kept_total": 0
+  },
+  "perplexity-low__absolute-gateoff__s0": {
+    "total": 3709,
+    "decisive": {
+      "ceb": 500,
+      "hau": 500,
+      "kir": 500,
+      "mlt": 500,
+      "plt": 500,
+      "som": 500,
+      "zul": 500
+    },
+    "noised_kept": {
+      "ceb": 330,
+      "hau": 330,
+      "kir": 330,
+      "mlt": 330,
+      "plt": 330,
+      "som": 330,
+      "zul": 330
+    },
+    "noised_kept_total": 2310
+  },
+  "perplexity-low__absolute-gateoff__s1": {
+    "total": 3709,
+    "decisive": {
+      "ceb": 500,
+      "hau": 500,
+      "kir": 500,
+      "mlt": 500,
+      "plt": 500,
+      "som": 500,
+      "zul": 500
+    },
+    "noised_kept": {
+      "ceb": 330,
+      "hau": 330,
+      "kir": 330,
+      "mlt": 330,
+      "plt": 330,
+      "som": 330,
+      "zul": 330
+    },
+    "noised_kept_total": 2310
+  },
+  "perplexity-low__absolute-gateoff__s2": {
+    "total": 3709,
+    "decisive": {
+      "ceb": 500,
+      "hau": 500,
+      "kir": 500,
+      "mlt": 500,
+      "plt": 500,
+      "som": 500,
+      "zul": 500
+    },
+    "noised_kept": {
+      "ceb": 330,
+      "hau": 330,
+      "kir": 330,
+      "mlt": 330,
+      "plt": 330,
+      "som": 330,
+      "zul": 330
+    },
+    "noised_kept_total": 2310
+  }
+}

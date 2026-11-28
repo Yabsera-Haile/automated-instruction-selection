@@ -1,0 +1,18 @@
+  $ /home/cmua-yhy/miniconda3/envs/mmft/bin/python -m audit.stageb.heldout_ppl --base google/gemma-3-4b-pt --condition perplexity-low__none__s2 --langs ceb hau kir mlt plt som zul eng spa cmn arb --out_dir audit/results/stagec/phase2/necessity/armA_langtight/eval/metrics/heldout_ppl --adapter audit/results/stagec/phase2/necessity/armA_langtight/checkpoints/perplexity-low__none__s2
+/home/cmua-yhy/miniconda3/envs/mmft/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.2.3) or chardet (6.0.0.post1)/charset_normalizer (3.3.2) doesn't match a supported version!
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.68s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.40s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.44s/it]
+[perplexity-low__none__s2] ceb (ceb_Latn): ppl=30.593 nll=3.4208 n_tok=47981 n_sent=1012
+[perplexity-low__none__s2] hau (hau_Latn): ppl=55.674 nll=4.0195 n_tok=46889 n_sent=1012
+[perplexity-low__none__s2] kir (kir_Cyrl): ppl=18.585 nll=2.9224 n_tok=52647 n_sent=1012
+[perplexity-low__none__s2] mlt (mlt_Latn): ppl=20.022 nll=2.9968 n_tok=58723 n_sent=1012
+[perplexity-low__none__s2] plt (plt_Latn): ppl=31.190 nll=3.4401 n_tok=55907 n_sent=1012
+[perplexity-low__none__s2] som (som_Latn): ppl=52.169 nll=3.9545 n_tok=52374 n_sent=1012
+[perplexity-low__none__s2] zul (zul_Latn): ppl=39.073 nll=3.6654 n_tok=53556 n_sent=1012
+[perplexity-low__none__s2] eng (eng_Latn): ppl=26.329 nll=3.2707 n_tok=27114 n_sent=1012
+[perplexity-low__none__s2] spa (spa_Latn): ppl=23.661 nll=3.1638 n_tok=35125 n_sent=1012
+[perplexity-low__none__s2] cmn (zho_Hans): ppl=44.395 nll=3.7931 n_tok=29240 n_sent=1012
+[perplexity-low__none__s2] arb (arb_Arab): ppl=22.242 nll=3.1020 n_tok=39874 n_sent=1012
+wrote audit/results/stagec/phase2/necessity/armA_langtight/eval/metrics/heldout_ppl/perplexity-low__none__s2.json
+[perplexity-low__none__s2] ppl-only: skipped lm-eval (belebele/flores/mmlu)
