@@ -1,0 +1,7 @@
+resource_bucket,n,mean,sd_ddof0,sd_ddof1,source
+0,500,3.358,1.335,1.336,"audit/results/acl2027/A2/derived/scores_N10842.csv (judge_score) + audit/stageb/data/metadata_pilot.parquet (tier, source, language); unique ids"
+1,476,2.225,1.153,1.154,"audit/results/acl2027/A2/derived/scores_N10842.csv (judge_score) + audit/stageb/data/metadata_pilot.parquet (tier, source, language); unique ids"
+2,498,3.100,1.236,1.237,"audit/results/acl2027/A2/derived/scores_N10842.csv (judge_score) + audit/stageb/data/metadata_pilot.parquet (tier, source, language); unique ids"
+3,426,3.467,1.387,1.389,"audit/results/acl2027/A2/derived/scores_N10842.csv (judge_score) + audit/stageb/data/metadata_pilot.parquet (tier, source, language); unique ids"
+4,474,4.019,1.188,1.189,"audit/results/acl2027/A2/derived/scores_N10842.csv (judge_score) + audit/stageb/data/metadata_pilot.parquet (tier, source, language); unique ids"
+5,8442,4.045,1.252,1.252,"audit/results/acl2027/A2/derived/scores_N10842.csv (judge_score) + audit/stageb/data/metadata_pilot.parquet (tier, source, language); unique ids"

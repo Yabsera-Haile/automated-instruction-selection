@@ -286,3 +286,18 @@ ROUND3_SUMMARY's "10/12", and `above_chance_gate.csv`. See `../A3/base_model_fac
 - **SDs:** the released `table2_quality_judge_by_tier.csv` uses **sample** SD (pandas `std`).
 - **Unique-id counting:** tier 1 goes 2.214 → **2.225** (n 500 → 476). Multilingual vs all other
   skills goes from **3.09** to **3.11**, against 4.04. See `../A3/judge_stats.csv`.
+
+## 14. Quality-selector ties are broken by pool order, and MURI-IT is last (A4)
+- **The mechanism:** judge scores are integers 1–5, and `run_quality` ranks them with a stable
+  sort, so ties keep pool order. MURI-IT rows were injected at the end of the 10,842 pool (rows
+  10,000–10,841). The selector therefore keeps **0** MURI-IT rows at every budget up to 25%,
+  regardless of their ratings. Random tie-breaking would keep about 6 at 5% and 13 at 10%.
+- **Budget trends:** the trends in quality's ratios across budgets ≤ 25% (e.g. tier 0 falling
+  0.80 → 0.56, tier 3 rising 0.24 → 0.68) are tie-break artifacts. With random ties each tier
+  would be flat at its share of 5-ratings (tier 0: 0.563, tier 3: 0.691).
+- **The level still holds:** MURI-IT has 60 five-ratings out of 816 (7%), against 53% for
+  Tulu-3, so quality under-selects it either way.
+
+**Could affect:** Figures 1–2 and the audit table (quality rows), and any text about quality's
+budget trend or "zero retention" of tier 1 / MURI-IT. See `../A4/SUMMARY.md` and
+`../A4/rr_by_tier_source.csv` (column `rr_random_tiebreak`).
