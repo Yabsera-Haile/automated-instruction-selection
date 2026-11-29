@@ -243,7 +243,83 @@ def _fix_reseed_s1(dry_run: bool = False) -> pd.DataFrame:
     return pd.concat(diffs, ignore_index=True)
 
 
-CUSTOM_FIXES = {"A2-reseed-ppl-high-skill-abs-s1": _fix_reseed_s1}
+def pre_tag_view(df: pd.DataFrame, tag: str, value_col: str = "value") -> pd.DataFrame:
+    """The table as it was before `upsert_with_history(..., tag)`: drop the rows the tag added,
+    put the previous values back and drop the history columns. A table without them is returned as is."""
+    vcol, pcol = f"{value_col}_pre_{tag}", f"in_pre_{tag}"
+    if vcol not in df.columns:
+        return df.copy()
+    out = df[df[pcol]].copy()
+    out[value_col] = out[vcol]
+    return out.drop(columns=[vcol, pcol]).reset_index(drop=True)
+
+
+def upsert_with_history(
+    path: str | Path,
+    source: pd.DataFrame,
+    key_cols: list[str],
+    tag: str,
+    *,
+    value_col: str = "value",
+    dry_run: bool = False,
+    repo_root: Path = REPO_ROOT,
+) -> pd.DataFrame:
+    """Write `source` rows into the parquet at `path`, keeping the previous state in two columns:
+    `<value_col>_pre_<tag>` (previous value for every row that existed; NaN for rows added here)
+    and `in_pre_<tag>` (row existed before). Existing keys are replaced, new keys appended at the
+    end; rows not in `source` keep their value. Idempotent: if the history columns already exist,
+    the pre-tag table is rebuilt first and the update re-applied, so re-running writes the same file.
+    Returns one row per source key: key columns, old (NaN if new), new, action."""
+    abs_path = repo_root / path
+    cur_file = pd.read_parquet(abs_path)
+    base = pre_tag_view(cur_file, tag, value_col)
+    for name, df in (("table", base), ("source", source)):
+        if df.duplicated(key_cols).any():
+            raise ValueError(f"duplicate keys in {name}; cannot match rows unambiguously")
+    src = source[key_cols + [value_col]].astype({c: base[c].dtype for c in key_cols + [value_col]})
+    j = src.merge(base[key_cols + [value_col]].reset_index(), on=key_cols, how="left",
+                  suffixes=("", "_old"), validate="one_to_one")
+    new = base.copy()
+    new[f"{value_col}_pre_{tag}"] = base[value_col]
+    new[f"in_pre_{tag}"] = True
+    hit = j["index"].notna()
+    new.loc[j.loc[hit, "index"].astype(int).to_numpy(), value_col] = j.loc[hit, value_col].to_numpy()
+    add = j.loc[~hit, key_cols + [value_col]].copy()
+    add[f"{value_col}_pre_{tag}"] = np.nan
+    add[f"in_pre_{tag}"] = False
+    new = pd.concat([new, add[new.columns]], ignore_index=True)
+    # rows outside the source must be bit-identical to the pre-tag table
+    untouched = ~new.index.isin(j.loc[hit, "index"].astype(int)) & new[f"in_pre_{tag}"]
+    if not _row_fingerprints(base.loc[untouched[: len(base)]]).equals(
+            _row_fingerprints(new.loc[untouched, base.columns])):
+        raise AssertionError("a row outside the source changed")
+    diff = j[key_cols].copy()
+    diff["old"], diff["new"] = j[f"{value_col}_old"], j[value_col]
+    diff["action"] = np.where(~hit, "added", np.where(diff.old.eq(diff.new), "unchanged", "replaced"))
+    if not dry_run:
+        new.to_parquet(abs_path, index=False)
+        if not _row_fingerprints(pd.read_parquet(abs_path)).equals(_row_fingerprints(new)):
+            raise AssertionError("re-read file differs from what was written")
+        if not _row_fingerprints(pre_tag_view(pd.read_parquet(abs_path), tag, value_col)).equals(
+                _row_fingerprints(base)):
+            raise AssertionError("pre-tag view of the written file differs from the original table")
+    print(f"[repair] {'would write' if dry_run else 'wrote'} {Path(path).as_posix()}: "
+          + ", ".join(f"{k} {v}" for k, v in diff.action.value_counts().items())
+          + f"; {len(base)} -> {len(new)} rows")
+    return diff
+
+
+def _fix_b3_phase2(dry_run: bool = False) -> pd.DataFrame:
+    """Write the B3 cells (random@2%, reseeded perplexity-high|skill|absolute s1 language eval,
+    perplexity-low|none@10% s1/s2 held-out ppl) into the Phase-2 table; previous values -> *_pre_b3."""
+    from audit.experiments.report_b3 import b3_phase2_rows
+    base = pre_tag_view(pd.read_parquet(REPO_ROOT / "audit/results/stagec/phase2/results.parquet"), "b3")
+    return upsert_with_history("audit/results/stagec/phase2/results.parquet",
+                               b3_phase2_rows(kind_from=base), PHASE2_KEY, "b3", dry_run=dry_run)
+
+
+CUSTOM_FIXES = {"A2-reseed-ppl-high-skill-abs-s1": _fix_reseed_s1,
+                "B3-phase2": _fix_b3_phase2}
 
 
 def apply_fix(name: str, *, dry_run: bool = False) -> pd.DataFrame:

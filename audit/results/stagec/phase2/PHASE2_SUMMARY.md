@@ -22,7 +22,7 @@ MMLU-saturated → ratio-only; multilingual → perplexity.
 - **Necessity is SELECTOR-DEPENDENT on the language axis.** perplexity-low's fair-share cures the
   erosion at 10% (Phase-1 result reproduced) — but **quality's does not** (proportional 31.1 vs
   baseline ~29.1), so the absolute floor is **necessary** for quality even at a moderate budget.
-  Both selectors need the floor at 2%.
+  Within a 2% budget, fair share recovers to the random baseline; only a floor that exceeds the budget recovers further (random@2% = 32.41, B3).
 - **The floor is necessary for small movable skills, across signal families.** IFEval (fair-share =
   96 examples) is recovered only by the absolute floor (500) — for perplexity-low, perplexity-high,
   AND quality. SemDeDup (a *redundancy* signal, not a score threshold) confirms the erosion→floor→
@@ -48,8 +48,8 @@ at acceptable cost.
 |---|---|---|---|---|---|
 | perplexity-low @10% | 36.30 | **29.21** | 27.09 | 0.55 vs 0.68 (−0.13) | **proportional** — cures at no format cost; absolute over-recovers 2 ppl but pays format |
 | **quality @10%** | 35.52 | **31.14** | **27.04** | 0.58 vs 0.69 (−0.11) | **absolute** — proportional fails (+2 over baseline); floor required |
-| perplexity-low @2% | 35.11 | 31.71 | 27.49 | — | **absolute** — proportional fails; floor required (overspends budget) |
-| quality @2% | 34.82 | 31.70 | 26.78 | — | **absolute** — proportional fails; floor required |
+| perplexity-low @2% | 35.11 | **31.71** | 27.49 | — | **proportional** within budget — recovers to random@2% (32.41 ± 0.94, B3; −0.70, p = 0.33); absolute recovers further only by exceeding the budget |
+| quality @2% | 34.82 | **31.70** | 26.78 | 0.52 (abs) vs 0.60 (prop) | **proportional** within budget — recovers to random@2% (−0.71, p = 0.32); absolute recovers further only by exceeding the budget, at a format cost |
 
 (hybrid ≡ absolute where protected: perplexity-low hybrid@10% = 27.09, identical.)
 
@@ -76,8 +76,8 @@ partition Phase 2 predicted, now measured.
    ~2 ppl *above* the fair (random) baseline of 29.1 — while absolute reaches 27.04 (gap +4.1 ppl,
    ~16σ). perplexity-low's proportional cures (29.21 ≈ baseline), so this is genuinely
    selector-dependent, not universal.
-2. **Tight budgets (2%), all selectors.** proportional recovers only to ~31.7; the floor is required
-   to reach ~27 (it must exceed the nominal budget to guarantee density).
+2. **Tight budgets (2%), all selectors.** Within a 2% budget, fair share recovers to the random baseline;
+   only a floor that exceeds the budget recovers further (proportional ~31.7 vs random@2% 32.41 ± 0.94, B3; absolute ~27).
 3. **Small movable skills (IFEval), all selectors.** fair-share (96 examples) recovers IFEval only to
    0.22–0.30; the absolute floor (500) reaches ~0.36 (near full 0.395). Robust across perplexity-low,
    perplexity-high, and quality.
