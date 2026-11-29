@@ -1,0 +1,1 @@
+[2026-11-28 22:15:21] $ /home/cmua-yhy/miniconda3/envs/mmft/bin/python -m audit.stageb.train_one_cell --train audit/results/stagec/b3/subsets/random__b02__s1.jsonl --output_dir audit/results/stagec/b3/checkpoints/random__b02__s1 --config audit/configs/stageb_train.yaml --model google/gemma-3-4b-pt --seed 1

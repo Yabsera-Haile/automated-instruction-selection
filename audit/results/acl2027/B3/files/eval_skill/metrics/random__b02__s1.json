@@ -1,0 +1,31 @@
+{
+  "gsm8k": {
+    "name": "gsm8k",
+    "alias": "gsm8k",
+    "sample_len": 200,
+    "exact_match,strict-match": 0.32,
+    "exact_match_stderr,strict-match": 0.03306761764450863,
+    "exact_match,flexible-extract": 0.34,
+    "exact_match_stderr,flexible-extract": 0.03358032446172574
+  },
+  "ifeval": {
+    "name": "ifeval",
+    "alias": "ifeval",
+    "sample_len": 200,
+    "prompt_level_strict_acc,none": 0.175,
+    "prompt_level_strict_acc_stderr,none": 0.026935153843310675,
+    "inst_level_strict_acc,none": 0.2830188679245283,
+    "inst_level_strict_acc_stderr,none": "N/A",
+    "prompt_level_loose_acc,none": 0.185,
+    "prompt_level_loose_acc_stderr,none": 0.027525684670556598,
+    "inst_level_loose_acc,none": 0.29245283018867924,
+    "inst_level_loose_acc_stderr,none": "N/A"
+  },
+  "mbpp": {
+    "name": "mbpp",
+    "alias": "mbpp",
+    "sample_len": 200,
+    "pass_at_1,none": 0.505,
+    "pass_at_1_stderr,none": 0.03544228800309699
+  }
+}

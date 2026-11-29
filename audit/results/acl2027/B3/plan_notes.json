@@ -1,0 +1,55 @@
+{
+  "random_b02_subsets": {
+    "0": {
+      "path": "audit/results/stagec/b3/subsets/random__b02__s0.jsonl",
+      "n": 742,
+      "ids_head": [
+        "personahub_iu1oq3ew6r1dccp7wnmja9ay",
+        "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_40993",
+        "ai2-adapt-dev/flan_v2_converted_76244"
+      ],
+      "decisive_kept": 143
+    },
+    "1": {
+      "path": "audit/results/stagec/b3/subsets/random__b02__s1.jsonl",
+      "n": 742,
+      "ids_head": [
+        "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_81301",
+        "ai2-adapt-dev/tulu_v3.9_wildchat_100k_13912",
+        "personahub_0lmya14bd5al6wprhiiumsvj"
+      ],
+      "decisive_kept": 158
+    },
+    "2": {
+      "path": "audit/results/stagec/b3/subsets/random__b02__s2.jsonl",
+      "n": 742,
+      "ids_head": [
+        "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_59018",
+        "ai2-adapt-dev/tulu_v3.9_wildchat_100k_66374",
+        "ai2-adapt-dev/tulu_v3.9_aya_100k_7818"
+      ],
+      "decisive_kept": 166
+    }
+  },
+  "1b": {
+    "adapter": "audit/results/stagec/phase2/matrix/checkpoints/perplexity-high__skill__absolute__b10__s1",
+    "adapter_mtime": "2026-08-08 15:53:58",
+    "is_reseeded": true
+  },
+  "1c": {
+    "perplexity-low__none__b10__s1": {
+      "partb_adapter": "audit/results/stagec/partb/checkpoints/perplexity-low__none__s1",
+      "adapter_present": true,
+      "partb_subset": "audit/results/stagec/partb/subsets/perplexity-low__none__s1.jsonl",
+      "partb_subset_equals_phase1_none_s0": true,
+      "adapter_used": "audit/results/stagec/partb/checkpoints/perplexity-low__none__s1"
+    },
+    "perplexity-low__none__b10__s2": {
+      "partb_adapter": "audit/results/stagec/partb/checkpoints/perplexity-low__none__s2",
+      "adapter_present": true,
+      "partb_subset": "audit/results/stagec/partb/subsets/perplexity-low__none__s2.jsonl",
+      "partb_subset_equals_phase1_none_s0": true,
+      "adapter_used": "audit/results/stagec/partb/checkpoints/perplexity-low__none__s2"
+    }
+  }
+}
