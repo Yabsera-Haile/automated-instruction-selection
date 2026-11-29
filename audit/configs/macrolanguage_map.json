@@ -1,0 +1,21 @@
+{
+  "_comment": "A5 relabelling. Maps a GlotLID individual-language code to the code its Joshi tier should come from, when the code is an ISO 639-3 member of a macrolanguage whose code (or standard variety) is in joshi_resource.json. Only codes present in the 10,842 pool are listed. Not remapped on purpose: acf (Saint Lucian Creole French) and apt (Apatani) look like Arabic codes but are not; ayr (Central Aymara) and khk (Halh Mongolian) have no listed macrolanguage; distinct regional languages (sco, pcm, jam, lmo, frp, scn, ...) are languages, not dialect codes.",
+  "map": {
+    "ary": {"to": "arb", "macro": "ara", "name": "Moroccan Arabic"},
+    "arz": {"to": "arb", "macro": "ara", "name": "Egyptian Arabic"},
+    "ars": {"to": "arb", "macro": "ara", "name": "Najdi Arabic"},
+    "acm": {"to": "arb", "macro": "ara", "name": "Mesopotamian Arabic"},
+    "aeb": {"to": "arb", "macro": "ara", "name": "Tunisian Arabic"},
+    "apc": {"to": "arb", "macro": "ara", "name": "North Levantine Arabic"},
+    "ajp": {"to": "arb", "macro": "ara", "name": "South Levantine Arabic"},
+    "wuu": {"to": "cmn", "macro": "zho", "name": "Wu Chinese"},
+    "yue": {"to": "cmn", "macro": "zho", "name": "Yue (Cantonese) Chinese"},
+    "nan": {"to": "cmn", "macro": "zho", "name": "Min Nan Chinese"},
+    "pbt": {"to": "pus", "macro": "pus", "name": "Southern Pashto"},
+    "gaz": {"to": "orm", "macro": "orm", "name": "West Central Oromo"},
+    "ekk": {"to": "est", "macro": "est", "name": "Standard Estonian"},
+    "lvs": {"to": "lav", "macro": "lav", "name": "Standard Latvian"},
+    "als": {"to": "sqi", "macro": "sqi", "name": "Tosk Albanian"}
+  },
+  "not_a_language": ["und", "zxx"]
+}

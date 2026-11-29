@@ -1,0 +1,219 @@
+iso639_3,iso_ref_name,builder_listed,builder_tier,lang2tax_name,lang2tax_class,direction,kind,match_method,matched_via,conflict,note,rows_10842,unique_10842,rows_24477,unique_24477,rows_37090,unique_37090
+ayr,Central Aymara,False,0,aymara,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,aym:ref_name,,,146,146,146,146,1,1
+fuv,Nigerian Fulfulde,False,0,fula,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,"Nigerian Fulfulde, individual of ISO macrolanguage ful 'Fulah'; as ffm",25,25,25,25,66,66
+sco,Scots,False,0,scots,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,sco:ref_name,,,25,25,25,25,50,50
+jam,Jamaican Creole English,False,0,jamaican patois,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,ISO 'Jamaican Creole English',18,18,18,18,42,42
+frp,Arpitan,False,0,franco-provencal,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,ISO 'Arpitan',15,15,15,15,29,29
+ary,Moroccan Arabic,False,0,arabic,5,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,ara:ref_name,,,13,13,13,13,38,38
+lmo,Lombard,False,0,lombard,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,lmo:ref_name,,,12,12,12,12,25,25
+arz,Egyptian Arabic,False,0,egyptian arabic,3,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,arz:ref_name,,,10,10,10,10,12,12
+ars,Najdi Arabic,False,0,arabic,5,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,ara:ref_name,,,8,8,8,8,17,17
+lad,Ladino,False,0,ladino,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,lad:ref_name,,,6,6,6,6,0,0
+scn,Sicilian,False,0,sicilian,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,scn:ref_name,,,6,6,6,6,13,13
+kiu,Kirmanjki (individual language),False,0,zazaki,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,zza:print_name,,,5,5,5,5,16,16
+wuu,Wu Chinese,False,0,wu,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,ISO 'Wu Chinese'; lang2tax 'wu',5,5,5,5,11,11
+acm,Mesopotamian Arabic,False,0,arabic,5,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,ara:ref_name,,,4,4,4,4,9,9
+aeb,Tunisian Arabic,False,0,arabic,5,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,ara:ref_name,,,3,3,3,3,9,9
+pbt,Southern Pashto,False,0,pashto,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,pus:print_name,,,3,3,3,3,20,20
+ajp,,False,0,arabic,5,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,"RETIRED ISO code (2023, merged into apc 'Levantine Arabic', individual of macrolanguage ara); same result as apc; ISO code retired: 2023-01-20 -> apc",2,2,2,2,6,6
+apc,Levantine Arabic,False,0,arabic,5,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,ara:ref_name,,,2,2,2,2,2,2
+arg,Aragonese,False,0,aragonese,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,arg:ref_name,,,2,2,2,2,4,4
+eml,,False,0,emilian-romagnol,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,"RETIRED ISO code (2009, split into egl/rgn); GlotLID still emits it; lang2tax 'emilian-romagnol'; ISO code retired: 2009-01-16 Split into Emilian [egl] and Romagnol [rgn]",2,2,2,2,2,2
+glv,Manx,False,0,manx,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,glv:ref_name,,,2,2,2,2,0,0
+gom,Goan Konkani,False,0,konkani,2,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,kok:ref_name,,,2,2,2,2,3,3
+hif,Fiji Hindi,False,0,fiji hindi,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,hif:ref_name,,,2,2,2,2,2,2
+kab,Kabyle,False,0,kabyle,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,kab:ref_name,,,2,2,2,2,2,2
+mai,Maithili,False,0,maithili,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,mai:ref_name,,,2,2,2,2,0,0
+pms,Piemontese,False,0,piedmontese,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,ISO 'Piemontese',2,2,2,2,0,0
+rue,Rusyn,False,0,rusyn,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,rue:ref_name,,,2,2,2,2,2,2
+als,Tosk Albanian,False,0,albanian,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,sqi:ref_name,,,1,1,1,1,6,6
+bar,Bavarian,False,0,bavarian,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,bar:ref_name,,,1,1,1,1,1,1
+bho,Bhojpuri,False,0,bhojpuri,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,bho:ref_name,,,1,1,1,1,1,1
+bjn,Banjar,False,0,banjar,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,bjn:ref_name,,,1,1,1,1,4,4
+chu,Church Slavic,False,0,old church slavonic,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,chu:print_name,,,1,1,1,1,1,1
+crh,Crimean Tatar,False,0,crimean tatar,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,crh:ref_name,,,1,1,1,1,1,1
+ekk,Standard Estonian,False,0,estonian,3,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,est:ref_name,,,1,1,1,1,6,6
+ffm,Maasina Fulfulde,False,0,fula,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,"Maasina Fulfulde, individual of ISO macrolanguage ful 'Fulah'; lang2tax lists 'fula' 1, 'fulfulde' 0, 'fulani' 0 -> highest kept (same rule as conflicts)",1,1,1,1,1,1
+fur,Friulian,False,0,friulian,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,fur:ref_name,,,1,1,1,1,1,1
+gaz,West Central Oromo,False,0,oromo,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,orm:ref_name,,,1,1,1,1,2,2
+glk,Gilaki,False,0,gilaki,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,glk:ref_name,,,1,1,1,1,1,1
+ina,Interlingua (IALA),False,0,interlingua,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,ina:ref_name,,,1,1,1,1,2,2
+inh,Ingush,False,0,ingush,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,inh:ref_name,,,1,1,1,1,5,5
+khk,Halh Mongolian,False,0,mongolian,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,mon:ref_name,,,1,1,1,1,0,0
+lij,Ligurian,False,0,ligurian,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,lij:ref_name,,,1,1,1,1,2,2
+lim,Limburgan,False,0,limburgish,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,lim:print_name,,,1,1,1,1,2,2
+lin,Lingala,False,0,lingala,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,lin:ref_name,,,1,1,1,1,2,2
+lvs,Standard Latvian,False,0,latvian,3,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,lav:ref_name,,,1,1,1,1,5,5
+nan,Min Nan Chinese,False,0,min nan,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,"ISO 'Min Nan Chinese'; lang2tax lists 'min nan' 1, 'taiwanese' 0 and 'hokkien' 0 (the print-name match) -> highest kept",1,1,1,1,12,12
+nav,Navajo,False,0,navajo,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,nav:ref_name,,,1,1,1,1,0,0
+nds,Low German,False,0,low saxon,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,nds:print_name,low german=0,,1,1,1,1,2,2
+nov,Novial,False,0,novial,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,nov:ref_name,,,1,1,1,1,3,3
+nso,Pedi,False,0,northern sotho,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,nso:print_name,,,1,1,1,1,1,1
+pcd,Picard,False,0,picard,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,pcd:ref_name,,,1,1,1,1,1,1
+pdc,Pennsylvania German,False,0,pennsylvania german,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,pdc:ref_name,,,1,1,1,1,7,7
+sgs,Samogitian,False,0,samogitian,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,sgs:ref_name,,,1,1,1,1,0,0
+sme,Northern Sami,False,0,northern sami,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,sme:ref_name,,,1,1,1,1,4,4
+srd,Sardinian,False,0,sardinian,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,srd:ref_name,,,1,1,1,1,3,2
+twi,Twi,False,0,twi,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,twi:ref_name,,,1,1,1,1,1,1
+tyv,Tuvinian,False,0,tuvan,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,ISO 'Tuvinian'; lang2tax 'tuvan',1,1,1,1,0,0
+vec,Venetian,False,0,venetian,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,vec:ref_name,,,1,1,1,1,4,4
+yue,Yue Chinese,False,0,cantonese,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,ISO 'Yue Chinese'; lang2tax 'cantonese',1,1,1,1,5,5
+arq,Algerian Arabic,False,0,arabic,5,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,ara:ref_name,,,0,0,0,0,1,1
+bam,Bambara,False,0,bambara,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,bam:ref_name,,,0,0,0,0,1,1
+cbk,Chavacano,False,0,chavacano,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,cbk:ref_name,,,0,0,0,0,7,7
+cnr,Montenegrin,False,0,serbo-croatian,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,hbs:ref_name,,,0,0,0,0,6,6
+cos,Corsican,False,0,corsican,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,cos:ref_name,,,0,0,0,0,4,4
+dik,Southwestern Dinka,False,0,dinka,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,din:ref_name,,,0,0,0,0,1,1
+diq,Dimli (individual language),False,0,zazaki,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,zza:print_name,,,0,0,0,0,1,1
+ext,Extremaduran,False,0,extremaduran,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,ext:ref_name,,,0,0,0,0,1,1
+frr,Northern Frisian,False,0,north frisian,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,ISO 'Northern Frisian',0,0,0,0,1,1
+fry,Western Frisian,False,0,west frisian,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,ISO 'Western Frisian',0,0,0,0,1,1
+gag,Gagauz,False,0,gagauz,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,gag:ref_name,,,0,0,0,0,2,2
+got,Gothic,False,0,gothic,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,got:ref_name,,,0,0,0,0,1,1
+hae,Eastern Oromo,False,0,oromo,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,orm:ref_name,,,0,0,0,0,1,1
+hak,Hakka Chinese,False,0,hakka,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,ISO 'Hakka Chinese'; lang2tax 'hakka',0,0,0,0,1,1
+ido,Ido,False,0,ido,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,ido:ref_name,,,0,0,0,0,1,1
+ile,Interlingue,False,0,interlingue,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,ile:ref_name,,,0,0,0,0,1,1
+kas,Kashmiri,False,0,kashmiri,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,kas:ref_name,,,0,0,0,0,2,2
+kmr,Northern Kurdish,False,0,kurdish (kurmanji),1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,ISO 'Northern Kurdish' = Kurmanji,0,0,0,0,1,1
+lfn,Lingua Franca Nova,False,0,lingua franca nova,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,lfn:ref_name,,,0,0,0,0,1,1
+ltg,Latgalian,False,0,latgalian,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,ltg:ref_name,,,0,0,0,0,1,1
+lzh,Literary Chinese,False,0,classical chinese,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,ISO 'Literary Chinese'; lang2tax 'classical chinese',0,0,0,0,1,1
+mui,Musi,False,0,malay,3,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,msa:ref_name,,,0,0,0,0,4,4
+mwl,Mirandese,False,0,mirandese,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,mwl:ref_name,,,0,0,0,0,2,2
+nap,Neapolitan,False,0,neapolitan,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,nap:ref_name,,,0,0,0,0,2,2
+ncj,Northern Puebla Nahuatl,False,0,nahuatl,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,collective: Northern Puebla Nahuatl; lang2tax lists only 'nahuatl',0,0,0,0,1,1
+new,Nepal Bhasa,False,0,newar,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,new:print_name,newari=0,,0,0,0,0,1,1
+ngu,Guerrero Nahuatl,False,0,nahuatl,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,collective: Guerrero Nahuatl,0,0,0,0,1,1
+nhe,Eastern Huasteca Nahuatl,False,0,nahuatl,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,collective: Eastern Huasteca Nahuatl,0,0,0,0,9,9
+nhy,Northern Oaxaca Nahuatl,False,0,nahuatl,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,collective: Northern Oaxaca Nahuatl,0,0,0,0,1,1
+pnt,Pontic,False,0,pontic,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,pnt:ref_name,,,0,0,0,0,1,1
+qvo,Napo Lowland Quechua,False,0,quechua,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,que:ref_name,,,0,0,0,0,1,1
+qxr,Cañar Highland Quichua,False,0,quechua,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,que:ref_name,,,0,0,0,0,1,1
+rmy,Vlax Romani,False,0,romani,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",manual,manual,,"Vlax Romani, individual of ISO macrolanguage rom 'Romany'; lang2tax 'romani'",0,0,0,0,2,2
+roh,Romansh,False,0,romansh,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,roh:ref_name,,,0,0,0,0,3,3
+skg,Sakalava Malagasy,False,0,malagasy,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",macrolanguage,mlg:ref_name,,,0,0,0,0,2,2
+tuk,Turkmen,False,0,turkmen,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,tuk:ref_name,,,0,0,0,0,1,1
+udm,Udmurt,False,0,udmurt,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,udm:ref_name,,,0,0,0,0,2,2
+vro,Võro,False,0,voro,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,vro:ref_name,,,0,0,0,0,1,1
+wln,Walloon,False,0,walloon,1,lang2tax higher,"builder default 0 (code not in builder table), lang2tax lists it",exact_name,wln:ref_name,,,0,0,0,0,2,2
+ceb,Cebuano,True,1,cebuano,3,lang2tax higher,different class,exact_name,ceb:ref_name,,,150,150,2000,2000,1100,1100
+bak,Bashkir,True,2,bashkir,1,lang2tax lower,different class,exact_name,bak:ref_name,,,112,110,112,110,0,0
+plt,Plateau Malagasy,True,2,malagasy,1,lang2tax lower,different class,macrolanguage,mlg:ref_name,,,87,87,2000,2000,1100,1100
+sin,Sinhala,True,3,sinhalese,1,lang2tax lower,different class,exact_name,sin:print_name,sinhala=0,,69,69,69,69,214,214
+tel,Telugu,True,3,telugu,1,lang2tax lower,different class,exact_name,tel:ref_name,,,55,55,55,55,132,132
+som,Somali,True,2,somali,1,lang2tax lower,different class,exact_name,som:ref_name,,,42,42,2000,2000,1100,1100
+pan,Panjabi,True,3,eastern punjabi,2,lang2tax lower,different class,manual,manual,,ISO pan 'Panjabi' = Eastern Panjabi (Western is pnb),40,40,40,40,113,113
+kir,Kirghiz,True,2,kirghiz,1,lang2tax lower,different class,exact_name,kir:ref_name,,,35,35,2000,2000,1100,1100
+ind,Indonesian,True,4,indonesian,3,lang2tax lower,different class,exact_name,ind:ref_name,,,31,31,31,31,81,81
+guj,Gujarati,True,3,gujarati,1,lang2tax lower,different class,exact_name,guj:ref_name,,,22,22,22,22,71,71
+npi,Nepali (individual language),True,3,nepali,1,lang2tax lower,different class,exact_name,npi:ref_name,,,22,22,22,22,58,58
+dan,Danish,True,4,danish,3,lang2tax lower,different class,exact_name,dan:ref_name,,,19,19,19,19,45,45
+mar,Marathi,True,3,marathi,2,lang2tax lower,different class,exact_name,mar:ref_name,,,19,19,19,19,38,38
+amh,Amharic,True,3,amharic,2,lang2tax lower,different class,exact_name,amh:ref_name,,,10,10,10,10,17,17
+ibo,Igbo,True,2,igbo,1,lang2tax lower,different class,exact_name,ibo:ref_name,,,8,8,8,8,29,29
+nya,Chichewa,True,2,chichewa,1,lang2tax lower,different class,exact_name,nya:ref_name,,,8,8,8,8,7,7
+sna,Shona,True,2,shona,1,lang2tax lower,different class,exact_name,sna:ref_name,,,8,8,8,8,27,27
+mal,Malayalam,True,3,malayalam,1,lang2tax lower,different class,exact_name,mal:ref_name,,,7,7,7,7,34,34
+gle,Irish,True,3,irish,2,lang2tax lower,different class,exact_name,gle:ref_name,,,6,6,6,6,14,14
+tha,Thai,True,4,thai,3,lang2tax lower,different class,exact_name,tha:ref_name,,,6,6,6,6,18,18
+ltz,Luxembourgish,True,2,luxembourgish,1,lang2tax lower,different class,exact_name,ltz:ref_name,,,5,5,5,5,7,7
+ell,Modern Greek (1453-),True,4,greek,3,lang2tax lower,different class,manual,manual,,ISO 'Modern Greek (1453-)'; lang2tax 'greek',4,4,4,4,21,21
+azj,North Azerbaijani,True,3,azerbaijani,1,lang2tax lower,different class,macrolanguage,aze:ref_name,,,3,3,3,3,10,10
+heb,Hebrew,True,4,hebrew,3,lang2tax lower,different class,exact_name,heb:ref_name,,,3,3,3,3,13,13
+mya,Burmese,True,3,burmese,1,lang2tax lower,different class,exact_name,mya:ref_name,,,3,3,3,3,5,5
+sot,Southern Sotho,True,2,sesotho,1,lang2tax lower,different class,manual,manual,,ISO 'Southern Sotho'; lang2tax 'sesotho' (1). 'sotho' (0) is ambiguous between Northern and Southern Sotho,3,3,3,3,0,0
+swh,Swahili (individual language),True,3,swahili,2,lang2tax lower,different class,exact_name,swh:ref_name,,,3,3,3,3,4,4
+tat,Tatar,True,2,tatar,1,lang2tax lower,different class,exact_name,tat:ref_name,,,3,3,3,3,0,0
+lat,Latin,True,2,latin,3,lang2tax higher,different class,exact_name,lat:ref_name,,,2,2,2,2,2,2
+ron,Romanian,True,4,romanian,3,lang2tax lower,different class,exact_name,ron:ref_name,moldavian=0,,2,2,2,2,1,1
+ukr,Ukrainian,True,4,ukrainian,3,lang2tax lower,different class,exact_name,ukr:ref_name,,,2,2,2,2,27,27
+asm,Assamese,True,3,assamese,1,lang2tax lower,different class,exact_name,asm:ref_name,,,1,1,1,1,3,3
+bul,Bulgarian,True,4,bulgarian,3,lang2tax lower,different class,exact_name,bul:ref_name,,,1,1,1,1,3,3
+eus,Basque,True,3,basque,4,lang2tax higher,different class,exact_name,eus:ref_name,,,1,1,1,1,21,21
+hat,Haitian,True,1,haitian,2,lang2tax higher,different class,exact_name,hat:ref_name,haitian creole=0,,1,1,1,1,4,4
+hil,Hiligaynon,True,1,hiligaynon,0,lang2tax lower,different class,exact_name,hil:ref_name,,,1,1,1,1,0,0
+hrv,Croatian,True,3,croatian,4,lang2tax higher,different class,exact_name,hrv:ref_name,,,1,1,1,1,0,0
+kan,Kannada,True,3,kannada,1,lang2tax lower,different class,exact_name,kan:ref_name,,,1,1,1,1,8,8
+khm,Khmer,True,3,khmer,1,lang2tax lower,different class,exact_name,khm:ref_name,,,1,1,1,1,1,1
+lug,Ganda,True,2,luganda,1,lang2tax lower,different class,manual,manual,,ISO 'Ganda'; lang2tax 'luganda',1,1,1,1,0,0
+hye,Armenian,True,3,armenian,1,lang2tax lower,different class,exact_name,hye:ref_name,,,0,0,0,0,1,1
+lao,Lao,True,3,lao,2,lang2tax lower,different class,exact_name,lao:ref_name,,,0,0,0,0,2,2
+mkd,Macedonian,True,2,macedonian,1,lang2tax lower,different class,exact_name,mkd:ref_name,,,0,0,0,0,1,1
+nno,Norwegian Nynorsk,True,4,norwegian (nynorsk),1,lang2tax lower,different class,manual,manual,,ISO 'Norwegian Nynorsk'; lang2tax keeps the parenthetical,0,0,0,0,4,4
+nob,Norwegian Bokmål,True,4,norwegian (bokmal),1,lang2tax lower,different class,manual,manual,,ISO 'Norwegian Bokmål'; lang2tax keeps the parenthetical,0,0,0,0,2,2
+ory,Odia,True,3,odia,1,lang2tax lower,different class,exact_name,ory:ref_name,,,0,0,0,0,2,2
+srp,Serbian,True,3,serbian,4,lang2tax higher,different class,exact_name,srp:ref_name,,,0,0,0,0,5,5
+tir,Tigrinya,True,1,tigrinya,2,lang2tax higher,different class,exact_name,tir:ref_name,,,0,0,0,0,1,1
+anp,Angika,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,17,17,17,17,35,35
+bew,Betawi,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,4,4,4,4,18,18
+kak,Kalanguya,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,4,4,4,4,16,16
+cgc,Kagayanen,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,3,3,3,3,0,0
+enm,Middle English (1100-1500),False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,3,3,3,3,3,3
+acf,Saint Lucian Creole French,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,2,2,2,2,2,2
+wes,Cameroon Pidgin,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,2,2,2,2,10,10
+aba,Abé,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,0,0
+ade,Adele,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,0,0
+bpr,Koronadal Blaan,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,0,0
+bzj,Belize Kriol English,False,0,,unlisted,,no lang2tax entry (builder default 0),manual,manual,,Belize Kriol English; lang2tax 'kriol' is Australian Kriol (rop),1,1,1,1,0,0
+cce,Chopi,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,0,0
+chw,Chuwabu,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,0,0
+cjk,Chokwe,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,0,0
+ckm,Chakavian,False,0,,unlisted,,no lang2tax entry (builder default 0),manual,manual,,"Chakavian; ISO individual language, not under hbs; no lang2tax entry",1,1,1,1,3,3
+cot,Caquinte,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,0,0
+cri,Sãotomense,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,0,0
+dln,Darlong,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,0,0
+eri,Ogea,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,1,1
+fro,Old French (842-ca. 1400),False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,1,1
+gmh,Middle High German (ca. 1050-1500),False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,1,1
+gul,Sea Island Creole English,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,3,3
+guw,Gun,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,1,1
+hac,Gurani,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,2,2
+hwc,Hawai'i Creole English,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,11,11
+kmd,Majukayang Kalinga,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,0,0
+koo,Konzo,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,2,2
+mup,Malvi,False,0,,unlisted,,no lang2tax entry (builder default 0),manual,manual,,"Malvi, individual of raj 'Rajasthani'; no lang2tax entry for either",1,1,1,1,1,1
+sdo,Bukar-Sadung Bidayuh,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,0,0
+toh,Gitonga,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,1,1,1,1,0,0
+abn,Abua,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+adh,Adhola,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+ame,Yanesha',False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,2,2
+blt,Tai Dam,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+bps,Sarangani Blaan,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,2,2
+bsq,Bassa,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+dhm,Zemba,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+fit,Tornedalen Finnish,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,2,2
+fkv,Kven Finnish,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+goh,Old High German (ca. 750-1050),False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,6,6
+gos,Gronings,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+grc,Ancient Greek (to 1453),False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+gso,Southwest Gbaya,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+gux,Gourmanchéma,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+gwr,Gwere,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+hag,Hanga,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+hne,Chhattisgarhi,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+ish,Esan,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+ivb,Ibatan,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+jvn,Caribbean Javanese,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+kmy,Koma,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+kpx,Mountain Koiali,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+kqn,Kaonde,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+kqo,Eastern Krahn,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+ksh,Kölsch,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+kzn,Kokola,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+leh,Lenje,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+met,Mato,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+mfq,Moba,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,4,4
+mmo,Mangga Buang,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+mwn,Nyamwanga,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+nij,Ngaju,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+non,Old Norse,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,2,2
+oke,Okpe (Southwestern Edo),False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+pis,Pijin,False,0,,unlisted,,no lang2tax entry (builder default 0),manual,manual,,Pijin; no lang2tax entry,0,0,0,0,4,4
+rim,Nyaturu,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+shr,Shi,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,2,2
+tsc,Tswa,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+vid,Vidunda,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,1,1
+xsb,Sambal,False,0,,unlisted,,no lang2tax entry (builder default 0),unlisted,,,,0,0,0,0,2,2
+und,Undetermined,False,0,,unidentified,,not_a_language (builder default 0),not_a_language,,,ISO special code (no linguistic content / undetermined),12,12,12,12,23,23
+zxx,No linguistic content,False,0,,unidentified,,not_a_language (builder default 0),not_a_language,,,ISO special code (no linguistic content / undetermined),9,9,9,9,27,27

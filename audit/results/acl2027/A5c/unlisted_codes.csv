@@ -1,0 +1,71 @@
+iso639_3,iso_ref_name,builder_listed,builder_tier,match_method,note,rows_10842,unique_10842,rows_24477,unique_24477,rows_37090,unique_37090
+anp,Angika,False,0,unlisted,,17,17,17,17,35,35
+bew,Betawi,False,0,unlisted,,4,4,4,4,18,18
+kak,Kalanguya,False,0,unlisted,,4,4,4,4,16,16
+cgc,Kagayanen,False,0,unlisted,,3,3,3,3,0,0
+enm,Middle English (1100-1500),False,0,unlisted,,3,3,3,3,3,3
+acf,Saint Lucian Creole French,False,0,unlisted,,2,2,2,2,2,2
+wes,Cameroon Pidgin,False,0,unlisted,,2,2,2,2,10,10
+gul,Sea Island Creole English,False,0,unlisted,,1,1,1,1,3,3
+guw,Gun,False,0,unlisted,,1,1,1,1,1,1
+ade,Adele,False,0,unlisted,,1,1,1,1,0,0
+aba,Abé,False,0,unlisted,,1,1,1,1,0,0
+hac,Gurani,False,0,unlisted,,1,1,1,1,2,2
+bzj,Belize Kriol English,False,0,manual,Belize Kriol English; lang2tax 'kriol' is Australian Kriol (rop),1,1,1,1,0,0
+cjk,Chokwe,False,0,unlisted,,1,1,1,1,0,0
+cot,Caquinte,False,0,unlisted,,1,1,1,1,0,0
+cri,Sãotomense,False,0,unlisted,,1,1,1,1,0,0
+dln,Darlong,False,0,unlisted,,1,1,1,1,0,0
+ckm,Chakavian,False,0,manual,"Chakavian; ISO individual language, not under hbs; no lang2tax entry",1,1,1,1,3,3
+fro,Old French (842-ca. 1400),False,0,unlisted,,1,1,1,1,1,1
+gmh,Middle High German (ca. 1050-1500),False,0,unlisted,,1,1,1,1,1,1
+chw,Chuwabu,False,0,unlisted,,1,1,1,1,0,0
+bpr,Koronadal Blaan,False,0,unlisted,,1,1,1,1,0,0
+koo,Konzo,False,0,unlisted,,1,1,1,1,2,2
+mup,Malvi,False,0,manual,"Malvi, individual of raj 'Rajasthani'; no lang2tax entry for either",1,1,1,1,1,1
+sdo,Bukar-Sadung Bidayuh,False,0,unlisted,,1,1,1,1,0,0
+toh,Gitonga,False,0,unlisted,,1,1,1,1,0,0
+hwc,Hawai'i Creole English,False,0,unlisted,,1,1,1,1,11,11
+kmd,Majukayang Kalinga,False,0,unlisted,,1,1,1,1,0,0
+eri,Ogea,False,0,unlisted,,1,1,1,1,1,1
+cce,Chopi,False,0,unlisted,,1,1,1,1,0,0
+ame,Yanesha',False,0,unlisted,,0,0,0,0,2,2
+adh,Adhola,False,0,unlisted,,0,0,0,0,1,1
+abn,Abua,False,0,unlisted,,0,0,0,0,1,1
+bps,Sarangani Blaan,False,0,unlisted,,0,0,0,0,2,2
+dhm,Zemba,False,0,unlisted,,0,0,0,0,1,1
+blt,Tai Dam,False,0,unlisted,,0,0,0,0,1,1
+bsq,Bassa,False,0,unlisted,,0,0,0,0,1,1
+fkv,Kven Finnish,False,0,unlisted,,0,0,0,0,1,1
+hag,Hanga,False,0,unlisted,,0,0,0,0,1,1
+gwr,Gwere,False,0,unlisted,,0,0,0,0,1,1
+gux,Gourmanchéma,False,0,unlisted,,0,0,0,0,1,1
+grc,Ancient Greek (to 1453),False,0,unlisted,,0,0,0,0,1,1
+gso,Southwest Gbaya,False,0,unlisted,,0,0,0,0,1,1
+fit,Tornedalen Finnish,False,0,unlisted,,0,0,0,0,2,2
+goh,Old High German (ca. 750-1050),False,0,unlisted,,0,0,0,0,6,6
+gos,Gronings,False,0,unlisted,,0,0,0,0,1,1
+kmy,Koma,False,0,unlisted,,0,0,0,0,1,1
+kpx,Mountain Koiali,False,0,unlisted,,0,0,0,0,1,1
+kqn,Kaonde,False,0,unlisted,,0,0,0,0,1,1
+kqo,Eastern Krahn,False,0,unlisted,,0,0,0,0,1,1
+ivb,Ibatan,False,0,unlisted,,0,0,0,0,1,1
+ish,Esan,False,0,unlisted,,0,0,0,0,1,1
+jvn,Caribbean Javanese,False,0,unlisted,,0,0,0,0,1,1
+hne,Chhattisgarhi,False,0,unlisted,,0,0,0,0,1,1
+met,Mato,False,0,unlisted,,0,0,0,0,1,1
+leh,Lenje,False,0,unlisted,,0,0,0,0,1,1
+kzn,Kokola,False,0,unlisted,,0,0,0,0,1,1
+ksh,Kölsch,False,0,unlisted,,0,0,0,0,1,1
+nij,Ngaju,False,0,unlisted,,0,0,0,0,1,1
+mfq,Moba,False,0,unlisted,,0,0,0,0,4,4
+mmo,Mangga Buang,False,0,unlisted,,0,0,0,0,1,1
+mwn,Nyamwanga,False,0,unlisted,,0,0,0,0,1,1
+pis,Pijin,False,0,manual,Pijin; no lang2tax entry,0,0,0,0,4,4
+oke,Okpe (Southwestern Edo),False,0,unlisted,,0,0,0,0,1,1
+non,Old Norse,False,0,unlisted,,0,0,0,0,2,2
+rim,Nyaturu,False,0,unlisted,,0,0,0,0,1,1
+shr,Shi,False,0,unlisted,,0,0,0,0,2,2
+tsc,Tswa,False,0,unlisted,,0,0,0,0,1,1
+vid,Vidunda,False,0,unlisted,,0,0,0,0,1,1
+xsb,Sambal,False,0,unlisted,,0,0,0,0,2,2

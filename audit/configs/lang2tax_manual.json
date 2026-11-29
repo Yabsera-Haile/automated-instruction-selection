@@ -1,0 +1,217 @@
+{
+  "_comment": "Hand-reviewed ISO 639-3 -> lang2tax name matches, used by audit/labels/lang2tax.py BEFORE the automatic exact-name / macrolanguage match. Only codes that occur in the three pools (plus two builder-table codes, ilo and ori) were reviewed. lang2tax_name null = reviewed, no lang2tax entry denotes this language (stays 'unlisted'). 'collective' = lang2tax lists one name for a group of ISO individual languages that is not an ISO macrolanguage.",
+  "map": {
+    "cmn": {
+      "lang2tax_name": "mandarin",
+      "note": "ISO 'Mandarin Chinese' (inverted 'Chinese, Mandarin'); lang2tax lists 'mandarin'"
+    },
+    "ell": {
+      "lang2tax_name": "greek",
+      "note": "ISO 'Modern Greek (1453-)'; lang2tax 'greek'"
+    },
+    "fil": {
+      "lang2tax_name": "tagalog",
+      "note": "Filipino is the standardized register of Tagalog; lang2tax has no 'filipino'"
+    },
+    "pan": {
+      "lang2tax_name": "eastern punjabi",
+      "note": "ISO pan 'Panjabi' = Eastern Panjabi (Western is pnb)"
+    },
+    "kmr": {
+      "lang2tax_name": "kurdish (kurmanji)",
+      "note": "ISO 'Northern Kurdish' = Kurmanji"
+    },
+    "ckb": {
+      "lang2tax_name": "kurdish (sorani)",
+      "note": "ISO 'Central Kurdish' = Sorani"
+    },
+    "lug": {
+      "lang2tax_name": "luganda",
+      "note": "ISO 'Ganda'; lang2tax 'luganda'"
+    },
+    "sot": {
+      "lang2tax_name": "sesotho",
+      "note": "ISO 'Southern Sotho'; lang2tax 'sesotho' (1). 'sotho' (0) is ambiguous between Northern and Southern Sotho"
+    },
+    "yue": {
+      "lang2tax_name": "cantonese",
+      "note": "ISO 'Yue Chinese'; lang2tax 'cantonese'"
+    },
+    "wuu": {
+      "lang2tax_name": "wu",
+      "note": "ISO 'Wu Chinese'; lang2tax 'wu'"
+    },
+    "hak": {
+      "lang2tax_name": "hakka",
+      "note": "ISO 'Hakka Chinese'; lang2tax 'hakka'"
+    },
+    "lzh": {
+      "lang2tax_name": "classical chinese",
+      "note": "ISO 'Literary Chinese'; lang2tax 'classical chinese'"
+    },
+    "mni": {
+      "lang2tax_name": "meithei",
+      "note": "ISO 'Manipuri' (Meitei); lang2tax 'meithei'"
+    },
+    "lus": {
+      "lang2tax_name": "mizo",
+      "note": "ISO 'Lushai' = Mizo"
+    },
+    "tyv": {
+      "lang2tax_name": "tuvan",
+      "note": "ISO 'Tuvinian'; lang2tax 'tuvan'"
+    },
+    "fry": {
+      "lang2tax_name": "west frisian",
+      "note": "ISO 'Western Frisian'"
+    },
+    "frr": {
+      "lang2tax_name": "north frisian",
+      "note": "ISO 'Northern Frisian'"
+    },
+    "ffm": {
+      "lang2tax_name": "fula",
+      "note": "Maasina Fulfulde, individual of ISO macrolanguage ful 'Fulah'; lang2tax lists 'fula' 1, 'fulfulde' 0, 'fulani' 0 -> highest kept (same rule as conflicts)"
+    },
+    "fuv": {
+      "lang2tax_name": "fula",
+      "note": "Nigerian Fulfulde, individual of ISO macrolanguage ful 'Fulah'; as ffm"
+    },
+    "jam": {
+      "lang2tax_name": "jamaican patois",
+      "note": "ISO 'Jamaican Creole English'"
+    },
+    "mfe": {
+      "lang2tax_name": "mauritian creole",
+      "note": "ISO 'Morisyen'"
+    },
+    "frp": {
+      "lang2tax_name": "franco-provençal",
+      "note": "ISO 'Arpitan'"
+    },
+    "pms": {
+      "lang2tax_name": "piedmontese",
+      "note": "ISO 'Piemontese'"
+    },
+    "rmy": {
+      "lang2tax_name": "romani",
+      "note": "Vlax Romani, individual of ISO macrolanguage rom 'Romany'; lang2tax 'romani'"
+    },
+    "eml": {
+      "lang2tax_name": "emilian-romagnol",
+      "note": "RETIRED ISO code (2009, split into egl/rgn); GlotLID still emits it; lang2tax 'emilian-romagnol'"
+    },
+    "ajp": {
+      "lang2tax_name": "arabic",
+      "note": "RETIRED ISO code (2023, merged into apc 'Levantine Arabic', individual of macrolanguage ara); same result as apc"
+    },
+    "ncj": {
+      "lang2tax_name": "nahuatl",
+      "note": "collective: Northern Puebla Nahuatl; lang2tax lists only 'nahuatl'"
+    },
+    "ngu": {
+      "lang2tax_name": "nahuatl",
+      "note": "collective: Guerrero Nahuatl"
+    },
+    "nhe": {
+      "lang2tax_name": "nahuatl",
+      "note": "collective: Eastern Huasteca Nahuatl"
+    },
+    "nhy": {
+      "lang2tax_name": "nahuatl",
+      "note": "collective: Northern Oaxaca Nahuatl"
+    },
+    "mip": {
+      "lang2tax_name": "mixtec",
+      "note": "collective: Apasco-Apoala Mixtec"
+    },
+    "tac": {
+      "lang2tax_name": "tarahumara",
+      "note": "collective: Lowland Tarahumara"
+    },
+    "ifa": {
+      "lang2tax_name": "ifugao",
+      "note": "collective: Amganad Ifugao"
+    },
+    "ifu": {
+      "lang2tax_name": "ifugao",
+      "note": "collective: Mayoyao Ifugao"
+    },
+    "btd": {
+      "lang2tax_name": "batak",
+      "note": "collective: Batak Dairi"
+    },
+    "cek": {
+      "lang2tax_name": "chin",
+      "note": "collective: Eastern Khumi Chin"
+    },
+    "cnk": {
+      "lang2tax_name": "chin",
+      "note": "collective: Khumi Chin"
+    },
+    "tcz": {
+      "lang2tax_name": "chin",
+      "note": "collective: Thado Chin"
+    },
+    "vmw": {
+      "lang2tax_name": "makua",
+      "note": "ISO 'Makhuwa' = Makua"
+    },
+    "mgh": {
+      "lang2tax_name": "makua",
+      "note": "collective: Makhuwa-Meetto"
+    },
+    "vmk": {
+      "lang2tax_name": "makua",
+      "note": "collective: Makhuwa-Shirima"
+    },
+    "swk": {
+      "lang2tax_name": "sena",
+      "note": "collective: Malawi Sena"
+    },
+    "ilo": {
+      "lang2tax_name": "ilocano",
+      "note": "ISO 'Iloko' (not in the pools; builder-table code)"
+    },
+    "ori": {
+      "lang2tax_name": "odia",
+      "note": "ISO 'Oriya (macrolanguage)' (not in the pools; builder-table code)"
+    },
+    "bzj": {
+      "lang2tax_name": null,
+      "note": "Belize Kriol English; lang2tax 'kriol' is Australian Kriol (rop)"
+    },
+    "nbl": {
+      "lang2tax_name": null,
+      "note": "South Ndebele; lang2tax 'ndebele' does not say North or South (not in the pools)"
+    },
+    "ckm": {
+      "lang2tax_name": null,
+      "note": "Chakavian; ISO individual language, not under hbs; no lang2tax entry"
+    },
+    "pis": {
+      "lang2tax_name": null,
+      "note": "Pijin; no lang2tax entry"
+    },
+    "mup": {
+      "lang2tax_name": null,
+      "note": "Malvi, individual of raj 'Rajasthani'; no lang2tax entry for either"
+    },
+    "zho": {
+      "lang2tax_name": null,
+      "note": "ISO macrolanguage 'Chinese'; lang2tax lists varieties, not 'chinese' (not in the pools)"
+    },
+    "nob": {
+      "lang2tax_name": "norwegian (bokmål)",
+      "note": "ISO 'Norwegian Bokmål'; lang2tax keeps the parenthetical"
+    },
+    "nno": {
+      "lang2tax_name": "norwegian (nynorsk)",
+      "note": "ISO 'Norwegian Nynorsk'; lang2tax keeps the parenthetical"
+    },
+    "nan": {
+      "lang2tax_name": "min nan",
+      "note": "ISO 'Min Nan Chinese'; lang2tax lists 'min nan' 1, 'taiwanese' 0 and 'hokkien' 0 (the print-name match) -> highest kept"
+    }
+  }
+}

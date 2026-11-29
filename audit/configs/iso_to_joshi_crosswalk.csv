@@ -1,0 +1,380 @@
+iso639_3,in_pools,iso_ref_name,iso_scope,iso_macrolanguage,lang2tax_name,lang2tax_class,match_method,matched_via,conflict,note,builder_listed,builder_tier
+aba,True,Abé,I,,,unlisted,unlisted,,,,False,0
+abn,True,Abua,I,,,unlisted,unlisted,,,,False,0
+abz,True,Abui,I,,abui,0,exact_name,abz:ref_name,,,False,0
+acf,True,Saint Lucian Creole French,I,,,unlisted,unlisted,,,,False,0
+acm,True,Mesopotamian Arabic,I,ara,arabic,5,macrolanguage,ara:ref_name,,,False,0
+ade,True,Adele,I,,,unlisted,unlisted,,,,False,0
+adh,True,Adhola,I,,,unlisted,unlisted,,,,False,0
+aeb,True,Tunisian Arabic,I,ara,arabic,5,macrolanguage,ara:ref_name,,,False,0
+afr,True,Afrikaans,I,,afrikaans,3,exact_name,afr:ref_name,,,True,3
+ajp,True,,,,arabic,5,manual,manual,,"RETIRED ISO code (2023, merged into apc 'Levantine Arabic', individual of macrolanguage ara); same result as apc; ISO code retired: 2023-01-20 -> apc",False,0
+als,True,Tosk Albanian,I,sqi,albanian,1,macrolanguage,sqi:ref_name,,,False,0
+ame,True,Yanesha',I,,,unlisted,unlisted,,,,False,0
+amh,True,Amharic,I,,amharic,2,exact_name,amh:ref_name,,,True,3
+anp,True,Angika,I,,,unlisted,unlisted,,,,False,0
+apc,True,Levantine Arabic,I,ara,arabic,5,macrolanguage,ara:ref_name,,,False,0
+apt,True,Apatani,I,,apatani,0,exact_name,apt:ref_name,,,False,0
+ara,False,Arabic,M,,arabic,5,exact_name,ara:ref_name,,,True,5
+arb,True,Standard Arabic,I,ara,arabic,5,macrolanguage,ara:ref_name,,,True,5
+arg,True,Aragonese,I,,aragonese,1,exact_name,arg:ref_name,,,False,0
+arq,True,Algerian Arabic,I,ara,arabic,5,macrolanguage,ara:ref_name,,,False,0
+ars,True,Najdi Arabic,I,ara,arabic,5,macrolanguage,ara:ref_name,,,False,0
+ary,True,Moroccan Arabic,I,ara,arabic,5,macrolanguage,ara:ref_name,,,False,0
+arz,True,Egyptian Arabic,I,ara,egyptian arabic,3,exact_name,arz:ref_name,,,False,0
+asm,True,Assamese,I,,assamese,1,exact_name,asm:ref_name,,,True,3
+ast,True,Asturian,I,,asturian,1,exact_name,ast:ref_name,,,True,1
+awa,True,Awadhi,I,,awadhi,0,exact_name,awa:ref_name,,,False,0
+aym,False,Aymara,M,,aymara,1,exact_name,aym:ref_name,,,True,1
+ayr,True,Central Aymara,I,aym,aymara,1,macrolanguage,aym:ref_name,,,False,0
+aze,False,Azerbaijani,M,,azerbaijani,1,exact_name,aze:ref_name,,,True,3
+azj,True,North Azerbaijani,I,aze,azerbaijani,1,macrolanguage,aze:ref_name,,,True,3
+bak,True,Bashkir,I,,bashkir,1,exact_name,bak:ref_name,,,True,2
+bam,True,Bambara,I,,bambara,1,exact_name,bam:ref_name,,,False,0
+bar,True,Bavarian,I,,bavarian,1,exact_name,bar:ref_name,,,False,0
+bel,False,Belarusian,I,,belarusian,3,exact_name,bel:ref_name,,,True,2
+bem,True,Bemba (Zambia),I,,bemba,0,exact_name,bem:ref_name,,,False,0
+ben,True,Bengali,I,,bengali,3,exact_name,ben:ref_name,,,True,3
+bew,True,Betawi,I,,,unlisted,unlisted,,,,False,0
+bho,True,Bhojpuri,I,,bhojpuri,1,exact_name,bho:ref_name,,,False,0
+bjn,True,Banjar,I,msa,banjar,1,exact_name,bjn:ref_name,,,False,0
+blt,True,Tai Dam,I,,,unlisted,unlisted,,,,False,0
+bod,True,Tibetan,I,,tibetan,1,exact_name,bod:ref_name,,,True,1
+bpr,True,Koronadal Blaan,I,,,unlisted,unlisted,,,,False,0
+bps,True,Sarangani Blaan,I,,,unlisted,unlisted,,,,False,0
+bre,True,Breton,I,,breton,1,exact_name,bre:ref_name,,,True,1
+bsq,True,Bassa,I,,,unlisted,unlisted,,,,False,0
+btd,True,Batak Dairi,I,,batak,0,manual,manual,,collective: Batak Dairi,False,0
+bul,True,Bulgarian,I,,bulgarian,3,exact_name,bul:ref_name,,,True,4
+bxr,True,Russia Buriat,I,bua,buriat,0,macrolanguage,bua:ref_name,,,False,0
+bzj,True,Belize Kriol English,I,,,unlisted,manual,manual,,Belize Kriol English; lang2tax 'kriol' is Australian Kriol (rop),False,0
+cat,True,Catalan,I,,catalan,4,exact_name,cat:ref_name,,,True,4
+cbk,True,Chavacano,I,,chavacano,1,exact_name,cbk:ref_name,,,False,0
+cce,True,Chopi,I,,,unlisted,unlisted,,,,False,0
+ceb,True,Cebuano,I,,cebuano,3,exact_name,ceb:ref_name,,,True,1
+cek,True,Eastern Khumi Chin,I,,chin,0,manual,manual,,collective: Eastern Khumi Chin,False,0
+ces,True,Czech,I,,czech,4,exact_name,ces:ref_name,,,True,4
+cgc,True,Kagayanen,I,,,unlisted,unlisted,,,,False,0
+chu,True,Church Slavic,I,,old church slavonic,1,exact_name,chu:print_name,,,False,0
+chw,True,Chuwabu,I,,,unlisted,unlisted,,,,False,0
+cjk,True,Chokwe,I,,,unlisted,unlisted,,,,False,0
+ckb,False,Central Kurdish,I,kur,kurdish (sorani),1,manual,manual,,ISO 'Central Kurdish' = Sorani,True,1
+ckm,True,Chakavian,I,,,unlisted,manual,manual,,"Chakavian; ISO individual language, not under hbs; no lang2tax entry",False,0
+cmn,True,Mandarin Chinese,I,zho,mandarin,5,manual,manual,,"ISO 'Mandarin Chinese' (inverted 'Chinese, Mandarin'); lang2tax lists 'mandarin'",True,5
+cnk,True,Khumi Chin,I,,chin,0,manual,manual,,collective: Khumi Chin,False,0
+cnr,True,Montenegrin,I,hbs,serbo-croatian,1,macrolanguage,hbs:ref_name,,,False,0
+cos,True,Corsican,I,,corsican,1,exact_name,cos:ref_name,,,False,0
+cot,True,Caquinte,I,,,unlisted,unlisted,,,,False,0
+crh,True,Crimean Tatar,I,,crimean tatar,1,exact_name,crh:ref_name,,,False,0
+cri,True,Sãotomense,I,,,unlisted,unlisted,,,,False,0
+cym,False,Welsh,I,,welsh,1,exact_name,cym:ref_name,,,True,3
+dag,True,Dagbani,I,,dagbani,0,exact_name,dag:ref_name,,,False,0
+dan,True,Danish,I,,danish,3,exact_name,dan:ref_name,,,True,4
+deu,True,German,I,,german,5,exact_name,deu:ref_name,,,True,5
+dhm,True,Zemba,I,,,unlisted,unlisted,,,,False,0
+dik,True,Southwestern Dinka,I,din,dinka,1,macrolanguage,din:ref_name,,,False,0
+diq,True,Dimli (individual language),I,zza,zazaki,1,macrolanguage,zza:print_name,,,False,0
+dln,True,Darlong,I,,,unlisted,unlisted,,,,False,0
+dzo,True,Dzongkha,I,,dzongkha,1,exact_name,dzo:ref_name,,,True,1
+ekk,True,Standard Estonian,I,est,estonian,3,macrolanguage,est:ref_name,,,False,0
+ell,True,Modern Greek (1453-),I,,greek,3,manual,manual,,ISO 'Modern Greek (1453-)'; lang2tax 'greek',True,4
+eml,True,,,,emilian-romagnol,1,manual,manual,,"RETIRED ISO code (2009, split into egl/rgn); GlotLID still emits it; lang2tax 'emilian-romagnol'; ISO code retired: 2009-01-16 Split into Emilian [egl] and Romagnol [rgn]",False,0
+eng,True,English,I,,english,5,exact_name,eng:ref_name,,,True,5
+enm,True,Middle English (1100-1500),I,,,unlisted,unlisted,,,,False,0
+epo,False,Esperanto,I,,esperanto,1,exact_name,epo:ref_name,,,True,2
+eri,True,Ogea,I,,,unlisted,unlisted,,,,False,0
+est,False,Estonian,M,,estonian,3,exact_name,est:ref_name,,,True,3
+etr,True,Edolo,I,,edolo,0,exact_name,etr:ref_name,,,False,0
+eus,True,Basque,I,,basque,4,exact_name,eus:ref_name,,,True,3
+ext,True,Extremaduran,I,,extremaduran,1,exact_name,ext:ref_name,,,False,0
+fao,False,Faroese,I,,faroese,1,exact_name,fao:ref_name,,,True,2
+fas,True,Persian,M,,persian,4,exact_name,fas:ref_name,,,True,4
+ffm,True,Maasina Fulfulde,I,ful,fula,1,manual,manual,,"Maasina Fulfulde, individual of ISO macrolanguage ful 'Fulah'; lang2tax lists 'fula' 1, 'fulfulde' 0, 'fulani' 0 -> highest kept (same rule as conflicts)",False,0
+fil,True,Filipino,I,,tagalog,3,manual,manual,,Filipino is the standardized register of Tagalog; lang2tax has no 'filipino',True,3
+fin,True,Finnish,I,,finnish,4,exact_name,fin:ref_name,,,True,4
+fit,True,Tornedalen Finnish,I,,,unlisted,unlisted,,,,False,0
+fkv,True,Kven Finnish,I,,,unlisted,unlisted,,,,False,0
+fra,True,French,I,,french,5,exact_name,fra:ref_name,,,True,5
+frd,True,Fordata,I,,fordata,0,exact_name,frd:ref_name,,,False,0
+fro,True,Old French (842-ca. 1400),I,,,unlisted,unlisted,,,,False,0
+frp,True,Arpitan,I,,franco-provencal,1,manual,manual,,ISO 'Arpitan',False,0
+frr,True,Northern Frisian,I,,north frisian,1,manual,manual,,ISO 'Northern Frisian',False,0
+fry,True,Western Frisian,I,,west frisian,1,manual,manual,,ISO 'Western Frisian',False,0
+fur,True,Friulian,I,,friulian,1,exact_name,fur:ref_name,,,False,0
+fuv,True,Nigerian Fulfulde,I,ful,fula,1,manual,manual,,"Nigerian Fulfulde, individual of ISO macrolanguage ful 'Fulah'; as ffm",False,0
+gag,True,Gagauz,I,,gagauz,1,exact_name,gag:ref_name,,,False,0
+gaz,True,West Central Oromo,I,orm,oromo,1,macrolanguage,orm:ref_name,,,False,0
+gfk,True,Patpatar,I,,patpatar,0,exact_name,gfk:ref_name,,,False,0
+gkn,True,Gokana,I,,gokana,0,exact_name,gkn:ref_name,,,False,0
+gla,False,Scottish Gaelic,I,,scottish gaelic,1,exact_name,gla:ref_name,gaelic=0,,True,1
+gle,True,Irish,I,,irish,2,exact_name,gle:ref_name,,,True,3
+glg,True,Galician,I,,galician,3,exact_name,glg:ref_name,,,True,3
+glk,True,Gilaki,I,,gilaki,1,exact_name,glk:ref_name,,,False,0
+glv,True,Manx,I,,manx,1,exact_name,glv:ref_name,,,False,0
+gmh,True,Middle High German (ca. 1050-1500),I,,,unlisted,unlisted,,,,False,0
+goh,True,Old High German (ca. 750-1050),I,,,unlisted,unlisted,,,,False,0
+gom,True,Goan Konkani,I,kok,konkani,2,macrolanguage,kok:ref_name,,,False,0
+gos,True,Gronings,I,,,unlisted,unlisted,,,,False,0
+got,True,Gothic,I,,gothic,1,exact_name,got:ref_name,,,False,0
+grc,True,Ancient Greek (to 1453),I,,,unlisted,unlisted,,,,False,0
+grn,False,Guarani,M,,guarani,1,exact_name,grn:ref_name,"lang2tax lists 'guarani' with classes [0, 1] (highest kept)",,True,1
+gso,True,Southwest Gbaya,I,gba,,unlisted,unlisted,,,,False,0
+guj,True,Gujarati,I,,gujarati,1,exact_name,guj:ref_name,,,True,3
+gul,True,Sea Island Creole English,I,,,unlisted,unlisted,,,,False,0
+guw,True,Gun,I,,,unlisted,unlisted,,,,False,0
+gux,True,Gourmanchéma,I,,,unlisted,unlisted,,,,False,0
+gwr,True,Gwere,I,,,unlisted,unlisted,,,,False,0
+hac,True,Gurani,I,,,unlisted,unlisted,,,,False,0
+hae,True,Eastern Oromo,I,orm,oromo,1,macrolanguage,orm:ref_name,,,False,0
+hag,True,Hanga,I,,,unlisted,unlisted,,,,False,0
+hak,True,Hakka Chinese,I,zho,hakka,1,manual,manual,,ISO 'Hakka Chinese'; lang2tax 'hakka',False,0
+hat,True,Haitian,I,,haitian,2,exact_name,hat:ref_name,haitian creole=0,,True,1
+hau,True,Hausa,I,,hausa,2,exact_name,hau:ref_name,,,True,2
+haw,False,Hawaiian,I,,hawaiian,1,exact_name,haw:ref_name,,,True,1
+hay,True,Haya,I,,haya,0,exact_name,hay:ref_name,,,False,0
+heb,True,Hebrew,I,,hebrew,3,exact_name,heb:ref_name,,,True,4
+hif,True,Fiji Hindi,I,,fiji hindi,1,exact_name,hif:ref_name,,,False,0
+hil,True,Hiligaynon,I,,hiligaynon,0,exact_name,hil:ref_name,,,True,1
+hin,True,Hindi,I,,hindi,4,exact_name,hin:ref_name,,,True,4
+hne,True,Chhattisgarhi,I,,,unlisted,unlisted,,,,False,0
+hrv,True,Croatian,I,hbs,croatian,4,exact_name,hrv:ref_name,,,True,3
+hun,True,Hungarian,I,,hungarian,4,exact_name,hun:ref_name,,,True,4
+hwc,True,Hawai'i Creole English,I,,,unlisted,unlisted,,,,False,0
+hye,True,Armenian,I,,armenian,1,exact_name,hye:ref_name,,,True,3
+hye_west,False,,,,,unlisted,unlisted,,,,True,2
+hyw,True,Western Armenian,I,,western armenian,0,exact_name,hyw:ref_name,,,False,0
+ibo,True,Igbo,I,,igbo,1,exact_name,ibo:ref_name,,,True,2
+ido,True,Ido,I,,ido,1,exact_name,ido:ref_name,,,False,0
+ifa,True,Amganad Ifugao,I,,ifugao,0,manual,manual,,collective: Amganad Ifugao,False,0
+ifu,True,Mayoyao Ifugao,I,,ifugao,0,manual,manual,,collective: Mayoyao Ifugao,False,0
+ile,True,Interlingue,I,,interlingue,1,exact_name,ile:ref_name,,,False,0
+ilo,False,Iloko,I,,ilocano,1,manual,manual,,ISO 'Iloko' (not in the pools; builder-table code),True,1
+ina,True,Interlingua (IALA),I,,interlingua,1,exact_name,ina:ref_name,,,False,0
+ind,True,Indonesian,I,msa,indonesian,3,exact_name,ind:ref_name,,,True,4
+inh,True,Ingush,I,,ingush,1,exact_name,inh:ref_name,,,False,0
+ish,True,Esan,I,,,unlisted,unlisted,,,,False,0
+isl,False,Icelandic,I,,icelandic,2,exact_name,isl:ref_name,,,True,3
+ita,True,Italian,I,,italian,4,exact_name,ita:ref_name,,,True,4
+ivb,True,Ibatan,I,,,unlisted,unlisted,,,,False,0
+jam,True,Jamaican Creole English,I,,jamaican patois,1,manual,manual,,ISO 'Jamaican Creole English',False,0
+jav,True,Javanese,I,,javanese,1,exact_name,jav:ref_name,,,True,1
+jpn,True,Japanese,I,,japanese,5,exact_name,jpn:ref_name,,,True,5
+jvn,True,Caribbean Javanese,I,,,unlisted,unlisted,,,,False,0
+kab,True,Kabyle,I,,kabyle,1,exact_name,kab:ref_name,,,False,0
+kak,True,Kalanguya,I,,,unlisted,unlisted,,,,False,0
+kan,True,Kannada,I,,kannada,1,exact_name,kan:ref_name,,,True,3
+kas,True,Kashmiri,I,,kashmiri,1,exact_name,kas:ref_name,,,False,0
+kat,False,Georgian,I,,georgian,3,exact_name,kat:ref_name,,,True,3
+kaz,True,Kazakh,I,,kazakh,3,exact_name,kaz:ref_name,,,True,3
+kha,True,Khasi,I,,khasi,0,exact_name,kha:ref_name,,,False,0
+khk,True,Halh Mongolian,I,mon,mongolian,1,macrolanguage,mon:ref_name,,,False,0
+khm,True,Khmer,I,,khmer,1,exact_name,khm:ref_name,,,True,3
+kin,False,Kinyarwanda,I,,kinyarwanda,1,exact_name,kin:ref_name,,,True,2
+kir,True,Kirghiz,I,,kirghiz,1,exact_name,kir:ref_name,,,True,2
+kiu,True,Kirmanjki (individual language),I,zza,zazaki,1,macrolanguage,zza:print_name,,,False,0
+kjh,True,Khakas,I,,khakas,0,exact_name,kjh:ref_name,,,False,0
+kmd,True,Majukayang Kalinga,I,,,unlisted,unlisted,,,,False,0
+kmr,True,Northern Kurdish,I,kur,kurdish (kurmanji),1,manual,manual,,ISO 'Northern Kurdish' = Kurmanji,False,0
+kmy,True,Koma,I,,,unlisted,unlisted,,,,False,0
+knc,True,Central Kanuri,I,kau,kanuri,0,macrolanguage,kau:ref_name,,,False,0
+koo,True,Konzo,I,,,unlisted,unlisted,,,,False,0
+kor,True,Korean,I,,korean,4,exact_name,kor:ref_name,,,True,4
+kpx,True,Mountain Koiali,I,,,unlisted,unlisted,,,,False,0
+kqn,True,Kaonde,I,,,unlisted,unlisted,,,,False,0
+kqo,True,Eastern Krahn,I,,,unlisted,unlisted,,,,False,0
+krl,True,Karelian,I,,karelian,0,exact_name,krl:ref_name,,,False,0
+ksh,True,Kölsch,I,,,unlisted,unlisted,,,,False,0
+kua,True,Kuanyama,I,,kuanyama,0,exact_name,kua:ref_name,,,False,0
+kur,False,Kurdish,M,,kurdish,0,exact_name,kur:ref_name,,,True,1
+kwn,True,Kwangali,I,,kwangali,0,exact_name,kwn:ref_name,,,False,0
+kzn,True,Kokola,I,,,unlisted,unlisted,,,,False,0
+lad,True,Ladino,I,,ladino,1,exact_name,lad:ref_name,,,False,0
+lao,True,Lao,I,,lao,2,exact_name,lao:ref_name,,,True,3
+lat,True,Latin,I,,latin,3,exact_name,lat:ref_name,,,True,2
+lav,False,Latvian,M,,latvian,3,exact_name,lav:ref_name,,,True,3
+leh,True,Lenje,I,,,unlisted,unlisted,,,,False,0
+lfn,True,Lingua Franca Nova,I,,lingua franca nova,1,exact_name,lfn:ref_name,,,False,0
+lij,True,Ligurian,I,,ligurian,1,exact_name,lij:ref_name,,,False,0
+lim,True,Limburgan,I,,limburgish,1,exact_name,lim:print_name,,,False,0
+lin,True,Lingala,I,,lingala,1,exact_name,lin:ref_name,,,False,0
+lit,True,Lithuanian,I,,lithuanian,3,exact_name,lit:ref_name,,,True,3
+lmo,True,Lombard,I,,lombard,1,exact_name,lmo:ref_name,,,False,0
+ltg,True,Latgalian,I,lav,latgalian,1,exact_name,ltg:ref_name,,,False,0
+ltz,True,Luxembourgish,I,,luxembourgish,1,exact_name,ltz:ref_name,,,True,2
+lug,True,Ganda,I,,luganda,1,manual,manual,,ISO 'Ganda'; lang2tax 'luganda',True,2
+lus,True,Lushai,I,,mizo,0,manual,manual,,ISO 'Lushai' = Mizo,False,0
+lvs,True,Standard Latvian,I,lav,latvian,3,macrolanguage,lav:ref_name,,,False,0
+lzh,True,Literary Chinese,I,zho,classical chinese,1,manual,manual,,ISO 'Literary Chinese'; lang2tax 'classical chinese',False,0
+mad,True,Madurese,I,,madurese,0,exact_name,mad:ref_name,,,False,0
+mag,True,Magahi,I,,magahi,0,exact_name,mag:ref_name,,,False,0
+mah,True,Marshallese,I,,marshallese,0,exact_name,mah:ref_name,,,False,0
+mai,True,Maithili,I,,maithili,1,exact_name,mai:ref_name,,,False,0
+mal,True,Malayalam,I,,malayalam,1,exact_name,mal:ref_name,,,True,3
+mar,True,Marathi,I,,marathi,2,exact_name,mar:ref_name,,,True,3
+mcd,True,Sharanahua,I,,sharanahua,0,exact_name,mcd:ref_name,,,False,0
+met,True,Mato,I,,,unlisted,unlisted,,,,False,0
+mfe,True,Morisyen,I,,mauritian creole,0,manual,manual,,ISO 'Morisyen',False,0
+mfq,True,Moba,I,,,unlisted,unlisted,,,,False,0
+mgh,True,Makhuwa-Meetto,I,,makua,0,manual,manual,,collective: Makhuwa-Meetto,False,0
+mhr,True,Eastern Mari,I,chm,mari,0,macrolanguage,chm:ref_name,,,False,0
+mip,True,Apasco-Apoala Mixtec,I,,mixtec,0,manual,manual,,collective: Apasco-Apoala Mixtec,False,0
+mkd,True,Macedonian,I,,macedonian,1,exact_name,mkd:ref_name,,,True,2
+mlg,False,Malagasy,M,,malagasy,1,exact_name,mlg:ref_name,,,True,2
+mlt,True,Maltese,I,,maltese,2,exact_name,mlt:ref_name,,,True,2
+mmo,True,Mangga Buang,I,,,unlisted,unlisted,,,,False,0
+mni,True,Manipuri,I,,meithei,0,manual,manual,,ISO 'Manipuri' (Meitei); lang2tax 'meithei',False,0
+mri,True,Maori,I,,maori,1,exact_name,mri:ref_name,,,True,1
+mrj,True,Western Mari,I,chm,mari,0,macrolanguage,chm:ref_name,,,False,0
+msa,False,Malay (macrolanguage),M,,malay,3,exact_name,msa:ref_name,,,True,3
+mui,True,Musi,I,msa,malay,3,macrolanguage,msa:ref_name,,,False,0
+mup,True,Malvi,I,raj,,unlisted,manual,manual,,"Malvi, individual of raj 'Rajasthani'; no lang2tax entry for either",False,0
+mwl,True,Mirandese,I,,mirandese,1,exact_name,mwl:ref_name,,,False,0
+mwn,True,Nyamwanga,I,,,unlisted,unlisted,,,,False,0
+mya,True,Burmese,I,,burmese,1,exact_name,mya:ref_name,,,True,3
+mzn,True,Mazanderani,I,,mazanderani,0,exact_name,mzn:ref_name,,,False,0
+nan,True,Min Nan Chinese,I,zho,min nan,1,manual,manual,,"ISO 'Min Nan Chinese'; lang2tax lists 'min nan' 1, 'taiwanese' 0 and 'hokkien' 0 (the print-name match) -> highest kept",False,0
+nap,True,Neapolitan,I,,neapolitan,1,exact_name,nap:ref_name,,,False,0
+nav,True,Navajo,I,,navajo,1,exact_name,nav:ref_name,,,False,0
+nbl,False,South Ndebele,I,,,unlisted,manual,manual,,South Ndebele; lang2tax 'ndebele' does not say North or South (not in the pools),True,2
+ncj,True,Northern Puebla Nahuatl,I,,nahuatl,1,manual,manual,,collective: Northern Puebla Nahuatl; lang2tax lists only 'nahuatl',False,0
+nds,True,Low German,I,,low saxon,1,exact_name,nds:print_name,low german=0,,False,0
+nep,False,Nepali (macrolanguage),M,,nepali,1,exact_name,nep:ref_name,,,True,3
+new,True,Nepal Bhasa,I,,newar,1,exact_name,new:print_name,newari=0,,False,0
+ngc,True,Ngombe (Democratic Republic of Congo),I,,ngombe,0,exact_name,ngc:ref_name,,,False,0
+ngu,True,Guerrero Nahuatl,I,,nahuatl,1,manual,manual,,collective: Guerrero Nahuatl,False,0
+nhe,True,Eastern Huasteca Nahuatl,I,,nahuatl,1,manual,manual,,collective: Eastern Huasteca Nahuatl,False,0
+nhy,True,Northern Oaxaca Nahuatl,I,,nahuatl,1,manual,manual,,collective: Northern Oaxaca Nahuatl,False,0
+nij,True,Ngaju,I,,,unlisted,unlisted,,,,False,0
+nld,True,Dutch,I,,dutch,4,exact_name,nld:ref_name,,,True,4
+nno,True,Norwegian Nynorsk,I,nor,norwegian (nynorsk),1,manual,manual,,ISO 'Norwegian Nynorsk'; lang2tax keeps the parenthetical,True,4
+nob,True,Norwegian Bokmål,I,nor,norwegian (bokmal),1,manual,manual,,ISO 'Norwegian Bokmål'; lang2tax keeps the parenthetical,True,4
+non,True,Old Norse,I,,,unlisted,unlisted,,,,False,0
+nor,False,Norwegian,M,,,unlisted,unlisted,,,,True,4
+nov,True,Novial,I,,novial,1,exact_name,nov:ref_name,,,False,0
+npi,True,Nepali (individual language),I,nep,nepali,1,exact_name,npi:ref_name,,,True,3
+nrm,True,Narom,I,,narom,0,exact_name,nrm:ref_name,,,False,0
+nsn,True,Nehan,I,,nehan,0,exact_name,nsn:ref_name,,,False,0
+nso,True,Pedi,I,,northern sotho,1,exact_name,nso:print_name,,,False,0
+nya,True,Chichewa,I,,chichewa,1,exact_name,nya:ref_name,,,True,2
+oci,False,Occitan (post 1500),I,,occitan,1,exact_name,oci:ref_name,,,True,1
+ojb,True,Northwestern Ojibwa,I,oji,ojibwa,0,macrolanguage,oji:ref_name,,,False,0
+oke,True,Okpe (Southwestern Edo),I,,,unlisted,unlisted,,,,False,0
+ori,False,Oriya (macrolanguage),M,,odia,1,manual,manual,,ISO 'Oriya (macrolanguage)' (not in the pools; builder-table code),True,3
+orm,False,Oromo,M,,oromo,1,exact_name,orm:ref_name,,,True,1
+ory,True,Odia,I,ori,odia,1,exact_name,ory:ref_name,,,True,3
+pam,False,Pampanga,I,,kapampangan,1,exact_name,pam:print_name,,,True,1
+pan,True,Panjabi,I,,eastern punjabi,2,manual,manual,,ISO pan 'Panjabi' = Eastern Panjabi (Western is pnb),True,3
+pau,True,Palauan,I,,palauan,0,exact_name,pau:ref_name,,,False,0
+pbt,True,Southern Pashto,I,pus,pashto,1,macrolanguage,pus:print_name,,,False,0
+pcd,True,Picard,I,,picard,1,exact_name,pcd:ref_name,,,False,0
+pcm,True,Nigerian Pidgin,I,,nigerian pidgin,0,exact_name,pcm:ref_name,,,False,0
+pdc,True,Pennsylvania German,I,,pennsylvania german,1,exact_name,pdc:ref_name,,,False,0
+pes,False,Iranian Persian,I,fas,persian,4,macrolanguage,fas:ref_name,,,True,4
+pis,True,Pijin,I,,,unlisted,manual,manual,,Pijin; no lang2tax entry,False,0
+plt,True,Plateau Malagasy,I,mlg,malagasy,1,macrolanguage,mlg:ref_name,,,True,2
+pms,True,Piemontese,I,,piedmontese,1,manual,manual,,ISO 'Piemontese',False,0
+pnt,True,Pontic,I,,pontic,1,exact_name,pnt:ref_name,,,False,0
+pol,True,Polish,I,,polish,4,exact_name,pol:ref_name,,,True,4
+por,True,Portuguese,I,,portuguese,4,exact_name,por:ref_name,,,True,4
+ptu,True,Bambam,I,,bambam,0,exact_name,ptu:ref_name,,,False,0
+pui,True,Puinave,I,,puinave,0,exact_name,pui:ref_name,,,False,0
+pus,False,Pushto,M,,pashto,1,exact_name,pus:print_name,,,True,1
+pwn,True,Paiwan,I,,paiwan,0,exact_name,pwn:ref_name,,,False,0
+que,False,Quechua,M,,quechua,1,exact_name,que:ref_name,,,True,1
+qvo,True,Napo Lowland Quechua,I,que,quechua,1,macrolanguage,que:ref_name,,,False,0
+qxr,True,Cañar Highland Quichua,I,que,quechua,1,macrolanguage,que:ref_name,,,False,0
+rej,True,Rejang,I,,rejang,0,exact_name,rej:ref_name,,,False,0
+rim,True,Nyaturu,I,,,unlisted,unlisted,,,,False,0
+rmy,True,Vlax Romani,I,rom,romani,1,manual,manual,,"Vlax Romani, individual of ISO macrolanguage rom 'Romany'; lang2tax 'romani'",False,0
+roh,True,Romansh,I,,romansh,1,exact_name,roh:ref_name,,,False,0
+ron,True,Romanian,I,,romanian,3,exact_name,ron:ref_name,moldavian=0,,True,4
+rop,True,Kriol,I,,kriol,0,exact_name,rop:ref_name,,,False,0
+rue,True,Rusyn,I,,rusyn,1,exact_name,rue:ref_name,,,False,0
+run,True,Rundi,I,,rundi,0,exact_name,run:ref_name,,,False,0
+rus,True,Russian,I,,russian,4,exact_name,rus:ref_name,,,True,4
+sab,True,Buglere,I,,buglere,0,exact_name,sab:ref_name,,,False,0
+san,True,Sanskrit,M,,sanskrit,2,exact_name,san:ref_name,,,True,2
+scn,True,Sicilian,I,,sicilian,1,exact_name,scn:ref_name,,,False,0
+sco,True,Scots,I,,scots,1,exact_name,sco:ref_name,,,False,0
+sdo,True,Bukar-Sadung Bidayuh,I,,,unlisted,unlisted,,,,False,0
+sdq,True,Semandang,I,,semandang,0,exact_name,sdq:ref_name,,,False,0
+sgs,True,Samogitian,I,,samogitian,1,exact_name,sgs:ref_name,,,False,0
+shr,True,Shi,I,,,unlisted,unlisted,,,,False,0
+sin,True,Sinhala,I,,sinhalese,1,exact_name,sin:print_name,sinhala=0,,True,3
+skg,True,Sakalava Malagasy,I,mlg,malagasy,1,macrolanguage,mlg:ref_name,,,False,0
+slk,True,Slovak,I,,slovak,3,exact_name,slk:ref_name,,,True,3
+slv,True,Slovenian,I,,slovenian,3,exact_name,slv:ref_name,,,True,3
+sme,True,Northern Sami,I,,northern sami,1,exact_name,sme:ref_name,,,False,0
+smo,False,Samoan,I,,samoan,1,exact_name,smo:ref_name,,,True,1
+sna,True,Shona,I,,shona,1,exact_name,sna:ref_name,,,True,2
+snd,True,Sindhi,I,,sindhi,1,exact_name,snd:ref_name,,,True,1
+som,True,Somali,I,,somali,1,exact_name,som:ref_name,,,True,2
+sot,True,Southern Sotho,I,,sesotho,1,manual,manual,,ISO 'Southern Sotho'; lang2tax 'sesotho' (1). 'sotho' (0) is ambiguous between Northern and Southern Sotho,True,2
+spa,True,Spanish,I,,spanish,5,exact_name,spa:ref_name,,,True,5
+sqi,False,Albanian,M,,albanian,1,exact_name,sqi:ref_name,,,True,2
+srd,True,Sardinian,M,,sardinian,1,exact_name,srd:ref_name,,,False,0
+srp,True,Serbian,I,hbs,serbian,4,exact_name,srp:ref_name,,,True,3
+ssw,False,Swati,I,,swati,1,exact_name,ssw:ref_name,,,True,2
+sun,True,Sundanese,I,,sundanese,1,exact_name,sun:ref_name,,,True,1
+swa,False,Swahili (macrolanguage),M,,swahili,2,exact_name,swa:ref_name,,,True,3
+swe,True,Swedish,I,,swedish,4,exact_name,swe:ref_name,,,True,4
+swh,True,Swahili (individual language),I,swa,swahili,2,exact_name,swh:ref_name,,,True,3
+swk,True,Malawi Sena,I,,sena,0,manual,manual,,collective: Malawi Sena,False,0
+tac,True,Lowland Tarahumara,I,,tarahumara,0,manual,manual,,collective: Lowland Tarahumara,False,0
+tam,True,Tamil,I,,tamil,3,exact_name,tam:ref_name,,,True,3
+taq,True,Tamasheq,I,tmh,tamashek,0,macrolanguage,tmh:ref_name,,,False,0
+tat,True,Tatar,I,,tatar,1,exact_name,tat:ref_name,,,True,2
+tav,True,Tatuyo,I,,tatuyo,0,exact_name,tav:ref_name,,,False,0
+tcz,True,Thado Chin,I,,chin,0,manual,manual,,collective: Thado Chin,False,0
+tel,True,Telugu,I,,telugu,1,exact_name,tel:ref_name,,,True,3
+tgk,False,Tajik,I,,tajik,1,exact_name,tgk:ref_name,,,True,2
+tgl,False,Tagalog,I,,tagalog,3,exact_name,tgl:ref_name,,,True,3
+tha,True,Thai,I,,thai,3,exact_name,tha:ref_name,,,True,4
+tir,True,Tigrinya,I,,tigrinya,2,exact_name,tir:ref_name,,,True,1
+tiv,True,Tiv,I,,tiv,0,exact_name,tiv:ref_name,,,False,0
+tiy,True,Tiruray,I,,tiruray,0,exact_name,tiy:ref_name,,,False,0
+toh,True,Gitonga,I,,,unlisted,unlisted,,,,False,0
+toi,True,Tonga (Zambia),I,,tonga,0,exact_name,toi:ref_name,,,False,0
+ton,False,Tonga (Tonga Islands),I,,tonga,0,exact_name,ton:ref_name,,,True,1
+trv,True,Sediq,I,,seediq,0,exact_name,trv:print_name,,,False,0
+tsc,True,Tswa,I,,,unlisted,unlisted,,,,False,0
+tsn,True,Tswana,I,,tswana,2,exact_name,tsn:ref_name,,,True,2
+tso,False,Tsonga,I,,tsonga,1,exact_name,tso:ref_name,,,True,2
+tuk,True,Turkmen,I,,turkmen,1,exact_name,tuk:ref_name,,,False,0
+tur,True,Turkish,I,,turkish,4,exact_name,tur:ref_name,,,True,4
+twi,True,Twi,I,aka,twi,1,exact_name,twi:ref_name,,,False,0
+tyv,True,Tuvinian,I,,tuvan,1,manual,manual,,ISO 'Tuvinian'; lang2tax 'tuvan',False,0
+tzo,True,Tzotzil,I,,tzotzil,0,exact_name,tzo:ref_name,,,False,0
+udm,True,Udmurt,I,,udmurt,1,exact_name,udm:ref_name,,,False,0
+uig,False,Uighur,I,,uyghur,1,exact_name,uig:print_name,,,True,1
+ukr,True,Ukrainian,I,,ukrainian,3,exact_name,ukr:ref_name,,,True,4
+umb,True,Umbundu,I,,umbundu,0,exact_name,umb:ref_name,,,False,0
+und,True,Undetermined,S,,,unidentified,not_a_language,,,ISO special code (no linguistic content / undetermined),False,0
+urd,True,Urdu,I,,urdu,3,exact_name,urd:ref_name,,,True,3
+urh,True,Urhobo,I,,urhobo,0,exact_name,urh:ref_name,,,False,0
+uzb,False,Uzbek,M,,uzbek,3,exact_name,uzb:ref_name,,,True,3
+uzn,True,Northern Uzbek,I,uzb,uzbek,3,macrolanguage,uzb:ref_name,,,True,3
+vec,True,Venetian,I,,venetian,1,exact_name,vec:ref_name,,,False,0
+ven,False,Venda,I,,venda,1,exact_name,ven:ref_name,,,True,2
+vid,True,Vidunda,I,,,unlisted,unlisted,,,,False,0
+vie,True,Vietnamese,I,,vietnamese,4,exact_name,vie:ref_name,,,True,4
+vmk,True,Makhuwa-Shirima,I,,makua,0,manual,manual,,collective: Makhuwa-Shirima,False,0
+vmw,True,Makhuwa,I,,makua,0,manual,manual,,ISO 'Makhuwa' = Makua,False,0
+vro,True,Võro,I,est,voro,1,exact_name,vro:ref_name,,,False,0
+war,True,Waray (Philippines),I,,waray,1,exact_name,war:ref_name,,,True,1
+wes,True,Cameroon Pidgin,I,,,unlisted,unlisted,,,,False,0
+wln,True,Walloon,I,,walloon,1,exact_name,wln:ref_name,,,False,0
+wol,True,Wolof,I,,wolof,2,exact_name,wol:ref_name,,,True,2
+wuu,True,Wu Chinese,I,zho,wu,1,manual,manual,,ISO 'Wu Chinese'; lang2tax 'wu',False,0
+xho,True,Xhosa,I,,xhosa,2,exact_name,xho:ref_name,,,True,2
+xsb,True,Sambal,I,,,unlisted,unlisted,,,,False,0
+yor,True,Yoruba,I,,yoruba,2,exact_name,yor:ref_name,,,True,2
+yue,True,Yue Chinese,I,zho,cantonese,1,manual,manual,,ISO 'Yue Chinese'; lang2tax 'cantonese',False,0
+zho,False,Chinese,M,,,unlisted,manual,manual,,"ISO macrolanguage 'Chinese'; lang2tax lists varieties, not 'chinese' (not in the pools)",True,5
+zne,True,Zande (individual language),I,,zande,0,exact_name,zne:ref_name,,,False,0
+zpa,True,Lachiguiri Zapotec,I,zap,zapotec,0,macrolanguage,zap:ref_name,,,False,0
+zpq,True,Zoogocho Zapotec,I,zap,zapotec,0,macrolanguage,zap:ref_name,,,False,0
+zpu,True,Yalálag Zapotec,I,zap,zapotec,0,macrolanguage,zap:ref_name,,,False,0
+zsm,True,Standard Malay,I,msa,malay,3,macrolanguage,msa:ref_name,,,True,3
+zul,True,Zulu,I,,zulu,2,exact_name,zul:ref_name,,,True,2
+zxx,True,No linguistic content,S,,,unidentified,not_a_language,,,ISO special code (no linguistic content / undetermined),False,0

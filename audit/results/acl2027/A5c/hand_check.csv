@@ -1,0 +1,28 @@
+iso639_3,iso_ref_name,builder_tier,lang2tax_name,lang2tax_file_lines,lang2tax_class,match_method,your_reading,verdict,builder_vs_lang2tax,rows_10842,rows_24477,rows_37090
+ceb,Cebuano,1,cebuano,"line 2434: 'cebuano,3'",3,exact_name,3,CONFIRMED,DIFFERENT,150,2000,1100
+hau,Hausa,2,hausa,"line 2416: 'hausa,2'",2,exact_name,2,CONFIRMED,same,21,2000,1100
+kir,Kirghiz,2,kirghiz,"line 2311: 'kirghiz,1'",1,exact_name,1,CONFIRMED,DIFFERENT,35,2000,1100
+mlt,Maltese,2,maltese,"line 2426: 'maltese,2'",2,exact_name,2,CONFIRMED,same,18,2000,1100
+plt,Plateau Malagasy,2,malagasy,"line 2325: 'malagasy,1'",1,macrolanguage,1,CONFIRMED,DIFFERENT,87,2000,1100
+som,Somali,2,somali,"line 2194: 'somali,1'",1,exact_name,1,CONFIRMED,DIFFERENT,42,2000,1100
+zul,Zulu,2,zulu,"line 2421: 'zulu,2'",2,exact_name,2,CONFIRMED,same,12,2000,1100
+ayr,Central Aymara,0,aymara,"line 2318: 'aymara,1'",1,macrolanguage,1,CONFIRMED,DIFFERENT,146,146,1
+sco,Scots,0,scots,"line 2380: 'scots,1'",1,exact_name,1,CONFIRMED,DIFFERENT,25,25,50
+pcm,Nigerian Pidgin,0,nigerian pidgin,"line 1968: 'nigerian pidgin,0'",0,exact_name,0,CONFIRMED,same,14,14,63
+bod,Tibetan,1,tibetan,"line 2238: 'tibetan,1'",1,exact_name,,,same,83,83,0
+tsn,Tswana,2,tswana,"line 2422: 'tswana,2'",2,exact_name,,,same,45,45,3
+arb,Standard Arabic,5,arabic,"line 2484: 'arabic,5'",5,macrolanguage,5,CONFIRMED,same,55,55,148
+arz,Egyptian Arabic,0,egyptian arabic,"line 2435: 'egyptian arabic,3'",3,exact_name,3,CONFIRMED,DIFFERENT,10,10,12
+ary,Moroccan Arabic,0,arabic,"line 2484: 'arabic,5'",5,macrolanguage,5,CONFIRMED,DIFFERENT,13,13,38
+ars,Najdi Arabic,0,arabic,"line 2484: 'arabic,5'",5,macrolanguage,5,CONFIRMED,DIFFERENT,8,8,17
+acm,Mesopotamian Arabic,0,arabic,"line 2484: 'arabic,5'",5,macrolanguage,5,CONFIRMED,DIFFERENT,4,4,9
+aeb,Tunisian Arabic,0,arabic,"line 2484: 'arabic,5'",5,macrolanguage,5,CONFIRMED,DIFFERENT,3,3,9
+apc,Levantine Arabic,0,arabic,"line 2484: 'arabic,5'",5,macrolanguage,5,CONFIRMED,DIFFERENT,2,2,2
+ajp,,0,arabic,"line 2484: 'arabic,5'",5,manual,5,CONFIRMED,DIFFERENT,2,2,6
+arq,Algerian Arabic,0,arabic,"line 2484: 'arabic,5'",5,macrolanguage,5,CONFIRMED,DIFFERENT,0,0,1
+cmn,Mandarin Chinese,5,mandarin,"line 2485: 'mandarin,5'",5,manual,,,same,84,84,204
+yue,Yue Chinese,0,cantonese,"line 2400: 'cantonese,1'",1,manual,,,DIFFERENT,1,1,5
+wuu,Wu Chinese,0,wu,"line 2398: 'wu,1'",1,manual,,,DIFFERENT,5,5,11
+nan,Min Nan Chinese,0,min nan,"line 2267: 'min nan,1'",1,manual,,,DIFFERENT,1,1,12
+hak,Hakka Chinese,0,hakka,"line 2262: 'hakka,1'",1,manual,,,DIFFERENT,0,0,1
+lzh,Literary Chinese,0,classical chinese,"line 2273: 'classical chinese,1'",1,manual,,,DIFFERENT,0,0,1

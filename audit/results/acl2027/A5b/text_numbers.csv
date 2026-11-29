@@ -1,0 +1,33 @@
+kind,selector,tier,budget,rr_original,rr_relabeled,note
+quoted,perplexity-mid,2,0.01,0.0,0.0,
+quoted,perplexity-mid,2,0.05,0.0,0.0,
+quoted,perplexity-mid,2,0.1,0.0,0.0,
+quoted,perplexity-mid,2,0.25,0.0,0.0,
+quoted,perplexity-mid,2,0.5,0.044,0.009,
+quoted,quality,0,0.01,0.801,0.0,
+quoted,quality,0,0.25,0.559,0.261,
+quoted,ifd,1,0.01,12.219,12.349,
+quoted,ifd,1,0.5,1.292,1.276,
+quoted,rdsplus,1,0.5,1.497,1.513,
+quoted,rdsplus,2,0.5,1.801,1.843,
+quoted,perplexity-low,1,0.5,0.398,0.373,
+quoted,perplexity-low,2,0.5,0.076,0.0,
+quoted,semdedup,1,0.05,0.084,0.085,
+crossing,perplexity-low,0,0.01,0.801,0.0,crosses zero
+crossing,perplexity-low,0,0.05,0.838,0.0,crosses zero
+crossing,perplexity-low,0,0.1,0.758,0.0,crosses zero
+crossing,perplexity-low,0,0.25,0.479,0.0,crosses zero
+crossing,perplexity-low,1,0.01,0.21,0.0,crosses zero
+crossing,perplexity-low,1,0.05,0.084,0.0,crosses zero
+crossing,perplexity-low,1,0.1,0.147,0.0,crosses zero
+crossing,perplexity-low,2,0.01,0.603,0.0,crosses zero
+crossing,perplexity-low,2,0.05,0.2,0.0,crosses zero
+crossing,perplexity-low,2,0.1,0.14,0.0,crosses zero
+crossing,perplexity-low,2,0.25,0.096,0.0,crosses zero
+crossing,perplexity-low,2,0.5,0.076,0.0,crosses zero
+crossing,quality,0,0.01,0.801,0.0,crosses zero
+crossing,random,0,0.25,0.986,1.03,crosses parity (1.0)
+crossing,rdsplus,0,0.1,1.157,0.115,crosses parity (1.0)
+crossing,rdsplus,2,0.01,0.201,0.0,crosses zero
+crossing,rdsplus,2,0.05,0.16,0.0,crosses zero
+crossing,rdsplus,2,0.1,0.08,0.0,crosses zero
