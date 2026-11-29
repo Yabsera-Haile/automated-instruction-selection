@@ -1,0 +1,92 @@
+{
+  "quality-rt__b0.1": {
+    "priority": "P1",
+    "pool": "r4",
+    "axis": null,
+    "floor": "none",
+    "budget": 0.1,
+    "pool_order_reproduces_trained": true,
+    "n_pool_order": 2448
+  },
+  "quality-rt__b0.25": {
+    "priority": "P1",
+    "pool": "r4",
+    "axis": null,
+    "floor": "none",
+    "budget": 0.25,
+    "pool_order_reproduces_trained": true,
+    "n_pool_order": 6119
+  },
+  "quality-rt__none__b10": {
+    "priority": "P2",
+    "pool": "sc",
+    "axis": "language",
+    "floor": "none",
+    "budget": 0.1,
+    "pool_order_reproduces_trained": true,
+    "n_pool_order": 3709
+  },
+  "quality-rt__none__b02": {
+    "priority": "P2",
+    "pool": "sc",
+    "axis": "language",
+    "floor": "none",
+    "budget": 0.02,
+    "pool_order_reproduces_trained": true,
+    "n_pool_order": 742
+  },
+  "quality-rt__language__proportional__b10": {
+    "priority": "P3",
+    "pool": "sc",
+    "axis": "language",
+    "floor": "proportional",
+    "budget": 0.1,
+    "pool_order_reproduces_trained": null,
+    "n_pool_order": 3709
+  },
+  "quality-rt__language__absolute__b10": {
+    "priority": "P3",
+    "pool": "sc",
+    "axis": "language",
+    "floor": "absolute",
+    "budget": 0.1,
+    "pool_order_reproduces_trained": null,
+    "n_pool_order": 3709
+  },
+  "quality-rt__skill__proportional__b10": {
+    "priority": "P4",
+    "pool": "sc",
+    "axis": "skill",
+    "floor": "proportional",
+    "budget": 0.1,
+    "pool_order_reproduces_trained": null,
+    "n_pool_order": 3709
+  },
+  "quality-rt__skill__absolute__b10": {
+    "priority": "P4",
+    "pool": "sc",
+    "axis": "skill",
+    "floor": "absolute",
+    "budget": 0.1,
+    "pool_order_reproduces_trained": null,
+    "n_pool_order": 3709
+  },
+  "quality-rt__language__proportional__b02": {
+    "priority": "P4",
+    "pool": "sc",
+    "axis": "language",
+    "floor": "proportional",
+    "budget": 0.02,
+    "pool_order_reproduces_trained": null,
+    "n_pool_order": 742
+  },
+  "quality-rt__language__absolute__b02": {
+    "priority": "P4",
+    "pool": "sc",
+    "axis": "language",
+    "floor": "absolute",
+    "budget": 0.02,
+    "pool_order_reproduces_trained": null,
+    "n_pool_order": 3500
+  }
+}

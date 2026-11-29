@@ -135,17 +135,18 @@ def do_train(j):
     if has_adapter(j["out"]):
         log(f"skip train {j['cell']} (adapter exists)")
         return
-    os.makedirs(f"{WORK}/train_logs", exist_ok=True)
+    logs = j.get("train_log_dir", f"{WORK}/train_logs")
+    os.makedirs(logs, exist_ok=True)
     cmd = [sys.executable, "-m", "audit.stageb.train_one_cell", "--train", j["subset"], "--output_dir", j["out"],
            "--config", CONFIG, "--model", GEMMA, "--seed", str(j["seed"])]
     log("$ " + " ".join(cmd))
-    with open(f"{WORK}/train_logs/{j['cell']}.log", "w") as lf:
+    with open(f"{logs}/{j['cell']}.log", "w") as lf:
         subprocess.run(cmd, check=True, stdout=lf, stderr=subprocess.STDOUT)
 
 
 def do_lang(j):
     from audit.experiments.run_stagec_eval import run_lm_eval, FLORES
-    cell, adapter, root = j["cell"], j["adapter"], f"{WORK}/eval"
+    cell, adapter, root = j["cell"], j["adapter"], j.get("eval_root", f"{WORK}/eval")
     if j["heldout"]:
         ppl_dir = f"{root}/metrics/heldout_ppl"
         if not os.path.exists(f"{ppl_dir}/{cell}.json"):
@@ -171,7 +172,7 @@ def do_skill(j):
     os.environ.setdefault("HF_ALLOW_CODE_EVAL", "1")
     os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
     from audit.experiments.run_skill_cells_eval import eval_cell
-    ns = SimpleNamespace(base_model=GEMMA, model_args_extra=SKILL_EXTRA, out_root=f"{WORK}/eval_skill",
+    ns = SimpleNamespace(base_model=GEMMA, model_args_extra=SKILL_EXTRA, out_root=j.get("skill_root", f"{WORK}/eval_skill"),
                          benchmarks=SKILL_BENCH, limit=200, batch_size=8, loglik_batch_size=2)
     eval_cell(j["cell"], j["adapter"], ns)
 
