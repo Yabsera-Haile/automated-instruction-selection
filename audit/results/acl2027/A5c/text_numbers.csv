@@ -1,0 +1,75 @@
+kind,selector,tier,budget,rr_original,rr_a5b,rr_lang2tax,note
+quoted,perplexity-mid,2,0.01,0.0,0.0,1.252,
+quoted,perplexity-mid,2,0.05,0.0,0.0,0.998,
+quoted,perplexity-mid,2,0.1,0.0,0.0,0.956,
+quoted,perplexity-mid,2,0.25,0.0,0.0,0.666,
+quoted,perplexity-mid,2,0.5,0.044,0.009,0.424,
+quoted,quality,0,0.01,0.801,0.0,0.0,
+quoted,quality,0,0.25,0.559,0.261,0.57,
+quoted,ifd,1,0.01,12.219,12.349,6.218,
+quoted,ifd,1,0.5,1.292,1.276,1.115,
+quoted,rdsplus,1,0.5,1.497,1.513,1.74,
+quoted,rdsplus,2,0.5,1.801,1.843,1.601,
+quoted,perplexity-low,1,0.5,0.398,0.373,0.335,
+quoted,perplexity-low,2,0.5,0.076,0.0,0.299,
+quoted,semdedup,1,0.05,0.084,0.085,0.199,
+crossing,ifd,0,0.01,1.429,,0.0,crosses parity (1.0); crosses zero
+crossing,ifd,0,0.05,2.207,,0.573,crosses parity (1.0)
+crossing,ifd,0,0.25,1.43,,0.913,crosses parity (1.0)
+crossing,ifd,0,0.5,1.106,,0.627,crosses parity (1.0)
+crossing,ifd,2,0.01,0.82,,1.275,crosses parity (1.0)
+crossing,perplexity-high,3,0.1,0.718,,1.837,crosses parity (1.0)
+crossing,perplexity-high,3,0.25,0.964,,1.859,crosses parity (1.0)
+crossing,perplexity-low,0,0.01,0.801,,0.0,crosses zero
+crossing,perplexity-low,0,0.05,0.838,,0.0,crosses zero
+crossing,perplexity-low,0,0.1,0.758,,0.0,crosses zero
+crossing,perplexity-low,0,0.25,0.479,,0.0,crosses zero
+crossing,perplexity-low,1,0.01,0.21,,0.0,crosses zero
+crossing,perplexity-low,1,0.05,0.084,,0.0,crosses zero
+crossing,perplexity-low,1,0.1,0.147,,0.0,crosses zero
+crossing,perplexity-low,2,0.01,0.603,,0.0,crosses zero
+crossing,perplexity-low,2,0.05,0.2,,0.0,crosses zero
+crossing,perplexity-low,2,0.1,0.14,,0.0,crosses zero
+crossing,perplexity-low,2,0.25,0.096,,0.0,crosses zero
+crossing,perplexity-low,3,0.05,0.0,,0.051,crosses zero
+crossing,perplexity-mid,0,0.01,0.601,,0.0,crosses zero
+crossing,perplexity-mid,0,0.5,0.563,,1.084,crosses parity (1.0)
+crossing,perplexity-mid,1,0.5,1.12,,0.752,crosses parity (1.0)
+crossing,perplexity-mid,2,0.01,0.0,,1.252,crosses parity (1.0); crosses zero
+crossing,perplexity-mid,2,0.05,0.0,,0.998,crosses zero
+crossing,perplexity-mid,2,0.1,0.0,,0.956,crosses zero
+crossing,perplexity-mid,2,0.25,0.0,,0.666,crosses zero
+crossing,perplexity-mid,4,0.05,1.01,,0.978,crosses parity (1.0)
+crossing,quality,0,0.01,0.801,,0.0,crosses zero
+crossing,quality,1,0.05,0.0,,0.179,crosses zero
+crossing,quality,4,0.25,0.994,,1.027,crosses parity (1.0)
+crossing,random,0,0.05,1.064,,0.76,crosses parity (1.0)
+crossing,random,0,0.1,1.012,,0.761,crosses parity (1.0)
+crossing,random,0,0.25,0.986,,1.066,crosses parity (1.0)
+crossing,random,2,0.25,1.023,,0.994,crosses parity (1.0)
+crossing,random,2,0.5,1.038,,0.977,crosses parity (1.0)
+crossing,random,3,0.5,0.984,,1.017,crosses parity (1.0)
+crossing,rdsplus,0,0.01,0.601,,0.0,crosses zero
+crossing,rdsplus,0,0.05,0.878,,0.0,crosses zero
+crossing,rdsplus,0,0.1,1.157,,0.285,crosses parity (1.0)
+crossing,rdsplus,0,0.5,1.197,,0.629,crosses parity (1.0)
+crossing,rdsplus,1,0.01,0.0,,1.401,crosses parity (1.0); crosses zero
+crossing,rdsplus,1,0.05,0.0,,1.017,crosses parity (1.0); crosses zero
+crossing,rdsplus,1,0.1,0.0,,0.777,crosses zero
+crossing,rdsplus,1,0.25,0.034,,1.136,crosses parity (1.0)
+crossing,rdsplus,2,0.01,0.201,,0.0,crosses zero
+crossing,rdsplus,2,0.05,0.16,,0.0,crosses zero
+crossing,rdsplus,2,0.25,1.114,,0.915,crosses parity (1.0)
+crossing,rdsplus,3,0.05,3.139,,0.962,crosses parity (1.0)
+crossing,rdsplus,3,0.1,2.319,,0.709,crosses parity (1.0)
+crossing,rdsplus,3,0.25,2.314,,0.821,crosses parity (1.0)
+crossing,rdsplus,4,0.1,0.947,,1.027,crosses parity (1.0)
+crossing,semdedup,0,0.01,0.801,,0.0,crosses zero
+crossing,semdedup,0,0.05,0.958,,1.71,crosses parity (1.0)
+crossing,semdedup,0,0.1,0.838,,1.425,crosses parity (1.0)
+crossing,semdedup,0,0.25,0.806,,1.14,crosses parity (1.0)
+crossing,semdedup,0,0.5,0.678,,1.083,crosses parity (1.0)
+crossing,semdedup,3,0.05,0.703,,1.57,crosses parity (1.0)
+crossing,semdedup,3,0.1,0.656,,1.266,crosses parity (1.0)
+crossing,semdedup,4,0.5,1.006,,0.919,crosses parity (1.0)
+crossing,semdedup,4,0.6394,1.024,,0.983,crosses parity (1.0)

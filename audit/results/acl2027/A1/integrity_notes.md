@@ -328,3 +328,24 @@ per-language reading at 25%, and Stage C `quality` none cells.
 
 **Could affect:** Figures 1–2, Table 1 tier sizes, Table 2 judge-by-tier, and every tier-0
 statement. See `../A5/SUMMARY.md`.
+
+## 16. The resource tiers are not Joshi's own classes (A5c)
+
+The builder's tiers come from `audit/configs/joshi_resource.json`. It is a hand-curated table of 142 codes that describes itself as "approximate" and assigns no code to tier 0. It was never derived from Joshi et al.'s `lang2tax.txt`.
+
+**Agreement:**
+- The table agrees with lang2tax on 72 of its 142 codes.
+- 218 of the 336 codes in the three pools disagree.
+
+**Decisive languages:**
+- ceb is lang2tax class **3**, i.e. high-resource; the builder had 1.
+- plt, som and kir are class **1**; the builder had 2.
+- hau, mlt and zul are 2, matching the builder.
+
+**Tier 0:** tier 0 of the audit pool shrinks from 500 (260 after A5b) to 35. Codes with no lang2tax entry become a separate "unlisted" group.
+
+**Robustness:** the main selector pattern holds: perplexity-low drops tiers 0–2 to 0 at 5%, and quality under-selects tiers 1–2. The tier-indexed numbers in the text change, for example perplexity-mid tier 2 and IFD tier 1.
+
+**Pinned:** GlotLID v3 (`configs/glotlid_pin.json`). The crosswalk is `configs/iso_to_joshi_crosswalk.csv`.
+
+**Could affect:** every tier-indexed table, figure and sentence; the "decisive = low-resource" framing for ceb; and the appendix tier column. See `../A5c/SUMMARY.md` and `../A5c/tier_source.md`.

@@ -1,0 +1,44 @@
+{
+  "glotlid": {
+    "_comment": "The GlotLID model that produced every stored language label in the three pools (verified A5b: reproduces the 10,842 metadata labels and confidences 10,842/10,842). The June-2026 download of the repo default `model.bin` at this revision is byte-identical to `model_v3.bin`. Since 2026-11-05 (commit d232bf2a) the repo default `model.bin` is GlotLID v4 (sha256 3b262976...), which does NOT reproduce the metadata - never load the unpinned default.",
+    "repo": "cis-lmu/glotlid",
+    "version_name": "GlotLID v3",
+    "file": "model_v3.bin",
+    "file_also_served_as": "model.bin at revision 85cd6716 (the June-2026 snapshot in the local HF cache)",
+    "revision": "85cd6716494360367b75f642b5bc78667605d0b4",
+    "revision_date": "2024-04-18",
+    "revision_title": "update list of languages and License",
+    "sha256": "a818b6bd42a628ab47d3dfc1578c7ea615c45381f3494c42535e31e8c4cafc9e",
+    "size_bytes": 1687094687,
+    "not_this": {
+      "version_name": "GlotLID v4",
+      "file": "model_v4.bin",
+      "revision": "e9592e0a9bc3b6f2a946de94faaa188d1dd6f522",
+      "sha256": "3b26297652e105cb63acde0fbf5aa228161528b519331e58a7c94ea9fe58474c",
+      "size_bytes": 782808607
+    }
+  },
+  "crosswalk_methods": {
+    "exact_name": 183,
+    "unlisted": 66,
+    "manual": 48,
+    "macrolanguage": 37,
+    "not_a_language": 2
+  },
+  "pool_codes": 336,
+  "disagreeing_codes": 218,
+  "disagreements_by_kind": {
+    "builder default 0 (code not in builder table), lang2tax lists it": 98,
+    "no lang2tax entry (builder default 0)": 70,
+    "different class": 48,
+    "not_a_language (builder default 0)": 2
+  },
+  "unidentified_headline": 236,
+  "muri_share_tiers0_2_headline": 0.5195924764890282,
+  "tiers0_2_n": 1276,
+  "lang2tax_sha256": "2e182e8f4bd9adb0bc04af2f74852d770581ac0b5a3609224ced7b08266d6dd2",
+  "v4_notes": [
+    "v4 label = stored (v3) label on 91.9% of 10,842 rows",
+    "codes only v4 emits, crosswalked automatically: ['ace', 'atd', 'bhw', 'csy', 'dty', 'gcf', 'irk', 'kik', 'kpv', 'nde', 'pss', 'rug', 'tdx', 'xal', 'yux']"
+  ]
+}

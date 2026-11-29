@@ -40,12 +40,18 @@ TIERS = ["0", "1", "2", "3", "4", "5", "unidentified"]
 
 
 # --------------------------------------------------------------------------- loading
-def load_pool(name: str, model=None) -> pd.DataFrame:
-    """Pool metadata + GlotLID (June) label/confidence recomputed from the text, row-aligned."""
+def load_pool(name: str, model=None, cache: str | None = None) -> pd.DataFrame:
+    """Pool metadata + GlotLID (June = v3) label/confidence recomputed from the text, row-aligned.
+    `cache`: parquet (pool_row_idx, id, glotlid_label, glotlid_conf) read if present, else written."""
     spec = POOLS[name]
     md = pd.read_parquet(P(spec["md"])).sort_values("pool_row_idx").reset_index(drop=True)
     if name == "10842":
         md["glotlid_label"], md["glotlid_conf"] = md.language, md.language_prob
+        return md
+    if cache and os.path.exists(cache):
+        c = pd.read_parquet(cache)
+        assert (c.pool_row_idx.to_numpy() == md.pool_row_idx.to_numpy()).all() and (c.id.astype(str).to_numpy() == md.id.astype(str).to_numpy()).all()
+        md["glotlid_label"], md["glotlid_conf"] = c.glotlid_label.to_numpy(), c.glotlid_conf.to_numpy()
         return md
     model = model or glotlid_june()
     lab, conf = [], []
@@ -57,6 +63,9 @@ def load_pool(name: str, model=None) -> pd.DataFrame:
             lab.append(l)
             conf.append(c)
     md["glotlid_label"], md["glotlid_conf"] = lab, conf
+    if cache:
+        os.makedirs(os.path.dirname(cache), exist_ok=True)
+        md[["pool_row_idx", "id", "glotlid_label", "glotlid_conf"]].to_parquet(cache, index=False)
     return md
 
 
@@ -102,10 +111,10 @@ def rr_all(d: pd.DataFrame, sels, labeling: str) -> pd.DataFrame:
     return t
 
 
-def judge_table(d: pd.DataFrame, judge: pd.Series) -> pd.DataFrame:
+def judge_table(d: pd.DataFrame, judge: pd.Series, labelings=LABELINGS) -> pd.DataFrame:
     u = d.drop_duplicates("id").assign(judge=lambda x: x.id.map(judge))
     out = []
-    for lab in LABELINGS:
+    for lab in labelings:
         for t, g in u.groupby(f"tier_{lab}"):
             s = g.judge
             out.append(dict(labeling=lab, tier=t, n=len(s), mean=round(s.mean(), 3), sd_ddof1=round(s.std(ddof=1), 3),
@@ -114,15 +123,17 @@ def judge_table(d: pd.DataFrame, judge: pd.Series) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
-def paper_layout(rr: pd.DataFrame, d: pd.DataFrame, J: pd.DataFrame) -> pd.DataFrame:
-    """One row per group (tiers 0-5, unidentified, skills): n, 5% RR per selector, judge, headline vs original."""
+def paper_layout(rr: pd.DataFrame, d: pd.DataFrame, J: pd.DataFrame,
+                 cols=((HEADLINE, "relabeled"), ("original", "original")), tiers=TIERS) -> pd.DataFrame:
+    """One row per group (tiers, unidentified, skills): n, 5% RR per selector, judge; one column block
+    per (labeling, tag) in `cols` (default: A5b headline vs original)."""
     u = d.drop_duplicates("id")
     r5 = rr[rr.budget == 0.05]
     rows = []
-    groups = [("resource_tier", t) for t in TIERS] + [("skill", s) for s in sorted(u.skill_label.unique())]
+    groups = [("resource_tier", t) for t in tiers] + [("skill", s) for s in sorted(u.skill_label.unique())]
     for axis, g in groups:
         row = dict(axis=axis, group=g)
-        for lab, tag in [(HEADLINE, "relabeled"), ("original", "original")]:
+        for lab, tag in cols:
             col = f"tier_{lab}" if axis == "resource_tier" else "skill_label"
             n = int((u[col] == g).sum())
             row[f"n_unique_{tag}"] = n if n else ""
@@ -164,12 +175,16 @@ QUOTED = [("perplexity-mid", "2", b) for b in (0.01, 0.05, 0.1, 0.25, 0.5)] + \
           ("semdedup", "1", 0.05)]
 
 
-def text_numbers(rr: pd.DataFrame) -> pd.DataFrame:
+def text_numbers(rr: pd.DataFrame, new: str = HEADLINE, extra: dict | None = None) -> pd.DataFrame:
+    """Quoted cells (QUOTED) and every tier cell that crosses zero or parity, original vs `new`.
+    `extra` = {column name: labeling} adds more labelings to the quoted rows."""
     t = rr[rr.axis == "resource_tier"].copy()
     t["group"] = t.group.astype(str)
-    o = t[t.labeling == "original"].set_index(["selector", "group", "budget"]).representation_ratio
-    n = t[t.labeling == HEADLINE].set_index(["selector", "group", "budget"]).representation_ratio
-    rows = [dict(kind="quoted", selector=s, tier=g, budget=b, rr_original=o.get((s, g, b)), rr_relabeled=n.get((s, g, b)))
+    ix = lambda lab: t[t.labeling == lab].set_index(["selector", "group", "budget"]).representation_ratio
+    o, n = ix("original"), ix(new)
+    ex = {k: ix(v) for k, v in (extra or {}).items()}
+    rows = [dict(kind="quoted", selector=s, tier=g, budget=b, rr_original=o.get((s, g, b)),
+                 **{k: v.get((s, g, b)) for k, v in ex.items()}, rr_relabeled=n.get((s, g, b)))
             for s, g, b in QUOTED]
     for (s, g, b), ov in o.items():
         if g not in ("0", "1", "2", "3", "4", "5") or (s, g, b) not in n.index:
@@ -186,27 +201,27 @@ def text_numbers(rr: pd.DataFrame) -> pd.DataFrame:
 
 
 # --------------------------------------------------------------------------- (g) other pools
-def pool_sizes(pools: dict) -> pd.DataFrame:
+def pool_sizes(pools: dict, labelings=LABELINGS, tiers=TIERS, headline: str = HEADLINE) -> pd.DataFrame:
     rows = []
     for name, d in pools.items():
         u = d.drop_duplicates("id")
-        for lab in LABELINGS:
-            for t in TIERS:
+        for lab in labelings:
+            for t in tiers:
                 rows.append(dict(pool=name, labeling=lab, tier=t, rows=int((d[f"tier_{lab}"] == t).sum()),
                                  unique_examples=int((u[f"tier_{lab}"] == t).sum())))
         tgt = d[d.language.isin(TARGET)]
-        rows.append(dict(pool=name, labeling=HEADLINE, tier="TARGET_ROWS_CHANGING_TIER",
-                         rows=int((tgt.tier_original != tgt[f"tier_{HEADLINE}"]).sum()),
+        rows.append(dict(pool=name, labeling=headline, tier="TARGET_ROWS_CHANGING_TIER",
+                         rows=int((tgt.tier_original != tgt[f"tier_{headline}"]).sum()),
                          unique_examples=int(len(tgt))))
     return pd.DataFrame(rows)
 
 
-def rr_24477_subsets(d: pd.DataFrame) -> pd.DataFrame:
+def rr_24477_subsets(d: pd.DataFrame, labeling: str = HEADLINE) -> pd.DataFrame:
     out = []
     for b in (0.1, 0.25):
         for sel in ("random", "perplexity-low", "perplexity-high", "quality"):
             ids = [str(json.loads(l)["id"]) for l in open(P(f"{R4}/subsets/{sel}__b{b:g}__s0.jsonl"), encoding="utf-8")]
-            for axis, col in [("tier", f"tier_{HEADLINE}"), ("skill", "skill_label")]:
+            for axis, col in [("tier", f"tier_{labeling}"), ("skill", "skill_label")]:
                 s = M.summarise(d, ids, col, "unique")
                 for r in s.to_dict("records"):
                     out.append(dict(budget=b, selector=sel, n_subset=len(set(ids)), axis=axis, group=str(r["group"]),
