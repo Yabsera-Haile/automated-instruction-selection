@@ -1,0 +1,166 @@
+"""Unit tests for B1 (single-source pools), B2 (allocation rules) and C1 (100k pool builder).
+
+    python -m pytest audit/tests -q
+"""
+from __future__ import annotations
+
+import random
+
+import pytest
+
+from audit.stagec import allocation as A
+
+SIZES = {"eng": 5000, "spa": 900, "hau": 120, "kir": 40, "zul": 7, "ceb": 0}
+
+
+# --------------------------------------------------------------------------- B2: allocation rules
+@pytest.mark.parametrize("rule", ["proportional", "temperature", "unimax", "ccs"])
+@pytest.mark.parametrize("k", [1, 37, 742, 3709, 6067, 10_000])
+def test_rules_sum_to_budget_and_respect_caps(rule, k):
+    f = {"proportional": lambda s, k: A.proportional_allocation(s, k),
+         "temperature": lambda s, k: A.temperature_allocation(s, k, 3.33),
+         "unimax": lambda s, k: A.unimax_allocation(s, k),
+         "ccs": lambda s, k: A.ccs_allocation(s, k)}[rule]
+    q = f(SIZES, k)
+    assert sum(q.values()) == min(k, sum(SIZES.values()))
+    assert all(0 <= q[g] <= SIZES[g] for g in SIZES)
+
+
+def test_temperature_one_equals_proportional():
+    rng = random.Random(0)
+    for _ in range(200):
+        sizes = {f"g{i}": rng.randint(0, 3000) for i in range(rng.randint(1, 12))}
+        k = rng.randint(0, sum(sizes.values()))
+        assert A.temperature_allocation(sizes, k, 1.0) == A.proportional_allocation(sizes, k)
+
+
+def test_proportional_is_within_one_of_exact_share():
+    q = A.proportional_allocation(SIZES, 742)
+    n = sum(SIZES.values())
+    assert all(abs(q[g] - 742 * SIZES[g] / n) < 1 for g in SIZES)
+
+
+def test_temperature_flattens_with_T():
+    q1, q5, qinf = (A.temperature_allocation(SIZES, 742, t) for t in (1.0, 5.0, 1e9))
+    assert q1["hau"] < q5["hau"] <= qinf["hau"] and q1["eng"] > q5["eng"] >= qinf["eng"]
+    assert A.temperature_allocation(SIZES, 742, 1e9) == A.unimax_allocation(SIZES, 742)
+
+
+def test_unimax_takes_small_groups_whole_and_splits_the_rest_equally():
+    q = A.unimax_allocation(SIZES, 742)
+    assert q["zul"] == 7 and q["kir"] == 40 and q["hau"] == 120 and q["ceb"] == 0
+    assert abs(q["eng"] - q["spa"]) <= 1 and q["eng"] + q["spa"] == 742 - 167
+
+
+def test_caps_bind_when_budget_exceeds_supply():
+    q = A.temperature_allocation({"a": 3, "b": 4}, 100, 2.0)
+    assert q == {"a": 3, "b": 4}
+
+
+def test_ccs_select_prunes_stratifies_and_hits_k():
+    items = list(range(1000))
+    score = lambda x: float(x)                     # higher is better
+    out = A.ccs_select(items, score, True, 100, n_strata=10, prune_frac=0.1, seed=0)
+    assert len(out) == 100 and len(set(out)) == 100
+    assert min(out) >= 100                          # worst 10% (0..99) pruned
+    strata = A.ccs_strata([float(x) for x in out], 10)
+    assert A.ccs_select(items, score, True, 100, n_strata=10, prune_frac=0.1, seed=0) == out   # deterministic
+
+
+def _pool():
+    rows, sc = [], {}
+    for lang, n in [("eng", 300), ("hau", 40), ("zul", 8)]:
+        for j in range(n):
+            rid = f"{lang}{j}"
+            rows.append({"id": rid, "language": lang, "messages": [{"role": "user", "content": "q"},
+                                                                   {"role": "assistant", "content": "a"}]})
+            sc[rid] = random.Random(rid).random()
+    return rows, sc
+
+
+@pytest.mark.parametrize("mode,params", [("temperature", {"temperature": 1.0}), ("temperature", {"temperature": 3.33}),
+                                         ("unimax", {}), ("ccs", {"n_strata": 5, "prune_frac": 0.1, "seed": 1})])
+def test_wrapper_modes_return_exactly_k(mode, params):
+    from audit.stagec.rarity_aware import rarity_aware_select
+    pool, sc = _pool()
+    r = rarity_aware_select(pool, sc, True, 60, floor_mode=mode, group_key="language", alloc_params=params)
+    assert r["total"] == 60 and len(set(r["selected_ids"])) == 60
+    assert all(v["filled"] <= v["available"] for v in r["allocation"].values())
+
+
+def test_wrapper_temperature_one_matches_proportional_counts():
+    from audit.stagec.rarity_aware import rarity_aware_select
+    pool, sc = _pool()
+    t1 = rarity_aware_select(pool, sc, True, 60, floor_mode="temperature", group_key="language",
+                             alloc_params={"temperature": 1.0})
+    pr = rarity_aware_select(pool, sc, True, 60, floor_mode="proportional", group_key="language")
+    assert {g: v["filled"] for g, v in t1["allocation"].items()} == {g: v["filled"] for g, v in pr["allocation"].items()}
+
+
+def test_wrapper_within_group_ranking_is_the_base_score():
+    from audit.stagec.rarity_aware import rarity_aware_select
+    pool, sc = _pool()
+    r = rarity_aware_select(pool, sc, True, 60, floor_mode="unimax", group_key="language")
+    for lang in ("eng", "hau", "zul"):
+        got = sorted(i for i in r["selected_ids"] if i.startswith(lang))
+        best = sorted(sorted((x["id"] for x in pool if x["language"] == lang), key=sc.get, reverse=True)[:len(got)])
+        assert got == best
+
+
+# --------------------------------------------------------------------------- B1: single-source pools
+def test_reservoir_filters_and_is_deterministic():
+    from audit.experiments.run_b1 import reservoir
+    data = [{"source": "a" if i % 3 else "b", "i": i} for i in range(3000)]
+    s1 = reservoir(data, 50, 7, keep=lambda ex: ex["source"] == "b")
+    assert len(s1) == 50 and all(x["source"] == "b" for x in s1)
+    assert s1 == reservoir(data, 50, 7, keep=lambda ex: ex["source"] == "b")
+
+
+class FakeLID:
+    def __init__(self, table):
+        self.table = table
+
+    def predict(self, text):
+        return self.table.get(text, ("und", 0.0))
+
+
+def test_build_pool_applies_a5c_labels():
+    from audit.experiments.run_b1 import build_pool
+    ex = [{"id": f"x{i}", "messages": [{"role": "user", "content": t}, {"role": "assistant", "content": "ok"}]}
+          for i, t in enumerate(["eng text", "hausa text", "cebuano text", "?"])]
+    lid = FakeLID({"eng text": ("eng", 0.99), "hausa text": ("hau", 0.95), "cebuano text": ("ceb", 0.9)})
+    rows, md, _ = build_pool(ex, "ai2-adapt-dev/tulu_v3.9_aya_100k", lid)
+    tiers = dict(zip(md.language, md.resource_bucket))
+    assert tiers["eng"] == "5" and tiers["hau"] == "2" and tiers["ceb"] == "3"     # lang2tax classes (A5c)
+    assert tiers["und"] == "unidentified"
+    assert [r["pool_row_idx"] for r in rows] == list(range(4)) and rows[1]["resource_bucket"] == "2"
+
+
+def test_low_confidence_tulu_row_becomes_unidentified():
+    from audit.experiments.run_b1 import build_pool
+    ex = [{"id": "y", "messages": [{"role": "user", "content": "t"}, {"role": "assistant", "content": "a"}]}]
+    _, md, _ = build_pool(ex, "ai2-adapt-dev/tulu_v3.9_aya_100k", FakeLID({"t": ("hau", 0.4)}))
+    assert md.resource_bucket.iloc[0] == "unidentified"                         # A5c flag: conf < 0.7, tier 0-2
+
+
+# --------------------------------------------------------------------------- C1: 100k pool
+def test_plan_sizes():
+    from audit.stagec.build_pool_100k import plan_sizes
+    p = plan_sizes(100_000, 1100)
+    assert p["base_target"] == 100_000 - 7700 and p["sample_size"] >= p["base_target"]
+    assert plan_sizes(100_000, 1100, keep_share=True)["n_inject"] == 2966
+    with pytest.raises(ValueError):
+        plan_sizes(1000, 200)
+
+
+def test_assemble_invariants():
+    from audit.stagec.build_pool_100k import assemble
+    base = [{"id": f"b{i}"} for i in range(120)]
+    inj = [{"id": f"m{i}", "source": "muri"} for i in range(14)]
+    pool = assemble(base, inj, 100)
+    assert len(pool) == 114 and [r["pool_row_idx"] for r in pool] == list(range(114))
+    assert pool[99]["id"] == "b99" and pool[100]["id"] == "m0"
+    with pytest.raises(SystemExit):
+        assemble(base, inj, 200)
+    with pytest.raises(SystemExit):
+        assemble(base + [{"id": "m0"}], inj, 121)

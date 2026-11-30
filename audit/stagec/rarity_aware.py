@@ -107,11 +107,18 @@ def qualifying_groups(pool, base_scores, higher_is_better, budget, *, n_abs,
 def rarity_aware_select(pool, base_scores, higher_is_better, budget, *,
                         floor_mode="none", n_abs=0, group_key="resource_tier",
                         quality_gate=True, quality_fn=None, id_key="id",
-                        protected_groups=None):
+                        protected_groups=None, alloc_params=None):
     """Partition `budget` across groups and gate invalid rows; fill each group by the base
     selector's score. `base_scores` maps str(id) -> float (the plain selector's own score);
     `higher_is_better` says whether higher score is kept (e.g. quality/perplexity-high True,
     perplexity-low False). Never recomputes a score.
+
+    B2 allocation rules (audit.stagec.allocation), via `floor_mode`:
+      temperature  alloc_params={"temperature": T}     groups ∝ n_g^(1/T)  (T=1 == proportional)
+      unimax       alloc_params={"max_epochs": 1.0}    equal per group, capped at availability
+      ccs          alloc_params={"n_strata": 50, "prune_frac": 0.1, "seed": 0}
+                   coverage over the base score's strata (not the group axis); the allocation
+                   report still counts the axis groups.
 
     `n_abs` may be a scalar (uniform floor) OR a per-group dict {group: int} / {group: {"n_abs":
     int, ...}} with an optional 'default' -- so language (uniform 500) and skill (per-skill,
@@ -184,6 +191,26 @@ def rarity_aware_select(pool, base_scores, higher_is_better, budget, *,
             chosen.update(sid(r) for r in extra)
             for r in extra:
                 alloc[gf(r)]["filled"] += 1
+    elif floor_mode in ("temperature", "unimax"):
+        from audit.stagec.allocation import temperature_allocation, unimax_allocation
+        p = alloc_params or {}
+        sizes = {g: len(rows) for g, rows in by_group.items()}
+        req = (temperature_allocation(sizes, k, float(p.get("temperature", 1.0))) if floor_mode == "temperature"
+               else unimax_allocation(sizes, k, float(p.get("max_epochs", 1.0))))
+        for g, rows in by_group.items():
+            picks = topk(rows, req[g])
+            selected += picks
+            chosen.update(sid(r) for r in picks)
+            alloc[g] = {"requested": req[g], "available": len(rows), "filled": len(picks)}
+    elif floor_mode == "ccs":
+        from audit.stagec.allocation import ccs_select
+        p = alloc_params or {}
+        selected = ccs_select(gated, score, higher_is_better, k, n_strata=int(p.get("n_strata", 50)),
+                              prune_frac=float(p.get("prune_frac", 0.1)), seed=int(p.get("seed", 0)))
+        chosen = {sid(r) for r in selected}
+        for g, rows in by_group.items():
+            alloc[g] = {"requested": None, "available": len(rows),
+                        "filled": sum(1 for r in selected if gf(r) == g)}
     else:
         raise ValueError(f"unknown floor_mode {floor_mode!r}")
 
