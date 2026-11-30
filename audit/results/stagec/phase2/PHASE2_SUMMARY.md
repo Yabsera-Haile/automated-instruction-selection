@@ -27,9 +27,10 @@ MMLU-saturated → ratio-only; multilingual → perplexity.
   96 examples) is recovered only by the absolute floor (500) — for perplexity-low, perplexity-high,
   AND quality. SemDeDup (a *redundancy* signal, not a score threshold) confirms the erosion→floor→
   recovery arc on GSM8K, so the map spans **signal families**, not just perplexity/quality.
-- **Dense skills need only deletion-prevention — and even that is selector-dependent.** perplexity-
-  high zeroes math (GSM8K below base); any floor restores it. SemDeDup *thins* math instead of
-  zeroing it, so the small 150-floor doesn't trigger and only the fair share recovers GSM8K.
+- **Deletion-prevention is selector-dependent at a fixed dose.** perplexity-high and SemDeDup both
+  remove nearly all math (0 and 3 of 3,709 rows). The same 150-row math floor restores GSM8K for
+  perplexity-high (0.268 → 0.407) but not for SemDeDup (0.297 → 0.302); only SemDeDup's proportional
+  share (1,052 math rows) restores it (0.390).
 - **Every floor has a cost, and it is never general capability.** MMLU and control-perplexity are
   flat everywhere. The costs are **task format** (Belebele) and **cross-axis starvation** (a hard
   language floor drives IFEval *below base*).
@@ -61,7 +62,7 @@ at acceptable cost.
 | perplexity-high | IFEval | 0.113 | 0.303 | **0.367** | **absolute** |
 | quality | IFEval | 0.302 | 0.245 | **0.367** | **absolute** |
 | perplexity-high | GSM8K (0.335→0.400) | **0.268** | 0.402 | 0.407 | **either** — dense skill; any floor prevents deletion |
-| semdedup | GSM8K | **0.297** | **0.390** | 0.302 | **proportional** — 150-floor insufficient (thins-not-zeros) |
+| semdedup | GSM8K | **0.297** | **0.390** | 0.302 | **proportional** — the 150-row math floor is applied (math 3 → 150) but does not restore GSM8K |
 
 **Reading:** the winner is **proportional** in the loose-budget / cross-helped-language / dense-skill
 regimes, and **absolute** in the hard-eroder / tight-budget / small-skill regimes — exactly the
@@ -87,9 +88,12 @@ partition Phase 2 predicted, now measured.
 - dense skills where a selector merely deletes and the fair share is far above threshold (math under
   perplexity-high — proportional 0.402 ≈ absolute 0.407).
 
-**A refinement Phase 2 adds:** deletion-prevention (the small N_abs=150 skill floor) is itself
-selector-dependent — it rescues GSM8K when a selector *zeroes* math (perplexity-high) but not when a
-selector *thins* it (SemDeDup: absolute 0.302 ≈ none, only proportional's fair share 0.390 recovers).
+**A refinement Phase 2 adds:** deletion-prevention (the small N_abs=150 skill floor) is selector-
+dependent at a fixed dose. perplexity-high and SemDeDup both remove nearly all math (0 and 3 of 3,709
+rows), and both absolute cells keep exactly 150 math rows. The floor restores GSM8K for perplexity-high
+(0.268 → 0.407) but not for SemDeDup (0.297 → 0.302); only SemDeDup's proportional share (1,052 math
+rows) restores it (0.390). Protected sets: perplexity-high = instruction-following + math, SemDeDup =
+math + multilingual (server materialize reports, saved in `acl2027/A2/derived/`).
 
 ---
 
@@ -126,7 +130,7 @@ floor repaired:
 | perplexity-low | deletes decisive langs → 0, IF → 0 | decisive ppl 36.3; IFEval 0.16 | absolute → 27.1; IFEval 0.36 |
 | quality | down-scores low-resource (judge bucket-1/2 ≈ 2–3 vs eng 4.0) → deletes them | decisive ppl 35.5 | absolute → 27.0 |
 | perplexity-high | deletes low-perplexity math → 0 | GSM8K 0.27 (**below base**) | floor → 0.40 |
-| semdedup | removes redundant math (thins) | GSM8K 0.30 (below base) | proportional → 0.39 |
+| semdedup | removes nearly all math (3 of 3,709 rows) | GSM8K 0.30 (below base) | proportional → 0.39 (150-row floor: 0.30) |
 
 The signal each selector disfavours in Stage A is exactly the capability that erodes in Stage B and
 that the Stage-C floor restores — the audit's arc, closed on four selectors across two signal
@@ -171,8 +175,8 @@ Phase 2 turns the Phase-1 "mechanism, not general method" into a **map with regi
   that its fair share is below learnability (IFEval) — there the floor is *necessary*, and its
   format/cross-axis cost is the price of recovery. At a tight budget (2%), within a 2% budget fair
   share recovers to the random baseline; only a floor that exceeds the budget recovers further (B3).
-- **Deletion-prevention** covers dense skills a selector zeroes, but is calibrated to zeroing, not
-  thinning (SemDeDup needs the fair share).
+- **Deletion-prevention** is selector-dependent at a fixed dose: the same 150-row math floor restores
+  GSM8K for perplexity-high but not for SemDeDup, which needs the fair share.
 - Across all of it, general capability is free; the honest costs are task-format (invisible to
   perplexity, visible on Belebele) and cross-axis starvation.
 
