@@ -1,0 +1,35 @@
+{
+  "muri_ids": 816,
+  "config_differs": 311,
+  "tier_changes": 64,
+  "not_found": 0,
+  "largest_rr5_change": {
+    "selector": "perplexity-high",
+    "group": "2",
+    "representation_ratio_glotlid": 8.131,
+    "representation_ratio_config": 5.632,
+    "delta": -2.4990000000000006
+  },
+  "pool_unique_by_tier": {
+    "glotlid": {
+      "5": 8474,
+      "1": 1001,
+      "4": 408,
+      "3": 394,
+      "2": 240,
+      "unidentified": 236,
+      "0": 35,
+      "unlisted": 28
+    },
+    "config": {
+      "5": 8474,
+      "1": 1061,
+      "4": 408,
+      "3": 397,
+      "unidentified": 236,
+      "2": 188,
+      "0": 30,
+      "unlisted": 22
+    }
+  }
+}

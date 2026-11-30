@@ -1,0 +1,10 @@
+# W4 — MURI-IT config language vs GlotLID label (10,842 pool)
+
+`python -m audit.labels.muri_config_check --find` streams MURI-IT at the pinned revision (`4987fc82`) to record the config of every MURI-IT row. Each row is first looked for in the config matching its own GlotLID label, then in any config. `python -m audit.labels.muri_config_check` then compares tiers. Files: `muri_configs_controlled_10842.csv`, `config_vs_glotlid.csv`, `rr5_tier_config_variant.csv`, `facts.json`.
+
+- **The set is 311 MURI-IT ids (314 rows), not 92.** The 92 were only the rows the W3 search bug hid. Most config-differs rows have a GlotLID label that is not a MURI config name (`ayr`, stored as `aym`), and the old fallback found those. All 816 ids were located; there are 0 checksum mismatches.
+- **Largest pairs (config → GlotLID label):** aym → ayr 146 (macrolanguage vs member), bod → dzo 62 (Tibetan vs Dzongkha), **smo → tsn 44 (Samoan rows labelled Tswana)**, then 42 pairs of 1–5 rows each (bre/gla/que/ceb configs labelled as other languages).
+- **64 ids change A5c tier under the config language.** 52 go from tier 2 to tier 1, mostly the Samoan rows (Samoan is class 1, Tswana class 2); 5 go from tier 0 to tiers 1–3, and 6 from unlisted to tiers 1–3. Pool sizes under the config variant: tier 2 240 → 188, tier 1 1,001 → 1,061, tier 0 35 → 30, unlisted 28 → 22.
+- **Largest 5% ratio change: PPL-high tier 2, 8.13 → 5.63 (−2.50).** Next: IFD unlisted 1.43 → 0.00, PPL-high tier 0 4.74 → 3.46.
+- **Paper claims unchanged:** PPL-low stays 0 / 0 / 0 on tiers 0–2; Judge stays below 1 (tier 1 0.17, tier 2 0.32); RDS+ tier 2 stays 0; PPL-high still over-selects tiers 1–2 (7.75 / 5.63).
+- **Code fix:** `rebuild_pools` now looks in each row's own config first, accepting only the rows labelled with that config's language. The W3 fix (`b41bb86`) had let a config claim any row it held, which credited a row stored under several configs to whichever was streamed first. Rebuilt text was unaffected (identical content, checksums matched); only the config attribution changed.

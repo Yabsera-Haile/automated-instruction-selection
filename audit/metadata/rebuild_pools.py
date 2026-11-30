@@ -101,6 +101,7 @@ def rebuild(id_rows: list[dict], tulu_iter=None, muri_iter=None, muri_configs=No
     need_t = {r["id"] for r in id_rows if r["origin"] == "tulu"}
     need_m = {r["id"] for r in id_rows if r["origin"] == "muri"}
     found = dict(found or {})
+    config_of = {}                                              # MURI-IT id -> config it was found in
     if need_t - set(found):                                     # never stream Tulu 3 for nothing
         tulu_iter = tulu_iter if tulu_iter is not None else _hf_tulu()
         for ex in tulu_iter:
@@ -114,28 +115,31 @@ def rebuild(id_rows: list[dict], tulu_iter=None, muri_iter=None, muri_configs=No
         if r["origin"] == "muri" and r["id"] not in found:
             hints.setdefault(r["muri_config_hint"], set()).add(r["id"])
 
-    def scan(config, wanted):
-        """Stream one config; stop once every id in `wanted` is found."""
+    def scan(config, wanted, accept):
+        """Stream one config, keep rows in `accept`, stop once every id in `wanted` is found."""
         for ex in muri_iter(config):
             inp, out = (ex.get("input") or "").strip(), (ex.get("output") or "").strip()
             mid = mint_muri_id(inp, out)
-            if mid in need_m and mid not in found:              # keep any needed row, hinted or not
+            if mid in accept and mid not in found:
                 found[mid] = [{"role": "user", "content": inp}, {"role": "assistant", "content": out}]
+                config_of[mid] = config
             if wanted <= set(found):
                 return
 
-    def safe_scan(cfg, wanted):
+    def safe_scan(cfg, wanted, accept):
         try:
-            _retry(lambda: scan(cfg, wanted))
+            _retry(lambda: scan(cfg, wanted, accept))
         except Exception as e:                                   # config absent upstream / gave up
             print(f"  MURI config {cfg!r}: {type(e).__name__}: {str(e).splitlines()[0][:100]}")
 
-    for cfg, ids in hints.items():                               # 1) the hinted config of each row
-        safe_scan(cfg, ids)
+    # 1) each row's own (hinted) config, accepting only the rows hinted to it: a row that MURI-IT
+    #    stores in several configs is attributed to its own config whenever it is there
+    for cfg, ids in hints.items():
+        safe_scan(cfg, ids, ids)
     left = need_m - set(found)
     if left and full_muri_scan:                                  # 2) every config, hinted ones included:
         for cfg in (muri_configs if muri_configs is not None else _retry(_muri_configs)):   # a hinted scan stops early
-            safe_scan(cfg, left)
+            safe_scan(cfg, left, left)
             left = need_m - set(found)
             if not left:
                 break
@@ -150,7 +154,7 @@ def rebuild(id_rows: list[dict], tulu_iter=None, muri_iter=None, muri_configs=No
         out.append({"pool_row_idx": int(r["pool_row_idx"]), "id": r["id"], "messages": m})
     report = dict(rows_expected=len(id_rows), rows_rebuilt=len(out), missing=len(set(missing)),
                   checksum_mismatch=len(set(bad)), missing_ids=sorted(set(missing))[:50],
-                  mismatch_ids=sorted(set(bad))[:50])
+                  mismatch_ids=sorted(set(bad))[:50], muri_config_of=config_of)
     return out, report
 
 
