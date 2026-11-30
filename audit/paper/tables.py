@@ -412,8 +412,12 @@ def table_skills(summ=None):
             spec += [(s, "skill", "proportional", 0.1), (s, "skill", "absolute", 0.1)]
     rows = []
     for s, ax, fl, b in spec:
-        name = f"{SEL[s]}" + ("" if s in ("base", "full") else f", {FLOOR.get(fl, fl)}")             + (" (protects IF only)" if s == "perplexity-low" and fl != "none" else "")             + (" (protects " + " + ".join(x.replace("_", "-") for x in skill_protected(s)) + ")"
-               if fl == "absolute" and s != "perplexity-low" and skill_protected(s) else "")
+        name = f"{SEL[s]}" + ("" if s in ("base", "full") else f", {FLOOR.get(fl, fl)}")
+        if s == "perplexity-low":                     # C2-9 arm C: evaluated on IFEval only
+            name += {"proportional": " (IFEval only evaluated)",
+                     "absolute": " (protects instruction-following; IFEval only evaluated)"}.get(fl, "")
+        elif fl == "absolute" and skill_protected(s):
+            name += " (protects " + " + ".join(x.replace("_", "-") for x in skill_protected(s)) + ")"
         r = {"cell": name}
         ns = []
         for k, lab in cols:

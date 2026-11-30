@@ -13,16 +13,16 @@ skills,"Random, proportional","MMLU (full, skill pass)",only SemDeDup cells were
 skills,"PPL-low, none",GSM8K,not on disk
 skills,"PPL-low, none",MBPP,not on disk
 skills,"PPL-low, none","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
-skills,"PPL-low, proportional (protects IF only)",GSM8K,not on disk
-skills,"PPL-low, proportional (protects IF only)",MBPP,not on disk
-skills,"PPL-low, proportional (protects IF only)","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
-skills,"PPL-low, proportional (protects IF only)",Target-lang ppl ↓,not on disk
-skills,"PPL-low, proportional (protects IF only)",Control ppl ↓,not on disk
-skills,"PPL-low, absolute (protects IF only)",GSM8K,not on disk
-skills,"PPL-low, absolute (protects IF only)",MBPP,not on disk
-skills,"PPL-low, absolute (protects IF only)","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
-skills,"PPL-low, absolute (protects IF only)",Target-lang ppl ↓,not on disk
-skills,"PPL-low, absolute (protects IF only)",Control ppl ↓,not on disk
+skills,"PPL-low, proportional (IFEval only evaluated)",GSM8K,not on disk
+skills,"PPL-low, proportional (IFEval only evaluated)",MBPP,not on disk
+skills,"PPL-low, proportional (IFEval only evaluated)","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
+skills,"PPL-low, proportional (IFEval only evaluated)",Target-lang ppl ↓,not on disk
+skills,"PPL-low, proportional (IFEval only evaluated)",Control ppl ↓,not on disk
+skills,"PPL-low, absolute (protects instruction-following; IFEval only evaluated)",GSM8K,not on disk
+skills,"PPL-low, absolute (protects instruction-following; IFEval only evaluated)",MBPP,not on disk
+skills,"PPL-low, absolute (protects instruction-following; IFEval only evaluated)","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
+skills,"PPL-low, absolute (protects instruction-following; IFEval only evaluated)",Target-lang ppl ↓,not on disk
+skills,"PPL-low, absolute (protects instruction-following; IFEval only evaluated)",Control ppl ↓,not on disk
 skills,"PPL-high, none","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
 skills,"PPL-high, proportional","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
 skills,"PPL-high, absolute (protects instruction-following + math)","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
