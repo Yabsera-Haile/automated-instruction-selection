@@ -247,3 +247,21 @@ def test_rebuild_pools_round_trip_and_checksums(tmp_path):
     tulu_changed = [{"id": "t1", "messages": [{"role": "user", "content": "HI"}]}]
     _, rep2 = rebuild(ids, tulu_iter=iter(tulu_changed), muri_iter=lambda c: iter([]), muri_configs=[])
     assert rep2["checksum_mismatch"] == 1 and rep2["missing"] == 1          # changed upstream row; MURI row not served
+
+
+def test_rebuild_finds_rows_living_late_in_another_hinted_config(tmp_path):
+    """Regression (W3): a row hinted 'dzo' but stored in config 'bod' after bod's own hinted rows."""
+    from audit.metadata.rebuild_pools import mint_muri_id, msg_sha, rebuild
+    bod1 = {"input": "a", "output": "b"}
+    dzo_in_bod = {"input": "c", "output": "d"}
+    mk = lambda ex, hint: dict(pool_row_idx=0, id=mint_muri_id(ex["input"], ex["output"]), origin="muri",
+                               muri_config_hint=hint,
+                               msg_sha=msg_sha([{"role": "user", "content": ex["input"]},
+                                                {"role": "assistant", "content": ex["output"]}]))
+    ids = [mk(bod1, "bod"), mk(dzo_in_bod, "dzo")]
+    data = {"bod": [bod1, dzo_in_bod], "dzo": []}
+    out, rep = rebuild(ids, tulu_iter=iter([]), muri_iter=lambda c: iter(data[c]), muri_configs=["bod", "dzo"])
+    assert rep["missing"] == 0 and rep["checksum_mismatch"] == 0
+    _, rep2 = rebuild(ids, tulu_iter=iter([]), muri_iter=lambda c: iter([]), muri_configs=[],
+                      found={ids[0]["id"]: [{"role": "user", "content": "a"}, {"role": "assistant", "content": "b"}]})
+    assert rep2["missing"] == 1                              # resume keeps the found row, searches only the rest

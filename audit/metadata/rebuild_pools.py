@@ -77,47 +77,65 @@ def _muri_configs():
     return get_dataset_config_names(MURI, revision=MURI_REVISION)
 
 
-def rebuild(id_rows: list[dict], tulu_iter=None, muri_iter=None, muri_configs=None, full_muri_scan=True):
-    """Return (rows in pool order, report). Sources are injectable for offline tests."""
-    tulu_iter = tulu_iter if tulu_iter is not None else _hf_tulu()
+def _retry(fn, tries: int = 4, wait: float = 30.0):
+    """Run fn(); retry transient network / server errors (HTTP 5xx, timeouts). A missing config
+    (ValueError) is not retried."""
+    import time
+    for k in range(tries):
+        try:
+            return fn()
+        except ValueError:
+            raise
+        except Exception as e:                                  # noqa: BLE001 - network stack varies
+            if k == tries - 1:
+                raise
+            print(f"  retry {k + 1}/{tries - 1} after {type(e).__name__}: {str(e)[:120]}")
+            time.sleep(wait * (k + 1))
+
+
+def rebuild(id_rows: list[dict], tulu_iter=None, muri_iter=None, muri_configs=None, full_muri_scan=True,
+            found: dict | None = None):
+    """Return (rows in pool order, report). Sources are injectable for offline tests. `found` (id ->
+    messages) carries rows already rebuilt (e.g. --resume); only the rest are searched."""
     muri_iter = muri_iter or _hf_muri
     need_t = {r["id"] for r in id_rows if r["origin"] == "tulu"}
     need_m = {r["id"] for r in id_rows if r["origin"] == "muri"}
-    found = {}
-    for ex in tulu_iter:
-        i = str(ex.get("id"))
-        if i in need_t and i not in found:
-            found[i] = ex["messages"]
-            if len(found) == len(need_t):
-                break
+    found = dict(found or {})
+    if need_t - set(found):                                     # never stream Tulu 3 for nothing
+        tulu_iter = tulu_iter if tulu_iter is not None else _hf_tulu()
+        for ex in tulu_iter:
+            i = str(ex.get("id"))
+            if i in need_t and i not in found:
+                found[i] = ex["messages"]
+                if need_t <= set(found):
+                    break
     hints = collections.OrderedDict()
     for r in id_rows:
-        if r["origin"] == "muri":
+        if r["origin"] == "muri" and r["id"] not in found:
             hints.setdefault(r["muri_config_hint"], set()).add(r["id"])
 
     def scan(config, wanted):
+        """Stream one config; stop once every id in `wanted` is found."""
         for ex in muri_iter(config):
             inp, out = (ex.get("input") or "").strip(), (ex.get("output") or "").strip()
             mid = mint_muri_id(inp, out)
-            if mid in wanted and mid not in found:
+            if mid in need_m and mid not in found:              # keep any needed row, hinted or not
                 found[mid] = [{"role": "user", "content": inp}, {"role": "assistant", "content": out}]
-                if all(w in found for w in wanted):
-                    return
+            if wanted <= set(found):
+                return
 
-    for cfg, ids in hints.items():
+    def safe_scan(cfg, wanted):
         try:
-            scan(cfg, ids)
-        except Exception as e:                                   # config missing upstream
-            print(f"  MURI config {cfg!r}: {e!r}")
+            _retry(lambda: scan(cfg, wanted))
+        except Exception as e:                                   # config absent upstream / gave up
+            print(f"  MURI config {cfg!r}: {type(e).__name__}: {str(e).splitlines()[0][:100]}")
+
+    for cfg, ids in hints.items():                               # 1) the hinted config of each row
+        safe_scan(cfg, ids)
     left = need_m - set(found)
-    if left and full_muri_scan:
-        for cfg in (muri_configs if muri_configs is not None else _muri_configs()):
-            if cfg in hints:
-                continue
-            try:
-                scan(cfg, left)
-            except Exception as e:
-                print(f"  MURI config {cfg!r}: {e!r}")
+    if left and full_muri_scan:                                  # 2) every config, hinted ones included:
+        for cfg in (muri_configs if muri_configs is not None else _retry(_muri_configs)):   # a hinted scan stops early
+            safe_scan(cfg, left)
             left = need_m - set(found)
             if not left:
                 break
@@ -143,11 +161,16 @@ def main():
     ap.add_argument("--no_full_muri_scan", action="store_true")
     ap.add_argument("--id_dir", default=ID_DIR)
     ap.add_argument("--out_dir", default=OUT_DIR)
+    ap.add_argument("--resume", action="store_true", help="keep rows already in <out_dir>/<pool>.jsonl; search only the rest")
     a = ap.parse_args()
     os.makedirs(a.out_dir, exist_ok=True)
     for p in (list(POOLS) if a.pool == "all" else [a.pool]):
         ids = read_id_list(os.path.join(a.id_dir, f"{POOLS[p]}.csv"))
-        rows, rep = rebuild(ids, full_muri_scan=not a.no_full_muri_scan)
+        prev, old = {}, os.path.join(a.out_dir, f"{POOLS[p]}.jsonl")
+        if a.resume and os.path.exists(old):
+            prev = {r["id"]: r["messages"] for r in map(json.loads, open(old, encoding="utf-8")) if r}
+            print(f"{p}: resuming with {len(prev)} rows already rebuilt")
+        rows, rep = rebuild(ids, full_muri_scan=not a.no_full_muri_scan, found=prev)
         rows.sort(key=lambda r: r["pool_row_idx"])
         path = os.path.join(a.out_dir, f"{POOLS[p]}.jsonl")
         with open(path, "w", encoding="utf-8") as f:
