@@ -1,0 +1,4 @@
+selector,axis,floor,budget,seed
+semdedup,-,none,0.1,"0,1,2"
+semdedup,skill,absolute,0.1,"0,1,2"
+semdedup,skill,proportional,0.1,"0,1,2"

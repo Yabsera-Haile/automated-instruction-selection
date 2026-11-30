@@ -1,0 +1,8 @@
+item,rows
+"results.parquet (local = server file, pre-B3)",2239
++ SemDeDup Wave-2 rows (9 cell-seeds x 16 metrics),144
++ other rows only in the full reassembly (listed in phase2_rows_36.csv),36
+= PHASE2_SUMMARY count,2419
+anchor rows (base/full) not reassembled here: anchors.json was not collected,16
+shared rows whose value differs (MMLU: skill-pass full MMLU replaced the language-eval MMLU by keep-last),36
+results.parquet now (after B3: +142 rows),2381

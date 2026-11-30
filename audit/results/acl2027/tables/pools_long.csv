@@ -1,0 +1,61 @@
+axis,group,pool,unique_ids
+resource_tier,0,10842,35
+resource_tier,0,24477,35
+resource_tier,0,37090,71
+resource_tier,1,10842,1001
+resource_tier,1,24477,6840
+resource_tier,1,37090,4030
+resource_tier,2,10842,240
+resource_tier,2,24477,6206
+resource_tier,2,37090,3711
+resource_tier,3,10842,394
+resource_tier,3,24477,2244
+resource_tier,3,37090,1855
+resource_tier,4,10842,408
+resource_tier,4,24477,408
+resource_tier,4,37090,1231
+resource_tier,5,10842,8474
+resource_tier,5,24477,8474
+resource_tier,5,37090,25462
+resource_tier,unlisted,10842,28
+resource_tier,unlisted,24477,28
+resource_tier,unlisted,37090,66
+resource_tier,unidentified,10842,236
+resource_tier,unidentified,24477,216
+resource_tier,unidentified,37090,663
+skill,math,10842,3494
+skill,multilingual,10842,1969
+skill,code,10842,1501
+skill,chat,10842,1224
+skill,safety,10842,1190
+skill,general,10842,974
+skill,instruction_following,10842,296
+skill,science,10842,112
+skill,other,10842,56
+total,rows,10842,10842
+total,unique ids,10842,10816
+target,7 target languages,10842,365
+skill,multilingual,24477,15622
+skill,math,24477,3487
+skill,code,24477,1495
+skill,chat,24477,1221
+skill,safety,24477,1190
+skill,general,24477,972
+skill,instruction_following,24477,296
+skill,science,24477,112
+skill,other,24477,56
+total,rows,24477,24477
+total,unique ids,24477,24451
+target,7 target languages,24477,14000
+skill,math,37090,10515
+skill,multilingual,37090,10353
+skill,code,37090,4514
+skill,chat,37090,3739
+skill,safety,37090,3584
+skill,general,37090,2941
+skill,instruction_following,37090,961
+skill,science,37090,334
+skill,other,37090,148
+total,rows,37090,37090
+total,unique ids,37090,37089
+target,7 target languages,37090,7700

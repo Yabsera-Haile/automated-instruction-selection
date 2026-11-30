@@ -1,0 +1,154 @@
+axis,group,selector,rr_mean,rr_sd,n_seeds,ci_p025,ci_p975,ci_method
+resource_tier,0,Random,0.760218,0.870939,3,0,2.85609,hypergeometric
+resource_tier,0,PPL-high,4.74516,,1,1.81617,7.42761,bootstrap (A6)
+resource_tier,0,PPL-low,0,,1,0,0,bootstrap (A6)
+resource_tier,0,PPL-mid,0.570163,,1,0,2.05097,bootstrap (A6)
+resource_tier,0,IFD,0.573337,,1,0,1.93477,bootstrap (A6)
+resource_tier,0,SemDeDup,1.71049,,1,,,
+resource_tier,0,Judge,0.570163,,1,0,1.81893,bootstrap (A6)
+resource_tier,0,RDS+,0,,1,0,0,bootstrap (A6)
+resource_tier,0,Judge (random ties),0.570164,0.570165,3,0,1.71049,"1,000 tie orders (B6)"
+resource_tier,1,Random,1.08318,0.116813,3,0.75896,1.25828,hypergeometric
+resource_tier,1,PPL-high,7.23803,,1,6.74948,7.64568,bootstrap (A6)
+resource_tier,1,PPL-low,0,,1,0,0,bootstrap (A6)
+resource_tier,1,PPL-mid,1.73441,,1,1.46011,2.08822,bootstrap (A6)
+resource_tier,1,IFD,4.53056,,1,4.10348,4.98284,bootstrap (A6)
+resource_tier,1,SemDeDup,0.199358,,1,,,
+resource_tier,1,Judge,0.179422,,1,0.077676,0.313005,bootstrap (A6)
+resource_tier,1,RDS+,1.01672,,1,0.786789,1.26206,bootstrap (A6)
+resource_tier,1,Judge (random ties),0.259165,0.0527451,3,0.159486,0.418651,"1,000 tie orders (B6)"
+resource_tier,2,Random,0.803772,0.048006,3,0.499815,1.58275,hypergeometric
+resource_tier,2,PPL-high,8.13103,,1,7.02897,9.59696,bootstrap (A6)
+resource_tier,2,PPL-low,0,,1,0,0,bootstrap (A6)
+resource_tier,2,PPL-mid,0.997786,,1,0.483548,1.7015,bootstrap (A6)
+resource_tier,2,IFD,1.92307,,1,1.22222,2.66074,bootstrap (A6)
+resource_tier,2,SemDeDup,0.582042,,1,,,
+resource_tier,2,Judge,0.249446,,1,0,0.530956,bootstrap (A6)
+resource_tier,2,RDS+,0,,1,0,0.175413,bootstrap (A6)
+resource_tier,2,Judge (random ties),0.277163,0.173088,3,0.0831488,0.748339,"1,000 tie orders (B6)"
+resource_tier,3,Random,0.877917,0.0292422,3,0.608912,1.42079,hypergeometric
+resource_tier,3,PPL-high,0.790358,,1,0.463657,1.29291,bootstrap (A6)
+resource_tier,3,PPL-low,0.050649,,1,0,0.162655,bootstrap (A6)
+resource_tier,3,PPL-mid,1.36752,,1,0.94119,1.93672,bootstrap (A6)
+resource_tier,3,IFD,3.10679,,1,2.36745,3.80824,bootstrap (A6)
+resource_tier,3,SemDeDup,1.57012,,1,,,
+resource_tier,3,Judge,0.709086,,1,0.390039,1.1079,bootstrap (A6)
+resource_tier,3,RDS+,0.962332,,1,0.537656,1.36325,bootstrap (A6)
+resource_tier,3,Judge (random ties),0.472724,0.162814,3,0.253245,0.810385,"1,000 tie orders (B6)"
+resource_tier,4,Random,1.04344,0.12309,3,0.588018,1.42104,hypergeometric
+resource_tier,4,PPL-high,0.0508825,,1,0,0.196971,bootstrap (A6)
+resource_tier,4,PPL-low,0.195644,,1,0.0463839,0.411866,bootstrap (A6)
+resource_tier,4,PPL-mid,0.978222,,1,0.504852,1.47215,bootstrap (A6)
+resource_tier,4,IFD,0.786933,,1,0.431469,1.21028,bootstrap (A6)
+resource_tier,4,SemDeDup,3.17922,,1,,,
+resource_tier,4,Judge,1.3206,,1,0.857383,1.83474,bootstrap (A6)
+resource_tier,4,RDS+,0.342378,,1,0.0994657,0.568544,bootstrap (A6)
+resource_tier,4,Judge (random ties),0.880398,0.258812,3,0.684755,1.51624,"1,000 tie orders (B6)"
+resource_tier,5,Random,0.996923,0.0165405,3,0.955512,1.04281,hypergeometric
+resource_tier,5,PPL-high,0.0808452,,1,0.0567228,0.106184,bootstrap (A6)
+resource_tier,5,PPL-low,1.20102,,1,1.17327,1.22648,bootstrap (A6)
+resource_tier,5,PPL-mid,0.918425,,1,0.865143,0.958225,bootstrap (A6)
+resource_tier,5,IFD,0.43572,,1,0.382878,0.497745,bootstrap (A6)
+resource_tier,5,SemDeDup,0.965523,,1,,,
+resource_tier,5,Judge,1.1233,,1,1.08499,1.15717,bootstrap (A6)
+resource_tier,5,RDS+,1.06208,,1,1.03012,1.09624,bootstrap (A6)
+resource_tier,5,Judge (random ties),1.14685,0.0209345,3,1.0974,1.16098,"1,000 tie orders (B6)"
+resource_tier,unlisted,Random,1.42541,1.88564,3,0,2.85609,hypergeometric
+resource_tier,unlisted,PPL-high,1.48286,,1,0,4.1364,bootstrap (A6)
+resource_tier,unlisted,PPL-low,0,,1,0,0,bootstrap (A6)
+resource_tier,unlisted,PPL-mid,0,,1,0,0,bootstrap (A6)
+resource_tier,unlisted,IFD,1.43334,,1,0,3.52916,bootstrap (A6)
+resource_tier,unlisted,SemDeDup,2.13811,,1,,,
+resource_tier,unlisted,Judge,1.42541,,1,0,3.70349,bootstrap (A6)
+resource_tier,unlisted,RDS+,0.712704,,1,0,2.49908,bootstrap (A6)
+resource_tier,unlisted,Judge (random ties),1.42541,0.712703,3,0,2.13811,"1,000 tie orders (B6)"
+resource_tier,unidentified,Random,1.07107,0.176022,3,0.508287,1.60957,hypergeometric
+resource_tier,unidentified,PPL-high,1.67136,,1,0.977201,2.3033,bootstrap (A6)
+resource_tier,unidentified,PPL-low,2.28307,,1,1.5184,3.05153,bootstrap (A6)
+resource_tier,unidentified,PPL-mid,0.422791,,1,0.0872757,0.856949,bootstrap (A6)
+resource_tier,unidentified,IFD,2.21075,,1,1.39668,3.03726,bootstrap (A6)
+resource_tier,unidentified,SemDeDup,1.09926,,1,,,
+resource_tier,unidentified,Judge,0.761023,,1,0.340264,1.31652,bootstrap (A6)
+resource_tier,unidentified,RDS+,1.09926,,1,0.563144,1.72367,bootstrap (A6)
+resource_tier,unidentified,Judge (random ties),0.704651,0.0976392,3,0.338233,1.26837,"1,000 tie orders (B6)"
+skill,chat,Random,1.0217,0.0498086,3,0.76769,1.24137,hypergeometric
+skill,chat,PPL-high,0.322256,,1,0.186843,0.458307,bootstrap (A6)
+skill,chat,PPL-low,0,,1,0,0,bootstrap (A6)
+skill,chat,PPL-mid,1.12495,,1,0.837893,1.33858,bootstrap (A6)
+skill,chat,IFD,0.73775,,1,0.524775,0.933449,bootstrap (A6)
+skill,chat,SemDeDup,2.96727,,1,,,
+skill,chat,Judge,0.994525,,1,0.795033,1.25155,bootstrap (A6)
+skill,chat,RDS+,0.61954,,1,0.415397,0.797752,bootstrap (A6)
+skill,chat,Judge (random ties),0.994524,0.032606,3,0.798881,1.25538,"1,000 tie orders (B6)"
+skill,code,Random,0.877467,0.140071,3,0.799171,1.21208,hypergeometric
+skill,code,PPL-high,0,,1,0,0,bootstrap (A6)
+skill,code,PPL-low,0.0930646,,1,0.0270898,0.173741,bootstrap (A6)
+skill,code,PPL-mid,1.95436,,1,1.69228,2.20508,bootstrap (A6)
+skill,code,IFD,0.133689,,1,0.0682761,0.25933,bootstrap (A6)
+skill,code,SemDeDup,0.332374,,1,,,
+skill,code,Judge,1.54221,,1,1.31157,1.78706,bootstrap (A6)
+skill,code,RDS+,0.558388,,1,0.430323,0.739518,bootstrap (A6)
+skill,code,Judge (random ties),1.34722,0.0812294,3,1.19655,1.68846,"1,000 tie orders (B6)"
+skill,general,Random,1.01076,0.185907,3,0.738946,1.27263,hypergeometric
+skill,general,PPL-high,0,,1,0,0,bootstrap (A6)
+skill,general,PPL-low,0.266349,,1,0.127055,0.407212,bootstrap (A6)
+skill,general,PPL-mid,1.762,,1,1.40791,2.07917,bootstrap (A6)
+skill,general,IFD,0.123615,,1,0.0407181,0.22535,bootstrap (A6)
+skill,general,SemDeDup,2.64301,,1,,,
+skill,general,Judge,0.696606,,1,0.480474,0.916186,bootstrap (A6)
+skill,general,RDS+,1.02442,,1,0.769728,1.29198,bootstrap (A6)
+skill,general,Judge (random ties),0.723924,0.174252,3,0.491722,0.942467,"1,000 tie orders (B6)"
+skill,instruction_following,Random,1.03374,0.345962,3,0.540341,1.48594,hypergeometric
+skill,instruction_following,PPL-high,0.210406,,1,0,0.436334,bootstrap (A6)
+skill,instruction_following,PPL-low,0,,1,0,0,bootstrap (A6)
+skill,instruction_following,PPL-mid,1.55061,,1,0.976758,2.3802,bootstrap (A6)
+skill,instruction_following,IFD,0.406759,,1,0.12976,0.771472,bootstrap (A6)
+skill,instruction_following,SemDeDup,3.77541,,1,,,
+skill,instruction_following,Judge,2.15738,,1,1.42759,2.73192,bootstrap (A6)
+skill,instruction_following,RDS+,0.269672,,1,0.0655442,0.551531,bootstrap (A6)
+skill,instruction_following,Judge (random ties),1.28094,0.202255,3,1.01127,2.15738,"1,000 tie orders (B6)"
+skill,math,Random,1.02425,0.0263799,3,0.881185,1.12151,hypergeometric
+skill,math,PPL-high,0,,1,0,0,bootstrap (A6)
+skill,math,PPL-low,2.98136,,1,2.89095,3.06992,bootstrap (A6)
+skill,math,PPL-mid,0.205611,,1,0.129128,0.303634,bootstrap (A6)
+skill,math,IFD,0.522632,,1,0.407523,0.631011,bootstrap (A6)
+skill,math,SemDeDup,0.0114229,,1,,,
+skill,math,Judge,1.17084,,1,1.05462,1.3005,bootstrap (A6)
+skill,math,RDS+,1.72485,,1,1.62944,1.81646,bootstrap (A6)
+skill,math,Judge (random ties),1.34409,0.0743183,3,1.148,1.3993,"1,000 tie orders (B6)"
+skill,multilingual,Random,1.01012,0.120914,3,0.832602,1.17783,hypergeometric
+skill,multilingual,PPL-high,5.20847,,1,5.00549,5.45547,bootstrap (A6)
+skill,multilingual,PPL-low,0,,1,0,0,bootstrap (A6)
+skill,multilingual,PPL-mid,1.29727,,1,1.1269,1.52374,bootstrap (A6)
+skill,multilingual,IFD,3.31219,,1,3.06189,3.55197,bootstrap (A6)
+skill,multilingual,SemDeDup,0.689177,,1,,,
+skill,multilingual,Judge,0.456073,,1,0.330585,0.5783,bootstrap (A6)
+skill,multilingual,RDS+,0.993225,,1,0.906464,1.08865,bootstrap (A6)
+skill,multilingual,Judge (random ties),0.42229,0.0292572,3,0.354723,0.587827,"1,000 tie orders (B6)"
+skill,other,Random,0.712704,1.35974e-16,3,0,2.14206,hypergeometric
+skill,other,PPL-high,0,,1,0,0,bootstrap (A6)
+skill,other,PPL-low,0,,1,0,0.701495,bootstrap (A6)
+skill,other,PPL-mid,0.356352,,1,0,2.14234,bootstrap (A6)
+skill,other,IFD,0,,1,0,0,bootstrap (A6)
+skill,other,SemDeDup,1.42541,,1,,,
+skill,other,Judge,0.712704,,1,0,1.81751,bootstrap (A6)
+skill,other,RDS+,0.356352,,1,0,1.13166,bootstrap (A6)
+skill,other,Judge (random ties),1.30663,0.411478,3,0,2.13811,"1,000 tie orders (B6)"
+skill,safety,Random,1.03412,0.0539064,3,0.772823,1.24324,hypergeometric
+skill,safety,PPL-high,0.0348909,,1,0,0.0839391,bootstrap (A6)
+skill,safety,PPL-low,0,,1,0,0,bootstrap (A6)
+skill,safety,PPL-mid,0.838476,,1,0.600904,1.03095,bootstrap (A6)
+skill,safety,IFD,0.94432,,1,0.742295,1.19217,bootstrap (A6)
+skill,safety,SemDeDup,0.955862,,1,,,
+skill,safety,Judge,0.721089,,1,0.540317,0.93774,bootstrap (A6)
+skill,safety,RDS+,0.117387,,1,0.0346748,0.211838,bootstrap (A6)
+skill,safety,Judge (random ties),0.715499,0.0677734,3,0.486316,0.855245,"1,000 tie orders (B6)"
+skill,science,Random,1.06906,0.178176,3,0.357011,1.78505,hypergeometric
+skill,science,PPL-high,0.556073,,1,0,1.14255,bootstrap (A6)
+skill,science,PPL-low,0,,1,0,0,bootstrap (A6)
+skill,science,PPL-mid,0.356352,,1,0,0.952219,bootstrap (A6)
+skill,science,IFD,0,,1,0,0,bootstrap (A6)
+skill,science,SemDeDup,3.38535,,1,,,
+skill,science,Judge,0.712704,,1,0.156162,1.3738,bootstrap (A6)
+skill,science,RDS+,0,,1,0,0,bootstrap (A6)
+skill,science,Judge (random ties),0.356352,0.178176,3,0,0.89088,"1,000 tie orders (B6)"

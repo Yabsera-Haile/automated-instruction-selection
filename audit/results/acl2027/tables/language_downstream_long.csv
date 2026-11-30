@@ -1,0 +1,103 @@
+selector,budget,seed,k,value,source
+base,0,0,belebele,0.392381,round4_results.parquet
+base,0,0,chrf_eng_to_xx,17.1304,round4_results.parquet
+base,0,0,chrf_xx_to_eng,47.4812,round4_results.parquet
+base,0,0,heldout_ppl,39.3079,round4_results.parquet
+full,1,0,belebele,0.446667,round4_results.parquet
+full,1,0,chrf_eng_to_xx,33.7075,round4_results.parquet
+full,1,0,chrf_xx_to_eng,50.3773,round4_results.parquet
+full,1,0,heldout_ppl,28.1682,round4_results.parquet
+perplexity-high,0.1,0,belebele,0.237302,round4_results.parquet
+perplexity-high,0.1,0,chrf_eng_to_xx,7.82556,round4_results.parquet
+perplexity-high,0.1,0,chrf_xx_to_eng,21.1476,round4_results.parquet
+perplexity-high,0.1,0,heldout_ppl,29.1841,round4_results.parquet
+perplexity-high,0.25,0,belebele,0.329683,round4_results.parquet
+perplexity-high,0.25,0,chrf_eng_to_xx,27.9424,round4_results.parquet
+perplexity-high,0.25,0,chrf_xx_to_eng,49.5148,round4_results.parquet
+perplexity-high,0.25,0,heldout_ppl,26.3352,round4_results.parquet
+perplexity-low,0.1,0,belebele,0.397302,round4_results.parquet
+perplexity-low,0.1,0,chrf_eng_to_xx,30.9005,round4_results.parquet
+perplexity-low,0.1,0,chrf_xx_to_eng,50.1632,round4_results.parquet
+perplexity-low,0.1,0,heldout_ppl,38.2819,round4_results.parquet
+perplexity-low,0.1,1,belebele,0.39619,round4_results.parquet
+perplexity-low,0.1,1,chrf_eng_to_xx,28.4401,round4_results.parquet
+perplexity-low,0.1,1,chrf_xx_to_eng,49.4665,round4_results.parquet
+perplexity-low,0.1,1,heldout_ppl,36.5686,round4_results.parquet
+perplexity-low,0.1,2,belebele,0.397778,round4_results.parquet
+perplexity-low,0.1,2,chrf_eng_to_xx,30.9291,round4_results.parquet
+perplexity-low,0.1,2,chrf_xx_to_eng,50.5755,round4_results.parquet
+perplexity-low,0.1,2,heldout_ppl,37.066,round4_results.parquet
+perplexity-low,0.25,0,belebele,0.475873,round4_results.parquet
+perplexity-low,0.25,0,chrf_eng_to_xx,32.732,round4_results.parquet
+perplexity-low,0.25,0,chrf_xx_to_eng,50.7983,round4_results.parquet
+perplexity-low,0.25,0,heldout_ppl,34.3562,round4_results.parquet
+perplexity-low,0.25,1,belebele,0.47127,round4_results.parquet
+perplexity-low,0.25,1,chrf_eng_to_xx,31.5943,round4_results.parquet
+perplexity-low,0.25,1,chrf_xx_to_eng,50.2218,round4_results.parquet
+perplexity-low,0.25,1,heldout_ppl,35.4499,round4_results.parquet
+perplexity-low,0.25,2,belebele,0.478889,round4_results.parquet
+perplexity-low,0.25,2,chrf_eng_to_xx,32.008,round4_results.parquet
+perplexity-low,0.25,2,chrf_xx_to_eng,50.6356,round4_results.parquet
+perplexity-low,0.25,2,heldout_ppl,35.8786,round4_results.parquet
+quality,0.1,0,belebele,0.431587,round4_results.parquet
+quality,0.1,0,chrf_eng_to_xx,32.4722,round4_results.parquet
+quality,0.1,0,chrf_xx_to_eng,51.1705,round4_results.parquet
+quality,0.1,0,heldout_ppl,35.0083,round4_results.parquet
+quality,0.25,0,belebele,0.470635,round4_results.parquet
+quality,0.25,0,chrf_eng_to_xx,33.2042,round4_results.parquet
+quality,0.25,0,chrf_xx_to_eng,51.4597,round4_results.parquet
+quality,0.25,0,heldout_ppl,30.1187,round4_results.parquet
+random,0.1,0,belebele,0.409206,round4_results.parquet
+random,0.1,0,chrf_eng_to_xx,30.1941,round4_results.parquet
+random,0.1,0,chrf_xx_to_eng,50.0692,round4_results.parquet
+random,0.1,0,heldout_ppl,27.9458,round4_results.parquet
+random,0.1,1,belebele,0.415714,round4_results.parquet
+random,0.1,1,chrf_eng_to_xx,30.9868,round4_results.parquet
+random,0.1,1,chrf_xx_to_eng,50.0072,round4_results.parquet
+random,0.1,1,heldout_ppl,27.9462,round4_results.parquet
+random,0.1,2,belebele,0.439683,round4_results.parquet
+random,0.1,2,chrf_eng_to_xx,31.1571,round4_results.parquet
+random,0.1,2,chrf_xx_to_eng,50.4519,round4_results.parquet
+random,0.1,2,heldout_ppl,27.9341,round4_results.parquet
+random,0.25,0,belebele,0.449206,round4_results.parquet
+random,0.25,0,chrf_eng_to_xx,32.0518,round4_results.parquet
+random,0.25,0,chrf_xx_to_eng,50.6119,round4_results.parquet
+random,0.25,0,heldout_ppl,27.4795,round4_results.parquet
+random,0.25,1,belebele,0.459365,round4_results.parquet
+random,0.25,1,chrf_eng_to_xx,32.7578,round4_results.parquet
+random,0.25,1,chrf_xx_to_eng,50.3009,round4_results.parquet
+random,0.25,1,heldout_ppl,27.6979,round4_results.parquet
+random,0.25,2,belebele,0.453333,round4_results.parquet
+random,0.25,2,chrf_eng_to_xx,31.8299,round4_results.parquet
+random,0.25,2,chrf_xx_to_eng,51.0655,round4_results.parquet
+random,0.25,2,heldout_ppl,27.5723,round4_results.parquet
+full,1,1,heldout_ppl,28.1098,A2 heldout_ppl json
+full,1,2,heldout_ppl,28.2102,A2 heldout_ppl json
+perplexity-high,0.1,1,heldout_ppl,29.9751,A2 heldout_ppl json
+perplexity-high,0.1,2,heldout_ppl,29.515,A2 heldout_ppl json
+perplexity-high,0.25,1,heldout_ppl,26.9109,A2 heldout_ppl json
+perplexity-high,0.25,2,heldout_ppl,26.8521,A2 heldout_ppl json
+quality,0.1,1,heldout_ppl,35.8924,A2 heldout_ppl json
+quality,0.1,2,heldout_ppl,35.7335,A2 heldout_ppl json
+quality,0.25,1,heldout_ppl,30.8565,A2 heldout_ppl json
+quality,0.25,2,heldout_ppl,29.7126,A2 heldout_ppl json
+quality,0.1,2,chrf_eng_to_xx,31.2966,"A2 stageb_seed_results.csv (macro, 4 dp)"
+quality,0.1,2,belebele,0.4071,"A2 stageb_seed_results.csv (macro, 4 dp)"
+quality,0.1,1,chrf_eng_to_xx,32.2621,"A2 stageb_seed_results.csv (macro, 4 dp)"
+quality,0.1,1,belebele,0.4657,"A2 stageb_seed_results.csv (macro, 4 dp)"
+perplexity-high,0.1,1,chrf_eng_to_xx,5.8685,"A2 stageb_seed_results.csv (macro, 4 dp)"
+perplexity-high,0.1,1,belebele,0.229,"A2 stageb_seed_results.csv (macro, 4 dp)"
+quality,0.25,1,chrf_eng_to_xx,32.2865,"A2 stageb_seed_results.csv (macro, 4 dp)"
+quality,0.25,1,belebele,0.4719,"A2 stageb_seed_results.csv (macro, 4 dp)"
+perplexity-high,0.1,2,chrf_eng_to_xx,6.4658,"A2 stageb_seed_results.csv (macro, 4 dp)"
+perplexity-high,0.1,2,belebele,0.2294,"A2 stageb_seed_results.csv (macro, 4 dp)"
+quality,0.25,2,chrf_eng_to_xx,32.0488,"A2 stageb_seed_results.csv (macro, 4 dp)"
+quality,0.25,2,belebele,0.4678,"A2 stageb_seed_results.csv (macro, 4 dp)"
+perplexity-high,0.25,1,chrf_eng_to_xx,27.3707,"A2 stageb_seed_results.csv (macro, 4 dp)"
+perplexity-high,0.25,1,belebele,0.3221,"A2 stageb_seed_results.csv (macro, 4 dp)"
+perplexity-high,0.25,2,chrf_eng_to_xx,28.7466,"A2 stageb_seed_results.csv (macro, 4 dp)"
+perplexity-high,0.25,2,belebele,0.366,"A2 stageb_seed_results.csv (macro, 4 dp)"
+full,1,1,chrf_eng_to_xx,33.368,"A2 stageb_seed_results.csv (macro, 4 dp)"
+full,1,1,belebele,0.4278,"A2 stageb_seed_results.csv (macro, 4 dp)"
+full,1,2,chrf_eng_to_xx,33.7878,"A2 stageb_seed_results.csv (macro, 4 dp)"
+full,1,2,belebele,0.4443,"A2 stageb_seed_results.csv (macro, 4 dp)"

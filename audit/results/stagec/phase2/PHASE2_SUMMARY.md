@@ -10,7 +10,7 @@ proportional and random as first-class baselines, both axes (language / skill), 
 format/cross-axis **cost**). Everything is Gemma-3-4B (artifact-verified target; Qwen/Llama are
 selector tools only), multi-seed (≥3) on decisive cells.
 
-Data: `results/stagec/phase2/results.parquet` (2,419 rows). Anchors: base (no-SFT) and full-data,
+Data: `results/stagec/phase2/results.parquet` (2,239 rows; 2,381 after B3 added its cells). The 2,419 quoted earlier = 2,239 + 144 SemDeDup Wave-2 rows + 36 skill-pass MMLU-STEM rows, which were never written to the parquet (reconciled in `acl2027/tables/phase2_row_reconciliation.csv`). Anchors: base (no-SFT) and full-data,
 on the identical benchmark set. Movability pre-check (C2-8) restricts skill-*benchmark* necessity
 claims to **math (GSM8K)** and **instruction_following (IFEval)**; code/general/science are
 MMLU-saturated → ratio-only; multilingual → perplexity.
@@ -167,9 +167,10 @@ Phase 2 turns the Phase-1 "mechanism, not general method" into a **map with regi
 
 - Use **proportional** (fair-share) when the eroder is mild, the budget loose, and the groups
   cross-help or are dense — it un-erodes at no format cost and doesn't over-concentrate.
-- Use **absolute** (or hybrid) when the eroder is aggressive (quality), the budget tight (≤2%), or
-  the group is small enough that its fair share is below learnability (IFEval) — there the floor is
-  *necessary*, and its format/cross-axis cost is the price of recovery.
+- Use **absolute** (or hybrid) when the eroder is aggressive (quality) or the group is small enough
+  that its fair share is below learnability (IFEval) — there the floor is *necessary*, and its
+  format/cross-axis cost is the price of recovery. At a tight budget (2%), within a 2% budget fair
+  share recovers to the random baseline; only a floor that exceeds the budget recovers further (B3).
 - **Deletion-prevention** covers dense skills a selector zeroes, but is calibrated to zeroing, not
   thinning (SemDeDup needs the fair share).
 - Across all of it, general capability is free; the honest costs are task-format (invisible to
@@ -182,8 +183,9 @@ and Phase 2 locates precisely the harder cases where it doesn't.
 
 - **Skill-axis benchmark necessity is restricted to math/IFEval** (movable on 4B); code/general/
   science are ratio-only. multilingual-as-skill is read via perplexity.
-- **Absolute at 2% overspends the budget** by design (500/lang guarantee > the 2% pie); the necessity
-  claim there is "no within-2%-budget fair-share allocation recovers these languages."
+- **Absolute at 2% overspends the budget** by design: it selects 3,500 rows (500 per target language,
+  nothing else) against k = 742. Within a 2% budget, fair share recovers to the random baseline
+  (random@2% = 32.41 ± 0.94, B3); only a floor that exceeds the budget recovers further.
 - **Wave 2 was scoped to SemDeDup** (the one mechanistically-distinct selector); perplexity-mid / IFD
   / RDS+ are descriptive coverage that the gate judged would not change a conclusion. `perplexity-
   high__skill__absolute__s1` was reseeded (its inflated language-side SD is gone). *Updated 2026-11-28 (A2):*
