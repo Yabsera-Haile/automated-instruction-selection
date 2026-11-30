@@ -1,0 +1,9 @@
+{
+  "_source": "server audit/results/stagec/phase2/matrix/subsets_wave2/materialize_report.json, pasted 2026-11-30 (not collected in A2)",
+  "semdedup__none__b10": {"total": 3709, "overflow": 0, "protected": null,
+                          "focus_kept": {"math": 3, "instruction_following": 508, "multilingual": 398}},
+  "semdedup__skill__proportional__b10": {"total": 3709, "overflow": 0, "protected": null,
+                                         "focus_kept": {"math": 1052, "instruction_following": 96, "multilingual": 1036}},
+  "semdedup__skill__absolute__b10": {"total": 3709, "overflow": 0, "protected": ["math", "multilingual"],
+                                     "focus_kept": {"math": 150, "instruction_following": 467, "multilingual": 500}}
+}

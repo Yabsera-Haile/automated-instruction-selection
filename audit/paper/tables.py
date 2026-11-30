@@ -40,10 +40,16 @@ SEL = {"random": "Random", "perplexity-high": "PPL-high", "perplexity-low": "PPL
 SEL_ORDER = ["random", "perplexity-high", "perplexity-low", "perplexity-mid", "ifd", "semdedup", "quality", "rdsplus"]
 TIERS = ["0", "1", "2", "3", "4", "5", "unlisted", "unidentified"]
 BUDGETS5 = [0.01, 0.05, 0.1, 0.25, 0.5]
-# SemDeDup Wave-2 skill-axis floors: which skill the absolute floor protected is recorded only in the
-# server's phase2/matrix/subsets_wave2/materialize_report.json. Until that is confirmed, the skills
-# table shows SemDeDup's no-floor cell only.
-SEMDEDUP_FLOORS_CONFIRMED = False
+# SemDeDup Wave-2 skill-axis floors: the protected set is read from the server's materialize report
+# (saved in A2/derived). Without that file the skills table shows SemDeDup's no-floor cell only.
+SEMDEDUP_REPORT = "audit/results/acl2027/A2/derived/semdedup_wave2_materialize_report.json"
+
+
+def semdedup_protected() -> list[str] | None:
+    p = P(SEMDEDUP_REPORT)
+    if not os.path.exists(p):
+        return None
+    return json.load(open(p, encoding="utf-8"))["semdedup__skill__absolute__b10"]["protected"]
 SKILL_NAME = {"chat": "Chat", "code": "Code", "general": "General", "instruction_following": "Instruction following",
               "math": "Math", "multilingual": "Multilingual", "other": "Other", "safety": "Safety", "science": "Science"}
 FLOOR = {"none": "none", "proportional": "proportional", "absolute": "absolute", "hybrid": "hybrid",
@@ -389,11 +395,11 @@ def table_skills(summ=None):
     spec = [("base", "-", "base", 0.0), ("full", "-", "full", 1.0), ("random", "skill", "proportional", 0.1)]
     for s in ("perplexity-low", "perplexity-high", "quality", "semdedup"):
         spec += [(s, "-", "none", 0.1)]
-        if s != "semdedup" or SEMDEDUP_FLOORS_CONFIRMED:
+        if s != "semdedup" or semdedup_protected() is not None:
             spec += [(s, "skill", "proportional", 0.1), (s, "skill", "absolute", 0.1)]
     rows = []
     for s, ax, fl, b in spec:
-        name = f"{SEL[s]}" + ("" if s in ("base", "full") else f", {FLOOR.get(fl, fl)}")             + (" (protects IF only)" if s == "perplexity-low" and fl != "none" else "")
+        name = f"{SEL[s]}" + ("" if s in ("base", "full") else f", {FLOOR.get(fl, fl)}")             + (" (protects IF only)" if s == "perplexity-low" and fl != "none" else "")             + (" (protects " + " + ".join(semdedup_protected()) + ")" if s == "semdedup" and fl == "absolute" else "")
         r = {"cell": name}
         ns = []
         for k, lab in cols:

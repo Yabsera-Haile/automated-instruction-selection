@@ -1,0 +1,4 @@
+cell,total,chat,general,safety,instruction_following,multilingual,code,science,other,math
+semdedup__none__b10__s0,3709,1027,723,619,508,398,291,119,21,3
+semdedup__skill__proportional__b10__s0,3709,374,294,356,96,1036,452,34,15,1052
+semdedup__skill__absolute__b10__s0,3709,967,681,558,467,500,255,112,19,150
