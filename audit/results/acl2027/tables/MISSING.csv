@@ -1,4 +1,12 @@
 table,row,column,reason
+language_downstream,Judge (random ties)@0.1,Held-out ppl ↓,B6 P1 not collected yet
+language_downstream,Judge (random ties)@0.1,chrF++ eng→xx,B6 P1 not collected yet
+language_downstream,Judge (random ties)@0.1,chrF++ xx→eng,B6 P1 not collected yet
+language_downstream,Judge (random ties)@0.1,Belebele,B6 P1 not collected yet
+language_downstream,Judge (random ties)@0.25,Held-out ppl ↓,B6 P1 not collected yet
+language_downstream,Judge (random ties)@0.25,chrF++ eng→xx,B6 P1 not collected yet
+language_downstream,Judge (random ties)@0.25,chrF++ xx→eng,B6 P1 not collected yet
+language_downstream,Judge (random ties)@0.25,Belebele,B6 P1 not collected yet
 skills,Base,"MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
 skills,Full data,"MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
 skills,"Random, proportional","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
@@ -17,10 +25,42 @@ skills,"PPL-low, absolute (protects IF only)",Target-lang ppl ↓,not on disk
 skills,"PPL-low, absolute (protects IF only)",Control ppl ↓,not on disk
 skills,"PPL-high, none","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
 skills,"PPL-high, proportional","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
-skills,"PPL-high, absolute","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
+skills,"PPL-high, absolute (protects instruction-following + math)","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
 skills,"Judge, none","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
 skills,"Judge, proportional","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
-skills,"Judge, absolute","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
+skills,"Judge, absolute (protects instruction-following + multilingual)","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
 skills,"SemDeDup, none",MMLU,SemDeDup Wave-2 cells had no language eval (only full MMLU)
 skills,"SemDeDup, proportional",MMLU,SemDeDup Wave-2 cells had no language eval (only full MMLU)
 skills,"SemDeDup, absolute (protects math + multilingual)",MMLU,SemDeDup Wave-2 cells had no language eval (only full MMLU)
+floor_recovery,Random@10%,GSM8K,not on disk
+floor_recovery,Random@10%,IFEval,not on disk
+floor_recovery,"PPL-low, none@10%",GSM8K,not on disk
+floor_recovery,"PPL-low, proportional@10%",GSM8K,not on disk
+floor_recovery,"PPL-low, proportional@10%",IFEval,not on disk
+floor_recovery,"PPL-low, absolute@10%",GSM8K,not on disk
+floor_recovery,"PPL-low, absolute@10%",IFEval,not on disk
+floor_recovery,"PPL-low, hybrid@10%",GSM8K,not on disk
+floor_recovery,"PPL-low, hybrid@10%",IFEval,not on disk
+floor_recovery,"PPL-low, proportional, no gate@10%",GSM8K,not on disk
+floor_recovery,"PPL-low, proportional, no gate@10%",IFEval,not on disk
+floor_recovery,"PPL-low, none@2%",Target Belebele,not on disk
+floor_recovery,"PPL-low, none@2%",Control Belebele,not on disk
+floor_recovery,"PPL-low, none@2%",chrF++ eng→xx,not on disk
+floor_recovery,"PPL-low, none@2%",chrF++ xx→eng,not on disk
+floor_recovery,"PPL-low, none@2%",MMLU,not on disk
+floor_recovery,"PPL-low, none@2%",GSM8K,not on disk
+floor_recovery,"PPL-low, none@2%",IFEval,not on disk
+floor_recovery,"PPL-low, proportional@2%",Target Belebele,not on disk
+floor_recovery,"PPL-low, proportional@2%",Control Belebele,not on disk
+floor_recovery,"PPL-low, proportional@2%",chrF++ eng→xx,not on disk
+floor_recovery,"PPL-low, proportional@2%",chrF++ xx→eng,not on disk
+floor_recovery,"PPL-low, proportional@2%",MMLU,not on disk
+floor_recovery,"PPL-low, proportional@2%",GSM8K,not on disk
+floor_recovery,"PPL-low, proportional@2%",IFEval,not on disk
+floor_recovery,"PPL-low, absolute@2%",Target Belebele,not on disk
+floor_recovery,"PPL-low, absolute@2%",Control Belebele,not on disk
+floor_recovery,"PPL-low, absolute@2%",chrF++ eng→xx,not on disk
+floor_recovery,"PPL-low, absolute@2%",chrF++ xx→eng,not on disk
+floor_recovery,"PPL-low, absolute@2%",MMLU,not on disk
+floor_recovery,"PPL-low, absolute@2%",GSM8K,not on disk
+floor_recovery,"PPL-low, absolute@2%",IFEval,not on disk

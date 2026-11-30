@@ -45,11 +45,24 @@ BUDGETS5 = [0.01, 0.05, 0.1, 0.25, 0.5]
 SEMDEDUP_REPORT = "audit/results/acl2027/A2/derived/semdedup_wave2_materialize_report.json"
 
 
+WAVE1_REPORT = "audit/results/acl2027/A2/derived/wave1_materialize_report_skill_excerpt.json"
+
+
 def semdedup_protected() -> list[str] | None:
     p = P(SEMDEDUP_REPORT)
     if not os.path.exists(p):
         return None
     return json.load(open(p, encoding="utf-8"))["semdedup__skill__absolute__b10"]["protected"]
+
+
+def skill_protected(selector: str) -> list[str] | None:
+    """Protected skills of the skill-axis absolute cell, from the server materialize reports."""
+    for f in (SEMDEDUP_REPORT, WAVE1_REPORT):
+        if os.path.exists(P(f)):
+            r = json.load(open(P(f), encoding="utf-8")).get(f"{selector}__skill__absolute__b10")
+            if r is not None:
+                return r["protected"]
+    return None
 SKILL_NAME = {"chat": "Chat", "code": "Code", "general": "General", "instruction_following": "Instruction following",
               "math": "Math", "multilingual": "Multilingual", "other": "Other", "safety": "Safety", "science": "Science"}
 FLOOR = {"none": "none", "proportional": "proportional", "absolute": "absolute", "hybrid": "hybrid",
@@ -399,7 +412,8 @@ def table_skills(summ=None):
             spec += [(s, "skill", "proportional", 0.1), (s, "skill", "absolute", 0.1)]
     rows = []
     for s, ax, fl, b in spec:
-        name = f"{SEL[s]}" + ("" if s in ("base", "full") else f", {FLOOR.get(fl, fl)}")             + (" (protects IF only)" if s == "perplexity-low" and fl != "none" else "")             + (" (protects " + " + ".join(semdedup_protected()) + ")" if s == "semdedup" and fl == "absolute" else "")
+        name = f"{SEL[s]}" + ("" if s in ("base", "full") else f", {FLOOR.get(fl, fl)}")             + (" (protects IF only)" if s == "perplexity-low" and fl != "none" else "")             + (" (protects " + " + ".join(x.replace("_", "-") for x in skill_protected(s)) + ")"
+               if fl == "absolute" and s != "perplexity-low" and skill_protected(s) else "")
         r = {"cell": name}
         ns = []
         for k, lab in cols:

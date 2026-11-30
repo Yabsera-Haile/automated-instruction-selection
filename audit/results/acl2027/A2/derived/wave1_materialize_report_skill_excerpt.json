@@ -1,0 +1,11 @@
+{
+  "_source": "server audit/results/stagec/phase2/matrix/subsets_wave1/materialize_report.json, entries with 'skill' or 'none', pasted 2026-11-30 (not collected in A2); total/overflow not printed",
+  "quality__none__b10": {"protected": null, "focus_kept": {"ceb": 0, "hau": 0, "kir": 0, "mlt": 0, "plt": 0, "som": 0, "zul": 0}},
+  "quality__none__b02": {"protected": null, "focus_kept": {"ceb": 0, "hau": 0, "kir": 0, "mlt": 0, "plt": 0, "som": 0, "zul": 0}},
+  "quality__skill__proportional__b10": {"protected": null, "focus_kept": {"math": 1052, "instruction_following": 96, "multilingual": 1036}},
+  "quality__skill__absolute__b10": {"protected": ["instruction_following", "multilingual"], "focus_kept": {"math": 1284, "instruction_following": 500, "multilingual": 500}},
+  "perplexity-high__none__b10": {"protected": null, "focus_kept": {"math": 0, "instruction_following": 8, "multilingual": 3664}},
+  "perplexity-high__skill__proportional__b10": {"protected": null, "focus_kept": {"math": 1052, "instruction_following": 96, "multilingual": 1037}},
+  "perplexity-high__skill__absolute__b10": {"protected": ["instruction_following", "math"], "focus_kept": {"math": 150, "instruction_following": 500, "multilingual": 3034}},
+  "random__skill__proportional__b10": {"protected": null, "focus_kept": {"math": 1052, "instruction_following": 96, "multilingual": 1036}}
+}
