@@ -1,0 +1,165 @@
+"""Rebuild the paper's pools from Tulu 3 and MURI-IT, given the shipped id lists.
+
+The release ships, per pool, data/pool_ids/<pool>.csv with one row per pool row:
+    pool_row_idx, id, origin (tulu | muri), muri_config_hint, msg_sha
+  * Tulu-3 rows: `id` is the row id in allenai/tulu-3-sft-mixture; the row's messages are used
+    verbatim.
+  * MURI-IT rows: `id` = "muri:" + sha256(input + "\\n\\n" + output)[:24] (inject_muri / build_*_pool),
+    messages = [user: input, assistant: output] (both stripped). `muri_config_hint` is the config
+    to stream first; ids not found there are searched in every config (slow, rare).
+  * msg_sha = sha256 of the messages JSON (sorted keys, UTF-8) -> every rebuilt row is verified.
+
+    python -m audit.metadata.rebuild_pools --pool controlled      # 10,842 audit pool
+    python -m audit.metadata.rebuild_pools --pool all              # + language (24,477) and correction (37,090)
+    python -m audit.metadata.rebuild_pools --pool correction --noised   # + the gate-ablation variant
+
+Output: data/pools/<pool>.jsonl (pool_row_idx == position) and a verification report. Rows the
+upstream datasets no longer serve are reported, never invented.
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import csv
+import hashlib
+import json
+import os
+
+POOLS = {"controlled": "controlled_10842", "language": "language_24477", "correction": "correction_37090"}
+ID_DIR = "data/pool_ids"
+OUT_DIR = "data/pools"
+TULU = "allenai/tulu-3-sft-mixture"
+MURI = "akoksal/muri"
+
+
+def msg_sha(messages) -> str:
+    return hashlib.sha256(json.dumps(messages, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
+
+
+def mint_muri_id(inp: str, out: str) -> str:
+    return "muri:" + hashlib.sha256((inp + "\n\n" + out).encode("utf-8")).hexdigest()[:24]
+
+
+def write_id_list(pool_rows: list[dict], path: str, config_of=None) -> int:
+    """Id list for a pool (rows in pool order). `config_of(row) -> MURI config hint`."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["pool_row_idx", "id", "origin", "muri_config_hint", "msg_sha"])
+        for i, r in enumerate(pool_rows):
+            muri = str(r["id"]).startswith("muri:")
+            w.writerow([i, r["id"], "muri" if muri else "tulu",
+                        (config_of(r) if config_of else r.get("language", "")) if muri else "", msg_sha(r["messages"])])
+    return len(pool_rows)
+
+
+def read_id_list(path: str) -> list[dict]:
+    with open(path, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def _hf_tulu():
+    from datasets import load_dataset
+    return load_dataset(TULU, split="train", streaming=True)
+
+
+def _hf_muri(config):
+    from datasets import load_dataset
+    return load_dataset(MURI, config, split="train", streaming=True)
+
+
+def _muri_configs():
+    from datasets import get_dataset_config_names
+    return get_dataset_config_names(MURI)
+
+
+def rebuild(id_rows: list[dict], tulu_iter=None, muri_iter=None, muri_configs=None, full_muri_scan=True):
+    """Return (rows in pool order, report). Sources are injectable for offline tests."""
+    tulu_iter = tulu_iter if tulu_iter is not None else _hf_tulu()
+    muri_iter = muri_iter or _hf_muri
+    need_t = {r["id"] for r in id_rows if r["origin"] == "tulu"}
+    need_m = {r["id"] for r in id_rows if r["origin"] == "muri"}
+    found = {}
+    for ex in tulu_iter:
+        i = str(ex.get("id"))
+        if i in need_t and i not in found:
+            found[i] = ex["messages"]
+            if len(found) == len(need_t):
+                break
+    hints = collections.OrderedDict()
+    for r in id_rows:
+        if r["origin"] == "muri":
+            hints.setdefault(r["muri_config_hint"], set()).add(r["id"])
+
+    def scan(config, wanted):
+        for ex in muri_iter(config):
+            inp, out = (ex.get("input") or "").strip(), (ex.get("output") or "").strip()
+            mid = mint_muri_id(inp, out)
+            if mid in wanted and mid not in found:
+                found[mid] = [{"role": "user", "content": inp}, {"role": "assistant", "content": out}]
+                if all(w in found for w in wanted):
+                    return
+
+    for cfg, ids in hints.items():
+        try:
+            scan(cfg, ids)
+        except Exception as e:                                   # config missing upstream
+            print(f"  MURI config {cfg!r}: {e!r}")
+    left = need_m - set(found)
+    if left and full_muri_scan:
+        for cfg in (muri_configs if muri_configs is not None else _muri_configs()):
+            if cfg in hints:
+                continue
+            try:
+                scan(cfg, left)
+            except Exception as e:
+                print(f"  MURI config {cfg!r}: {e!r}")
+            left = need_m - set(found)
+            if not left:
+                break
+    out, bad, missing = [], [], []
+    for r in id_rows:
+        m = found.get(r["id"])
+        if m is None:
+            missing.append(r["id"])
+            continue
+        if msg_sha(m) != r["msg_sha"]:
+            bad.append(r["id"])
+        out.append({"pool_row_idx": int(r["pool_row_idx"]), "id": r["id"], "messages": m})
+    report = dict(rows_expected=len(id_rows), rows_rebuilt=len(out), missing=len(set(missing)),
+                  checksum_mismatch=len(set(bad)), missing_ids=sorted(set(missing))[:50],
+                  mismatch_ids=sorted(set(bad))[:50])
+    return out, report
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--pool", choices=list(POOLS) + ["all"], default="controlled")
+    ap.add_argument("--noised", action="store_true", help="also write the correction pool's gate-ablation variant")
+    ap.add_argument("--no_full_muri_scan", action="store_true")
+    a = ap.parse_args()
+    os.makedirs(OUT_DIR, exist_ok=True)
+    for p in (list(POOLS) if a.pool == "all" else [a.pool]):
+        ids = read_id_list(os.path.join(ID_DIR, f"{POOLS[p]}.csv"))
+        rows, rep = rebuild(ids, full_muri_scan=not a.no_full_muri_scan)
+        rows.sort(key=lambda r: r["pool_row_idx"])
+        path = os.path.join(OUT_DIR, f"{POOLS[p]}.jsonl")
+        with open(path, "w", encoding="utf-8") as f:
+            for r in rows:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        json.dump(rep, open(os.path.join(OUT_DIR, f"{POOLS[p]}_report.json"), "w"), indent=2)
+        print(f"{p}: {rep['rows_rebuilt']}/{rep['rows_expected']} rows, missing {rep['missing']}, "
+              f"checksum mismatches {rep['checksum_mismatch']} -> {path}")
+        if p == "correction" and a.noised:
+            import pandas as pd
+            from audit.stagec.build_stagec_pool import NOISE_FRAC, make_noised
+            md = pd.read_parquet(os.path.join("data", "metadata", f"{POOLS[p]}.parquet")).set_index("pool_row_idx")
+            full = [dict(r, **{k: md.at[r["pool_row_idx"], k] for k in ("language", "source")}) for r in rows]
+            noised, _ = make_noised(full, NOISE_FRAC, 42)
+            with open(os.path.join(OUT_DIR, f"{POOLS[p]}_noised.jsonl"), "w", encoding="utf-8") as f:
+                for r in noised:
+                    f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
+if __name__ == "__main__":
+    main()

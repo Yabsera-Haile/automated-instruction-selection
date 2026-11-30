@@ -228,3 +228,22 @@ def test_grouped_unimax_gives_targets_equal_share_with_other():
                             alloc_params={"groups": "targets_plus_other", "targets": TARGETS})
     f = {g: v["filled"] for g, v in r["allocation"].items()}
     assert f["zul"] == 8 and f["kir"] == 24 and f["hau"] == 24 and f["other"] == 24   # 80 over 4, zul capped at 8
+
+
+# --------------------------------------------------------------------------- release: rebuild pools from id lists (W2b)
+def test_rebuild_pools_round_trip_and_checksums(tmp_path):
+    from audit.metadata.rebuild_pools import mint_muri_id, read_id_list, rebuild, write_id_list
+    pool = [{"id": "t1", "messages": [{"role": "user", "content": "hi"}, {"role": "assistant", "content": "yo"}]},
+            {"id": mint_muri_id("sannu", "barka"), "language": "hau",
+             "messages": [{"role": "user", "content": "sannu"}, {"role": "assistant", "content": "barka"}]},
+            {"id": "t1", "messages": [{"role": "user", "content": "hi"}, {"role": "assistant", "content": "yo"}]}]
+    p = tmp_path / "ids.csv"
+    write_id_list(pool, str(p))
+    ids = read_id_list(str(p))
+    tulu = [{"id": "t0", "messages": []}, {"id": "t1", "messages": pool[0]["messages"]}]
+    muri = {"hau": [{"input": " sannu ", "output": "barka"}]}
+    out, rep = rebuild(ids, tulu_iter=iter(tulu), muri_iter=lambda c: iter(muri.get(c, [])), muri_configs=[])
+    assert rep["missing"] == 0 and rep["checksum_mismatch"] == 0 and [o["messages"] for o in out] == [r["messages"] for r in pool]
+    tulu_changed = [{"id": "t1", "messages": [{"role": "user", "content": "HI"}]}]
+    _, rep2 = rebuild(ids, tulu_iter=iter(tulu_changed), muri_iter=lambda c: iter([]), muri_configs=[])
+    assert rep2["checksum_mismatch"] == 1 and rep2["missing"] == 1          # changed upstream row; MURI row not served

@@ -1,5 +1,9 @@
 """Release + anonymization for the Dec 30 supplementary material.
 
+  0. stage   (--stage) ship pool id lists + audit/metadata/rebuild_pools.py instead of pool text;
+             bring in audit/labels and the A5c configs; rebuild the metadata with lang2tax tiers;
+             splice audit/release/README_resource_tiers.md into the release README.
+
   1. sync    mirror audit/metrics (and the modules they import) into the release package
              ../rarity-aware-selection; report changed / new / stale files and any import that
              would not resolve inside the release.
@@ -98,6 +102,137 @@ def apply_sync(rows):
             shutil.copy2(os.path.join(ROOT, r["file"]), os.path.join(RELEASE, r["file"]))
 
 
+# --------------------------------------------------------------------------- 1b. stage (W2b)
+POOL_SRC = {"controlled_10842": "audit/stageb/data/pilot_pool.jsonl",
+            "language_24477": "audit/results/stageb/gemma-3-4b-pt/round4/pools/concentrated_pool.jsonl",
+            "correction_37090": "audit/results/stagec/phase1/pools/stagec_pool.jsonl"}
+POOL_KEY = {"controlled_10842": "10842", "language_24477": "24477", "correction_37090": "37090"}
+COPY_FILES = ["audit/labels/__init__.py", "audit/labels/lang2tax.py", "audit/labels/relabel.py",
+              "audit/labels/a5c_labels.py", "audit/metadata/rebuild_pools.py",
+              "audit/configs/iso_to_joshi_crosswalk.csv", "audit/configs/lang2tax_manual.json",
+              "audit/configs/glotlid_pin.json", "audit/configs/macrolanguage_map.json"]
+COPY_DIRS = ["audit/configs/reference"]
+DROP_FILES = ["data/controlled_pool.jsonl"]
+README_TIERS = os.path.join(ROOT, "audit", "release", "README_resource_tiers.md")
+
+
+def stage_metadata(name: str):
+    """Release metadata for one pool: stored labels + A5c tiers; resource_bucket = A5c headline."""
+    from audit.labels.relabel import L2T_HEADLINE, relabel, relabel_lang2tax
+    from audit.labels.report_a5b import load_pool
+    k = POOL_KEY[name]
+    cache = None if k == "10842" else os.path.join(ROOT, f"audit/results/acl2027/A5c/derived/glotlid_v3_N{k}.parquet")
+    conf = "glotlid_conf"
+    d = relabel_lang2tax(relabel(load_pool(k, cache=cache), conf_col=conf), conf_col=conf)
+    d["resource_bucket_builder"] = d.resource_bucket
+    d["resource_bucket"] = d[f"tier_{L2T_HEADLINE}"]
+    keep = ["pool_row_idx", "id", "source", "skill_label", "language", "resource_bucket", "resource_bucket_builder",
+            "tier_lang2tax", "l2t_flagged_any", "glotlid_conf"]
+    if k == "10842":
+        base = pd_read(os.path.join(RELEASE, "data/controlled_pool_metadata.parquet"))
+        assert (base.id.astype(str).to_numpy() == d.id.astype(str).to_numpy()).all()
+        extra = [c for c in base.columns if c not in keep]
+        return base[extra].assign(**{c: d[c].to_numpy() for c in keep})[["pool_row_idx", "id"] + [c for c in keep[2:]] + extra]
+    return d[keep]
+
+
+def pd_read(p):
+    import pandas as pd
+    return pd.read_parquet(p)
+
+
+def stage_release(apply: bool) -> list[str]:
+    """Ship id lists + the rebuild script instead of pool text; bring in audit/labels + A5c configs;
+    rebuild the metadata with lang2tax tiers; splice the resource-tier section into the README."""
+    from audit.metadata.rebuild_pools import write_id_list
+    from audit.stagec.build_stagec_pool import MURI_CONFIG
+    log = []
+    for name, src in POOL_SRC.items():
+        rows = [json_line(l) for l in open(os.path.join(ROOT, src), encoding="utf-8") if l.strip()]
+        hint = (lambda r: MURI_CONFIG.get(r.get("language"), r.get("language", ""))) if name != "controlled_10842" else None
+        dst = os.path.join(RELEASE, "data/pool_ids", f"{name}.csv")
+        if apply:
+            write_id_list(rows, dst, hint)
+        log.append(f"ids      data/pool_ids/{name}.csv ({len(rows)} rows)")
+        md = stage_metadata(name)
+        mdst = os.path.join(RELEASE, "data/controlled_pool_metadata.parquet" if name == "controlled_10842"
+                            else f"data/metadata/{name}.parquet")
+        if apply:
+            os.makedirs(os.path.dirname(mdst), exist_ok=True)
+            md.to_parquet(mdst, index=False)
+        log.append(f"metadata {os.path.relpath(mdst, RELEASE)}: tiers {md.drop_duplicates('id').resource_bucket.value_counts().to_dict()}")
+    for f in COPY_FILES:
+        if apply:
+            os.makedirs(os.path.dirname(os.path.join(RELEASE, f)), exist_ok=True)
+            shutil.copy2(os.path.join(ROOT, f), os.path.join(RELEASE, f))
+        log.append(f"copy     {f}")
+    for d in COPY_DIRS:
+        if apply:
+            shutil.copytree(os.path.join(ROOT, d), os.path.join(RELEASE, d), dirs_exist_ok=True)
+        log.append(f"copy     {d}/")
+    for f in DROP_FILES:
+        p = os.path.join(RELEASE, f)
+        if os.path.exists(p):
+            src = os.path.join(ROOT, POOL_SRC["controlled_10842"])
+            assert filecmp.cmp(p, src, shallow=False), f"{f} differs from {src}; not deleting"
+            if apply:
+                os.remove(p)
+            log.append(f"remove   {f} (identical copy kept in the main repo: {POOL_SRC['controlled_10842']})")
+    if apply:
+        readme_update()
+    log.append("readme   resource-tier section, layout and Stage A commands")
+    return log
+
+
+def json_line(l):
+    import json
+    return json.loads(l)
+
+
+def readme_update():
+    p = os.path.join(RELEASE, "README.md")
+    s = open(p, encoding="utf-8").read()
+    tiers = open(README_TIERS, encoding="utf-8").read().strip() + "\n\n---\n\n"
+    reps = [
+        ("    export_pilot_jsonl.py    export the labeled controlled pool\n",
+         "    export_pilot_jsonl.py    export the labeled controlled pool\n"
+         "    rebuild_pools.py         rebuild the three pools from Tulu 3 + MURI-IT (shipped id lists)\n"),
+        ("  metrics/                 §3.4, §4  the representation-ratio audit\n",
+         "  labels/                  §3.1  resource tiers: Joshi et al. (2020) classes via lang2tax\n"
+         "    lang2tax.py              ISO 639-3 -> lang2tax crosswalk builder\n"
+         "    relabel.py               tier labelings + the pinned GlotLID v3 loader\n"
+         "    a5c_labels.py            labels for new pools (pinned GlotLID v3 + crosswalk)\n"
+         "  metrics/                 §3.4, §4  the representation-ratio audit\n"),
+        ("    joshi_resource.json      six-tier resource taxonomy\n",
+         "    iso_to_joshi_crosswalk.csv ISO 639-3 -> Joshi et al. class (lang2tax), reviewed\n"
+         "    lang2tax_manual.json     manual crosswalk entries, each with a note\n"
+         "    glotlid_pin.json         the pinned GlotLID v3 (file, revision, sha256)\n"
+         "    macrolanguage_map.json   macrolanguage and not-a-language codes\n"
+         "    reference/               vendored lang2tax.txt and SIL ISO 639-3 tables (sha256 in its README)\n"
+         "    joshi_resource.json      the earlier hand-written tier table (provenance only; not the taxonomy)\n"),
+        ("  controlled_pool.jsonl          the controlled pool, N=10,842 (Table 1)\n"
+         "  controlled_pool_metadata.parquet per-example group labels (tier + skill), fixed before selection\n",
+         "  pool_ids/                      id lists of the three pools (controlled 10,842; language 24,477;\n"
+         "                                 correction 37,090) with per-row message checksums; the text is\n"
+         "                                 rebuilt from Tulu 3 and MURI-IT by audit/metadata/rebuild_pools.py\n"
+         "  controlled_pool_metadata.parquet per-example labels of the controlled pool (resource tier, skill),\n"
+         "                                 fixed before selection\n"
+         "  metadata/                      the same labels for the language and correction pools\n"),
+        ("    --pool data/controlled_pool.jsonl \\\n", "    --pool data/pools/controlled_10842.jsonl \\\n"),
+        ("To regenerate the selection JSONs from scratch, run every selector on the controlled pool.",
+         "To regenerate the selection JSONs from scratch, first rebuild the pool text\n"
+         "(`python -m audit.metadata.rebuild_pools --pool controlled`; every row is checked against its\n"
+         "checksum), then run every selector on the controlled pool."),
+        ("## Reproducing the results\n", tiers + "## Reproducing the results\n"),
+    ]
+    for a, b in reps:
+        if b in s:
+            continue                                  # already applied
+        assert a in s, f"README anchor not found: {a[:60]!r}"
+        s = s.replace(a, b, 1)
+    open(p, "w", encoding="utf-8").write(s)
+
+
 # --------------------------------------------------------------------------- 2. zip
 def zip_members() -> list[tuple[str, str]]:
     out = []
@@ -130,9 +265,14 @@ def scan(members, terms) -> list[dict]:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--apply", action="store_true", help="copy synced files and write the zip")
+    ap.add_argument("--stage", action="store_true",
+                    help="update the release package: id lists + rebuild script instead of pool text, "
+                         "audit/labels + A5c configs, A5c metadata, README resource-tier section")
     ap.add_argument("--zip_name", default="supplementary_what_gets_left_behind.zip")
     a = ap.parse_args()
     os.makedirs(REPORT, exist_ok=True)
+    for line in stage_release(apply=a.stage):
+        print(("STAGED  " if a.stage else "would stage  ") + line)
     sync = plan_sync()
     if a.apply:
         apply_sync(sync)
