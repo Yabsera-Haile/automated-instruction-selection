@@ -30,6 +30,10 @@ ID_DIR = "data/pool_ids"
 OUT_DIR = "data/pools"
 TULU = "allenai/tulu-3-sft-mixture"
 MURI = "akoksal/muri"
+# Hugging Face revisions the pools were built from (June-July 2026; both were already the latest
+# commit then: Tulu 3 2024-12-02, MURI-IT 2024-09-20). Pinned so later dataset edits cannot change a row.
+TULU_REVISION = "b14afda60f1bbebe55d5d2fa1e4df5042f97f8be"
+MURI_REVISION = "4987fc82a54145caf778efec6a682863591be1f2"
 
 
 def msg_sha(messages) -> str:
@@ -60,17 +64,17 @@ def read_id_list(path: str) -> list[dict]:
 
 def _hf_tulu():
     from datasets import load_dataset
-    return load_dataset(TULU, split="train", streaming=True)
+    return load_dataset(TULU, split="train", streaming=True, revision=TULU_REVISION)
 
 
 def _hf_muri(config):
     from datasets import load_dataset
-    return load_dataset(MURI, config, split="train", streaming=True)
+    return load_dataset(MURI, config, split="train", streaming=True, revision=MURI_REVISION)
 
 
 def _muri_configs():
     from datasets import get_dataset_config_names
-    return get_dataset_config_names(MURI)
+    return get_dataset_config_names(MURI, revision=MURI_REVISION)
 
 
 def rebuild(id_rows: list[dict], tulu_iter=None, muri_iter=None, muri_configs=None, full_muri_scan=True):
@@ -137,17 +141,20 @@ def main():
     ap.add_argument("--pool", choices=list(POOLS) + ["all"], default="controlled")
     ap.add_argument("--noised", action="store_true", help="also write the correction pool's gate-ablation variant")
     ap.add_argument("--no_full_muri_scan", action="store_true")
+    ap.add_argument("--id_dir", default=ID_DIR)
+    ap.add_argument("--out_dir", default=OUT_DIR)
     a = ap.parse_args()
-    os.makedirs(OUT_DIR, exist_ok=True)
+    os.makedirs(a.out_dir, exist_ok=True)
     for p in (list(POOLS) if a.pool == "all" else [a.pool]):
-        ids = read_id_list(os.path.join(ID_DIR, f"{POOLS[p]}.csv"))
+        ids = read_id_list(os.path.join(a.id_dir, f"{POOLS[p]}.csv"))
         rows, rep = rebuild(ids, full_muri_scan=not a.no_full_muri_scan)
         rows.sort(key=lambda r: r["pool_row_idx"])
-        path = os.path.join(OUT_DIR, f"{POOLS[p]}.jsonl")
+        path = os.path.join(a.out_dir, f"{POOLS[p]}.jsonl")
         with open(path, "w", encoding="utf-8") as f:
             for r in rows:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
-        json.dump(rep, open(os.path.join(OUT_DIR, f"{POOLS[p]}_report.json"), "w"), indent=2)
+        rep.update(tulu_revision=TULU_REVISION, muri_revision=MURI_REVISION)
+        json.dump(rep, open(os.path.join(a.out_dir, f"{POOLS[p]}_report.json"), "w"), indent=2)
         print(f"{p}: {rep['rows_rebuilt']}/{rep['rows_expected']} rows, missing {rep['missing']}, "
               f"checksum mismatches {rep['checksum_mismatch']} -> {path}")
         if p == "correction" and a.noised:
@@ -156,7 +163,7 @@ def main():
             md = pd.read_parquet(os.path.join("data", "metadata", f"{POOLS[p]}.parquet")).set_index("pool_row_idx")
             full = [dict(r, **{k: md.at[r["pool_row_idx"], k] for k in ("language", "source")}) for r in rows]
             noised, _ = make_noised(full, NOISE_FRAC, 42)
-            with open(os.path.join(OUT_DIR, f"{POOLS[p]}_noised.jsonl"), "w", encoding="utf-8") as f:
+            with open(os.path.join(a.out_dir, f"{POOLS[p]}_noised.jsonl"), "w", encoding="utf-8") as f:
                 for r in noised:
                     f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
