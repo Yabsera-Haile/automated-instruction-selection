@@ -30,8 +30,6 @@ skills,"Judge, none","MMLU (full, skill pass)",only SemDeDup cells were evaluate
 skills,"Judge, proportional","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
 skills,"Judge, absolute","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
 skills,"SemDeDup, none",MMLU,SemDeDup Wave-2 cells had no language eval (only full MMLU)
-skills,"SemDeDup, proportional",MMLU,SemDeDup Wave-2 cells had no language eval (only full MMLU)
-skills,"SemDeDup, absolute",MMLU,SemDeDup Wave-2 cells had no language eval (only full MMLU)
 floor_recovery,Random@10%,GSM8K,not on disk
 floor_recovery,Random@10%,IFEval,not on disk
 floor_recovery,"PPL-low, none@10%",GSM8K,not on disk

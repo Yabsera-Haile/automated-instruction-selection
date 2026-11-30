@@ -28,6 +28,8 @@ Values that are not on disk are written as **MISSING**; every MISSING cell and i
   - These cells have held-out ppl, GSM8K, IFEval, MBPP and full MMLU, but no Belebele, chrF or language-eval MMLU. Their MMLU is therefore shown in its own column.
 - **Row counts:** 2,419 = 2,239 + 144 SemDeDup rows + 36 MMLU-STEM rows. The 36 rows are the skill-pass MMLU-STEM of the 12 Wave-1 matrix cells × 3 seeds, listed in `phase2_rows_36.csv`.
 - **MMLU overwrite in the 2,419 assembly:** for those same 36 cell-seeds, the assembler kept the last row, so the skill pass's full MMLU replaced the language-eval MMLU. The tables use the language-eval MMLU everywhere; the overwritten pairs are in `phase2_mmlu_keep_last_overwrites.csv`.
+- **SemDeDup skill-axis floors are held back:** the skills table shows SemDeDup's no-floor cell only (`SEMDEDUP_FLOORS_CONFIRMED = False` in `tables.py`). Which skill the absolute floor protected is recorded only on the server, in `phase2/matrix/subsets_wave2/materialize_report.json`. Set the flag to True once it is confirmed.
+- **Figures have no title;** the caption goes in the paper.
 - **Full data in the Stage C tables:** language metrics come from the Phase-1 full-data model, skills from the anchors.
 - **PPL-low skill-axis cells** are the C2-9 arm C cells. They protect instruction-following only and were evaluated on IFEval only.
 - **R4 chrF++ xx→eng** exists for seed 0 only for Full data, PPL-high and Judge; the s1/s2 runs were collected as macros without that direction. B6 fills Judge.

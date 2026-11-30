@@ -40,6 +40,10 @@ SEL = {"random": "Random", "perplexity-high": "PPL-high", "perplexity-low": "PPL
 SEL_ORDER = ["random", "perplexity-high", "perplexity-low", "perplexity-mid", "ifd", "semdedup", "quality", "rdsplus"]
 TIERS = ["0", "1", "2", "3", "4", "5", "unlisted", "unidentified"]
 BUDGETS5 = [0.01, 0.05, 0.1, 0.25, 0.5]
+# SemDeDup Wave-2 skill-axis floors: which skill the absolute floor protected is recorded only in the
+# server's phase2/matrix/subsets_wave2/materialize_report.json. Until that is confirmed, the skills
+# table shows SemDeDup's no-floor cell only.
+SEMDEDUP_FLOORS_CONFIRMED = False
 SKILL_NAME = {"chat": "Chat", "code": "Code", "general": "General", "instruction_following": "Instruction following",
               "math": "Math", "multilingual": "Multilingual", "other": "Other", "safety": "Safety", "science": "Science"}
 FLOOR = {"none": "none", "proportional": "proportional", "absolute": "absolute", "hybrid": "hybrid",
@@ -308,9 +312,8 @@ def figures_budget_curves(tidy=None):
         for j in range(len(groups), nr * nc):
             axes[j // nc][j % nc].axis("off")
         h, l = axes[0][0].get_legend_handles_labels()
-        fig.legend(h, l, loc="upper center", ncol=4, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 0.995))
-        fig.suptitle(f"Representation ratio by budget, 10,842 audit pool — {title}", fontsize=10, color=INK, y=1.03)
-        fig.tight_layout(rect=(0, 0, 1, 0.92))
+        fig.legend(h, l, loc="upper center", ncol=4, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 1.0))
+        fig.tight_layout(rect=(0, 0, 1, 0.93))           # no title: the caption goes in the paper
         fig.savefig(P(OUT, fname), dpi=150, bbox_inches="tight", facecolor="white")
         plt.close(fig)
         data.to_csv(P(OUT, fname.replace(".png", "_data.csv")), index=False)
@@ -385,7 +388,9 @@ def table_skills(summ=None):
             ("dec:heldout_ppl", "Target-lang ppl ↓"), ("con:heldout_ppl", "Control ppl ↓")]
     spec = [("base", "-", "base", 0.0), ("full", "-", "full", 1.0), ("random", "skill", "proportional", 0.1)]
     for s in ("perplexity-low", "perplexity-high", "quality", "semdedup"):
-        spec += [(s, "-", "none", 0.1), (s, "skill", "proportional", 0.1), (s, "skill", "absolute", 0.1)]
+        spec += [(s, "-", "none", 0.1)]
+        if s != "semdedup" or SEMDEDUP_FLOORS_CONFIRMED:
+            spec += [(s, "skill", "proportional", 0.1), (s, "skill", "absolute", 0.1)]
     rows = []
     for s, ax, fl, b in spec:
         name = f"{SEL[s]}" + ("" if s in ("base", "full") else f", {FLOOR.get(fl, fl)}")             + (" (protects IF only)" if s == "perplexity-low" and fl != "none" else "")
