@@ -98,3 +98,7 @@ __pycache__/
 
 # the bundle, if generated inside the tree
 *.bundle
+
+# release scan terms (local only)
+audit/release/identity_terms.local.txt
+dist/
