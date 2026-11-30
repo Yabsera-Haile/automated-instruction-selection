@@ -164,3 +164,67 @@ def test_assemble_invariants():
         assemble(base, inj, 200)
     with pytest.raises(SystemExit):
         assemble(base + [{"id": "m0"}], inj, 121)
+
+
+# --------------------------------------------------------------------------- B2: grouped rules (W2)
+def _lang_pool():
+    rows, sc = [], {}
+    for lang, n in [("eng", 400), ("spa", 120), ("fra", 30), ("deu", 9), ("hau", 40), ("zul", 8), ("kir", 25)]:
+        for j in range(n):
+            rid = f"{lang}{j}"
+            rows.append({"id": rid, "language": lang, "messages": [{"role": "user", "content": "q"},
+                                                                   {"role": "assistant", "content": "a"}]})
+            sc[rid] = random.Random(rid).random()
+    return rows, sc
+
+
+TARGETS = ["hau", "zul", "kir"]
+
+
+def test_group_rows_targets_plus_other():
+    by = {"eng": [1, 2], "hau": [3], "zul": [], "x": [4]}
+    g = A.group_rows(by, "targets_plus_other", ["hau", "zul", "kir"])
+    assert set(g) == {"hau", "zul", "kir", "other"} and g["other"] == [1, 2, 4] and g["kir"] == []
+    assert A.group_rows(by, "all_languages") == by
+    with pytest.raises(ValueError):
+        A.group_rows(by, "targets_plus_other")
+
+
+@pytest.mark.parametrize("mode", ["temperature", "unimax"])
+@pytest.mark.parametrize("groups", ["all_languages", "targets_plus_other"])
+def test_grouped_modes_return_exactly_k(mode, groups):
+    from audit.stagec.rarity_aware import rarity_aware_select
+    pool, sc = _lang_pool()
+    r = rarity_aware_select(pool, sc, True, 90, floor_mode=mode, group_key="language",
+                            alloc_params={"alpha": 0.3, "groups": groups, "targets": TARGETS})
+    assert r["total"] == 90 and len(set(r["selected_ids"])) == 90
+    assert all(v["filled"] <= v["available"] for v in r["allocation"].values())
+
+
+def test_grouped_temperature_alpha_one_equals_proportional_over_eight_groups():
+    """alpha = 1 with targets_plus_other == proportional over (targets + other)."""
+    from audit.stagec.rarity_aware import rarity_aware_select
+    pool, sc = _lang_pool()
+    r = rarity_aware_select(pool, sc, True, 90, floor_mode="temperature", group_key="language",
+                            alloc_params={"alpha": 1.0, "groups": "targets_plus_other", "targets": TARGETS})
+    sizes = {t: sum(1 for x in pool if x["language"] == t) for t in TARGETS}
+    sizes["other"] = len(pool) - sum(sizes.values())
+    assert {g: v["filled"] for g, v in r["allocation"].items()} == A.proportional_allocation(sizes, 90)
+
+
+def test_alpha_and_temperature_are_equivalent():
+    from audit.stagec.rarity_aware import rarity_aware_select
+    pool, sc = _lang_pool()
+    a = rarity_aware_select(pool, sc, True, 90, floor_mode="temperature", group_key="language", alloc_params={"alpha": 0.3})
+    t = rarity_aware_select(pool, sc, True, 90, floor_mode="temperature", group_key="language",
+                            alloc_params={"temperature": 1 / 0.3})
+    assert a["selected_ids"] == t["selected_ids"]
+
+
+def test_grouped_unimax_gives_targets_equal_share_with_other():
+    from audit.stagec.rarity_aware import rarity_aware_select
+    pool, sc = _lang_pool()
+    r = rarity_aware_select(pool, sc, True, 80, floor_mode="unimax", group_key="language",
+                            alloc_params={"groups": "targets_plus_other", "targets": TARGETS})
+    f = {g: v["filled"] for g, v in r["allocation"].items()}
+    assert f["zul"] == 8 and f["kir"] == 24 and f["hau"] == 24 and f["other"] == 24   # 80 over 4, zul capped at 8

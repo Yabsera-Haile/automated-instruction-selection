@@ -120,3 +120,22 @@ def ccs_select(items: list, score, higher_is_better: bool, k: int, n_strata: int
     for s in sorted(by):
         out += rng.sample(by[s], quota[s])
     return out
+
+
+OTHER = "other"
+
+
+def group_rows(by_group: dict, groups: str = "all_languages", targets=None) -> dict:
+    """Allocation groups for temperature / UniMax.
+      all_languages       every group of the axis is its own group (faithful to the papers)
+      targets_plus_other  each target is a group; all remaining rows form one "other" group
+    Within a group the wrapper still ranks by the base score."""
+    if groups == "all_languages":
+        return dict(by_group)
+    if groups != "targets_plus_other":
+        raise ValueError(f"unknown groups option {groups!r}")
+    if not targets:
+        raise ValueError("targets_plus_other needs `targets`")
+    out = {t: list(by_group.get(t, [])) for t in targets}
+    out[OTHER] = [r for g, rows in by_group.items() if g not in set(targets) for r in rows]
+    return out

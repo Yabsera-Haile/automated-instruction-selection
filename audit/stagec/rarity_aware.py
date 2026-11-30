@@ -114,8 +114,10 @@ def rarity_aware_select(pool, base_scores, higher_is_better, budget, *,
     perplexity-low False). Never recomputes a score.
 
     B2 allocation rules (audit.stagec.allocation), via `floor_mode`:
-      temperature  alloc_params={"temperature": T}     groups ∝ n_g^(1/T)  (T=1 == proportional)
+      temperature  alloc_params={"alpha": a} or {"temperature": T = 1/a}   groups ∝ n_g^a  (a=1 == proportional)
       unimax       alloc_params={"max_epochs": 1.0}    equal per group, capped at availability
+                   both take "groups": "all_languages" (every axis group; default) or
+                   "targets_plus_other" (+ "targets": [...]; the targets plus one "other" group)
       ccs          alloc_params={"n_strata": 50, "prune_frac": 0.1, "seed": 0}
                    coverage over the base score's strata (not the group axis); the allocation
                    report still counts the axis groups.
@@ -193,11 +195,14 @@ def rarity_aware_select(pool, base_scores, higher_is_better, budget, *,
                 alloc[gf(r)]["filled"] += 1
     elif floor_mode in ("temperature", "unimax"):
         from audit.stagec.allocation import temperature_allocation, unimax_allocation
+        from audit.stagec.allocation import group_rows
         p = alloc_params or {}
-        sizes = {g: len(rows) for g, rows in by_group.items()}
-        req = (temperature_allocation(sizes, k, float(p.get("temperature", 1.0))) if floor_mode == "temperature"
+        alloc_groups = group_rows(by_group, p.get("groups", "all_languages"), p.get("targets"))
+        sizes = {g: len(rows) for g, rows in alloc_groups.items()}
+        temp = 1.0 / float(p["alpha"]) if "alpha" in p else float(p.get("temperature", 1.0))
+        req = (temperature_allocation(sizes, k, temp) if floor_mode == "temperature"
                else unimax_allocation(sizes, k, float(p.get("max_epochs", 1.0))))
-        for g, rows in by_group.items():
+        for g, rows in alloc_groups.items():
             picks = topk(rows, req[g])
             selected += picks
             chosen.update(sid(r) for r in picks)

@@ -1,23 +1,26 @@
 """B2 [SERVER]: temperature, UniMax and CCS allocation rules on the 37,090 Stage C pool.
 
-Cells (language axis, budget 10%, seeds 0-2; scores from A2b/derived/scores_N37090.csv, the
-server scores verified in A4b/A2b):
-    selectors   perplexity-low (NLL, lower kept), quality (judge 1-5, higher kept)
-    rules       temperature (T = 3.33, i.e. alpha = 0.3 as in XLM-R / mT5), unimax, ccs
-The proportional / absolute / none cells already exist (Phase 2 + B3), so they are not rerun.
-Train + eval = the Phase-2 matrix settings (B3's job functions): train_one_cell with
-stageb_train.yaml on gemma-3-4b-pt; decisive + control held-out ppl, Belebele, chrF++ both
-directions, MMLU (100/subject, 5-shot), IFEval, GSM8K, MBPP (limit 200).
+Rules (language axis, budget 10%; alpha = 0.3 for temperature, i.e. q_g ∝ n_g^0.3 as in XLM-R/mT5):
+    T-all / U-all          temperature / UniMax over ALL languages of the pool (faithful: 288 groups)
+    T-grouped / U-grouped  the 7 target languages + one "other" group (8 groups)
+    ccs                    coverage-centric coreset selection over score strata (quality only)
+Queue, in priority order, seeds 0-2 (27 trainings):
+    1. faithful T and U for quality and perplexity-low   (12)
+    2. grouped  T and U for quality and perplexity-low   (12)
+    3. CCS for quality                                    (3)
+The none / proportional / absolute cells already exist (Phase 2 + B3) and are not rerun.
+Scores: A2b/derived/scores_N37090.csv (server scores, verified in A2b/A4b). Train + eval = the
+Phase-2 matrix settings (B3's job functions).
 
-Selection seed: temperature and unimax are deterministic (the seed varies training only); CCS samples
-inside strata with the seed. `--tie_break random` breaks judge ties randomly (B6); the default
-keeps pool order, as in every trained quality cell so far.
+Selection seed: T and U are deterministic (the seed varies training only); CCS samples inside
+strata with the seed. `--tie_break random` breaks judge ties randomly (B6); default = pool order.
 
-    python -m audit.experiments.run_b2 --dry_run                 # selections + per-language counts only
-    python -m audit.experiments.run_b2 --gpus 0,1,2              # train + eval + collect
+    python -m audit.experiments.run_b2 --dry_run    # selections + kept rows per target language,
+                                                     # incl. none/proportional/absolute for reference
+    python -m audit.experiments.run_b2 --gpus 0,1,2
 
-Results -> audit/results/acl2027/B2/ (selection_counts.csv, b2_results.csv, run_times.csv).
-Heavy files -> audit/results/stagec/b2/. Resumable.
+Results -> audit/results/acl2027/B2/ (selection_counts.csv, dry_run_allocation.csv, b2_results.csv,
+run_times.csv). Heavy files -> audit/results/stagec/b2/. Resumable.
 """
 from __future__ import annotations
 
@@ -30,10 +33,22 @@ import os
 WORK = "audit/results/stagec/b2"
 OUT = "audit/results/acl2027/B2"
 SEEDS = [0, 1, 2]
-SELECTORS = {"perplexity-low": ("ppl_nll", False), "quality": ("judge_score", True)}
-RULES = {"temperature": {"temperature": 1 / 0.3}, "unimax": {"max_epochs": 1.0},
-         "ccs": {"n_strata": 50, "prune_frac": 0.1}}
+ALPHA = 0.3
 DECISIVE = ["ceb", "hau", "kir", "mlt", "plt", "som", "zul"]
+SELECTORS = {"quality": ("judge_score", True), "perplexity-low": ("ppl_nll", False)}
+RULES = {   # name -> (wrapper floor_mode, alloc_params)
+    "T-all": ("temperature", {"alpha": ALPHA, "groups": "all_languages"}),
+    "U-all": ("unimax", {"max_epochs": 1.0, "groups": "all_languages"}),
+    "T-grouped": ("temperature", {"alpha": ALPHA, "groups": "targets_plus_other", "targets": DECISIVE}),
+    "U-grouped": ("unimax", {"max_epochs": 1.0, "groups": "targets_plus_other", "targets": DECISIVE}),
+    "ccs": ("ccs", {"n_strata": 50, "prune_frac": 0.1}),
+}
+QUEUE = [  # (priority group, selector, rule)
+    *[("1-faithful", s, r) for s in SELECTORS for r in ("T-all", "U-all")],
+    *[("2-grouped", s, r) for s in SELECTORS for r in ("T-grouped", "U-grouped")],
+    ("3-ccs", "quality", "ccs"),
+]
+REFERENCE = {"none": ("none", {}), "proportional": ("proportional", {}), "absolute": ("absolute", {})}
 
 
 def cell_name(selector, rule, budget, seed):
@@ -41,44 +56,69 @@ def cell_name(selector, rule, budget, seed):
 
 
 def select_cell(pool, scores, hib, rule, budget, seed, tie_break="pool_order"):
-    """One B2 selection through the wrapper (quality gate on, language axis)."""
+    """One selection through the wrapper (quality gate on, language axis). `rule` is a RULES or
+    REFERENCE name; absolute protects the qualifying target languages with N_abs = 500."""
     from audit.selectors.tie_break import reorder_rows
-    from audit.stagec.rarity_aware import rarity_aware_select
-    params = dict(RULES[rule], seed=seed) if rule == "ccs" else dict(RULES[rule])
+    from audit.stagec.rarity_aware import qualifying_groups, rarity_aware_select
+    mode, params = {**RULES, **REFERENCE}[rule]
+    params = dict(params, seed=seed) if mode == "ccs" else dict(params)
     p = reorder_rows(pool, tie_break, seed)
-    return rarity_aware_select(p, scores, hib, round(budget * len(p)), floor_mode=rule, group_key="language",
-                               quality_gate=True, alloc_params=params)
+    k = round(budget * len(p))
+    prot = None
+    if mode == "absolute":
+        qual, _ = qualifying_groups(p, scores, hib, k, n_abs=500, group_key="language", quality_gate=True)
+        prot = [g for g in qual if g in DECISIVE]
+    return rarity_aware_select(p, scores, hib, k, floor_mode=mode, n_abs=500, group_key="language",
+                               quality_gate=True, protected_groups=prot, alloc_params=params)
 
 
-def materialize(budgets, tie_break):
+def _load():
     import pandas as pd
     from audit.selectors.quality_reselect import SC_POOL, SC_SCORES, read_jsonl
     pool = read_jsonl(SC_POOL)
-    id2row = {str(r["id"]): r for r in pool}
     s = pd.read_csv(SC_SCORES)
+    scores = {sel: dict(zip(s.id.astype(str), s[col].astype(float))) for sel, (col, _) in SELECTORS.items()}
+    return pool, {str(r["id"]): r for r in pool}, scores
+
+
+def _counts(rows):
+    lc = collections.Counter(x.get("language") for x in rows)
+    return {**{l: lc.get(l, 0) for l in DECISIVE}, "ALL_TARGET": sum(lc.get(l, 0) for l in DECISIVE)}
+
+
+def materialize(budget, tie_break, write=True):
+    pool, id2row, scores = _load()
     os.makedirs(f"{WORK}/subsets", exist_ok=True)
     cells, counts = [], []
-    for sel, (col, hib) in SELECTORS.items():
-        scores = dict(zip(s.id.astype(str), s[col].astype(float)))
-        for rule in RULES:
-            for b in budgets:
-                for seed in SEEDS:
-                    name = cell_name(sel, rule, b, seed)
-                    path = f"{WORK}/subsets/{name}.jsonl"
-                    r = select_cell(pool, scores, hib, rule, b, seed, tie_break)
-                    rows = [id2row[i] for i in r["selected_ids"]]
-                    if not os.path.exists(path):
-                        with open(path, "w", encoding="utf-8") as f:
-                            for row in rows:
-                                f.write(json.dumps(row, ensure_ascii=False) + "\n")
-                    lc = collections.Counter(x.get("language") for x in rows)
-                    sk = collections.Counter(x.get("skill_label") for x in rows)
-                    counts.append(dict(cell=name, selector=sel, rule=rule, budget=b, seed=seed, n=len(rows),
-                                       **{l: lc.get(l, 0) for l in DECISIVE},
-                                       ALL_TARGET=sum(lc.get(l, 0) for l in DECISIVE),
-                                       **{f"skill_{k}": v for k, v in sorted(sk.items())}))
-                    cells.append(dict(name=name, seed=seed, subset=path, group=f"{sel}|{rule}|{b:g}"))
+    for grp, sel, rule in QUEUE:
+        hib = SELECTORS[sel][1]
+        for seed in SEEDS:
+            name = cell_name(sel, rule, budget, seed)
+            path = f"{WORK}/subsets/{name}.jsonl"
+            r = select_cell(pool, scores[sel], hib, rule, budget, seed, tie_break)
+            rows = [id2row[i] for i in r["selected_ids"]]
+            if write and not os.path.exists(path):
+                with open(path, "w", encoding="utf-8") as f:
+                    for row in rows:
+                        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+            counts.append(dict(cell=name, queue=grp, selector=sel, rule=rule, budget=budget, seed=seed, n=len(rows),
+                               **_counts(rows)))
+            cells.append(dict(name=name, seed=seed, subset=path, group=grp))
     return cells, counts
+
+
+def dry_run_table(budget, tie_break):
+    """Kept rows per target language, seed 0: none / proportional / T / U / CCS / absolute,
+    faithful and grouped, for both selectors."""
+    pool, id2row, scores = _load()
+    out = []
+    order = ["none", "proportional", "T-all", "T-grouped", "U-all", "U-grouped", "ccs", "absolute"]
+    for sel, (_, hib) in SELECTORS.items():
+        for rule in order:
+            r = select_cell(pool, scores[sel], hib, rule, budget, 0, tie_break)
+            rows = [id2row[i] for i in r["selected_ids"]]
+            out.append(dict(selector=sel, rule=rule, n=len(rows), **_counts(rows)))
+    return out
 
 
 def build_jobs(cells):
@@ -107,17 +147,22 @@ def collect(cells):
     for c in cells:
         base, seed = c["name"].rsplit("__s", 1)
         rows += [dict(cell=base, seed=int(seed), **r) for r in stagec_rows(c["name"], WORK)]
-    with open(f"{OUT}/b2_results.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["cell", "seed", "group", "metric", "value", "source"])
+    _write(f"{OUT}/b2_results.csv", rows, ["cell", "seed", "group", "metric", "value", "source"])
+    print(f"collected {len(rows)} metric rows -> {OUT}/b2_results.csv")
+
+
+def _write(path, rows, keys=None):
+    keys = keys or list(dict.fromkeys(k for r in rows for k in r))
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=keys, restval="")
         w.writeheader()
         w.writerows(rows)
-    print(f"collected {len(rows)} metric rows -> {OUT}/b2_results.csv")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--gpus", default="0,1,2")
-    ap.add_argument("--budgets", nargs="+", type=float, default=[0.10])
+    ap.add_argument("--budget", type=float, default=0.10)
     ap.add_argument("--tie_break", choices=["pool_order", "random"], default="pool_order")
     ap.add_argument("--dry_run", action="store_true")
     ap.add_argument("--collect_only", action="store_true")
@@ -127,16 +172,18 @@ def main():
         worker(a.worker)
         return
     os.makedirs(OUT, exist_ok=True)
-    cells, counts = materialize(a.budgets, a.tie_break)
-    keys = list(dict.fromkeys(k for r in counts for k in r))
-    with open(f"{OUT}/selection_counts.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=keys, restval=0)
-        w.writeheader()
-        w.writerows(counts)
-    for r in counts:
-        print(f"  {r['cell']:52s} n={r['n']:5d} target={r['ALL_TARGET']:5d} " + " ".join(f"{l}={r[l]}" for l in DECISIVE))
+    if a.dry_run:
+        tab = dry_run_table(a.budget, a.tie_break)
+        _write(f"{OUT}/dry_run_allocation.csv", tab)
+        print(f"{'selector':15s} {'rule':13s} {'n':>5s} " + " ".join(f"{l:>4s}" for l in DECISIVE) + "  target")
+        for r in tab:
+            print(f"{r['selector']:15s} {r['rule']:13s} {r['n']:5d} " + " ".join(f"{r[l]:4d}" for l in DECISIVE)
+                  + f"  {r['ALL_TARGET']:6d}")
+    cells, counts = materialize(a.budget, a.tie_break, write=not a.dry_run)
+    _write(f"{OUT}/selection_counts.csv", counts)
     jobs = build_jobs(cells)
-    print(f"B2 plan: {len(cells)} cell-seeds, {len(jobs)} jobs (~{len(cells) * 5.7:.0f} GPU-h at the B3/B6 rate)")
+    print(f"B2 queue: {len(cells)} cell-seeds, {len(jobs)} jobs (~{len(cells) * 5.7:.0f} GPU-h at the B3/B6 rate): "
+          + ", ".join(f"{g} {n}" for g, n in collections.Counter(c['group'] for c in cells).items()))
     if a.dry_run:
         return
     if not a.collect_only:
