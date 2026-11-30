@@ -1,0 +1,5 @@
+cell,math_set_hash_by_seed,identical_across_seeds,basis
+perplexity-high|skill|absolute@0.1,9996cabf3877,True,"recomputed (deterministic; protected=['instruction_following', 'math'])"
+perplexity-high|skill|proportional@0.1,1549a94dbd71,True,recomputed (deterministic; protected=None)
+semdedup|skill|absolute@0.1,None / None / None,,"MISSING: SemDeDup 37,090 scores/subsets are server-only"
+semdedup|skill|proportional@0.1,None / None / None,,"MISSING: SemDeDup 37,090 scores/subsets are server-only"

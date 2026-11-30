@@ -1,0 +1,16 @@
+{
+  "overlap_abs_sets": "MISSING (SemDeDup set server-only)",
+  "perplexity_high_check": {
+    "report": {
+      "math": 150,
+      "instruction_following": 500,
+      "multilingual": 3034
+    },
+    "recomputed_or_file": {
+      "math": 150,
+      "instruction_following": 500,
+      "multilingual": 3034
+    },
+    "matches": true
+  }
+}
