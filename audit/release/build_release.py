@@ -110,24 +110,26 @@ POOL_KEY = {"controlled_10842": "10842", "language_24477": "24477", "correction_
 COPY_FILES = ["audit/labels/__init__.py", "audit/labels/lang2tax.py", "audit/labels/relabel.py",
               "audit/labels/a5c_labels.py", "audit/metadata/rebuild_pools.py",
               "audit/configs/iso_to_joshi_crosswalk.csv", "audit/configs/lang2tax_manual.json",
-              "audit/configs/glotlid_pin.json", "audit/configs/macrolanguage_map.json"]
+              "audit/configs/glotlid_pin.json", "audit/configs/macrolanguage_map.json",
+              "audit/configs/muri_row_configs.csv", "audit/labels/muri_configs.py"]
 COPY_DIRS = ["audit/configs/reference"]
 DROP_FILES = ["data/controlled_pool.jsonl"]
 README_TIERS = os.path.join(ROOT, "audit", "release", "README_resource_tiers.md")
 
 
 def stage_metadata(name: str):
-    """Release metadata for one pool: stored labels + A5c tiers; resource_bucket = A5c headline."""
-    from audit.labels.relabel import L2T_HEADLINE, relabel, relabel_lang2tax
+    """Release metadata for one pool: stored labels + tiers; resource_bucket = the headline
+    (lang2tax_muri_config_flagged); the A5c variant is kept as tier_lang2tax_flagged_to_unidentified."""
+    from audit.labels.relabel import HEADLINE_CURRENT, L2T_HEADLINE, relabel, relabel_lang2tax, relabel_muri_config
     from audit.labels.report_a5b import load_pool
     k = POOL_KEY[name]
     cache = None if k == "10842" else os.path.join(ROOT, f"audit/results/acl2027/A5c/derived/glotlid_v3_N{k}.parquet")
     conf = "glotlid_conf"
-    d = relabel_lang2tax(relabel(load_pool(k, cache=cache), conf_col=conf), conf_col=conf)
+    d = relabel_muri_config(relabel_lang2tax(relabel(load_pool(k, cache=cache), conf_col=conf), conf_col=conf))
     d["resource_bucket_builder"] = d.resource_bucket
-    d["resource_bucket"] = d[f"tier_{L2T_HEADLINE}"]
-    keep = ["pool_row_idx", "id", "source", "skill_label", "language", "resource_bucket", "resource_bucket_builder",
-            "tier_lang2tax", "l2t_flagged_any", "glotlid_conf"]
+    d["resource_bucket"] = d[f"tier_{HEADLINE_CURRENT}"]
+    keep = ["pool_row_idx", "id", "source", "skill_label", "language", "muri_config", "resource_bucket",
+            "resource_bucket_builder", f"tier_{L2T_HEADLINE}", "tier_lang2tax", "l2t_flagged_any", "glotlid_conf"]
     if k == "10842":
         base = pd_read(os.path.join(RELEASE, "data/controlled_pool_metadata.parquet"))
         assert (base.id.astype(str).to_numpy() == d.id.astype(str).to_numpy()).all()
@@ -223,8 +225,14 @@ def readme_update():
          "To regenerate the selection JSONs from scratch, first rebuild the pool text\n"
          "(`python -m audit.metadata.rebuild_pools --pool controlled`; every row is checked against its\n"
          "checksum), then run every selector on the controlled pool."),
-        ("## Reproducing the results\n", tiers + "## Reproducing the results\n"),
     ]
+    # The resource-tier section: drop every copy an earlier stage run wrote, then insert the current one.
+    start, end = "## Resource tiers\n", "---\n\n## Reproducing the results\n"
+    while start in s:
+        i = s.index(start)
+        j = s.index("---\n\n", i) + len("---\n\n")
+        s = s[:i] + s[j:]
+    s = s.replace("## Reproducing the results\n", tiers + "## Reproducing the results\n", 1)
     for a, b in reps:
         if b in s:
             continue                                  # already applied

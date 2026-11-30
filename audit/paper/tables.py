@@ -29,6 +29,7 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 P = lambda *a: os.path.join(ROOT, *a)
 OUT = "audit/results/acl2027/tables"
+W5 = "audit/results/acl2027/W5"          # headline-label (lang2tax_muri_config_flagged) inputs
 A2F = "audit/results/acl2027/A2/files/audit/results"
 R4 = "audit/results/stageb/gemma-3-4b-pt/round4"
 PHASE2 = "audit/results/stagec/phase2/results.parquet"
@@ -197,9 +198,9 @@ def stagec_summary() -> pd.DataFrame:
 # --------------------------------------------------------------------------- 1. pools
 def table_pools():
     t = "pools"
-    from audit.labels.relabel import L2T_HEADLINE
-    pr = pd.read_csv(P("audit/results/acl2027/A5c/pools_relabeled.csv"), dtype={"tier": str, "pool": str})
-    pr = pr[pr.labeling == L2T_HEADLINE]
+    from audit.labels.relabel import HEADLINE_CURRENT
+    pr = pd.read_csv(P(W5 + "/pools_relabeled.csv"), dtype={"tier": str, "pool": str})
+    pr = pr[pr.labeling == HEADLINE_CURRENT]
     from audit.labels.report_a5b import POOLS
     names = {"10842": "Audit (10,842)", "24477": "Language (24,477)", "37090": "Correction (37,090)"}
     rows, long = [], []
@@ -245,9 +246,9 @@ def table_audit_rr5(tidy=None):
     t = "audit_rr5"
     tidy = audit_tidy() if tidy is None else tidy
     x = tidy[np.isclose(tidy.budget, 0.05)]
-    ci = pd.read_csv(P("audit/results/acl2027/A6/rr_bootstrap_ci.csv"), dtype={"group": str}) \
-        if os.path.exists(P("audit/results/acl2027/A6/rr_bootstrap_ci.csv")) else None
-    rt = P("audit/results/acl2027/B6/audit_10842/rr_quality_ties_lang2tax_all_budgets.csv")
+    ci = pd.read_csv(P(W5 + "/rr_bootstrap_ci.csv"), dtype={"group": str}) \
+        if os.path.exists(P(W5 + "/rr_bootstrap_ci.csv")) else None              # headline-label intervals
+    rt = P(W5 + "/quality_ties/rr_quality_ties_lang2tax_all_budgets.csv")      # B6 CPU part, headline labels
     rt = pd.read_csv(rt, dtype={"group": str}) if os.path.exists(rt) else None
     rows, long = [], []
     for gc, ax, groups in [("resource_bucket", "resource_tier", TIERS), ("skill_label", "skill", sorted(SKILL_NAME))]:

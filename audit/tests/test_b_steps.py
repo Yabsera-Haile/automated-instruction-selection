@@ -265,3 +265,16 @@ def test_rebuild_finds_rows_living_late_in_another_hinted_config(tmp_path):
     _, rep2 = rebuild(ids, tulu_iter=iter([]), muri_iter=lambda c: iter([]), muri_configs=[],
                       found={ids[0]["id"]: [{"role": "user", "content": "a"}, {"role": "assistant", "content": "b"}]})
     assert rep2["missing"] == 1                              # resume keeps the found row, searches only the rest
+
+
+# --------------------------------------------------------------------------- W5 headline labelling
+def test_muri_rows_take_their_config_language():
+    import pandas as pd
+    from audit.labels.relabel import HEADLINE_CURRENT, L2T_HEADLINE, relabel_lang2tax, relabel_muri_config
+    md = pd.DataFrame(dict(id=["m1", "m2", "t1"], source=["muri", "muri", "ai2-adapt-dev/tulu_v3.9_aya_100k"],
+                           language=["tsn", "ayr", "hau"], language_prob=[0.9, 0.9, 0.5]))
+    d = relabel_muri_config(relabel_lang2tax(md), configs={"m1": "smo", "m2": "aym"})
+    assert list(d[f"tier_{L2T_HEADLINE}"]) == ["2", "1", "unidentified"]      # A5c: GlotLID label for MURI rows
+    assert list(d[f"tier_{HEADLINE_CURRENT}"]) == ["1", "1", "unidentified"]  # Samoan class 1; Tulu row unchanged
+    with pytest.raises(AssertionError):
+        relabel_muri_config(relabel_lang2tax(md), configs={"m1": "smo"})        # a MURI row without a config fails

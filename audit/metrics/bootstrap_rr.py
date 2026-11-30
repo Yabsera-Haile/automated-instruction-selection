@@ -86,9 +86,9 @@ def select(name: str, S: dict, k: int, rng: np.random.Generator | None = None) -
     raise ValueError(name)
 
 
-def unique_table() -> tuple[pd.DataFrame, dict, list[str]]:
-    """Unique ids in pool order with A5c tier, skill and every saved score column."""
-    d = load_audit_pool()
+def unique_table(label: str | None = None) -> tuple[pd.DataFrame, dict, list[str]]:
+    """Unique ids in pool order with the tier labelling (default: headline), skill and every saved score column."""
+    d = load_audit_pool(label) if label else load_audit_pool()
     s = pd.read_csv(P(SCORES)).set_index("pool_row_idx").loc[d.pool_row_idx].reset_index()
     assert (s.id.astype(str).to_numpy() == d.id.astype(str).to_numpy()).all()
     d = pd.concat([d.reset_index(drop=True), s.drop(columns=["pool_row_idx", "id"])], axis=1)
@@ -175,10 +175,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n_boot", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--label", default=None, help="tier labelling (default: the headline, relabel.HEADLINE_CURRENT)")
+    ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     os.chdir(ROOT)
-    os.makedirs(OUT, exist_ok=True)
-    u, S, missing = unique_table()
+    out = a.out
+    os.makedirs(out, exist_ok=True)
+    u, S, missing = unique_table(a.label)
     sels = [s for s in DETERMINISTIC if s not in missing] + (["quality (random ties)"] if "quality" not in missing else [])
     t = pd.concat([bootstrap(u, S, sels, a.n_boot, a.seed), random_hypergeom(u)], ignore_index=True)
     extra = [dict(selector=s, method="MISSING (scores not saved)") for s in missing] + \
@@ -189,8 +192,9 @@ def main():
     t = t.sort_values(["axis", "budget", "selector", "_o", "group"], na_position="last").drop(columns="_o")
     cols = ["selector", "axis", "group", "budget", "method", "pool_unique", "k", "rr_reported_a5c", "rr_point",
             "rr_p025", "rr_p50", "rr_p975", "rr_boot_mean", "ci_excludes_1", "share_resamples_rr0", "n_valid", "n_boot"]
-    t[cols].to_csv(f"{OUT}/rr_bootstrap_ci.csv", index=False, float_format="%.6g")
-    print(f"wrote {OUT}/rr_bootstrap_ci.csv ({len(t)} rows); missing={missing}")
+    t["labeling"] = u.labeling.iloc[0]
+    t[cols + ["labeling"]].to_csv(f"{out}/rr_bootstrap_ci.csv", index=False, float_format="%.6g")
+    print(f"wrote {out}/rr_bootstrap_ci.csv ({len(t)} rows, labeling {u.labeling.iloc[0]}); missing={missing}")
 
 
 if __name__ == "__main__":

@@ -157,6 +157,9 @@ def pool_codes() -> list[str]:
     s = set()
     for spec in POOLS.values():
         s |= set(pd.read_parquet(os.path.join(ROOT, spec["md"]), columns=["language"]).language)
+    cfg = os.path.join(ROOT, "audit/configs/muri_row_configs.csv")       # MURI-IT config languages (W5)
+    if os.path.exists(cfg):
+        s |= set(pd.read_csv(cfg, dtype=str, keep_default_na=False).muri_config)
     return sorted(s)
 
 

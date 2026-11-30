@@ -63,7 +63,7 @@ def label_rows(rows: list[dict], lid) -> list[dict]:
     for r in rows:
         if "glotlid_conf" not in r:                     # MURI-IT rows from collect_muri
             r["language"], r["glotlid_conf"] = lid.predict(instruction_text(r))
-    md = pd.DataFrame([{k: r.get(k) for k in ("id", "source", "language", "glotlid_conf")} for r in rows])
+    md = pd.DataFrame([{k: r.get(k) for k in ("id", "source", "language", "glotlid_conf", "muri_config")} for r in rows])
     md, _ = label_frame(md)
     for r, t in zip(rows, md.resource_bucket):
         r["resource_bucket"] = t
@@ -112,6 +112,8 @@ def main():
         rows = collect_muri(iso, MURI_CONFIG[iso], plan["n_inject"], base_ids, lid, max_scan=max(60000, 40 * plan["n_inject"]))
         if len(rows) < plan["n_inject"]:
             raise SystemExit(f"{iso}: only {len(rows)} MURI-IT rows (< {plan['n_inject']})")
+        for r in rows:
+            r["muri_config"] = MURI_CONFIG[iso]           # W5 headline: MURI-IT rows take their config language
         injected += rows
         checksums[iso] = hashlib.sha256("\n".join(r["id"] for r in rows).encode()).hexdigest()[:16]
     pool = label_rows(assemble(base, injected, plan["base_target"]), lid)

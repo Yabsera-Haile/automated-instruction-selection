@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from audit.labels.relabel import L2T_HEADLINE, glotlid_predict, relabel_lang2tax
+from audit.labels.relabel import HEADLINE_CURRENT, glotlid_predict, load_muri_configs, relabel_lang2tax, relabel_muri_config
 
 
 class PinnedGlotLID:
@@ -45,9 +45,15 @@ def extended_crosswalk(codes) -> tuple[dict, pd.DataFrame]:
 
 
 def label_frame(md: pd.DataFrame, conf_col: str = "glotlid_conf") -> tuple[pd.DataFrame, pd.DataFrame]:
-    """`md` needs id, source, language (GlotLID v3 code), `conf_col`. Adds the A5c columns and sets
-    resource_bucket to the headline tier. Returns (labelled frame, crosswalk rows added on the fly)."""
-    xw, new = extended_crosswalk(md.language.unique())
-    d = relabel_lang2tax(md, conf_col=conf_col, crosswalk=xw)
-    d["resource_bucket"] = d[f"tier_{L2T_HEADLINE}"]
+    """`md` needs id, source, language (GlotLID v3 code), `conf_col`; MURI-IT rows need their MURI-IT
+    config, either in a `muri_config` column or in audit/configs/muri_row_configs.csv. Adds the A5c and
+    W5 columns and sets resource_bucket to the headline tier (lang2tax_muri_config_flagged).
+    Returns (labelled frame, crosswalk rows added on the fly)."""
+    cfg = load_muri_configs()
+    if "muri_config" in md:
+        cfg.update({str(i): c for i, c in zip(md.id, md.muri_config) if isinstance(c, str) and c})
+    codes = set(md.language) | {cfg[str(i)] for i, s in zip(md.id, md.source) if s == "muri" and str(i) in cfg}
+    xw, new = extended_crosswalk(codes)
+    d = relabel_muri_config(relabel_lang2tax(md, conf_col=conf_col, crosswalk=xw), cfg, xw)
+    d["resource_bucket"] = d[f"tier_{HEADLINE_CURRENT}"]
     return d, new

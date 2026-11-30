@@ -1,0 +1,17 @@
+labeling,tier,n,mean,sd_ddof1,se,n_rating_1,n_rating_2,n_rating_3,n_rating_4,n_rating_5
+lang2tax_muri_config_flagged,0,30,3.833,1.085,0.198,2,1,5,14,8
+lang2tax_muri_config_flagged,1,1061,2.844,1.261,0.039,191,224,346,159,141
+lang2tax_muri_config_flagged,2,188,3.319,1.293,0.094,22,30,42,54,40
+lang2tax_muri_config_flagged,3,397,2.975,1.499,0.075,93,77,68,65,94
+lang2tax_muri_config_flagged,4,408,4.074,1.164,0.058,16,37,55,93,207
+lang2tax_muri_config_flagged,5,8474,4.046,1.252,0.014,564,626,1188,1575,4521
+lang2tax_muri_config_flagged,unidentified,236,3.551,1.456,0.095,35,25,41,45,90
+lang2tax_muri_config_flagged,unlisted,22,4.091,0.921,0.196,0,2,2,10,8
+lang2tax_flagged_to_unidentified,0,35,3.771,1.087,0.184,2,2,7,15,9
+lang2tax_flagged_to_unidentified,1,1001,2.813,1.27,0.04,188,221,315,144,133
+lang2tax_flagged_to_unidentified,2,240,3.333,1.216,0.078,24,32,70,68,46
+lang2tax_flagged_to_unidentified,3,394,2.987,1.504,0.076,92,76,66,65,95
+lang2tax_flagged_to_unidentified,4,408,4.074,1.164,0.058,16,37,55,93,207
+lang2tax_flagged_to_unidentified,5,8474,4.046,1.252,0.014,564,626,1188,1575,4521
+lang2tax_flagged_to_unidentified,unidentified,236,3.551,1.456,0.095,35,25,41,45,90
+lang2tax_flagged_to_unidentified,unlisted,28,3.679,1.219,0.23,2,3,5,10,8

@@ -1,0 +1,17 @@
+labeling = lang2tax_muri_config_flagged
+Aya tiers 0-2 vs Aya tier 5: 3.247 (n=554) vs 3.990 (n=197); diff -0.743; Welch t=-7.15, df=351, p=5e-12; 95% bootstrap CI [-0.945, -0.542]
+Aya tier 2 vs Aya tier 5   : 3.333 (n=186) vs 3.990 (n=197); diff -0.657; Welch t=-5.06, df=378, p=6.4e-07; 95% bootstrap CI [-0.906, -0.403]
+MURI-IT vs Tulu-3, tier 2  : nan (n=0) vs 3.319 (n=188); diff +nan; Welch t=nan, df=nan, p=nan; 95% bootstrap CI [+nan, +nan]
+
+labeling = lang2tax_flagged_to_unidentified
+Aya tiers 0-2 vs Aya tier 5: 3.247 (n=554) vs 3.990 (n=197); diff -0.743; Welch t=-7.15, df=351, p=5e-12; 95% bootstrap CI [-0.945, -0.542]
+Aya tier 2 vs Aya tier 5   : 3.333 (n=186) vs 3.990 (n=197); diff -0.657; Welch t=-5.06, df=378, p=6.4e-07; 95% bootstrap CI [-0.906, -0.403]
+MURI-IT vs Tulu-3, tier 2  : 3.385 (n=52) vs 3.319 (n=188); diff +0.065; Welch t=0.42, df=117, p=0.67; 95% bootstrap CI [-0.235, +0.362]
+
+== MURI-IT vs Aya within tier (lang2tax_muri_config_flagged); unique ids, Welch t-test
+tier 1: MURI-IT 2.601 (n=666) vs Aya 3.191 (n=362); diff -0.590; Welch p = 7.35e-13
+tier 3: MURI-IT 1.947 (n=150) vs Aya 3.508 (n=179); diff -1.562; Welch p = 8.69e-26
+
+== MURI-IT vs Aya within tier (lang2tax_flagged_to_unidentified); unique ids, Welch t-test
+tier 1: MURI-IT 2.525 (n=606) vs Aya 3.191 (n=362); diff -0.666; Welch p = 1.86e-15
+tier 3: MURI-IT 1.959 (n=147) vs Aya 3.508 (n=179); diff -1.549; Welch p = 9.04e-25

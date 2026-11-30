@@ -21,7 +21,7 @@ import os
 import numpy as np
 import pandas as pd
 
-from audit.labels.relabel import L2T_HEADLINE, relabel, relabel_lang2tax
+from audit.labels.relabel import HEADLINE_CURRENT, L2T_HEADLINE, relabel, relabel_lang2tax, relabel_muri_config
 from audit.labels.report_a5b import load_pool
 from audit.metrics.export_paper_tables import rr_table
 from audit.metrics.run_audit import build_tidy
@@ -39,9 +39,11 @@ LABEL = f"tier_{L2T_HEADLINE}"
 AXES = {"resource_tier": "resource_bucket", "skill": "skill_label"}
 
 
-def load_audit_pool() -> pd.DataFrame:
-    d = relabel_lang2tax(relabel(load_pool("10842"), conf_col="glotlid_conf"), conf_col="glotlid_conf")
-    return d.assign(resource_bucket=d[LABEL].astype(str)).sort_values("pool_row_idx").reset_index(drop=True)
+def load_audit_pool(label: str = HEADLINE_CURRENT) -> pd.DataFrame:
+    """The 10,842 pool with every labelling; resource_bucket = tier_<label> (default: the W5 headline,
+    lang2tax_muri_config_flagged; L2T_HEADLINE = the A5c sensitivity variant)."""
+    d = relabel_muri_config(relabel_lang2tax(relabel(load_pool("10842"), conf_col="glotlid_conf"), conf_col="glotlid_conf"))
+    return d.assign(resource_bucket=d[f"tier_{label}"].astype(str), labeling=label)         .sort_values("pool_row_idx").reset_index(drop=True)
 
 
 def selections(d: pd.DataFrame, scores: np.ndarray) -> list[dict]:
@@ -116,7 +118,7 @@ def build_table(d: pd.DataFrame, sels: list[dict], iv: pd.DataFrame) -> pd.DataF
     for s in TIE_SEEDS:                                   # fast path == audit code on the B6 seeds
         assert np.allclose(t[f"_rr_s{s}"], t[f"rr_random_tie_s{s}"]), f"vectorized RR differs from build_tidy (seed {s})"
     t = t.drop(columns=[f"_rr_s{s}" for s in TIE_SEEDS])
-    t["labeling"] = L2T_HEADLINE
+    t["labeling"] = d.labeling.iloc[0]
     order = {g: i for i, g in enumerate(TIERS)}
     t["_o"] = [order.get(g, 100) if a == "resource_tier" else 200 for a, g in zip(t.axis, t.group)]
     cols = ["labeling", "axis", "group", "budget", "pool_unique", "rr_pool_order", "rr_random_tie_mean_s0_2",
@@ -182,17 +184,19 @@ def plot(t: pd.DataFrame, axis: str, path: str) -> None:
         axes[j // nc][j % nc].axis("off")
     h, l = axes[0][0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", ncol=3, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 0.985))
-    fig.suptitle(f"Quality selector, 10,842 audit pool, by {axis.replace('_', ' ')} (A5c lang2tax labels)",
+    fig.suptitle(f"Quality selector, 10,842 audit pool, by {axis.replace('_', ' ')} ({t.labeling.iloc[0]} labels)",
                  fontsize=10, color=INK, y=1.02)
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     fig.savefig(path, dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
-def main(n_orders: int = 1000):
+def main(n_orders: int = 1000, label: str = HEADLINE_CURRENT, out: str | None = None):
+    global OUT
+    OUT = out or OUT
     os.chdir(ROOT)
     os.makedirs(OUT, exist_ok=True)
-    d = load_audit_pool()
+    d = load_audit_pool(label)
     sc = pd.read_csv(P(SC10)).set_index("pool_row_idx").loc[d.pool_row_idx]
     assert (sc.id.astype(str).to_numpy() == d.id.astype(str).to_numpy()).all()
     scores = sc.judge_score.to_numpy(float)
@@ -207,4 +211,9 @@ def main(n_orders: int = 1000):
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--label", default=HEADLINE_CURRENT)
+    ap.add_argument("--out", default=None)
+    a = ap.parse_args()
+    main(label=a.label, out=a.out)

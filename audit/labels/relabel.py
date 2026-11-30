@@ -135,3 +135,43 @@ def relabel_lang2tax(d: pd.DataFrame, conf_col: str = "language_prob", crosswalk
                               "l2t_flag_code_und_or_zxx"]].any(axis=1)
     d[f"tier_{L2T_HEADLINE}"] = d.tier_lang2tax.where(~d.l2t_flagged_any, "unidentified")
     return d
+
+
+# --------------------------------------------------------------------------- W5 headline
+MURI_CFG = os.path.join(ROOT, "audit/configs/muri_row_configs.csv")
+L2T_MURI = "lang2tax_muri_config_flagged"
+HEADLINE_CURRENT = L2T_MURI          # the paper's headline labelling (W5); L2T_HEADLINE is the A5c sensitivity variant
+
+
+def load_muri_configs(path: str = MURI_CFG) -> dict:
+    """MURI-IT row id -> MURI-IT config (audit.labels.muri_configs)."""
+    x = pd.read_csv(path, dtype=str, keep_default_na=False)
+    return dict(zip(x.id, x.muri_config))
+
+
+def relabel_muri_config(d: pd.DataFrame, configs: dict | None = None, crosswalk: dict | None = None) -> pd.DataFrame:
+    """Add `tier_lang2tax_muri_config_flagged` to a relabel_lang2tax() output.
+      MURI-IT rows   lang2tax class of their MURI-IT config language (crosswalk incl. macrolanguage rules)
+      Tulu 3 rows    unchanged: GlotLID v3 label + the flagged_to_unidentified rule
+    A MURI-IT row without a known config is an error (the table must cover every pool)."""
+    from audit.labels.lang2tax import load_crosswalk
+    cfg = configs if configs is not None else load_muri_configs()
+    xw = crosswalk or load_crosswalk()
+    d = d.copy()
+    muri = (d.source == "muri").to_numpy()
+    d["muri_config"] = [cfg.get(str(i), "") if m else "" for i, m in zip(d.id, muri)]
+    missing = sorted({str(i) for i, m, c in zip(d.id, muri, d.muri_config) if m and not c})
+    assert not missing, f"{len(missing)} MURI-IT rows have no config (rebuild audit/configs/muri_row_configs.csv): {missing[:3]}"
+    unknown = sorted(set(d.muri_config[muri]) - set(xw))
+    assert not unknown, f"MURI-IT configs missing from the crosswalk: {unknown}"
+    d[f"tier_{L2T_MURI}"] = [xw[c] if m else t for m, c, t in zip(muri, d.muri_config, d[f"tier_{L2T_HEADLINE}"])]
+    return d
+
+
+def label_all(md: pd.DataFrame, conf_col: str = "language_prob", configs: dict | None = None) -> pd.DataFrame:
+    """relabel -> relabel_lang2tax -> relabel_muri_config; resource_bucket = HEADLINE_CURRENT,
+    the builder tier kept as resource_bucket_builder."""
+    d = relabel_muri_config(relabel_lang2tax(relabel(md, conf_col=conf_col), conf_col=conf_col), configs)
+    d["resource_bucket_builder"] = md.resource_bucket.to_numpy()
+    d["resource_bucket"] = d[f"tier_{HEADLINE_CURRENT}"]
+    return d
