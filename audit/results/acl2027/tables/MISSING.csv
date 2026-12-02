@@ -1,12 +1,4 @@
 table,row,column,reason
-language_downstream,Judge (random ties)@0.1,Held-out ppl ↓,B6 P1 not collected yet
-language_downstream,Judge (random ties)@0.1,chrF++ eng→xx,B6 P1 not collected yet
-language_downstream,Judge (random ties)@0.1,chrF++ xx→eng,B6 P1 not collected yet
-language_downstream,Judge (random ties)@0.1,Belebele,B6 P1 not collected yet
-language_downstream,Judge (random ties)@0.25,Held-out ppl ↓,B6 P1 not collected yet
-language_downstream,Judge (random ties)@0.25,chrF++ eng→xx,B6 P1 not collected yet
-language_downstream,Judge (random ties)@0.25,chrF++ xx→eng,B6 P1 not collected yet
-language_downstream,Judge (random ties)@0.25,Belebele,B6 P1 not collected yet
 skills,Base,"MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
 skills,Full data,"MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table
 skills,"Random, proportional","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU in this table

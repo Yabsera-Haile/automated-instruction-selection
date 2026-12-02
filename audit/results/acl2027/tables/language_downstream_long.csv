@@ -71,33 +71,61 @@ random,0.25,2,belebele,0.453333,round4_results.parquet
 random,0.25,2,chrf_eng_to_xx,31.8299,round4_results.parquet
 random,0.25,2,chrf_xx_to_eng,51.0655,round4_results.parquet
 random,0.25,2,heldout_ppl,27.5723,round4_results.parquet
+quality-rt,0.1,1,heldout_ppl,30.5766,B6 b6_results.csv
+quality-rt,0.1,1,chrf_xx_to_eng,51.2833,B6 b6_results.csv
+quality-rt,0.1,1,chrf_eng_to_xx,31.4133,B6 b6_results.csv
+quality-rt,0.1,1,belebele,0.431429,B6 b6_results.csv
+quality-rt,0.1,2,heldout_ppl,30.3655,B6 b6_results.csv
+quality-rt,0.1,2,chrf_xx_to_eng,51.0715,B6 b6_results.csv
+quality-rt,0.1,2,chrf_eng_to_xx,32.863,B6 b6_results.csv
+quality-rt,0.1,2,belebele,0.438254,B6 b6_results.csv
+quality-rt,0.25,1,heldout_ppl,29.6037,B6 b6_results.csv
+quality-rt,0.25,1,chrf_xx_to_eng,51.5417,B6 b6_results.csv
+quality-rt,0.25,1,chrf_eng_to_xx,32.626,B6 b6_results.csv
+quality-rt,0.25,1,belebele,0.464444,B6 b6_results.csv
+quality-rt,0.25,0,heldout_ppl,29.4518,B6 b6_results.csv
+quality-rt,0.25,0,chrf_xx_to_eng,51.0946,B6 b6_results.csv
+quality-rt,0.25,0,chrf_eng_to_xx,32.9845,B6 b6_results.csv
+quality-rt,0.25,0,belebele,0.452698,B6 b6_results.csv
+quality,0.25,2,heldout_ppl,29.7126,B6 b6_results.csv
+quality,0.25,2,chrf_xx_to_eng,51.2051,B6 b6_results.csv
+quality,0.25,2,chrf_eng_to_xx,32.0488,B6 b6_results.csv
+quality,0.25,2,belebele,0.467778,B6 b6_results.csv
+quality-rt,0.25,2,heldout_ppl,29.7721,B6 b6_results.csv
+quality-rt,0.25,2,chrf_xx_to_eng,51.15,B6 b6_results.csv
+quality-rt,0.25,2,chrf_eng_to_xx,33.8252,B6 b6_results.csv
+quality-rt,0.25,2,belebele,0.463492,B6 b6_results.csv
+quality,0.25,1,belebele,0.471905,B6 b6_results.csv
+quality,0.25,1,chrf_eng_to_xx,32.2865,B6 b6_results.csv
+quality,0.25,1,chrf_xx_to_eng,50.5756,B6 b6_results.csv
+quality,0.25,1,heldout_ppl,30.8565,B6 b6_results.csv
+quality,0.1,1,belebele,0.465714,B6 b6_results.csv
+quality,0.1,1,chrf_eng_to_xx,32.2621,B6 b6_results.csv
+quality,0.1,1,chrf_xx_to_eng,51.1201,B6 b6_results.csv
+quality,0.1,1,heldout_ppl,35.8924,B6 b6_results.csv
+quality-rt,0.1,0,belebele,0.409841,B6 b6_results.csv
+quality-rt,0.1,0,chrf_eng_to_xx,32.4926,B6 b6_results.csv
+quality-rt,0.1,0,chrf_xx_to_eng,50.8931,B6 b6_results.csv
+quality-rt,0.1,0,heldout_ppl,30.4359,B6 b6_results.csv
+quality,0.1,2,heldout_ppl,35.7335,B6 b6_results.csv
+quality,0.1,2,chrf_xx_to_eng,51.0126,B6 b6_results.csv
+quality,0.1,2,chrf_eng_to_xx,31.2966,B6 b6_results.csv
+quality,0.1,2,belebele,0.407143,B6 b6_results.csv
 full,1,1,heldout_ppl,28.1098,A2 heldout_ppl json
 full,1,2,heldout_ppl,28.2102,A2 heldout_ppl json
 perplexity-high,0.1,1,heldout_ppl,29.9751,A2 heldout_ppl json
 perplexity-high,0.1,2,heldout_ppl,29.515,A2 heldout_ppl json
 perplexity-high,0.25,1,heldout_ppl,26.9109,A2 heldout_ppl json
 perplexity-high,0.25,2,heldout_ppl,26.8521,A2 heldout_ppl json
-quality,0.1,1,heldout_ppl,35.8924,A2 heldout_ppl json
-quality,0.1,2,heldout_ppl,35.7335,A2 heldout_ppl json
-quality,0.25,1,heldout_ppl,30.8565,A2 heldout_ppl json
-quality,0.25,2,heldout_ppl,29.7126,A2 heldout_ppl json
-quality,0.1,2,chrf_eng_to_xx,31.2966,"A2 stageb_seed_results.csv (macro, 4 dp)"
-quality,0.1,2,belebele,0.4071,"A2 stageb_seed_results.csv (macro, 4 dp)"
-quality,0.1,1,chrf_eng_to_xx,32.2621,"A2 stageb_seed_results.csv (macro, 4 dp)"
-quality,0.1,1,belebele,0.4657,"A2 stageb_seed_results.csv (macro, 4 dp)"
-perplexity-high,0.1,1,chrf_eng_to_xx,5.8685,"A2 stageb_seed_results.csv (macro, 4 dp)"
-perplexity-high,0.1,1,belebele,0.229,"A2 stageb_seed_results.csv (macro, 4 dp)"
-quality,0.25,1,chrf_eng_to_xx,32.2865,"A2 stageb_seed_results.csv (macro, 4 dp)"
-quality,0.25,1,belebele,0.4719,"A2 stageb_seed_results.csv (macro, 4 dp)"
-perplexity-high,0.1,2,chrf_eng_to_xx,6.4658,"A2 stageb_seed_results.csv (macro, 4 dp)"
-perplexity-high,0.1,2,belebele,0.2294,"A2 stageb_seed_results.csv (macro, 4 dp)"
-quality,0.25,2,chrf_eng_to_xx,32.0488,"A2 stageb_seed_results.csv (macro, 4 dp)"
-quality,0.25,2,belebele,0.4678,"A2 stageb_seed_results.csv (macro, 4 dp)"
-perplexity-high,0.25,1,chrf_eng_to_xx,27.3707,"A2 stageb_seed_results.csv (macro, 4 dp)"
-perplexity-high,0.25,1,belebele,0.3221,"A2 stageb_seed_results.csv (macro, 4 dp)"
-perplexity-high,0.25,2,chrf_eng_to_xx,28.7466,"A2 stageb_seed_results.csv (macro, 4 dp)"
-perplexity-high,0.25,2,belebele,0.366,"A2 stageb_seed_results.csv (macro, 4 dp)"
 full,1,1,chrf_eng_to_xx,33.368,"A2 stageb_seed_results.csv (macro, 4 dp)"
+perplexity-high,0.25,2,belebele,0.366,"A2 stageb_seed_results.csv (macro, 4 dp)"
+perplexity-high,0.25,2,chrf_eng_to_xx,28.7466,"A2 stageb_seed_results.csv (macro, 4 dp)"
+perplexity-high,0.25,1,belebele,0.3221,"A2 stageb_seed_results.csv (macro, 4 dp)"
+perplexity-high,0.25,1,chrf_eng_to_xx,27.3707,"A2 stageb_seed_results.csv (macro, 4 dp)"
+perplexity-high,0.1,1,belebele,0.229,"A2 stageb_seed_results.csv (macro, 4 dp)"
+perplexity-high,0.1,1,chrf_eng_to_xx,5.8685,"A2 stageb_seed_results.csv (macro, 4 dp)"
+perplexity-high,0.1,2,belebele,0.2294,"A2 stageb_seed_results.csv (macro, 4 dp)"
+perplexity-high,0.1,2,chrf_eng_to_xx,6.4658,"A2 stageb_seed_results.csv (macro, 4 dp)"
 full,1,1,belebele,0.4278,"A2 stageb_seed_results.csv (macro, 4 dp)"
 full,1,2,chrf_eng_to_xx,33.7878,"A2 stageb_seed_results.csv (macro, 4 dp)"
 full,1,2,belebele,0.4443,"A2 stageb_seed_results.csv (macro, 4 dp)"
