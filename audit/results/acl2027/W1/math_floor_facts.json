@@ -1,5 +1,5 @@
 {
-  "overlap_abs_sets": "MISSING (SemDeDup set server-only)",
+  "overlap_abs_sets": 25,
   "perplexity_high_check": {
     "report": {
       "math": 150,

@@ -1,0 +1,7 @@
+selector,seed,path,n_rows,ceb,hau,kir,mlt,plt,som,zul,ALL_TARGET
+perplexity-low,0,audit/results/stagec/phase2/necessity/armA_langtight/subsets/perplexity-low__absolute__s0.jsonl,3500,500,500,500,500,500,500,500,3500
+perplexity-low,1,audit/results/stagec/phase2/necessity/armA_langtight/subsets/perplexity-low__absolute__s1.jsonl,3500,500,500,500,500,500,500,500,3500
+perplexity-low,2,audit/results/stagec/phase2/necessity/armA_langtight/subsets/perplexity-low__absolute__s2.jsonl,3500,500,500,500,500,500,500,500,3500
+quality,0,audit/results/stagec/phase2/matrix/subsets_wave1/quality__language__absolute__b02__s0.jsonl,3500,500,500,500,500,500,500,500,3500
+quality,1,audit/results/stagec/phase2/matrix/subsets_wave1/quality__language__absolute__b02__s1.jsonl,3500,500,500,500,500,500,500,500,3500
+quality,2,audit/results/stagec/phase2/matrix/subsets_wave1/quality__language__absolute__b02__s2.jsonl,3500,500,500,500,500,500,500,500,3500

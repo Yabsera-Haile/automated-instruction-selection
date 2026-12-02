@@ -41,7 +41,7 @@
     "axis": "language",
     "floor": "proportional",
     "budget": 0.1,
-    "pool_order_reproduces_trained": null,
+    "pool_order_reproduces_trained": true,
     "n_pool_order": 3709
   },
   "quality-rt__language__absolute__b10": {
@@ -50,7 +50,7 @@
     "axis": "language",
     "floor": "absolute",
     "budget": 0.1,
-    "pool_order_reproduces_trained": null,
+    "pool_order_reproduces_trained": true,
     "n_pool_order": 3709
   },
   "quality-rt__skill__proportional__b10": {
@@ -59,7 +59,7 @@
     "axis": "skill",
     "floor": "proportional",
     "budget": 0.1,
-    "pool_order_reproduces_trained": null,
+    "pool_order_reproduces_trained": true,
     "n_pool_order": 3709
   },
   "quality-rt__skill__absolute__b10": {
@@ -68,7 +68,7 @@
     "axis": "skill",
     "floor": "absolute",
     "budget": 0.1,
-    "pool_order_reproduces_trained": null,
+    "pool_order_reproduces_trained": true,
     "n_pool_order": 3709
   },
   "quality-rt__language__proportional__b02": {
@@ -77,7 +77,7 @@
     "axis": "language",
     "floor": "proportional",
     "budget": 0.02,
-    "pool_order_reproduces_trained": null,
+    "pool_order_reproduces_trained": true,
     "n_pool_order": 742
   },
   "quality-rt__language__absolute__b02": {
@@ -86,7 +86,7 @@
     "axis": "language",
     "floor": "absolute",
     "budget": 0.02,
-    "pool_order_reproduces_trained": null,
+    "pool_order_reproduces_trained": true,
     "n_pool_order": 3500
   }
 }

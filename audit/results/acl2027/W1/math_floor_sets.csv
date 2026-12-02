@@ -1,5 +1,6 @@
 set,origin,n,share_gsm8k_style,share_competition_style,instr_words_median,instr_words_q25,instr_words_q75,resp_words_median,resp_words_q25,resp_words_q75,ppl_nll_median,ppl_nll_q25,ppl_nll_q75,judge_mean,judge_1,judge_2,judge_3,judge_4,judge_5,src::tulu_v3.9_open_math_2_gsm8k_50k,src::tulu-3-sft-personas-math-grade,src::personahub_math_v5_regen_149960,src::numinamath_tir_math_decontaminated,src::tulu_v3.9_personahub_math_interm_algebra_20k
-perplexity-high|skill|absolute@0.1,"recomputed (deterministic; protected=['instruction_following', 'math'])",150,0.8467,0.1533,44,32,60.75,65,51,105.2,1.337,1.283,1.403,4.547,2,12,8,8,120,123,4,13,10,0
-perplexity-high|skill|proportional@0.1,recomputed (deterministic; protected=None),1052,0.7776,0.2224,50,35,89.25,102,70,220.2,1.056,0.9982,1.162,4.527,16,58,93,74,811,672,146,176,48,10
-semdedup|skill|absolute@0.1,MISSING: server-only,,,,,,,,,,,,,,,,,,,,,,,
-math pool after quality gate (reference),pool,1.052e+04,0.2922,0.7078,130,52,199,365,198,497.5,0.603,0.4705,0.7729,4.236,317,722,1602,1393,6481,1479,1593,4766,2015,662
+perplexity-high|skill|absolute@0.1,subset file s0,150,0.8467,0.1533,44,32,60.75,65,51,105.2,1.337,1.283,1.403,4.547,2,12,8,8,120,123,4,13,10,0
+perplexity-high|skill|proportional@0.1,subset file s0,1052,0.7776,0.2224,50,35,89.25,102,70,220.2,1.056,0.9982,1.162,4.527,16,58,93,74,811,672,146,176,48,10
+semdedup|skill|absolute@0.1,subset file s0,150,0.3,0.7,68,34.25,158,352,152,505.5,0.8697,0.6699,1.091,3.54,19,25,25,18,63,27,18,45,60,0
+semdedup|skill|proportional@0.1,subset file s0,1052,0.5057,0.4943,63,37,105,204,117.8,376,0.8073,0.6173,0.9918,4.121,58,107,136,100,651,328,204,205,313,2
+math pool after quality gate (reference),pool,10515,0.2922,0.7078,130,52,199,365,198,497.5,0.603,0.4705,0.7729,4.236,317,722,1602,1393,6481,1479,1593,4766,2015,662

@@ -1,0 +1,75 @@
+{
+  "condition": "quality-rt__skill__proportional__b10__s0",
+  "base_model": "google/gemma-3-4b-pt",
+  "adapter": "audit/results/stagec/b6/checkpoints/quality-rt__skill__proportional__b10__s0",
+  "prompt": "",
+  "split": "devtest",
+  "languages": {
+    "ceb": {
+      "nll": 3.287829229148505,
+      "ppl": 26.784657149254627,
+      "n_tokens": 47981,
+      "n_sentences": 1012
+    },
+    "hau": {
+      "nll": 3.820611114833885,
+      "ppl": 45.632086246480526,
+      "n_tokens": 46889,
+      "n_sentences": 1012
+    },
+    "kir": {
+      "nll": 2.8277653230367172,
+      "ppl": 16.907635473065948,
+      "n_tokens": 52647,
+      "n_sentences": 1012
+    },
+    "mlt": {
+      "nll": 2.790952324528234,
+      "ppl": 16.296532001442078,
+      "n_tokens": 58723,
+      "n_sentences": 1012
+    },
+    "plt": {
+      "nll": 3.32242917710037,
+      "ppl": 27.727624125304438,
+      "n_tokens": 55907,
+      "n_sentences": 1012
+    },
+    "som": {
+      "nll": 3.864410210143761,
+      "ppl": 47.675145821708746,
+      "n_tokens": 52374,
+      "n_sentences": 1012
+    },
+    "zul": {
+      "nll": 3.475528695387644,
+      "ppl": 32.31490876430985,
+      "n_tokens": 53556,
+      "n_sentences": 1012
+    },
+    "eng": {
+      "nll": 3.255572269437165,
+      "ppl": 25.934451782266873,
+      "n_tokens": 27114,
+      "n_sentences": 1012
+    },
+    "spa": {
+      "nll": 3.066122553815197,
+      "ppl": 21.458536834389708,
+      "n_tokens": 35125,
+      "n_sentences": 1012
+    },
+    "cmn": {
+      "nll": 3.7539113524837466,
+      "ppl": 42.687722622413,
+      "n_tokens": 29240,
+      "n_sentences": 1012
+    },
+    "arb": {
+      "nll": 3.063864943052825,
+      "ppl": 21.410146454561815,
+      "n_tokens": 39874,
+      "n_sentences": 1012
+    }
+  }
+}

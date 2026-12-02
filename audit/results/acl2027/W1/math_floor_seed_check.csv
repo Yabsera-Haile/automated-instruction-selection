@@ -1,5 +1,5 @@
 cell,math_set_hash_by_seed,identical_across_seeds,basis
-perplexity-high|skill|absolute@0.1,9996cabf3877,True,"recomputed (deterministic; protected=['instruction_following', 'math'])"
-perplexity-high|skill|proportional@0.1,1549a94dbd71,True,recomputed (deterministic; protected=None)
-semdedup|skill|absolute@0.1,None / None / None,,"MISSING: SemDeDup 37,090 scores/subsets are server-only"
-semdedup|skill|proportional@0.1,None / None / None,,"MISSING: SemDeDup 37,090 scores/subsets are server-only"
+perplexity-high|skill|absolute@0.1,9996cabf3877 / 9996cabf3877 / 9996cabf3877,True,subset files
+perplexity-high|skill|proportional@0.1,1549a94dbd71 / 1549a94dbd71 / 1549a94dbd71,True,subset files
+semdedup|skill|absolute@0.1,43adc9ba0080 / 43adc9ba0080 / 43adc9ba0080,True,subset files
+semdedup|skill|proportional@0.1,d94c71129f8b / d94c71129f8b / d94c71129f8b,True,subset files
