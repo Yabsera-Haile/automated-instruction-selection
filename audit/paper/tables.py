@@ -37,7 +37,12 @@ MISSING = "MISSING"
 DECISIVE = ["ceb", "hau", "kir", "mlt", "plt", "som", "zul"]
 CONTROL = ["eng", "spa", "cmn", "arb"]
 SEL = {"random": "Random", "perplexity-high": "PPL-high", "perplexity-low": "PPL-low", "perplexity-mid": "PPL-mid",
-       "ifd": "IFD", "semdedup": "SemDeDup", "quality": "Judge", "rdsplus": "RDS+", "base": "Base", "full": "Full data"}
+       "ifd": "IFD", "semdedup": "SemDeDup", "quality": "Judge, file order (released)", "quality-rt": "Judge",
+       "rdsplus": "RDS+", "base": "Base", "full": "Full data"}
+# Paper convention (W6): "Judge" = the quality selector with RANDOM tie-breaking (B6/B6b; tie seed = training seed).
+# The released selections broke ties by pool-file order; they are reported only as a "file order (released)" sensitivity.
+FIG_ORDER = ["random", "perplexity-high", "perplexity-low", "perplexity-mid", "ifd", "semdedup", "quality-rt", "rdsplus"]
+N5 = "‡"                                   # marks a cell averaged over 5 seeds (B6b)
 SEL_ORDER = ["random", "perplexity-high", "perplexity-low", "perplexity-mid", "ifd", "semdedup", "quality", "rdsplus"]
 TIERS = ["0", "1", "2", "3", "4", "5", "unlisted", "unidentified"]
 BUDGETS5 = [0.01, 0.05, 0.1, 0.25, 0.5]
@@ -152,7 +157,8 @@ def cell(summ: pd.DataFrame, where: dict, k: str, table: str, row: str, col: str
     if x.empty:
         return fmt(np.nan, np.nan, 0, table=table, row=row, col=col, reason=reason), 0
     r = x.iloc[0]
-    return fmt(r["mean"], r["sd"], int(r["n"]), DEC.get(k.split(":")[-1], 3), table, row, col), int(r["n"])
+    v = fmt(r["mean"], r["sd"], int(r["n"]), DEC.get(k.split(":")[-1], 3), table, row, col)
+    return (v + N5 if int(r["n"]) == 5 else v), int(r["n"])
 
 
 # --------------------------------------------------------------------------- Stage C long table
@@ -179,10 +185,34 @@ def semdedup_w2_rows() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def judge_random_tie_rows() -> pd.DataFrame:
+    """Random-tie Judge cells (selector "quality-rt"): B6 seeds 0-2 + B6b seeds 3-4; and the B6b Random seeds 3-4."""
+    def key(cell):
+        parts = cell.split("__")
+        b = int(parts[-1][1:]) / 100
+        if parts[0] == "random":
+            return dict(selector="random", axis="-", floor="random", budget=b)
+        return (dict(selector="quality-rt", axis="-", floor="none", budget=b) if parts[1] == "none"
+                else dict(selector="quality-rt", axis=parts[1], floor=parts[2], budget=b))
+    parts = []
+    b6 = P("audit/results/acl2027/B6/b6_results.csv")
+    if os.path.exists(b6):
+        d = pd.read_csv(b6)
+        parts.append(d[(d.tie_break == "random") & (d.cell.str.count("__") >= 2)])
+    b6b = P("audit/results/acl2027/B6b/b6b_results.csv")
+    if os.path.exists(b6b):
+        parts.append(pd.read_csv(b6b))
+    if not parts:
+        return pd.DataFrame(columns=["selector", "axis", "floor", "budget", "seed", "group", "metric", "value"])
+    d = pd.concat(parts, ignore_index=True)
+    meta = pd.DataFrame([key(c) for c in d.cell])
+    return pd.concat([meta, d[["seed", "group", "metric", "value"]].reset_index(drop=True)], axis=1)
+
+
 def stagec_long() -> pd.DataFrame:
     d = pd.read_parquet(P(PHASE2))[["selector", "axis", "floor", "budget", "seed", "group", "metric", "value"]]
     sd = semdedup_w2_rows()
-    out = pd.concat([d, sd], ignore_index=True)
+    out = pd.concat([d, sd, judge_random_tie_rows()], ignore_index=True)
     # Full data: language metrics live under the Phase-1 cell (budget recorded as 0.1), skills under 1.0
     out.loc[(out.selector == "full"), "budget"] = 1.0
     out.loc[(out.selector == "full"), "axis"] = "-"
@@ -257,6 +287,8 @@ def table_audit_rr5(tidy=None):
             r = {"group": tier_name(g) if ax == "resource_tier" else SKILL_NAME[g],
                  "n unique": int(sub.pool_count.iloc[0]) if len(sub) else MISSING}
             for s in SEL_ORDER:
+                if s == "quality":                    # Judge = random ties, filled below; pool order after it
+                    continue
                 v = sub[sub.selector == s].representation_ratio
                 m, sd, n = stats(v)
                 r[SEL[s]] = fmt(m, sd, n, 2, t, g, SEL[s])
@@ -271,12 +303,17 @@ def table_audit_rr5(tidy=None):
                 c = rt[(rt.axis == ax) & (rt.group == g) & np.isclose(rt.budget, 0.05)]
                 vals = [c[f"rr_random_tie_s{s}"].iloc[0] for s in (0, 1, 2)] if len(c) else []
                 m, sd, n = stats(vals)
-                r["Judge (random ties)"] = fmt(m, sd, n, 2, t, g, "Judge (random ties)")
-                long.append(dict(axis=ax, group=g, selector="Judge (random ties)", rr_mean=m, rr_sd=sd, n_seeds=n,
+                r["Judge"] = fmt(m, sd, n, 2, t, g, "Judge")
+                long.append(dict(axis=ax, group=g, selector="Judge", rr_mean=m, rr_sd=sd, n_seeds=n,
                                  ci_p025=c.rr_1000_p025.iloc[0] if len(c) else np.nan,
                                  ci_p975=c.rr_1000_p975.iloc[0] if len(c) else np.nan, ci_method="1,000 tie orders (B6)"))
             else:
-                r["Judge (random ties)"] = fmt(np.nan, np.nan, 0, table=t, row=g, col="Judge (random ties)")
+                r["Judge"] = fmt(np.nan, np.nan, 0, table=t, row=g, col="Judge")
+            v = sub[sub.selector == "quality"].representation_ratio
+            m, sd, n = stats(v)
+            r[SEL["quality"]] = fmt(m, sd, n, 2, t, g, SEL["quality"])
+            long.append(dict(axis=ax, group=g, selector=SEL["quality"], rr_mean=m, rr_sd=sd, n_seeds=n, ci_p025=np.nan,
+                             ci_p975=np.nan, ci_method=""))
             rows.append(r)
     write(t, pd.DataFrame(rows), long=pd.DataFrame(long))
 
@@ -288,12 +325,17 @@ def figures_budget_curves(tidy=None):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     tidy = audit_tidy() if tidy is None else tidy
-    COL = dict(zip(SEL_ORDER, ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]))
-    MK = dict(zip(SEL_ORDER, ["o", "s", "^", "v", "D", "P", "X", "*"]))
-    LS = dict(zip(SEL_ORDER, ["-", "--", "-", "--", "-", "--", "-", "--"]))
+    COL = dict(zip(FIG_ORDER, ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]))
+    MK = dict(zip(FIG_ORDER, ["o", "s", "^", "v", "D", "P", "X", "*"]))
+    LS = dict(zip(FIG_ORDER, ["-", "--", "-", "--", "-", "--", "-", "--"]))
     INK, MUTED, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
     agg = tidy.groupby(["selector", "group_col", "group", "budget"]).agg(
         rr=("representation_ratio", "mean"), n=("pool_count", "first")).reset_index()
+    agg = agg[agg.selector != "quality"]                      # Judge = random ties (W5/quality_ties, tie seeds 0-2)
+    qt = pd.read_csv(P(W5 + "/quality_ties/rr_quality_ties_lang2tax_all_budgets.csv"), dtype={"group": str})
+    agg = pd.concat([agg, pd.DataFrame(dict(selector="quality-rt", group_col=qt.axis.map({"resource_tier": "resource_bucket", "skill": "skill_label"}),
+                                            group=qt.group, budget=qt.budget, rr=qt.rr_random_tie_mean_s0_2, n=qt.pool_unique))],
+                    ignore_index=True)
     for gc, groups, fname, title in [("resource_bucket", TIERS, "fig_budget_curve_resource_tier.png", "Resource tier"),
                                      ("skill_label", sorted(SKILL_NAME), "fig_budget_curve_skill.png", "Skill")]:
         sub = agg[agg.group_col == gc]
@@ -307,11 +349,12 @@ def figures_budget_curves(tidy=None):
         for i, g in enumerate(groups):
             ax = axes[i // nc][i % nc]
             gg = sub[sub.group == g]
-            for s in SEL_ORDER:
+            for s in FIG_ORDER:
                 d = gg[gg.selector == s].sort_values("budget")
                 if len(d):
                     ax.plot(d.budget * 100, d.rr, color=COL[s], ls=LS[s], marker=MK[s], ms=5, lw=1.6,
-                            markeredgecolor="white", markeredgewidth=0.8, label=SEL[s] + (" (mean of 3 seeds)" if s == "random" else ""))
+                            markeredgecolor="white", markeredgewidth=0.8,
+                            label=SEL[s] + (" (mean of 3 seeds)" if s == "random" else " (mean of 3 tie orders)" if s == "quality-rt" else ""))
             ax.axhline(1.0, color=MUTED, lw=1, ls=":")
             ax.set_xscale("log")
             ax.set_xticks([1, 5, 10, 25, 50])
@@ -383,12 +426,13 @@ def table_language_downstream():
     ps = r4_per_seed()
     summ = summarise(ps.assign(), ["selector", "budget"])
     cells_ = [("base", 0.0), ("full", 1.0)] + [(s, b) for b in (0.1, 0.25) for s in
-                                              ("random", "perplexity-low", "perplexity-high", "quality", "quality-rt")]
+                                              ("random", "perplexity-low", "perplexity-high", "quality-rt")] \
+        + [("quality", b) for b in (0.1, 0.25)]                # sensitivity: released (file-order ties)
     cols = [("heldout_ppl", "Held-out ppl ↓"), ("chrf_eng_to_xx", "chrF++ eng→xx"), ("chrf_xx_to_eng", "chrF++ xx→eng"),
             ("belebele", "Belebele")]
     rows = []
     for s, b in cells_:
-        name = "Judge (random ties)" if s == "quality-rt" else SEL[s]
+        name = SEL[s]
         r = {"selector": name, "budget": "—" if s in ("base", "full") else f"{b:.0%}"}
         ns = []
         for k, lab in cols:
@@ -407,7 +451,7 @@ def table_skills(summ=None):
     cols = [("gsm8k", "GSM8K"), ("ifeval", "IFEval"), ("mbpp", "MBPP"), ("mmlu", "MMLU"), ("mmlu_full", "MMLU (full, skill pass)"),
             ("dec:heldout_ppl", "Target-lang ppl ↓"), ("con:heldout_ppl", "Control ppl ↓")]
     spec = [("base", "-", "base", 0.0), ("full", "-", "full", 1.0), ("random", "skill", "proportional", 0.1)]
-    for s in ("perplexity-low", "perplexity-high", "quality", "semdedup"):
+    for s in ("perplexity-low", "perplexity-high", "quality-rt", "semdedup", "quality"):   # quality = file-order sensitivity
         spec += [(s, "-", "none", 0.1)]
         if s != "semdedup" or semdedup_protected() is not None:
             spec += [(s, "skill", "proportional", 0.1), (s, "skill", "absolute", 0.1)]
@@ -417,8 +461,8 @@ def table_skills(summ=None):
         if s == "perplexity-low":                     # C2-9 arm C: evaluated on IFEval only
             name += {"proportional": " (IFEval only evaluated)",
                      "absolute": " (protects instruction-following; IFEval only evaluated)"}.get(fl, "")
-        elif fl == "absolute" and skill_protected(s):
-            name += " (protects " + " + ".join(x.replace("_", "-") for x in skill_protected(s)) + ")"
+        elif fl == "absolute" and skill_protected(s.replace("-rt", "")):
+            name += " (protects " + " + ".join(x.replace("_", "-") for x in skill_protected(s.replace("-rt", ""))) + ")"
         r = {"cell": name}
         ns = []
         for k, lab in cols:
@@ -462,10 +506,13 @@ def table_floor_recovery(summ=None):
             ("random", "-", "random", 0.1, "10%"), ("random", "-", "random", 0.02, "2%"),
             ("perplexity-high", "-", "none", 0.1, "10%")]
     for b, lab in ((0.1, "10%"), (0.02, "2%")):
-        for s in ("perplexity-low", "quality"):
+        for s in ("perplexity-low", "quality-rt"):
             spec.append((s, "-", "none", b, lab))
             for fl in ("proportional", "absolute") + (("hybrid", "proportional-nogate") if (s, b) == ("perplexity-low", 0.1) else ()):
                 spec.append((s, "language", fl, b, lab))
+    for b, lab in ((0.1, "10%"), (0.02, "2%")):                 # sensitivity: released file-order Judge cells
+        spec += [("quality", "-", "none", b, lab), ("quality", "language", "proportional", b, lab),
+                 ("quality", "language", "absolute", b, lab)]
     rows = []
     for s, ax, fl, b, lab in spec:
         name = SEL[s] + ("" if s in ("base", "full", "random") else f", {FLOOR[fl]}")

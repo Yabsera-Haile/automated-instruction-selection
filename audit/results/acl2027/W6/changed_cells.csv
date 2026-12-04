@@ -1,0 +1,238 @@
+table,row,column,before,after
+audit_rr5.csv,Resource tier 0,Judge,0.67,0.67 ± 0.67
+audit_rr5.csv,Resource tier 0,"Judge, file order (released)",(no column),0.67
+audit_rr5.csv,Resource tier 1,Judge,0.17,0.26 ± 0.06
+audit_rr5.csv,Resource tier 1,"Judge, file order (released)",(no column),0.17
+audit_rr5.csv,Resource tier 2,Judge,0.32,0.25 ± 0.12
+audit_rr5.csv,Resource tier 2,"Judge, file order (released)",(no column),0.32
+audit_rr5.csv,Resource tier 3,Judge,0.70,0.47 ± 0.16
+audit_rr5.csv,Resource tier 3,"Judge, file order (released)",(no column),0.70
+audit_rr5.csv,Resource tier 4,Judge,1.32,0.88 ± 0.26
+audit_rr5.csv,Resource tier 4,"Judge, file order (released)",(no column),1.32
+audit_rr5.csv,Resource tier 5,Judge,1.12,1.15 ± 0.02
+audit_rr5.csv,Resource tier 5,"Judge, file order (released)",(no column),1.12
+audit_rr5.csv,Unlisted,Judge,1.81,1.81 ± 0.91
+audit_rr5.csv,Unlisted,"Judge, file order (released)",(no column),1.81
+audit_rr5.csv,Unidentified,Judge,0.76,0.70 ± 0.10
+audit_rr5.csv,Unidentified,"Judge, file order (released)",(no column),0.76
+audit_rr5.csv,Chat,Judge,0.99,0.99 ± 0.03
+audit_rr5.csv,Chat,"Judge, file order (released)",(no column),0.99
+audit_rr5.csv,Code,Judge,1.54,1.35 ± 0.08
+audit_rr5.csv,Code,"Judge, file order (released)",(no column),1.54
+audit_rr5.csv,General,Judge,0.70,0.72 ± 0.17
+audit_rr5.csv,General,"Judge, file order (released)",(no column),0.70
+audit_rr5.csv,Instruction following,Judge,2.16,1.28 ± 0.20
+audit_rr5.csv,Instruction following,"Judge, file order (released)",(no column),2.16
+audit_rr5.csv,Math,Judge,1.17,1.34 ± 0.07
+audit_rr5.csv,Math,"Judge, file order (released)",(no column),1.17
+audit_rr5.csv,Multilingual,Judge,0.46,0.42 ± 0.03
+audit_rr5.csv,Multilingual,"Judge, file order (released)",(no column),0.46
+audit_rr5.csv,Other,Judge,0.71,1.31 ± 0.41
+audit_rr5.csv,Other,"Judge, file order (released)",(no column),0.71
+audit_rr5.csv,Safety,Judge,0.72,0.72 ± 0.07
+audit_rr5.csv,Safety,"Judge, file order (released)",(no column),0.72
+audit_rr5.csv,Science,Judge,0.71,0.36 ± 0.18
+audit_rr5.csv,Science,"Judge, file order (released)",(no column),0.71
+audit_rr5.csv,(all),Judge (random ties),(column removed),
+crossmodel.csv,"Aya-Expanse-8B | Judge, file order (released)",(row added),,
+crossmodel.csv,"Llama-3.1-8B | Judge, file order (released)",(row added),,
+crossmodel.csv,Aya-Expanse-8B | Judge,(row removed),,
+crossmodel.csv,Llama-3.1-8B | Judge,(row removed),,
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 0 | 0.01,rr,0.0,1.11276
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 0 | 0.05,rr,0.665190651906519,0.665191
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 0 | 0.1,rr,0.665190651906519,0.44346
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 0 | 0.25,rr,0.665190651906519,0.532153
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 0 | 0.5,rr,0.6650679456434853,0.82025
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 1 | 0.01,rr,0.0,0.220244
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 1 | 0.05,rr,0.16927566071136677,0.263318
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 1 | 0.1,rr,0.15046725396565935,0.269587
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 1 | 0.25,rr,0.16927566071136677,0.300935
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 1 | 0.5,rr,0.29523751404154713,0.313416
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 2 | 0.01,rr,0.5327029156816391,0.532703
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 2 | 0.05,rr,0.31844233335950384,0.247677
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 2 | 0.1,rr,0.31844233335950384,0.336134
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 2 | 0.25,rr,0.5095077333752062,0.353825
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 2 | 0.5,rr,0.5518648910658707,0.537715
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 3 | 0.01,rr,0.7567870137139658,0.33635
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 3 | 0.05,rr,0.7037281455937986,0.469152
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 3 | 0.1,rr,0.6534618494799559,0.469152
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 3 | 0.25,rr,0.5026629611384276,0.509365
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 3 | 0.5,rr,0.50759593836266,0.514297
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 4 | 0.01,rr,1.7182280319535221,1.06366
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 4 | 0.05,rr,1.3205990883438246,0.880399
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 4 | 0.1,rr,1.2227769336516896,1.01898
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 4 | 0.25,rr,1.0271326242674192,1.08909
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 4 | 0.5,rr,1.0954060281186815,1.07748
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 5 | 0.01,rr,1.1463736571123873,1.15425
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 5 | 0.05,rr,1.1233040156693754,1.14685
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 5 | 0.1,rr,1.1244814831910415,1.13704
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 5 | 0.25,rr,1.1430854700333644,1.12723
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | 5 | 0.5,rr,1.1238031524273149,1.12137
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | unlisted | 0.05,rr,1.8141563233814155,1.81416
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | unlisted | 0.1,rr,1.8141563233814155,1.05826
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | unlisted | 0.25,rr,1.269909426366991,0.907078
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | unlisted | 0.5,rr,0.8162197514715501,0.84645
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | unidentified | 0.01,rr,0.0,0.424357
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | unidentified | 0.05,rr,0.7610232034523735,0.704651
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | unidentified | 0.1,rr,1.0569766714616298,0.817395
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | unidentified | 0.25,rr,0.7948464569391457,0.82867
+fig_budget_curve_resource_tier_data.csv,Judge | resource_bucket | unidentified | 0.5,rr,0.8031540868999715,0.817245
+fig_budget_curve_skill_data.csv,Judge | skill_label | chat | 0.01,rr,1.0636649721617042,1.09094
+fig_budget_curve_skill_data.csv,Judge | skill_label | chat | 0.05,rr,0.9945252393700408,0.994525
+fig_budget_curve_skill_data.csv,Judge | skill_label | chat | 0.1,rr,0.9863733931456962,1.04615
+fig_budget_curve_skill_data.csv,Judge | skill_label | chat | 0.25,rr,0.9912645008803029,1.02931
+fig_budget_curve_skill_data.csv,Judge | skill_label | chat | 0.5,rr,1.0611745897399727,1.06443
+fig_budget_curve_skill_data.csv,Judge | skill_label | code | 0.01,rr,1.9349075924692183,1.3789
+fig_budget_curve_skill_data.csv,Judge | skill_label | code | 0.05,rr,1.5422141696433618,1.34722
+fig_budget_curve_skill_data.csv,Judge | skill_label | code | 0.1,rr,1.4890343706901426,1.36052
+fig_budget_curve_skill_data.csv,Judge | skill_label | code | 0.25,rr,1.5209422500620742,1.39597
+fig_budget_curve_skill_data.csv,Judge | skill_label | code | 0.5,rr,1.414321707191209,1.42097
+fig_budget_curve_skill_data.csv,Judge | skill_label | general | 0.01,rr,0.7197505513727279,0.856846
+fig_budget_curve_skill_data.csv,Judge | skill_label | general | 0.05,rr,0.6966062268425559,0.723924
+fig_budget_curve_skill_data.csv,Judge | skill_label | general | 0.1,rr,0.6966062268425559,0.737583
+fig_budget_curve_skill_data.csv,Judge | skill_label | general | 0.25,rr,0.6966062268425559,0.700704
+fig_budget_curve_skill_data.csv,Judge | skill_label | general | 0.5,rr,0.7435923950777777,0.725156
+fig_budget_curve_skill_data.csv,Judge | skill_label | instruction_following | 0.01,rr,3.383383383383383,0.902236
+fig_budget_curve_skill_data.csv,Judge | skill_label | instruction_following | 0.05,rr,2.157375087264386,1.28094
+fig_budget_curve_skill_data.csv,Judge | skill_label | instruction_following | 0.1,rr,1.887703201356338,1.4832
+fig_budget_curve_skill_data.csv,Judge | skill_label | instruction_following | 0.25,rr,1.4966789667896678,1.57758
+fig_budget_curve_skill_data.csv,Judge | skill_label | instruction_following | 0.5,rr,1.5031434312009853,1.52561
+fig_budget_curve_skill_data.csv,Judge | skill_label | math | 0.01,rr,0.9745383620598275,1.32805
+fig_budget_curve_skill_data.csv,Judge | skill_label | math | 0.05,rr,1.170842160625384,1.34409
+fig_budget_curve_skill_data.csv,Judge | skill_label | math | 0.1,rr,1.293637801861705,1.28317
+fig_budget_curve_skill_data.csv,Judge | skill_label | math | 0.25,rr,1.2976357994833525,1.27974
+fig_budget_curve_skill_data.csv,Judge | skill_label | math | 0.5,rr,1.243718934411715,1.24315
+fig_budget_curve_skill_data.csv,Judge | skill_label | multilingual | 0.01,rr,0.5086244192389444,0.440808
+fig_budget_curve_skill_data.csv,Judge | skill_label | multilingual | 0.05,rr,0.45607281872717154,0.42229
+fig_budget_curve_skill_data.csv,Judge | skill_label | multilingual | 0.1,rr,0.4256679641453601,0.44256
+fig_budget_curve_skill_data.csv,Judge | skill_label | multilingual | 0.25,rr,0.3993170901744569,0.462829
+fig_budget_curve_skill_data.csv,Judge | skill_label | multilingual | 0.5,rr,0.48334800925130894,0.494832
+fig_budget_curve_skill_data.csv,Judge | skill_label | other | 0.01,rr,0.0,1.78836
+fig_budget_curve_skill_data.csv,Judge | skill_label | other | 0.05,rr,0.7127042698998418,1.30662
+fig_budget_curve_skill_data.csv,Judge | skill_label | other | 0.1,rr,0.3563521349499209,1.36602
+fig_budget_curve_skill_data.csv,Judge | skill_label | other | 0.25,rr,0.49889298892988926,1.2116
+fig_budget_curve_skill_data.csv,Judge | skill_label | other | 0.5,rr,0.8907159986296675,0.914468
+fig_budget_curve_skill_data.csv,Judge | skill_label | safety | 0.01,rr,0.3366324307500778,0.561054
+fig_budget_curve_skill_data.csv,Judge | skill_label | safety | 0.05,rr,0.7210890260163105,0.715499
+fig_budget_curve_skill_data.csv,Judge | skill_label | safety | 0.1,rr,0.6037024403857484,0.726679
+fig_budget_curve_skill_data.csv,Judge | skill_label | safety | 0.25,rr,0.6808421966572606,0.694258
+fig_budget_curve_skill_data.csv,Judge | skill_label | safety | 0.5,rr,0.6991596638655463,0.681275
+fig_budget_curve_skill_data.csv,Judge | skill_label | science | 0.01,rr,0.8941798941798941,0.29806
+fig_budget_curve_skill_data.csv,Judge | skill_label | science | 0.05,rr,0.7127042698998418,0.356352
+fig_budget_curve_skill_data.csv,Judge | skill_label | science | 0.1,rr,0.3563521349499209,0.356352
+fig_budget_curve_skill_data.csv,Judge | skill_label | science | 0.25,rr,0.3563521349499209,0.308839
+fig_budget_curve_skill_data.csv,Judge | skill_label | science | 0.5,rr,0.40972935936964705,0.380039
+floor_recovery.csv,"Judge, file order (released), absolute | 10%",(row added),,
+floor_recovery.csv,"Judge, file order (released), absolute | 2%",(row added),,
+floor_recovery.csv,"Judge, file order (released), none | 10%",(row added),,
+floor_recovery.csv,"Judge, file order (released), none | 2%",(row added),,
+floor_recovery.csv,"Judge, file order (released), proportional | 10%",(row added),,
+floor_recovery.csv,"Judge, file order (released), proportional | 2%",(row added),,
+floor_recovery.csv,Random | 10%,Target-lang ppl ↓,29.10 ± 0.66,29.45 ± 0.71‡
+floor_recovery.csv,Random | 10%,Control ppl ↓,27.96 ± 0.42,27.98 ± 0.34‡
+floor_recovery.csv,Random | 10%,Target Belebele,0.449 ± 0.017,0.458 ± 0.018‡
+floor_recovery.csv,Random | 10%,Control Belebele,0.697 ± 0.006,0.699 ± 0.007‡
+floor_recovery.csv,Random | 10%,chrF++ eng→xx,31.43 ± 1.15,31.49 ± 0.92‡
+floor_recovery.csv,Random | 10%,chrF++ xx→eng,50.76 ± 0.32,50.62 ± 0.30‡
+floor_recovery.csv,Random | 10%,MMLU,0.611 ± 0.003,0.610 ± 0.003‡
+floor_recovery.csv,Random | 10%,GSM8K,MISSING,0.372 ± 0.025 (n=2)
+floor_recovery.csv,Random | 10%,IFEval,MISSING,0.225 ± 0.007 (n=2)
+floor_recovery.csv,Random | 10%,n seeds,3,5
+floor_recovery.csv,Random | 2%,Target-lang ppl ↓,32.41 ± 0.94,32.50 ± 0.69‡
+floor_recovery.csv,Random | 2%,Control ppl ↓,27.54 ± 0.54,27.58 ± 0.39‡
+floor_recovery.csv,Random | 2%,Target Belebele,0.383 ± 0.017,0.381 ± 0.012‡
+floor_recovery.csv,Random | 2%,Control Belebele,0.611 ± 0.022,0.612 ± 0.015‡
+floor_recovery.csv,Random | 2%,chrF++ eng→xx,30.81 ± 0.58,30.78 ± 0.55‡
+floor_recovery.csv,Random | 2%,chrF++ xx→eng,49.62 ± 0.45,49.82 ± 0.42‡
+floor_recovery.csv,Random | 2%,MMLU,0.602 ± 0.004,0.601 ± 0.003‡
+floor_recovery.csv,Random | 2%,GSM8K,0.340 ± 0.023,0.333 ± 0.027‡
+floor_recovery.csv,Random | 2%,IFEval,0.170 ± 0.028,0.167 ± 0.026‡
+floor_recovery.csv,Random | 2%,n seeds,3,5
+floor_recovery.csv,"Judge, none | 10%",Target-lang ppl ↓,35.52 ± 0.37,32.03 ± 0.09
+floor_recovery.csv,"Judge, none | 10%",Control ppl ↓,29.78 ± 0.03,28.48 ± 0.66
+floor_recovery.csv,"Judge, none | 10%",Target Belebele,0.460 ± 0.007,0.451 ± 0.008
+floor_recovery.csv,"Judge, none | 10%",Control Belebele,0.695 ± 0.009,0.701 ± 0.005
+floor_recovery.csv,"Judge, none | 10%",chrF++ eng→xx,31.99 ± 0.24,32.86 ± 0.44
+floor_recovery.csv,"Judge, none | 10%",chrF++ xx→eng,49.87 ± 0.20,50.71 ± 0.20
+floor_recovery.csv,"Judge, none | 10%",MMLU,0.608 ± 0.002,0.607 ± 0.002
+floor_recovery.csv,"Judge, none | 10%",GSM8K,0.407 ± 0.003,0.418 ± 0.010
+floor_recovery.csv,"Judge, none | 10%",IFEval,0.302 ± 0.037,0.312 ± 0.025
+floor_recovery.csv,"Judge, proportional | 10%",Target-lang ppl ↓,31.14 ± 0.45,30.61 ± 0.26‡
+floor_recovery.csv,"Judge, proportional | 10%",Control ppl ↓,28.36 ± 0.28,28.48 ± 0.50‡
+floor_recovery.csv,"Judge, proportional | 10%",Target Belebele,0.458 ± 0.008,0.443 ± 0.029‡
+floor_recovery.csv,"Judge, proportional | 10%",Control Belebele,0.690 ± 0.005,0.692 ± 0.014‡
+floor_recovery.csv,"Judge, proportional | 10%",chrF++ eng→xx,32.15 ± 0.26,32.55 ± 0.75‡
+floor_recovery.csv,"Judge, proportional | 10%",chrF++ xx→eng,49.93 ± 0.15,50.39 ± 0.45‡
+floor_recovery.csv,"Judge, proportional | 10%",MMLU,0.609 ± 0.002,0.606 ± 0.004‡
+floor_recovery.csv,"Judge, proportional | 10%",GSM8K,0.388 ± 0.025,0.410 ± 0.009‡
+floor_recovery.csv,"Judge, proportional | 10%",IFEval,0.288 ± 0.016,0.274 ± 0.035‡
+floor_recovery.csv,"Judge, proportional | 10%",n seeds,3,5
+floor_recovery.csv,"Judge, absolute | 10%",Target-lang ppl ↓,27.04 ± 0.32,27.12 ± 0.12
+floor_recovery.csv,"Judge, absolute | 10%",Control ppl ↓,28.35 ± 0.51,27.33 ± 0.39
+floor_recovery.csv,"Judge, absolute | 10%",Target Belebele,0.352 ± 0.006,0.372 ± 0.006
+floor_recovery.csv,"Judge, absolute | 10%",Control Belebele,0.578 ± 0.013,0.594 ± 0.029
+floor_recovery.csv,"Judge, absolute | 10%",chrF++ eng→xx,31.28 ± 0.91,31.71 ± 0.23
+floor_recovery.csv,"Judge, absolute | 10%",chrF++ xx→eng,50.53 ± 0.01,50.48 ± 0.63
+floor_recovery.csv,"Judge, absolute | 10%",MMLU,0.606 ± 0.003,0.600 ± 0.004
+floor_recovery.csv,"Judge, absolute | 10%",GSM8K,0.312 ± 0.021,0.342 ± 0.028
+floor_recovery.csv,"Judge, absolute | 10%",IFEval,0.128 ± 0.006,0.147 ± 0.008
+floor_recovery.csv,"Judge, none | 2%",Target-lang ppl ↓,34.82 ± 0.17,34.20 ± 0.57‡
+floor_recovery.csv,"Judge, none | 2%",Control ppl ↓,28.59 ± 0.51,28.87 ± 0.56‡
+floor_recovery.csv,"Judge, none | 2%",Target Belebele,0.377 ± 0.013,0.398 ± 0.024‡
+floor_recovery.csv,"Judge, none | 2%",Control Belebele,0.593 ± 0.021,0.612 ± 0.024‡
+floor_recovery.csv,"Judge, none | 2%",chrF++ eng→xx,29.63 ± 0.83,31.30 ± 0.70‡
+floor_recovery.csv,"Judge, none | 2%",chrF++ xx→eng,49.95 ± 0.40,50.57 ± 0.30‡
+floor_recovery.csv,"Judge, none | 2%",MMLU,0.601 ± 0.001,0.602 ± 0.004‡
+floor_recovery.csv,"Judge, none | 2%",GSM8K,0.330 ± 0.009,0.336 ± 0.022‡
+floor_recovery.csv,"Judge, none | 2%",IFEval,0.230 ± 0.009,0.204 ± 0.024‡
+floor_recovery.csv,"Judge, none | 2%",n seeds,3,5
+floor_recovery.csv,"Judge, proportional | 2%",Target-lang ppl ↓,31.70 ± 0.16,32.36 ± 0.51
+floor_recovery.csv,"Judge, proportional | 2%",Control ppl ↓,27.16 ± 0.10,27.99 ± 0.40
+floor_recovery.csv,"Judge, proportional | 2%",Target Belebele,0.365 ± 0.004,0.401 ± 0.011
+floor_recovery.csv,"Judge, proportional | 2%",Control Belebele,0.595 ± 0.006,0.604 ± 0.021
+floor_recovery.csv,"Judge, proportional | 2%",chrF++ eng→xx,30.69 ± 0.35,31.06 ± 0.34
+floor_recovery.csv,"Judge, proportional | 2%",chrF++ xx→eng,50.04 ± 0.19,50.50 ± 0.40
+floor_recovery.csv,"Judge, proportional | 2%",MMLU,0.602 ± 0.001,0.603 ± 0.002
+floor_recovery.csv,"Judge, proportional | 2%",GSM8K,0.307 ± 0.021,0.317 ± 0.020
+floor_recovery.csv,"Judge, proportional | 2%",IFEval,0.177 ± 0.025,0.202 ± 0.035
+floor_recovery.csv,"Judge, absolute | 2%",Target-lang ppl ↓,26.78 ± 0.26,27.09 ± 0.13
+floor_recovery.csv,"Judge, absolute | 2%",Control ppl ↓,28.24 ± 0.37,28.02 ± 0.20
+floor_recovery.csv,"Judge, absolute | 2%",Target Belebele,0.269 ± 0.030,0.249 ± 0.015
+floor_recovery.csv,"Judge, absolute | 2%",Control Belebele,0.519 ± 0.034,0.494 ± 0.053
+floor_recovery.csv,"Judge, absolute | 2%",chrF++ eng→xx,27.40 ± 2.03,27.67 ± 0.36
+floor_recovery.csv,"Judge, absolute | 2%",chrF++ xx→eng,48.71 ± 0.47,48.81 ± 0.66
+floor_recovery.csv,"Judge, absolute | 2%",MMLU,0.596 ± 0.002,0.597 ± 0.003
+floor_recovery.csv,"Judge, absolute | 2%",GSM8K,0.307 ± 0.006,0.293 ± 0.008
+floor_recovery.csv,"Judge, absolute | 2%",IFEval,0.110 ± 0.005,0.102 ± 0.016
+language_downstream.csv,"Judge, file order (released) | 10%",(row added),,
+language_downstream.csv,"Judge, file order (released) | 25%",(row added),,
+language_downstream.csv,Judge (random ties) | 10%,(row removed),,
+language_downstream.csv,Judge (random ties) | 25%,(row removed),,
+language_downstream.csv,Judge | 10%,Held-out ppl ↓,35.54 ± 0.47,30.46 ± 0.11
+language_downstream.csv,Judge | 10%,chrF++ eng→xx,32.01 ± 0.63,32.26 ± 0.75
+language_downstream.csv,Judge | 10%,chrF++ xx→eng,51.10 ± 0.08,51.08 ± 0.20
+language_downstream.csv,Judge | 10%,Belebele,0.435 ± 0.029,0.427 ± 0.015
+language_downstream.csv,Judge | 25%,Held-out ppl ↓,30.23 ± 0.58,29.61 ± 0.16
+language_downstream.csv,Judge | 25%,chrF++ eng→xx,32.51 ± 0.61,33.15 ± 0.62
+language_downstream.csv,Judge | 25%,chrF++ xx→eng,51.08 ± 0.46,51.26 ± 0.24
+language_downstream.csv,Judge | 25%,Belebele,0.470 ± 0.002,0.460 ± 0.007
+skills.csv,"Judge, file order (released), absolute (protects instruction-following + multilingual)",(row added),,
+skills.csv,"Judge, file order (released), none",(row added),,
+skills.csv,"Judge, file order (released), proportional",(row added),,
+skills.csv,"Judge, none",GSM8K,0.407 ± 0.003,0.418 ± 0.010
+skills.csv,"Judge, none",IFEval,0.302 ± 0.037,0.312 ± 0.025
+skills.csv,"Judge, none",MBPP,0.490 ± 0.010,0.507 ± 0.008
+skills.csv,"Judge, none",MMLU,0.608 ± 0.002,0.607 ± 0.002
+skills.csv,"Judge, none",Target-lang ppl ↓,35.52 ± 0.37,32.03 ± 0.09
+skills.csv,"Judge, none",Control ppl ↓,29.78 ± 0.03,28.48 ± 0.66
+skills.csv,"Judge, proportional",GSM8K,0.383 ± 0.020,0.387 ± 0.019
+skills.csv,"Judge, proportional",IFEval,0.245 ± 0.017,0.283 ± 0.036
+skills.csv,"Judge, proportional",MBPP,0.502 ± 0.016,0.498 ± 0.006
+skills.csv,"Judge, proportional",Target-lang ppl ↓,31.15 ± 0.30,30.47 ± 0.15
+skills.csv,"Judge, proportional",Control ppl ↓,28.11 ± 0.58,28.23 ± 0.33
+skills.csv,"Judge, absolute (protects instruction-following + multilingual)",GSM8K,0.400 ± 0.010,0.387 ± 0.010
+skills.csv,"Judge, absolute (protects instruction-following + multilingual)",IFEval,0.367 ± 0.045,0.343 ± 0.006
+skills.csv,"Judge, absolute (protects instruction-following + multilingual)",MBPP,0.488 ± 0.010,0.498 ± 0.029
+skills.csv,"Judge, absolute (protects instruction-following + multilingual)",MMLU,0.605 ± 0.002,0.603 ± 0.002
+skills.csv,"Judge, absolute (protects instruction-following + multilingual)",Target-lang ppl ↓,33.67 ± 0.11,31.75 ± 0.52
+skills.csv,"Judge, absolute (protects instruction-following + multilingual)",Control ppl ↓,28.45 ± 0.30,28.33 ± 0.28

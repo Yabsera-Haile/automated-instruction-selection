@@ -23,6 +23,9 @@ Values that are not on disk are written as **MISSING**; every MISSING cell and i
 | `phase2_row_reconciliation` | `phase2_row_reconciliation.csv`, `phase2_rows_36.csv`, `phase2_mmlu_keep_last_overwrites.csv`, `semdedup_w2_cells.csv` | A2 server parquets vs the local table |
 
 ## Notes
+- **Judge = random tie-break** (paper convention, W6): the quality selector's 1–5 ties are broken by a seeded shuffle (tie seed = training seed; B6, B6b). The released selections broke ties by pool-file order; those cells appear only as **"Judge, file order (released)"** sensitivity rows (or column, in `audit_rr5`). The cross-model Judge cells exist only in file order, so the cross-model table labels them that way.
+- **‡ = n = 5 seeds** (seeds 3–4 from B6b): Judge proportional@10%, Judge no-floor@2%, Random@10%, Random@2%. Random@10% has skill benchmarks for 2 seeds only (the Phase-1 random cells were never skill-evaluated).
+- **Figures:** Judge is the mean of 3 random tie orders (tie seeds 0–2, `W5/quality_ties`, headline labels); no pool-order line.
 - **SemDeDup Wave-2 cells:** 9 cell-seeds (none / skill proportional / skill absolute at 10%, 3 seeds each).
   - They come from `A2/files/.../phase2/matrix/eval` and `eval_skill`. No file named `phase2_results_server.parquet` exists: the server's own `results.parquet` has the same 2,239 rows as the local one.
   - These cells have held-out ppl, GSM8K, IFEval, MBPP and full MMLU, but no Belebele, chrF or language-eval MMLU. Their MMLU is therefore shown in its own column.
