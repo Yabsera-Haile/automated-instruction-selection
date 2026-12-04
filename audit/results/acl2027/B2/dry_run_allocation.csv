@@ -1,11 +1,11 @@
 selector,rule,n,ceb,hau,kir,mlt,plt,som,zul,ALL_TARGET
-quality,none,3709,0,0,0,0,0,0,0,0
+quality,none,3709,8,39,29,64,36,37,15,228
 quality,proportional,3709,110,110,110,110,110,110,110,770
 quality,T-all,3709,98,98,98,98,98,98,98,686
 quality,T-grouped,3709,384,383,383,383,383,383,383,2682
 quality,U-all,3709,66,66,66,66,66,66,65,461
 quality,U-grouped,3709,464,464,464,464,463,463,463,3245
-quality,ccs,3709,123,140,145,133,99,100,117,857
+quality,ccs,3709,212,139,157,145,154,128,152,1087
 quality,absolute,3709,500,500,500,500,500,500,500,3500
 perplexity-low,none,3709,0,0,0,0,0,0,0,0
 perplexity-low,proportional,3709,110,110,110,110,110,110,110,770
@@ -13,5 +13,5 @@ perplexity-low,T-all,3709,98,98,98,98,98,98,98,686
 perplexity-low,T-grouped,3709,384,383,383,383,383,383,383,2682
 perplexity-low,U-all,3709,66,66,66,66,66,66,65,461
 perplexity-low,U-grouped,3709,464,464,464,464,463,463,463,3245
-perplexity-low,ccs,3709,140,66,317,205,149,82,48,1007
+perplexity-low,ccs,3709,92,368,210,210,226,308,336,1750
 perplexity-low,absolute,3709,500,500,500,500,500,500,500,3500

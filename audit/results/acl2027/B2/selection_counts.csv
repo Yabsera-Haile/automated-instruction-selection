@@ -23,6 +23,6 @@ perplexity-low__language__T-grouped__b10__s2,2-grouped,perplexity-low,T-grouped,
 perplexity-low__language__U-grouped__b10__s0,2-grouped,perplexity-low,U-grouped,0.1,0,3709,464,464,464,464,463,463,463,3245
 perplexity-low__language__U-grouped__b10__s1,2-grouped,perplexity-low,U-grouped,0.1,1,3709,464,464,464,464,463,463,463,3245
 perplexity-low__language__U-grouped__b10__s2,2-grouped,perplexity-low,U-grouped,0.1,2,3709,464,464,464,464,463,463,463,3245
-quality__language__ccs__b10__s0,3-ccs,quality,ccs,0.1,0,3709,123,140,145,133,99,100,117,857
-quality__language__ccs__b10__s1,3-ccs,quality,ccs,0.1,1,3709,110,160,135,139,98,99,106,847
-quality__language__ccs__b10__s2,3-ccs,quality,ccs,0.1,2,3709,134,140,152,152,97,94,90,859
+quality__language__ccs__b10__s0,3-ccs,quality,ccs,0.1,0,3709,212,139,157,145,154,128,152,1087
+quality__language__ccs__b10__s1,3-ccs,quality,ccs,0.1,1,3709,219,130,151,137,133,139,159,1068
+quality__language__ccs__b10__s2,3-ccs,quality,ccs,0.1,2,3709,198,150,144,134,143,146,154,1069

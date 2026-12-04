@@ -13,7 +13,9 @@ Scores: A2b/derived/scores_N37090.csv (server scores, verified in A2b/A4b). Trai
 Phase-2 matrix settings (B3's job functions).
 
 Selection seed: T and U are deterministic (the seed varies training only); CCS samples inside
-strata with the seed. `--tie_break random` breaks judge ties randomly (B6); default = pool order.
+strata with the seed. The Judge (quality) always breaks its 1-5 ties randomly with tie seed = training
+seed (B6 convention); perplexity-low has continuous scores (ties do not arise). The Judge's integer scores
+fill at most 5 of CCS's 10 equal-width strata, so CCS on the Judge spreads the budget over those 5 levels.
 
     python -m audit.experiments.run_b2 --dry_run    # selections + kept rows per target language,
                                                      # incl. none/proportional/absolute for reference
@@ -41,7 +43,7 @@ RULES = {   # name -> (wrapper floor_mode, alloc_params)
     "U-all": ("unimax", {"max_epochs": 1.0, "groups": "all_languages"}),
     "T-grouped": ("temperature", {"alpha": ALPHA, "groups": "targets_plus_other", "targets": DECISIVE}),
     "U-grouped": ("unimax", {"max_epochs": 1.0, "groups": "targets_plus_other", "targets": DECISIVE}),
-    "ccs": ("ccs", {"n_strata": 50, "prune_frac": 0.1}),
+    "ccs": ("ccs", {"n_strata": 10, "prune_frac": 0.0}),     # 10 equal-width score strata, uniform within, no pruning
 }
 QUEUE = [  # (priority group, selector, rule)
     *[("1-faithful", s, r) for s in SELECTORS for r in ("T-all", "U-all")],
@@ -53,6 +55,9 @@ REFERENCE = {"none": ("none", {}), "proportional": ("proportional", {}), "absolu
 
 def cell_name(selector, rule, budget, seed):
     return f"{selector}__language__{rule}__b{int(round(budget * 100)):02d}__s{seed}"
+
+
+TIE_BREAK = {"quality": "random", "perplexity-low": "pool_order"}
 
 
 def select_cell(pool, scores, hib, rule, budget, seed, tie_break="pool_order"):
@@ -95,7 +100,7 @@ def materialize(budget, tie_break, write=True):
         for seed in SEEDS:
             name = cell_name(sel, rule, budget, seed)
             path = f"{WORK}/subsets/{name}.jsonl"
-            r = select_cell(pool, scores[sel], hib, rule, budget, seed, tie_break)
+            r = select_cell(pool, scores[sel], hib, rule, budget, seed, TIE_BREAK[sel])
             rows = [id2row[i] for i in r["selected_ids"]]
             if write and not os.path.exists(path):
                 with open(path, "w", encoding="utf-8") as f:
@@ -115,7 +120,7 @@ def dry_run_table(budget, tie_break):
     order = ["none", "proportional", "T-all", "T-grouped", "U-all", "U-grouped", "ccs", "absolute"]
     for sel, (_, hib) in SELECTORS.items():
         for rule in order:
-            r = select_cell(pool, scores[sel], hib, rule, budget, 0, tie_break)
+            r = select_cell(pool, scores[sel], hib, rule, budget, 0, TIE_BREAK[sel])
             rows = [id2row[i] for i in r["selected_ids"]]
             out.append(dict(selector=sel, rule=rule, n=len(rows), **_counts(rows)))
     return out
@@ -151,6 +156,78 @@ def collect(cells):
     print(f"collected {len(rows)} metric rows -> {OUT}/b2_results.csv")
 
 
+# --------------------------------------------------------------------------- comparison (acceptance table)
+REF_CELLS = {  # rule -> {selector: (selector key in the Stage C long table, axis, floor)}
+    "none": {"quality": ("quality-rt", "-", "none"), "perplexity-low": ("perplexity-low", "-", "none")},
+    "proportional": {"quality": ("quality-rt", "language", "proportional"),
+                     "perplexity-low": ("perplexity-low", "language", "proportional")},
+    "absolute": {"quality": ("quality-rt", "language", "absolute"), "perplexity-low": ("perplexity-low", "language", "absolute")},
+}
+METRICS = [("dec:heldout_ppl", "target ppl"), ("dec:belebele", "target Belebele"), ("ifeval", "IFEval"),
+           ("con:heldout_ppl", "control ppl")]
+
+
+def comparison():
+    """none / proportional / T / U / C / absolute (faithful and grouped) vs Random@10% (n = 5): mean ± sample SD,
+    n, Welch p. References come from the Stage C tables (Phase 2 + B3 + B6 + B6b; Judge = random ties)."""
+    import numpy as np
+    from scipy import stats
+    from audit.experiments.report_b3 import _per_seed
+    from audit.paper.tables import macros, stagec_long
+    ref = macros(stagec_long(), ["selector", "axis", "floor", "budget"])
+    ref = ref[np.isclose(ref.budget, 0.10)]
+    rnd = ref[(ref.selector == "random") & (ref.axis == "-") & (ref.floor == "random")]
+    b2p = f"{OUT}/b2_results.csv"
+    b2 = None
+    if os.path.exists(b2p):
+        import pandas as pd
+        b2 = _per_seed(pd.read_csv(b2p))
+        need = {"dec": 7, "con": 4}
+        b2 = b2[[need.get(k.split(":")[0], 1) == n or ":" not in k for k, n in zip(b2.k, b2.n_groups)]]
+    rows, per_seed = [], []
+    for sel in SELECTORS:
+        for rule in ["none", "proportional", "T-all", "U-all", "T-grouped", "U-grouped", "ccs", "absolute"]:
+            if rule == "ccs" and sel != "quality":
+                continue
+            if rule in REF_CELLS:
+                s_, ax, fl = REF_CELLS[rule][sel]
+                vals = lambda k: ref[(ref.selector == s_) & (ref.axis == ax) & (ref.floor == fl) & (ref.k == k)]
+                src = "Stage C tables"
+            else:
+                name = f"{sel}__language__{rule}__b10"
+                vals = lambda k, name=name: (b2[(b2.cell == name) & (b2.k == k)] if b2 is not None else rnd.iloc[0:0])
+                src = "B2"
+            r = dict(selector="Judge" if sel == "quality" else "PPL-low", rule=rule, source=src)
+            for k, lab in METRICS:
+                v = vals(k)
+                x, y = v.value.to_numpy(float), rnd[rnd.k == k].value.to_numpy(float)
+                per_seed += [dict(selector=r["selector"], rule=rule, metric=lab, seed=int(sd), value=val)
+                             for sd, val in zip(v.seed, v.value)]
+                p = stats.ttest_ind(x, y, equal_var=False).pvalue if len(x) > 1 and len(y) > 1 else float("nan")
+                r[lab] = (f"{x.mean():.3f} ± {x.std(ddof=1):.3f} (n={len(x)}); p={p:.2g}" if len(x) > 1
+                          else f"{x.mean():.3f} (n=1)" if len(x) == 1 else "MISSING")
+            rows.append(r)
+    r = dict(selector="Random", rule="(reference)", source="Phase 2 + B6b")
+    for k, lab in METRICS:
+        y = rnd[rnd.k == k].value.to_numpy(float)
+        r[lab] = f"{y.mean():.3f} ± {y.std(ddof=1):.3f} (n={len(y)})" if len(y) else "MISSING"
+    rows.append(r)
+    _write(f"{OUT}/b2_comparison.csv", rows)
+    _write(f"{OUT}/b2_per_seed.csv", per_seed)
+    for x in rows:
+        print("  " + " | ".join(str(v) for v in x.values()))
+
+
+def git_commit(msg, push=False):
+    import subprocess
+    cmds = [["git", "add", "-f", OUT], ["git", "commit", "-m", msg]]
+    if push:
+        cmds += [["git", "pull", "--rebase", "--autostash", "origin", "audit-project"], ["git", "push", "origin", "HEAD:audit-project"]]
+    for c in cmds:
+        r = subprocess.run(c, capture_output=True, text=True)
+        print(f"$ {' '.join(c)} -> {r.returncode} {(r.stdout + r.stderr).strip()[-200:]}")
+
+
 def _write(path, rows, keys=None):
     keys = keys or list(dict.fromkeys(k for r in rows for k in r))
     with open(path, "w", newline="", encoding="utf-8") as f:
@@ -167,11 +244,17 @@ def main():
     ap.add_argument("--dry_run", action="store_true")
     ap.add_argument("--collect_only", action="store_true")
     ap.add_argument("--worker", default=None)
+    ap.add_argument("--report_only", action="store_true")
+    ap.add_argument("--git_commit", action="store_true", help="git add -f B2/ + commit after each queue group")
+    ap.add_argument("--git_push", action="store_true", help="also pull --rebase + push after each group")
     a = ap.parse_args()
     if a.worker:
         worker(a.worker)
         return
     os.makedirs(OUT, exist_ok=True)
+    if a.report_only:
+        comparison()
+        return
     if a.dry_run:
         tab = dry_run_table(a.budget, a.tie_break)
         _write(f"{OUT}/dry_run_allocation.csv", tab)
@@ -188,9 +271,15 @@ def main():
         return
     if not a.collect_only:
         from audit.experiments.gpu_queue import run_queue
+        def done(group, ok, failed):
+            collect(cells)
+            comparison()
+            if a.git_commit or a.git_push:
+                git_commit(f"B2 results: {group} ({len(ok)}/{len(ok) + len(failed)} jobs ok)", push=a.git_push)
         run_queue(jobs, [g.strip() for g in a.gpus.split(",") if g.strip()], "audit.experiments.run_b2", WORK, OUT,
-                  on_group_done=lambda *_: collect(cells))
+                  on_group_done=done)
     collect(cells)
+    comparison()
 
 
 if __name__ == "__main__":
