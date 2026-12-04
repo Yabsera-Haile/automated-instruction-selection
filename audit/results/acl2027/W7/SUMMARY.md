@@ -31,7 +31,24 @@ The training and evaluation environment (conda `mmft`) is on the server. One com
 ```bash
 conda activate mmft && python -c "import sys,importlib.metadata as M;v={d.metadata['Name'].lower().replace('-','_'):d.version for d in M.distributions()};print('python',sys.version.split()[0]);[print(p,v.get(p.replace('-','_'),'not installed')) for p in ['torch','transformers','peft','datasets','accelerate','lm_eval','sacrebleu','fasttext','fasttext-wheel','vllm','huggingface_hub']]" && python -c "import torch;print('cuda',torch.version.cuda,'|',torch.cuda.get_device_name(0))" && nvidia-smi --query-gpu=name,driver_version --format=csv,noheader
 ```
-- **vLLM is not used.** The judge scores with batched `transformers` generation (`run_quality.py`); vLLM appears only in upstream `minimal_multitask` eval scripts that the audit never calls.
+- **Training and evaluation environment** (server, conda `mmft`, printed 2026-12-04):
+
+  | package | version |
+|---|---|
+  | python | 3.12.7 |
+  | torch | 2.5.1+cu121 (CUDA 12.1) |
+  | transformers | 4.57.6 |
+  | peft | 0.19.1 |
+  | datasets | 3.2.0 |
+  | accelerate | 1.14.0 |
+  | lm_eval | 0.4.12 |
+  | sacrebleu | 2.6.0 |
+  | fasttext-wheel | 0.9.2 |
+  | huggingface_hub | 0.36.2 |
+  | vllm | 0.23.0 (installed, not used) |
+
+  Hardware: 3 × NVIDIA RTX A5000 (24 GB), driver 535.309.01; one GPU per job.
+- **vLLM is installed but not used.** The judge scores with batched `transformers` generation (`run_quality.py`); vLLM appears only in upstream `minimal_multitask` eval scripts that the audit never calls.
 - **Local CPU environment** (labelling, tables, bootstrap; not used for training): python 3.11.6, torch 2.5.1+cu121, transformers 4.47.0, datasets 3.2.0, sacrebleu 2.6.0, fasttext-wheel 0.9.2 (GlotLID v3), scipy 1.17.1, pandas 2.2.3, numpy 2.4.0.
 
 ## (d) Base-model held-out perplexity uses the chat template
