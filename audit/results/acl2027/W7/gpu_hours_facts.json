@@ -1,0 +1,30 @@
+{
+  "total_gpu_hours": 1229.2,
+  "by_status": {
+    "MISSING": 0.0,
+    "estimated": 722.2,
+    "logged": 507.0
+  },
+  "by_kind": {
+    "eval": 601.7,
+    "score": 0.0,
+    "train": 627.4
+  },
+  "rates_h": {
+    "lang_eval_h": 2.8595238095238096,
+    "heldout_ppl_only_h": 0.3263888888888889,
+    "skill_eval_h": 0.7719047619047619,
+    "r4_eval_h": 1.637962962962963
+  },
+  "gemma_fit": {
+    "intercept_s": -15.745966698174689,
+    "s_per_step": 42.916918269548596,
+    "n": 34
+  },
+  "eightb_fit": {
+    "intercept_s": -1400.791472868362,
+    "s_per_step": 53.83824289405765,
+    "n": 46
+  },
+  "gpu": "NVIDIA RTX A5000 24 GB, one per job"
+}

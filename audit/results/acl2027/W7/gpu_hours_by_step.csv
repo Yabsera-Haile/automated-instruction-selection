@@ -1,0 +1,52 @@
+step,model,kind,n_jobs,gpu_hours,basis,status
+Stage B R2,Qwen2.5-1.5B,train,13,5.9,training JSON log (runtime_s),logged
+Stage B R3,Gemma-3-4B,train,13,9.68,training JSON log (runtime_s),logged
+Round 4 pilot (plt dose),Gemma-3-4B,train,4,26.34,training JSON log (runtime_s),logged
+Round 4 matrix,Gemma-3-4B,train,17,52.1,training JSON log (runtime_s),logged
+Cross-model,Aya-Expanse-8B,train,18,41.63,training JSON log (runtime_s),logged
+Cross-model,Llama-3.1-8B,train,42,84.2,JSON + per-cell trainer logs,logged
+Round 4 seed completion,Gemma-3-4B,train,10,44.99,per-cell trainer logs,logged
+Stage C Phase 1,Gemma-3-4B,train,7,14.77,per-cell trainer logs,logged
+Stage C Phase 1,Gemma-3-4B,train,16,51.79,"Gemma fit: -16 s + 42.9 s/step (n=34), steps from subset size",estimated
+Stage C gate ablation (noised),Gemma-3-4B,train,6,12.42,"Gemma fit: -16 s + 42.9 s/step (n=34), steps from subset size",estimated
+Stage C Phase 2 matrix,Gemma-3-4B,train,1,1.87,per-cell trainer logs,logged
+Stage C Phase 2 matrix,Gemma-3-4B,train,44,80.88,"Gemma fit: -16 s + 42.9 s/step (n=34), steps from subset size",estimated
+Stage C necessity armA_langtight,Gemma-3-4B,train,3,1.42,per-cell trainer logs,logged
+Stage C necessity armA_langtight,Gemma-3-4B,train,6,7.16,"Gemma fit: -16 s + 42.9 s/step (n=34), steps from subset size",estimated
+Stage C necessity armB_kir_isolated,Gemma-3-4B,train,3,5.79,per-cell trainer logs,logged
+Stage C necessity armB_kir_isolated,Gemma-3-4B,train,6,10.27,"Gemma fit: -16 s + 42.9 s/step (n=34), steps from subset size",estimated
+Stage C necessity armC_if_skill,Gemma-3-4B,train,3,7.09,per-cell trainer logs,logged
+Stage C necessity armC_if_skill,Gemma-3-4B,train,6,12.42,"Gemma fit: -16 s + 42.9 s/step (n=34), steps from subset size",estimated
+Stage C Phase 2 reseed (rerun of perplexity-high|skill|absolute s1),Gemma-3-4B,train,1,2.07,"known rerun, no log; Gemma fit",estimated
+Part B (code / safety),Gemma-3-4B,train,3,7.08,per-cell trainer logs,logged
+Part B (code / safety),Gemma-3-4B,train,36,74.52,"Gemma fit: -16 s + 42.9 s/step (n=34), steps from subset size",estimated
+Stage B R1,Qwen2.5-7B,train,9,8.79,"8B-class fit (Llama + Aya logs): -1401 s + 53.8 s/step; steps from budget x 10,842",estimated
+B3,Gemma-3-4B,eval (lang),6,11.52,run_times.csv (0 failed jobs included),logged
+B3,Gemma-3-4B,eval (skill),3,2.34,run_times.csv (0 failed jobs included),logged
+B3,Gemma-3-4B,train,3,1.25,run_times.csv (0 failed jobs included),logged
+B6,Gemma-3-4B,eval (lang),24,68.53,run_times.csv (0 failed jobs included),logged
+B6,Gemma-3-4B,eval (r4eval),6,9.83,run_times.csv (0 failed jobs included),logged
+B6,Gemma-3-4B,eval (skill),24,18.41,run_times.csv (0 failed jobs included),logged
+B6,Gemma-3-4B,train,30,53.32,run_times.csv (0 failed jobs included),logged
+B6b,Gemma-3-4B,eval (lang),8,23.01,run_times.csv (0 failed jobs included),logged
+B6b,Gemma-3-4B,eval (skill),8,6.27,run_times.csv (0 failed jobs included),logged
+B6b,Gemma-3-4B,train,8,9.7,run_times.csv (0 failed jobs included),logged
+Stage B R1,Qwen2.5-7B,eval,10,32.76,proxy: R4 eval x2 for 7B (Belebele + MMLU + skills); not measured,estimated
+Stage B R2,Qwen2.5-1.5B,eval,14,22.93,proxy: R4 eval rate (Belebele / MMLU / skills); not measured,estimated
+Stage B R3,Gemma-3-4B,eval,14,22.93,proxy: R4 eval rate (Belebele / MMLU / skills); not measured,estimated
+Round 4 matrix eval,Gemma-3-4B,eval,18,29.48,measured twin: B6 r4eval (18 cell-seeds incl. base),estimated
+Round 4 seed completion eval,Gemma-3-4B,eval,10,16.38,measured twin: B6 r4eval,estimated
+Round 4 pilot eval,Gemma-3-4B,eval,5,2.04,proxy: held-out ppl (7 langs) + Belebele,estimated
+Stage C Phase 1 eval,Gemma-3-4B,eval,18,51.47,measured twin: B6 lang eval,estimated
+Stage C gate ablation eval,Gemma-3-4B,eval,7,2.28,measured twin: B3 held-out-ppl-only job,estimated
+Stage C Phase 2 matrix eval (language),Gemma-3-4B,eval,37,105.8,measured twin: B6 lang eval,estimated
+"Stage C Phase 2 matrix eval (SemDeDup W2, ppl only)",Gemma-3-4B,eval,9,2.94,measured twin: B3 held-out-ppl-only job,estimated
+Stage C Phase 2 matrix eval (skills),Gemma-3-4B,eval,46,35.51,measured twin: B6 skill eval,estimated
+Stage C necessity arms A/B eval,Gemma-3-4B,eval,20,6.53,measured twin: B3 held-out-ppl-only job,estimated
+Stage C necessity arm C + GSM8K checks,Gemma-3-4B,eval,13,3.34,proxy: one benchmark = 1/3 of a skill eval,estimated
+Part B eval (code),Gemma-3-4B,eval,40,30.88,proxy: skill-eval rate (HumanEval + MBPP),estimated
+"Part B eval (safety, XSTest)",Gemma-3-4B,eval,40,10.29,proxy: 1/3 of a skill eval,estimated
+Movability check,Gemma-3-4B,eval,2,1.54,proxy: skill-eval rate,estimated
+Cross-model eval,Aya-Expanse-8B,eval,19,12.4,"proxy: held-out ppl only, x2 for 8B",estimated
+Cross-model eval,Llama-3.1-8B,eval,43,72.33,"proxy: ppl + GSM8K + IFEval, x2 for 8B",estimated
+Stage A scoring + GlotLID labelling (all pools),Qwen2.5-1.5B / Qwen2.5-7B-Instruct / Llama-2-7B / GlotLID,score,0,0.0,no timing logged anywhere; not estimated,MISSING
