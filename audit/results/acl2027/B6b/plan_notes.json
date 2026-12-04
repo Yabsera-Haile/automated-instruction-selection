@@ -1,0 +1,10 @@
+{
+  "seed0_reproduces": {
+    "random__b10": true,
+    "random__b02": true
+  },
+  "seeds": [
+    3,
+    4
+  ]
+}

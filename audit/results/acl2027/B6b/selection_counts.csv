@@ -1,0 +1,9 @@
+cell,seed,n,ceb,hau,kir,mlt,plt,som,zul,ALL_TARGET
+quality-rt__language__proportional__b10,3,3709,110,110,110,110,110,110,110,770
+quality-rt__language__proportional__b10,4,3709,110,110,110,110,110,110,110,770
+random__b10,3,3709,110,113,110,115,102,110,107,767
+random__b10,4,3709,100,115,114,110,122,114,117,792
+quality-rt__none__b02,3,742,1,8,8,12,9,7,1,46
+quality-rt__none__b02,4,742,1,9,6,11,6,10,2,45
+random__b02,3,742,19,23,28,19,25,20,22,156
+random__b02,4,742,12,22,19,16,23,26,14,132

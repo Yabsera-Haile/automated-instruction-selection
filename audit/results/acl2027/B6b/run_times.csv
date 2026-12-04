@@ -1,0 +1,25 @@
+job,group,gpu,start_utc,end_utc,seconds,status
+train:quality-rt__language__proportional__b10__s4,quality-rt__language__proportional__b10,1,2026-12-02 19:33:53,2026-12-02 21:33:53,7200,OK
+train:random__b10__s3,random__b10,2,2026-12-02 19:33:53,2026-12-02 21:34:13,7220,OK
+train:quality-rt__language__proportional__b10__s3,quality-rt__language__proportional__b10,0,2026-12-02 19:33:53,2026-12-02 21:34:43,7250,OK
+skill:quality-rt__language__proportional__b10__s4,quality-rt__language__proportional__b10,2,2026-12-02 21:34:23,2026-12-02 22:18:53,2670,OK
+skill:quality-rt__language__proportional__b10__s3,quality-rt__language__proportional__b10,2,2026-12-02 22:19:03,2026-12-02 23:03:13,2650,OK
+lang:quality-rt__language__proportional__b10__s3,quality-rt__language__proportional__b10,0,2026-12-02 21:34:53,2026-12-03 00:22:44,10070,OK
+lang:quality-rt__language__proportional__b10__s4,quality-rt__language__proportional__b10,1,2026-12-02 21:34:03,2026-12-03 00:39:04,11100,OK
+skill:random__b10__s3,random__b10,0,2026-12-03 00:22:54,2026-12-03 01:08:54,2760,OK
+train:quality-rt__none__b02__s3,quality-rt__none__b02,0,2026-12-03 01:09:04,2026-12-03 01:34:24,1520,OK
+lang:random__b10__s3,random__b10,2,2026-12-02 23:03:23,2026-12-03 01:59:14,10550,OK
+train:random__b10__s4,random__b10,1,2026-12-03 00:39:14,2026-12-03 02:41:24,7330,OK
+skill:quality-rt__none__b02__s3,quality-rt__none__b02,2,2026-12-03 01:59:24,2026-12-03 02:47:44,2900,OK
+skill:random__b10__s4,random__b10,2,2026-12-03 02:47:54,2026-12-03 03:29:44,2510,OK
+train:quality-rt__none__b02__s4,quality-rt__none__b02,2,2026-12-03 03:29:54,2026-12-03 03:54:04,1450,OK
+lang:quality-rt__none__b02__s3,quality-rt__none__b02,0,2026-12-03 01:34:34,2026-12-03 04:31:34,10620,OK
+skill:quality-rt__none__b02__s4,quality-rt__none__b02,0,2026-12-03 04:31:44,2026-12-03 05:21:14,2970,OK
+lang:random__b10__s4,random__b10,1,2026-12-03 02:41:34,2026-12-03 05:25:14,9820,OK
+train:random__b02__s3,random__b02,0,2026-12-03 05:21:24,2026-12-03 05:46:04,1480,OK
+train:random__b02__s4,random__b02,1,2026-12-03 05:25:24,2026-12-03 05:50:04,1480,OK
+skill:random__b02__s3,random__b02,1,2026-12-03 05:50:14,2026-12-03 06:40:34,3020,OK
+lang:quality-rt__none__b02__s4,quality-rt__none__b02,2,2026-12-03 03:54:14,2026-12-03 06:42:34,10100,OK
+skill:random__b02__s4,random__b02,2,2026-12-03 06:42:45,2026-12-03 07:34:25,3100,OK
+lang:random__b02__s3,random__b02,0,2026-12-03 05:46:14,2026-12-03 08:50:35,11060,OK
+lang:random__b02__s4,random__b02,1,2026-12-03 06:40:44,2026-12-03 09:19:25,9520,OK
