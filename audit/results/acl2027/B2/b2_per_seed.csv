@@ -1,0 +1,121 @@
+selector,rule,metric,seed,value
+Judge,none,target ppl,0,31.962466964660223
+Judge,none,target ppl,1,32.128515650402406
+Judge,none,target ppl,2,31.98644592595075
+Judge,none,target Belebele,0,0.4420634920634921
+Judge,none,target Belebele,1,0.4577777777777778
+Judge,none,target Belebele,2,0.4525396825396825
+Judge,none,IFEval,0,0.285
+Judge,none,IFEval,1,0.315
+Judge,none,IFEval,2,0.335
+Judge,none,control ppl,0,28.319308836779626
+Judge,none,control ppl,1,29.196542148730863
+Judge,none,control ppl,2,27.914191336945883
+Judge,proportional,target ppl,0,30.729878625861087
+Judge,proportional,target ppl,1,30.42797436714539
+Judge,proportional,target ppl,2,30.297552778422528
+Judge,proportional,target ppl,3,30.95946692638486
+Judge,proportional,target ppl,4,30.617739543991256
+Judge,proportional,target Belebele,0,0.4701587301587301
+Judge,proportional,target Belebele,1,0.4533333333333333
+Judge,proportional,target Belebele,2,0.4576190476190476
+Judge,proportional,target Belebele,3,0.39492063492063495
+Judge,proportional,target Belebele,4,0.44
+Judge,proportional,IFEval,0,0.245
+Judge,proportional,IFEval,1,0.245
+Judge,proportional,IFEval,2,0.325
+Judge,proportional,IFEval,3,0.295
+Judge,proportional,IFEval,4,0.26
+Judge,proportional,control ppl,0,29.20283485193803
+Judge,proportional,control ppl,1,28.170740506829297
+Judge,proportional,control ppl,2,27.93905760686067
+Judge,proportional,control ppl,3,28.326253007345
+Judge,proportional,control ppl,4,28.73829203018546
+Judge,T-all,target ppl,0,32.99922323903761
+Judge,T-all,target ppl,1,31.410244314487677
+Judge,T-all,target ppl,2,30.263920219769155
+Judge,T-all,target Belebele,0,0.45095238095238094
+Judge,T-all,target Belebele,1,0.4592063492063492
+Judge,T-all,target Belebele,2,0.45476190476190476
+Judge,T-all,IFEval,0,0.205
+Judge,T-all,IFEval,1,0.225
+Judge,T-all,IFEval,2,0.22
+Judge,T-all,control ppl,0,31.072181285755487
+Judge,T-all,control ppl,1,30.000185574602938
+Judge,T-all,control ppl,2,29.198198229254373
+Judge,U-all,target ppl,0,32.81335238617087
+Judge,U-all,target ppl,1,31.674070080794543
+Judge,U-all,target ppl,2,31.693803208325733
+Judge,U-all,target Belebele,0,0.44587301587301587
+Judge,U-all,target Belebele,1,0.4526984126984127
+Judge,U-all,target Belebele,2,0.462063492063492
+Judge,U-all,IFEval,0,0.22
+Judge,U-all,IFEval,1,0.215
+Judge,U-all,IFEval,2,0.19
+Judge,U-all,control ppl,0,31.11852358841584
+Judge,U-all,control ppl,1,30.64455015533356
+Judge,U-all,control ppl,2,30.18879942508963
+Judge,absolute,target ppl,0,26.99114603654481
+Judge,absolute,target ppl,1,27.13825491361708
+Judge,absolute,target ppl,2,27.235657244210266
+Judge,absolute,target Belebele,0,0.37333333333333335
+Judge,absolute,target Belebele,1,0.36539682539682544
+Judge,absolute,target Belebele,2,0.3765079365079365
+Judge,absolute,IFEval,0,0.14
+Judge,absolute,IFEval,1,0.145
+Judge,absolute,IFEval,2,0.155
+Judge,absolute,control ppl,0,26.878665501279425
+Judge,absolute,control ppl,1,27.561608902784084
+Judge,absolute,control ppl,2,27.55113084644638
+PPL-low,none,target ppl,0,36.30331510118291
+PPL-low,none,target ppl,1,37.421942939222404
+PPL-low,none,target ppl,2,35.571897365670104
+PPL-low,none,target Belebele,0,0.40539682539682537
+PPL-low,none,IFEval,0,0.165
+PPL-low,none,IFEval,1,0.16
+PPL-low,none,IFEval,2,0.15
+PPL-low,none,control ppl,0,30.021594070804184
+PPL-low,none,control ppl,1,31.259846231540994
+PPL-low,none,control ppl,2,29.006012207677294
+PPL-low,proportional,target ppl,0,29.30078143632989
+PPL-low,proportional,target ppl,1,28.686030830503643
+PPL-low,proportional,target ppl,2,29.65127854521765
+PPL-low,proportional,target Belebele,0,0.43730158730158736
+PPL-low,proportional,target Belebele,1,0.40746031746031747
+PPL-low,proportional,target Belebele,2,0.4044444444444445
+PPL-low,proportional,control ppl,0,28.066493186904232
+PPL-low,proportional,control ppl,1,27.396724321999553
+PPL-low,proportional,control ppl,2,26.981833956971688
+PPL-low,T-all,target ppl,0,31.24528356001119
+PPL-low,T-all,target ppl,1,31.315969596457187
+PPL-low,T-all,target ppl,2,30.65527042159976
+PPL-low,T-all,target Belebele,0,0.45746031746031746
+PPL-low,T-all,target Belebele,1,0.4658730158730159
+PPL-low,T-all,target Belebele,2,0.46190476190476193
+PPL-low,T-all,IFEval,0,0.18
+PPL-low,T-all,IFEval,1,0.215
+PPL-low,T-all,IFEval,2,0.26
+PPL-low,T-all,control ppl,0,29.47377351646831
+PPL-low,T-all,control ppl,1,30.37136044077303
+PPL-low,T-all,control ppl,2,28.92694424437495
+PPL-low,U-all,target ppl,0,31.164080762055853
+PPL-low,U-all,target ppl,1,30.03994203695958
+PPL-low,U-all,target ppl,2,30.568286755740555
+PPL-low,U-all,target Belebele,0,0.45
+PPL-low,U-all,target Belebele,1,0.4592063492063492
+PPL-low,U-all,target Belebele,2,0.4582539682539682
+PPL-low,U-all,IFEval,0,0.215
+PPL-low,U-all,IFEval,1,0.225
+PPL-low,U-all,IFEval,2,0.23
+PPL-low,U-all,control ppl,0,29.424893488114137
+PPL-low,U-all,control ppl,1,29.117574143732696
+PPL-low,U-all,control ppl,2,29.396116399845113
+PPL-low,absolute,target ppl,0,27.310588626480655
+PPL-low,absolute,target ppl,1,27.110494605083733
+PPL-low,absolute,target ppl,2,26.840725669867215
+PPL-low,absolute,target Belebele,0,0.30253968253968255
+PPL-low,absolute,target Belebele,1,0.3303174603174603
+PPL-low,absolute,target Belebele,2,0.3174603174603175
+PPL-low,absolute,control ppl,0,27.604909134018236
+PPL-low,absolute,control ppl,1,28.00385752071605
+PPL-low,absolute,control ppl,2,27.841155382761585
