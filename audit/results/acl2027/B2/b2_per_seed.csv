@@ -79,6 +79,14 @@ Judge,U-grouped,IFEval,2,0.22
 Judge,U-grouped,control ppl,0,27.80839674411113
 Judge,U-grouped,control ppl,1,28.23616548038828
 Judge,U-grouped,control ppl,2,27.040149084440348
+Judge,ccs,target ppl,0,29.540354872939076
+Judge,ccs,target ppl,2,29.430978093772506
+Judge,ccs,target Belebele,0,0.41000000000000003
+Judge,ccs,target Belebele,2,0.46063492063492056
+Judge,ccs,IFEval,0,0.215
+Judge,ccs,IFEval,2,0.21
+Judge,ccs,control ppl,0,27.977658248639905
+Judge,ccs,control ppl,2,28.828850601475068
 Judge,absolute,target ppl,0,26.99114603654481
 Judge,absolute,target ppl,1,27.13825491361708
 Judge,absolute,target ppl,2,27.235657244210266

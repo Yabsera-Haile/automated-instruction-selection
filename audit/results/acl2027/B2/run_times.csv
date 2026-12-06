@@ -71,3 +71,10 @@ lang:perplexity-low__language__U-grouped__b10__s0,2-grouped,2,2026-12-06 11:40:5
 lang:perplexity-low__language__U-grouped__b10__s1,2-grouped,1,2026-12-06 12:32:15,2026-12-06 15:36:15,11040,OK
 skill:perplexity-low__language__U-grouped__b10__s2,2-grouped,2,2026-12-06 14:55:45,2026-12-06 15:40:35,2690,OK
 lang:perplexity-low__language__U-grouped__b10__s2,2-grouped,0,2026-12-06 13:38:45,2026-12-06 16:52:25,11620,OK
+train:quality__language__ccs__b10__s0,3-ccs,1,2026-12-06 15:36:25,2026-12-06 17:36:06,7181,OK
+train:quality__language__ccs__b10__s1,3-ccs,2,2026-12-06 15:40:45,2026-12-06 17:41:26,7241,FAILED(1)
+skill:quality__language__ccs__b10__s0,3-ccs,2,2026-12-06 17:41:36,2026-12-06 18:21:06,2370,OK
+train:quality__language__ccs__b10__s2,3-ccs,0,2026-12-06 16:52:36,2026-12-06 19:00:16,7660,OK
+skill:quality__language__ccs__b10__s2,3-ccs,0,2026-12-06 19:00:26,2026-12-06 19:44:56,2670,OK
+lang:quality__language__ccs__b10__s0,3-ccs,1,2026-12-06 17:36:16,2026-12-06 20:26:16,10200,OK
+lang:quality__language__ccs__b10__s2,3-ccs,2,2026-12-06 19:00:26,2026-12-06 21:56:16,10550,OK
