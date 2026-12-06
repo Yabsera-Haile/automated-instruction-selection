@@ -3,15 +3,15 @@ Judge,none,Stage C tables,32.026 ± 0.090 (n=3); p=0.0011,0.451 ± 0.008 (n=3); 
 Judge,proportional,Stage C tables,30.607 ± 0.258 (n=5); p=0.019,0.443 ± 0.029 (n=5); p=0.38,0.274 ± 0.035 (n=5); p=0.034,28.475 ± 0.500 (n=5); p=0.11
 Judge,T-all,B2,31.558 ± 1.374 (n=3); p=0.1,0.455 ± 0.004 (n=3); p=0.76,0.217 ± 0.010 (n=3); p=0.37,30.090 ± 0.940 (n=3); p=0.051
 Judge,U-all,B2,32.060 ± 0.652 (n=3); p=0.0039,0.454 ± 0.008 (n=3); p=0.68,0.208 ± 0.016 (n=3); p=0.22,30.651 ± 0.465 (n=3); p=0.0022
-Judge,T-grouped,B2,MISSING,MISSING,MISSING,MISSING
-Judge,U-grouped,B2,MISSING,MISSING,MISSING,MISSING
+Judge,T-grouped,B2,27.459 ± 0.243 (n=3); p=0.0019,0.389 ± 0.019 (n=3); p=0.0065,0.238 ± 0.043 (n=3); p=0.65,27.292 ± 0.288 (n=3); p=0.028
+Judge,U-grouped,B2,26.995 ± 0.153 (n=3); p=0.001,0.388 ± 0.015 (n=3); p=0.0017,0.182 ± 0.038 (n=3); p=0.18,27.695 ± 0.606 (n=3); p=0.51
 Judge,ccs,B2,MISSING,MISSING,MISSING,MISSING
 Judge,absolute,Stage C tables,27.122 ± 0.123 (n=3); p=0.0014,0.372 ± 0.006 (n=3); p=0.00016,0.147 ± 0.008 (n=3); p=0.0034,27.330 ± 0.391 (n=3); p=0.078
 PPL-low,none,Stage C tables,36.432 ± 0.932 (n=3); p=0.0008,0.405 (n=1),0.158 ± 0.008 (n=3); p=0.005,30.096 ± 1.129 (n=3); p=0.076
 PPL-low,proportional,Stage C tables,29.213 ± 0.489 (n=3); p=0.59,0.416 ± 0.018 (n=3); p=0.032,MISSING,27.482 ± 0.547 (n=3); p=0.25
 PPL-low,T-all,B2,31.072 ± 0.363 (n=3); p=0.0055,0.462 ± 0.004 (n=3); p=0.65,0.218 ± 0.040 (n=3); p=0.8,29.591 ± 0.729 (n=3); p=0.049
 PPL-low,U-all,B2,30.591 ± 0.562 (n=3); p=0.052,0.456 ± 0.005 (n=3); p=0.84,0.223 ± 0.008 (n=3); p=0.82,29.313 ± 0.170 (n=3); p=0.00033
-PPL-low,T-grouped,B2,MISSING,MISSING,MISSING,MISSING
-PPL-low,U-grouped,B2,MISSING,MISSING,MISSING,MISSING
+PPL-low,T-grouped,B2,26.998 ± 0.187 (n=3); p=0.00086,0.358 ± 0.009 (n=3); p=5.1e-05,0.192 ± 0.018 (n=3); p=0.066,27.440 ± 0.165 (n=3); p=0.023
+PPL-low,U-grouped,B2,27.169 ± 0.244 (n=3); p=0.00098,0.352 ± 0.016 (n=3); p=0.00051,0.172 ± 0.013 (n=3); p=0.0091,27.570 ± 0.104 (n=3); p=0.051
 PPL-low,absolute,Stage C tables,27.087 ± 0.236 (n=3); p=0.00085,0.317 ± 0.014 (n=3); p=3.8e-05,MISSING,27.817 ± 0.201 (n=3); p=0.42
 Random,(reference),Phase 2 + B6b,29.455 ± 0.713 (n=5),0.458 ± 0.018 (n=5),0.225 ± 0.007 (n=2),27.983 ± 0.338 (n=5)
