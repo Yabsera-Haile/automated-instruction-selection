@@ -245,6 +245,9 @@ def main():
     ap.add_argument("--collect_only", action="store_true")
     ap.add_argument("--worker", default=None)
     ap.add_argument("--report_only", action="store_true")
+    ap.add_argument("--only", nargs="+", default=None,
+                    help="run only the cell-seeds whose names contain one of these strings (e.g. a failed cell); "
+                         "collect + report still cover every cell")
     ap.add_argument("--git_commit", action="store_true", help="git add -f B2/ + commit after each queue group")
     ap.add_argument("--git_push", action="store_true", help="also pull --rebase + push after each group")
     a = ap.parse_args()
@@ -264,7 +267,7 @@ def main():
                   + f"  {r['ALL_TARGET']:6d}")
     cells, counts = materialize(a.budget, a.tie_break, write=not a.dry_run)
     _write(f"{OUT}/selection_counts.csv", counts)
-    jobs = build_jobs(cells)
+    jobs = build_jobs([c for c in cells if not a.only or any(o in c["name"] for o in a.only)])
     print(f"B2 queue: {len(cells)} cell-seeds, {len(jobs)} jobs (~{len(cells) * 5.7:.0f} GPU-h at the B3/B6 rate): "
           + ", ".join(f"{g} {n}" for g, n in collections.Counter(c['group'] for c in cells).items()))
     if a.dry_run:
