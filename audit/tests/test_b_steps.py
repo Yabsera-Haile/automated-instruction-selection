@@ -278,3 +278,14 @@ def test_muri_rows_take_their_config_language():
     assert list(d[f"tier_{HEADLINE_CURRENT}"]) == ["1", "1", "unidentified"]  # Samoan class 1; Tulu row unchanged
     with pytest.raises(AssertionError):
         relabel_muri_config(relabel_lang2tax(md), configs={"m1": "smo"})        # a MURI row without a config fails
+
+
+def test_round_robin_balances_groups_and_caps():
+    from audit.experiments.run_b1 import round_robin
+    by = {"a": list(range(100)), "b": list(range(100, 103)), "c": list(range(200, 260))}
+    out = round_robin(by, 50, seed=0)
+    assert len(out) == 50 and len(set(out)) == 50
+    cnt = {g: sum(1 for x in out if x in set(v)) for g, v in by.items()}
+    assert cnt["b"] == 3 and abs(cnt["a"] - cnt["c"]) <= 1           # small group taken whole, the rest split evenly
+    assert round_robin(by, 50, seed=0) == out                        # deterministic
+    assert len(round_robin({"x": [1, 2]}, 5)) == 2                     # fewer than n available

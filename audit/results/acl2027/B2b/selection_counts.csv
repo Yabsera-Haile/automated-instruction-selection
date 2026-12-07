@@ -1,0 +1,4 @@
+cell,queue,selector,rule,budget,seed,n,ceb,hau,kir,mlt,plt,som,zul,ALL_TARGET
+perplexity-low__language__ccs__b10__s0,ccs-perplexity-low,perplexity-low,ccs,0.1,0,3709,92,368,210,210,226,308,336,1750
+perplexity-low__language__ccs__b10__s1,ccs-perplexity-low,perplexity-low,ccs,0.1,1,3709,104,347,210,208,196,321,350,1736
+perplexity-low__language__ccs__b10__s2,ccs-perplexity-low,perplexity-low,ccs,0.1,2,3709,112,342,197,212,231,318,339,1751
