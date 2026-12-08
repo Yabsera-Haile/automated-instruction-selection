@@ -1,0 +1,59 @@
+selector,rule,metric,seed,value
+PPL-low,ccs (B2b),target ppl,0,29.39043326116296
+PPL-low,ccs (B2b),target ppl,1,29.988325618388895
+PPL-low,ccs (B2b),target ppl,2,28.18937150177066
+PPL-low,ccs (B2b),target Belebele,0,0.42936507936507934
+PPL-low,ccs (B2b),target Belebele,1,0.4306349206349206
+PPL-low,ccs (B2b),target Belebele,2,0.4211111111111111
+PPL-low,ccs (B2b),GSM8K,0,0.39
+PPL-low,ccs (B2b),GSM8K,1,0.355
+PPL-low,ccs (B2b),GSM8K,2,0.355
+PPL-low,ccs (B2b),IFEval,0,0.21
+PPL-low,ccs (B2b),IFEval,1,0.205
+PPL-low,ccs (B2b),IFEval,2,0.205
+PPL-low,ccs (B2b),control ppl,0,28.027681416419032
+PPL-low,ccs (B2b),control ppl,1,30.154987459834278
+PPL-low,ccs (B2b),control ppl,2,28.037387940474524
+Judge,ccs (B2),target ppl,0,29.540354872939076
+Judge,ccs (B2),target ppl,1,29.719251163899447
+Judge,ccs (B2),target ppl,2,29.430978093772506
+Judge,ccs (B2),target Belebele,0,0.41000000000000003
+Judge,ccs (B2),target Belebele,1,0.4406349206349206
+Judge,ccs (B2),target Belebele,2,0.46063492063492056
+Judge,ccs (B2),GSM8K,0,0.375
+Judge,ccs (B2),GSM8K,1,0.38
+Judge,ccs (B2),GSM8K,2,0.355
+Judge,ccs (B2),IFEval,0,0.215
+Judge,ccs (B2),IFEval,1,0.17
+Judge,ccs (B2),IFEval,2,0.21
+Judge,ccs (B2),control ppl,0,27.977658248639905
+Judge,ccs (B2),control ppl,1,28.593680806464707
+Judge,ccs (B2),control ppl,2,28.828850601475068
+PPL-low,none,target ppl,0,36.30331510118291
+PPL-low,none,target ppl,1,37.421942939222404
+PPL-low,none,target ppl,2,35.571897365670104
+PPL-low,none,target Belebele,0,0.40539682539682537
+PPL-low,none,IFEval,0,0.165
+PPL-low,none,IFEval,1,0.16
+PPL-low,none,IFEval,2,0.15
+PPL-low,none,control ppl,0,30.021594070804184
+PPL-low,none,control ppl,1,31.259846231540994
+PPL-low,none,control ppl,2,29.006012207677294
+PPL-low,proportional,target ppl,0,29.30078143632989
+PPL-low,proportional,target ppl,1,28.686030830503643
+PPL-low,proportional,target ppl,2,29.65127854521765
+PPL-low,proportional,target Belebele,0,0.43730158730158736
+PPL-low,proportional,target Belebele,1,0.40746031746031747
+PPL-low,proportional,target Belebele,2,0.4044444444444445
+PPL-low,proportional,control ppl,0,28.066493186904232
+PPL-low,proportional,control ppl,1,27.396724321999553
+PPL-low,proportional,control ppl,2,26.981833956971688
+PPL-low,absolute,target ppl,0,27.310588626480655
+PPL-low,absolute,target ppl,1,27.110494605083733
+PPL-low,absolute,target ppl,2,26.840725669867215
+PPL-low,absolute,target Belebele,0,0.30253968253968255
+PPL-low,absolute,target Belebele,1,0.3303174603174603
+PPL-low,absolute,target Belebele,2,0.3174603174603175
+PPL-low,absolute,control ppl,0,27.604909134018236
+PPL-low,absolute,control ppl,1,28.00385752071605
+PPL-low,absolute,control ppl,2,27.841155382761585

@@ -1,0 +1,10 @@
+job,group,gpu,start_utc,end_utc,seconds,status
+train:perplexity-low__language__ccs__b10__s1,ccs-perplexity-low,1,2026-12-07 16:27:16,2026-12-07 18:24:46,7050,OK
+train:perplexity-low__language__ccs__b10__s0,ccs-perplexity-low,0,2026-12-07 16:27:16,2026-12-07 18:24:56,7060,OK
+lang:perplexity-low__language__ccs__b10__s1,ccs-perplexity-low,1,2026-12-07 18:24:56,2026-12-07 21:12:47,10070,OK
+lang:perplexity-low__language__ccs__b10__s0,ccs-perplexity-low,0,2026-12-07 18:25:06,2026-12-07 21:47:37,12150,OK
+skill:perplexity-low__language__ccs__b10__s0,ccs-perplexity-low,1,2026-12-07 21:12:57,2026-12-07 21:58:27,2730,OK
+skill:perplexity-low__language__ccs__b10__s1,ccs-perplexity-low,0,2026-12-07 21:47:47,2026-12-07 22:30:17,2550,OK
+train:perplexity-low__language__ccs__b10__s2,ccs-perplexity-low,1,2026-12-07 21:58:37,2026-12-07 23:51:37,6780,OK
+skill:perplexity-low__language__ccs__b10__s2,ccs-perplexity-low,1,2026-12-07 23:51:37,2026-12-08 00:33:57,2540,OK
+lang:perplexity-low__language__ccs__b10__s2,ccs-perplexity-low,0,2026-12-07 23:51:37,2026-12-08 02:33:47,9730,OK
