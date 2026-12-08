@@ -187,6 +187,9 @@ def write_pool(name, rows, md, notes):
 # --------------------------------------------------------------------------- scoring (timed)
 def score(name: str):
     """run_stage_a's selector calls, one by one, each timed; Judge also with random ties (seeds 0-2)."""
+    # The pool builder imports audit.metadata.build_metadata, which sets USE_TORCH=0 (a local-CPU workaround).
+    # Subprocesses inherit it and transformers then disables PyTorch, so clear it before any scorer runs.
+    os.environ.pop("USE_TORCH", None)
     from audit.common import gpu_name
     from audit.selectors import run_ifd, run_perplexity, run_quality, run_random, run_rdsplus, run_semdedup
     wd = f"{WORK}/{name}"
