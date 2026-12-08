@@ -289,3 +289,28 @@ def test_round_robin_balances_groups_and_caps():
     assert cnt["b"] == 3 and abs(cnt["a"] - cnt["c"]) <= 1           # small group taken whole, the rest split evenly
     assert round_robin(by, 50, seed=0) == out                        # deterministic
     assert len(round_robin({"x": [1, 2]}, 5)) == 2                     # fewer than n available
+
+
+# --------------------------------------------------------------------------- B4
+def test_b4_table_rows_cover_skill_table():
+    import audit.experiments.run_b4 as B4
+    rows = B4.table_rows()
+    assert len(rows) == 2 + 16 * 3                                   # base + full + 16 seeded rows x 3 seeds
+    assert len({r[1] for r in rows}) == len(rows)                    # unique tags
+    judge = [r for r in rows if r[3][0] == "quality-rt"]
+    assert all("/b6/checkpoints/quality-rt__" in r[5][0] for r in judge)
+    low_none = [r for r in rows if r[3][:3] == ("perplexity-low", "-", "none")]
+    assert all(len(r[5]) == 2 and "partb" in r[5][1] for r in low_none)
+
+
+def test_b4_item_scores_parses_filters(tmp_path):
+    import json
+    import audit.experiments.run_b4 as B4
+    d = tmp_path / "w" / "model"
+    d.mkdir(parents=True)
+    lines = [dict(doc_id=0, filter="strict-match", exact_match=1.0), dict(doc_id=0, filter="flexible-extract", exact_match=0.0),
+             dict(doc_id=1, filter="strict-match", exact_match=0.0), dict(doc_id=1, filter="flexible-extract", exact_match=1.0)]
+    (d / "samples_gsm8k_2026.jsonl").write_text("\n".join(json.dumps(x) for x in lines))
+    assert B4.item_scores(str(tmp_path / "w"), "gsm8k") == {0: 1.0, 1: 0.0}
+    (d / "samples_ifeval_2026.jsonl").write_text(json.dumps(dict(doc_id=3, filter="none", prompt_level_strict_acc=True)))
+    assert B4.item_scores(str(tmp_path / "w"), "ifeval") == {3: 1.0}
