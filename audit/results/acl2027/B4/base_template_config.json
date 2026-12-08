@@ -1,0 +1,7 @@
+{
+ "template_source": "audit/results/stagec/phase1/checkpoints/full__s0",
+ "has_chat_template": false,
+ "chat_template": null,
+ "model_args": "pretrained=google/gemma-3-4b-pt,dtype=bfloat16,add_bos_token=True,attn_implementation=eager,tokenizer=audit/results/stagec/phase1/checkpoints/full__s0",
+ "apply_chat_template": true
+}

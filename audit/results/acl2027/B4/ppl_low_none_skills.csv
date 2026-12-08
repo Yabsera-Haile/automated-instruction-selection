@@ -1,0 +1,5 @@
+cell,seed,adapter,gsm8k_200_strict,mbpp_200_pass1,prev_gsm8k_200_armC_adapter_2026_08_24,prev_mbpp_partb_eval_code
+"PPL-low, none (10%, 37,090 pool)",0,audit/results/stagec/partb/checkpoints/perplexity-low__none__s0,0.37,0.51,0.375,0.51
+"PPL-low, none (10%, 37,090 pool)",1,audit/results/stagec/partb/checkpoints/perplexity-low__none__s1,0.34,0.505,0.4,0.505
+"PPL-low, none (10%, 37,090 pool)",2,audit/results/stagec/partb/checkpoints/perplexity-low__none__s2,0.385,0.515,0.37,0.515
+"PPL-low, none (10%, 37,090 pool)",mean ± SD,,0.365 ± 0.023 (n=3),0.510 ± 0.005 (n=3),0.382 ± 0.016 (n=3),0.510 ± 0.005 (n=3)

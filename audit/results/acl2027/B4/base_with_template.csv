@@ -1,0 +1,29 @@
+metric,group,base_no_template,base_with_template,with_minus_without,note
+gsm8k (200 items),skill,0.335,0.305,-0.030000000000000027,no-template value = the skill table's Base row
+"gsm8k (full, 1319)",skill,,,,both from B4 full-set runs
+ifeval (200 items),skill,0.155,,,no-template value = the skill table's Base row
+"ifeval (full, 541)",skill,,,,both from B4 full-set runs
+belebele,ceb,0.4588888888888889,,,
+chrf_eng_to_xx,ceb,25.128346087109378,,,
+chrf_xx_to_eng,ceb,55.509828603792414,,,
+belebele,hau,0.35333333333333333,,,
+chrf_eng_to_xx,hau,13.235308970100418,,,
+chrf_xx_to_eng,hau,45.15274922899576,,,
+belebele,kir,0.4266666666666667,,,
+chrf_eng_to_xx,kir,17.00130898829383,,,
+chrf_xx_to_eng,kir,41.16234094490615,,,
+belebele,mlt,0.4722222222222222,,,
+chrf_eng_to_xx,mlt,37.47142735635221,,,
+chrf_xx_to_eng,mlt,69.85607693343945,,,
+belebele,plt,0.37777777777777777,,,
+chrf_eng_to_xx,plt,12.473812785344908,,,
+chrf_xx_to_eng,plt,41.64859233196874,,,
+belebele,som,0.3288888888888889,,,
+chrf_eng_to_xx,som,13.591568193086651,,,
+chrf_xx_to_eng,som,41.51991433704772,,,
+belebele,zul,0.3233333333333333,,,
+chrf_eng_to_xx,zul,1.0108526979377621,,,
+chrf_xx_to_eng,zul,37.51919699183849,,,
+belebele,target macro (7),,,,macro over the 7 target languages; MISSING unless all 7 are present
+chrf_eng_to_xx,target macro (7),,,,macro over the 7 target languages; MISSING unless all 7 are present
+chrf_xx_to_eng,target macro (7),,,,macro over the 7 target languages; MISSING unless all 7 are present
