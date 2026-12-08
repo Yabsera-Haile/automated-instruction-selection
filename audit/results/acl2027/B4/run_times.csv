@@ -2,3 +2,5 @@ job,group,gpu,start_utc,end_utc,seconds,status
 b:perplexity-low__none__b10__s1,1-ppl-low-none,1,2026-12-08 18:01:33,2026-12-08 18:29:03,1650,OK
 b:perplexity-low__none__b10__s0,1-ppl-low-none,0,2026-12-08 18:01:33,2026-12-08 18:29:13,1660,OK
 b:perplexity-low__none__b10__s2,1-ppl-low-none,1,2026-12-08 18:29:13,2026-12-08 18:52:33,1400,OK
+c:base-template,2-base-template,0,2026-12-08 18:29:23,2026-12-08 19:18:45,2962,OK
+full:base-template,2-base-template,1,2026-12-08 18:52:45,2026-12-08 20:44:55,6730,OK

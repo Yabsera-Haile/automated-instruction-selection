@@ -1,5 +1,5 @@
 cell,group,tag,seed,adapter,gsm8k_200,gsm8k_200_source,gsm8k_full,gsm8k_full_n_items,gsm8k_full_first200,gsm8k_full_minus_200,gsm8k_full_flexible,ifeval_200,ifeval_200_source,ifeval_full,ifeval_full_n_items,ifeval_full_first200,ifeval_full_minus_200,ifeval_full_inst_level_strict_acc,ifeval_full_prompt_level_loose_acc,ifeval_full_inst_level_loose_acc
-Base,3-full-headline,base,0,,0.335,skill table,,,,,,0.155,skill table,,,,,,,
+Base,3-full-headline,base,0,,0.335,skill table,0.32752084912812734,1319,0.32,-0.007479150871872675,0.33131159969673996,0.155,skill table,,,,,,,
 Full data,3-full-headline,full__s0,0,audit/results/stagec/phase1/checkpoints/full__s0,0.4,skill table,,,,,,0.395,skill table,,,,,,,
 "Random, proportional",3-full-headline,random__skill__proportional__s0,0,audit/results/stagec/phase2/matrix/checkpoints/random__skill__proportional__b10__s0,0.4,skill table,,,,,,0.225,skill table,,,,,,,
 "Random, proportional",3-full-headline,random__skill__proportional__s1,1,audit/results/stagec/phase2/matrix/checkpoints/random__skill__proportional__b10__s1,0.38,skill table,,,,,,0.235,skill table,,,,,,,

@@ -1,29 +1,29 @@
 metric,group,base_no_template,base_with_template,with_minus_without,note
 gsm8k (200 items),skill,0.335,0.305,-0.030000000000000027,no-template value = the skill table's Base row
-"gsm8k (full, 1319)",skill,,,,both from B4 full-set runs
-ifeval (200 items),skill,0.155,,,no-template value = the skill table's Base row
-"ifeval (full, 541)",skill,,,,both from B4 full-set runs
-belebele,ceb,0.4588888888888889,,,
-chrf_eng_to_xx,ceb,25.128346087109378,,,
-chrf_xx_to_eng,ceb,55.509828603792414,,,
-belebele,hau,0.35333333333333333,,,
-chrf_eng_to_xx,hau,13.235308970100418,,,
-chrf_xx_to_eng,hau,45.15274922899576,,,
-belebele,kir,0.4266666666666667,,,
-chrf_eng_to_xx,kir,17.00130898829383,,,
-chrf_xx_to_eng,kir,41.16234094490615,,,
-belebele,mlt,0.4722222222222222,,,
-chrf_eng_to_xx,mlt,37.47142735635221,,,
-chrf_xx_to_eng,mlt,69.85607693343945,,,
-belebele,plt,0.37777777777777777,,,
-chrf_eng_to_xx,plt,12.473812785344908,,,
-chrf_xx_to_eng,plt,41.64859233196874,,,
-belebele,som,0.3288888888888889,,,
-chrf_eng_to_xx,som,13.591568193086651,,,
-chrf_xx_to_eng,som,41.51991433704772,,,
-belebele,zul,0.3233333333333333,,,
-chrf_eng_to_xx,zul,1.0108526979377621,,,
-chrf_xx_to_eng,zul,37.51919699183849,,,
-belebele,target macro (7),,,,macro over the 7 target languages; MISSING unless all 7 are present
-chrf_eng_to_xx,target macro (7),,,,macro over the 7 target languages; MISSING unless all 7 are present
-chrf_xx_to_eng,target macro (7),,,,macro over the 7 target languages; MISSING unless all 7 are present
+"gsm8k (full, 1319)",skill,0.32752084912812734,0.31766489764973466,-0.009855951478392688,both from B4 full-set runs
+ifeval (200 items),skill,0.155,0.22,0.065,no-template value = the skill table's Base row
+"ifeval (full, 541)",skill,,0.24953789279112754,,both from B4 full-set runs
+belebele,ceb,0.4588888888888889,0.2288888888888889,-0.23,
+chrf_eng_to_xx,ceb,25.128346087109378,6.356240735026461,-18.772105352082917,
+chrf_xx_to_eng,ceb,55.509828603792414,9.436770117687791,-46.07305848610462,
+belebele,hau,0.35333333333333333,0.2288888888888889,-0.12444444444444444,
+chrf_eng_to_xx,hau,13.235308970100418,6.110857086445732,-7.124451883654686,
+chrf_xx_to_eng,hau,45.15274922899576,9.250554777372095,-35.902194451623664,
+belebele,kir,0.4266666666666667,0.2288888888888889,-0.1977777777777778,
+chrf_eng_to_xx,kir,17.00130898829383,0.9045902043342033,-16.096718783959627,
+chrf_xx_to_eng,kir,41.16234094490615,8.96393951385079,-32.19840143105536,
+belebele,mlt,0.4722222222222222,0.2288888888888889,-0.24333333333333332,
+chrf_eng_to_xx,mlt,37.47142735635221,6.507792888983384,-30.963634467368824,
+chrf_xx_to_eng,mlt,69.85607693343945,9.518981427624833,-60.33709550581462,
+belebele,plt,0.37777777777777777,0.2288888888888889,-0.14888888888888888,
+chrf_eng_to_xx,plt,12.473812785344908,6.1122590599226445,-6.361553725422263,
+chrf_xx_to_eng,plt,41.64859233196874,9.472756940455685,-32.17583539151306,
+belebele,som,0.3288888888888889,0.2288888888888889,-0.1,
+chrf_eng_to_xx,som,13.591568193086651,5.821406591440001,-7.770161601646651,
+chrf_xx_to_eng,som,41.51991433704772,9.344827540366117,-32.175086796681605,
+belebele,zul,0.3233333333333333,0.2288888888888889,-0.09444444444444441,
+chrf_eng_to_xx,zul,1.0108526979377621,6.485106322817932,5.47425362488017,
+chrf_xx_to_eng,zul,37.51919699183849,8.972418040045834,-28.546778951792657,
+belebele,target macro (7),0.3915873015873016,0.2288888888888889,-0.1626984126984127,macro over the 7 target languages; MISSING unless all 7 are present
+chrf_eng_to_xx,target macro (7),17.130375011175023,5.471178984138623,-11.6591960270364,macro over the 7 target languages; MISSING unless all 7 are present
+chrf_xx_to_eng,target macro (7),47.48124276742696,9.28003547962902,-38.20120728779794,macro over the 7 target languages; MISSING unless all 7 are present
