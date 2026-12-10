@@ -1,17 +1,17 @@
 cell,GSM8K (200 items),"GSM8K (full, 1319)",GSM8K full − 200 (paired),GSM8K first 200 of full run (reproduction check),IFEval (200 items),"IFEval (full, 541)",IFEval full − 200 (paired),IFEval first 200 of full run (reproduction check),n seeds
-Base,0.335 (n=1),0.328 (n=1),-0.007 (n=1),0.320 (n=1),0.155 (n=1),MISSING,MISSING,MISSING,1
-Full data,0.400 (n=1),MISSING,MISSING,MISSING,0.395 (n=1),MISSING,MISSING,MISSING,1
-"Random, proportional",0.377 ± 0.025 (n=3),MISSING,MISSING,MISSING,0.235 ± 0.010 (n=3),MISSING,MISSING,MISSING,3
-"PPL-high, none",0.268 ± 0.008 (n=3),MISSING,MISSING,MISSING,0.113 ± 0.019 (n=3),MISSING,MISSING,MISSING,3
-"PPL-high, proportional",0.402 ± 0.003 (n=3),MISSING,MISSING,MISSING,0.303 ± 0.008 (n=3),MISSING,MISSING,MISSING,3
-"PPL-high, absolute",0.407 ± 0.006 (n=3),MISSING,MISSING,MISSING,0.367 ± 0.025 (n=3),MISSING,MISSING,MISSING,3
-"Judge, none",0.418 ± 0.010 (n=3),MISSING,MISSING,MISSING,0.312 ± 0.025 (n=3),MISSING,MISSING,MISSING,3
-"Judge, proportional",0.387 ± 0.019 (n=3),MISSING,MISSING,MISSING,0.283 ± 0.036 (n=3),MISSING,MISSING,MISSING,3
-"Judge, absolute",0.387 ± 0.010 (n=3),MISSING,MISSING,MISSING,0.343 ± 0.006 (n=3),MISSING,MISSING,MISSING,3
-"SemDeDup, none",0.297 ± 0.021 (n=3),MISSING,MISSING,MISSING,0.352 ± 0.025 (n=3),MISSING,MISSING,MISSING,3
-"SemDeDup, proportional",0.390 ± 0.018 (n=3),MISSING,MISSING,MISSING,0.312 ± 0.019 (n=3),MISSING,MISSING,MISSING,3
-"SemDeDup, absolute",0.302 ± 0.010 (n=3),MISSING,MISSING,MISSING,0.382 ± 0.010 (n=3),MISSING,MISSING,MISSING,3
-"PPL-low, none",0.365 ± 0.023 (n=3),MISSING,MISSING,MISSING,0.158 ± 0.008 (n=3),MISSING,MISSING,MISSING,3
+Base,0.335 (n=1),0.328 (n=1),-0.007 (n=1),0.320 (n=1),0.155 (n=1),0.198 (n=1),0.043 (n=1),0.160 (n=1),1
+Full data,0.400 (n=1),0.439 (n=1),0.039 (n=1),0.415 (n=1),0.395 (n=1),0.436 (n=1),0.041 (n=1),0.405 (n=1),1
+"Random, proportional",0.377 ± 0.025 (n=3),0.400 ± 0.008 (n=3),0.023 ± 0.021 (n=3),0.377 ± 0.028 (n=3),0.235 ± 0.010 (n=3),0.298 ± 0.008 (n=3),0.063 ± 0.006 (n=3),0.230 ± 0.005 (n=3),3
+"PPL-high, none",0.268 ± 0.008 (n=3),0.290 ± 0.008 (n=3),0.022 ± 0.013 (n=3),0.273 ± 0.006 (n=3),0.113 ± 0.019 (n=3),0.187 ± 0.019 (n=3),0.073 ± 0.004 (n=3),0.110 ± 0.022 (n=3),3
+"PPL-high, proportional",0.402 ± 0.003 (n=3),0.409 ± 0.009 (n=3),0.007 ± 0.008 (n=3),0.392 ± 0.008 (n=3),0.303 ± 0.008 (n=3),0.351 ± 0.006 (n=3),0.048 ± 0.008 (n=3),0.303 ± 0.010 (n=3),3
+"PPL-high, absolute",0.407 ± 0.006 (n=3),0.418 ± 0.002 (n=3),0.012 ± 0.004 (n=3),0.408 ± 0.003 (n=3),0.367 ± 0.025 (n=3),0.382 ± 0.017 (n=3),0.015 ± 0.009 (n=3),0.372 ± 0.028 (n=3),3
+"Judge, none",0.418 ± 0.010 (n=3),0.419 ± 0.007 (n=3),0.001 ± 0.017 (n=3),0.417 ± 0.013 (n=3),0.312 ± 0.025 (n=3),0.354 ± 0.018 (n=3),0.042 ± 0.008 (n=3),0.298 ± 0.028 (n=3),3
+"Judge, proportional",0.387 ± 0.019 (n=3),0.408 ± 0.008 (n=3),0.022 ± 0.017 (n=3),0.395 ± 0.020 (n=3),0.283 ± 0.036 (n=3),0.331 ± 0.023 (n=3),0.048 ± 0.013 (n=3),0.278 ± 0.019 (n=3),3
+"Judge, absolute",0.387 ± 0.010 (n=3),0.418 ± 0.007 (n=3),0.031 ± 0.014 (n=3),0.388 ± 0.010 (n=3),0.343 ± 0.006 (n=3),0.397 ± 0.013 (n=3),0.054 ± 0.008 (n=3),0.355 ± 0.005 (n=3),3
+"SemDeDup, none",0.297 ± 0.021 (n=3),0.329 ± 0.005 (n=3),0.032 ± 0.022 (n=3),0.285 ± 0.017 (n=3),0.352 ± 0.025 (n=3),0.412 ± 0.009 (n=3),0.060 ± 0.016 (n=3),0.365 ± 0.013 (n=3),3
+"SemDeDup, proportional",0.390 ± 0.018 (n=3),0.407 ± 0.012 (n=3),0.017 ± 0.030 (n=3),0.393 ± 0.018 (n=3),0.312 ± 0.019 (n=3),0.373 ± 0.019 (n=3),0.061 ± 0.012 (n=3),0.317 ± 0.025 (n=3),3
+"SemDeDup, absolute",0.302 ± 0.010 (n=3),0.328 ± 0.011 (n=3),0.027 ± 0.003 (n=3),0.300 ± 0.013 (n=3),0.382 ± 0.010 (n=3),0.416 ± 0.020 (n=3),0.034 ± 0.009 (n=3),0.380 ± 0.017 (n=3),3
+"PPL-low, none",0.365 ± 0.023 (n=3),0.393 (n=1),0.023 (n=1),0.370 (n=1),0.158 ± 0.008 (n=3),MISSING,MISSING,MISSING,3
 "PPL-low, proportional",MISSING,MISSING,MISSING,MISSING,0.218 ± 0.008 (n=3),MISSING,MISSING,MISSING,3
 "PPL-low, absolute",MISSING,MISSING,MISSING,MISSING,0.357 ± 0.032 (n=3),MISSING,MISSING,MISSING,3
 "Judge, file order (released), none",0.407 ± 0.003 (n=3),MISSING,MISSING,MISSING,0.302 ± 0.037 (n=3),MISSING,MISSING,MISSING,3

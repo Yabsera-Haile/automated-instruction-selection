@@ -1,2 +1,3 @@
-note
-not enough cells yet
+benchmark,n_cells,spearman_rho,p,mean_abs_diff
+gsm8k,13,0.908,1.7964461885493048e-05,0.0206
+ifeval,12,0.977,4.635469762685395e-08,0.0486

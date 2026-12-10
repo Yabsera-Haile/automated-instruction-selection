@@ -2,7 +2,7 @@ metric,group,base_no_template,base_with_template,with_minus_without,note
 gsm8k (200 items),skill,0.335,0.305,-0.030000000000000027,no-template value = the skill table's Base row
 "gsm8k (full, 1319)",skill,0.32752084912812734,0.31766489764973466,-0.009855951478392688,both from B4 full-set runs
 ifeval (200 items),skill,0.155,0.22,0.065,no-template value = the skill table's Base row
-"ifeval (full, 541)",skill,,0.24953789279112754,,both from B4 full-set runs
+"ifeval (full, 541)",skill,0.1977818853974122,0.24953789279112754,0.05175600739371533,both from B4 full-set runs
 belebele,ceb,0.4588888888888889,0.2288888888888889,-0.23,
 chrf_eng_to_xx,ceb,25.128346087109378,6.356240735026461,-18.772105352082917,
 chrf_xx_to_eng,ceb,55.509828603792414,9.436770117687791,-46.07305848610462,
