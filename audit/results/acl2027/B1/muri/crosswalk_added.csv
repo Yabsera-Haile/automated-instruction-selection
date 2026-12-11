@@ -1,0 +1,78 @@
+iso639_3,iso_ref_name,iso_scope,iso_macrolanguage,lang2tax_name,lang2tax_class,match_method,matched_via,conflict,note,builder_listed,builder_tier
+abs,Ambonese Malay,I,,,unlisted,unlisted,,,,False,0
+ady,Adyghe,I,,adyghe,1,exact_name,ady:ref_name,,,False,0
+aka,Akan,M,,akan,1,exact_name,aka:ref_name,,,False,0
+atj,Atikamekw,I,,atikamekw,1,exact_name,atj:ref_name,,,False,0
+ban,Balinese,I,,balinese,0,exact_name,ban:ref_name,,,False,0
+bis,Bislama,I,,bislama,1,exact_name,bis:ref_name,,,False,0
+blk,Pa'o Karen,I,,,unlisted,unlisted,,,,False,0
+bos,Bosnian,I,hbs,bosnian,3,exact_name,bos:ref_name,,,False,0
+brh,Brahui,I,,brahui,0,exact_name,brh:ref_name,,,False,0
+bug,Buginese,I,,buginese,1,exact_name,bug:ref_name,,,False,0
+bvz,Bauzi,I,,bauzi,0,exact_name,bvz:ref_name,,,False,0
+caa,Chortí,I,,chorti,0,exact_name,caa:ref_name,,,False,0
+chm,Mari (Russia),M,,mari,0,exact_name,chm:ref_name,,,False,0
+chr,Cherokee,I,,cherokee,1,exact_name,chr:ref_name,,,False,0
+chv,Chuvash,I,,chuvash,1,exact_name,chv:ref_name,,,False,0
+cor,Cornish,I,,cornish,1,exact_name,cor:ref_name,,,False,0
+cto,Emberá-Catío,I,,,unlisted,unlisted,,,,False,0
+din,Dinka,M,,dinka,1,exact_name,din:ref_name,,,False,0
+div,Dhivehi,I,,divehi,1,exact_name,div:print_name,dhivehi=0,,False,0
+djk,Eastern Maroon Creole,I,,,unlisted,unlisted,,,,False,0
+ewe,Ewe,I,,ewe,1,exact_name,ewe:ref_name,,,False,0
+fij,Fijian,I,,fijian,1,exact_name,fij:ref_name,,,False,0
+fon,Fon,I,,,unlisted,unlisted,,,,False,0
+gsw,Swiss German,I,,alemannic,1,exact_name,gsw:print_name,alsatian=0,,False,0
+gug,Paraguayan Guaraní,I,grn,guarani,1,macrolanguage,grn:ref_name,"lang2tax lists 'guarani' with classes [0, 1] (highest kept)",,False,0
+hav,Havu,I,,,unlisted,unlisted,,,,False,0
+hbs,Serbo-Croatian,M,,serbo-croatian,1,exact_name,hbs:ref_name,,,False,0
+hsb,Upper Sorbian,I,,upper sorbian,1,exact_name,hsb:ref_name,,,False,0
+ike,Eastern Canadian Inuktitut,I,iku,inuktitut,1,macrolanguage,iku:print_name,,,False,0
+iku,Canadian Inuktut,M,,inuktitut,1,exact_name,iku:print_name,,,False,0
+kal,Kalaallisut,I,,greenlandic,1,exact_name,kal:print_name,,,False,0
+kao,Xaasongaxango,I,,,unlisted,unlisted,,,,False,0
+kbd,Kabardian,I,,kabardian,1,exact_name,kbd:ref_name,,,False,0
+kbp,Kabiyè,I,,kabiye,1,exact_name,kbp:ref_name,"lang2tax lists 'kabiye' with classes [0, 1] (highest kept)",,False,0
+kca,Khanty,I,,khanty,0,exact_name,kca:ref_name,,,False,0
+kik,Kikuyu,I,,kikuyu,1,exact_name,kik:ref_name,,,False,0
+kom,Komi,M,,komi,1,exact_name,kom:ref_name,,,False,0
+kon,Kongo,M,,kongo,1,exact_name,kon:ref_name,,,False,0
+kpv,Komi-Zyrian,I,kom,komi-zyrian,0,exact_name,kpv:ref_name,,,False,0
+krc,Karachay-Balkar,I,,karachay-balkar,1,exact_name,krc:ref_name,,,False,0
+ktb,Kambaata,I,,,unlisted,unlisted,,,,False,0
+kum,Kumyk,I,,kumyk,0,exact_name,kum:ref_name,,,False,0
+kwy,San Salvador Kongo,I,kon,kongo,1,macrolanguage,kon:ref_name,,,False,0
+lub,Luba-Katanga,I,,,unlisted,unlisted,,,,False,0
+mdf,Moksha,I,,moksha,1,exact_name,mdf:ref_name,,,False,0
+min,Minangkabau,I,msa,minangkabau,1,exact_name,min:ref_name,,,False,0
+mon,Mongolian,M,,mongolian,1,exact_name,mon:ref_name,,,False,0
+myv,Erzya,I,,erzya,1,exact_name,myv:ref_name,,,False,0
+nde,North Ndebele,I,,,unlisted,unlisted,,,,False,0
+nia,Nias,I,,nias,0,exact_name,nia:ref_name,,,False,0
+npl,Southeastern Puebla Nahuatl,I,,,unlisted,unlisted,,,,False,0
+nyn,Nyankole,I,,,unlisted,unlisted,,,,False,0
+olo,Livvi,I,,,unlisted,unlisted,,,,False,0
+oss,Iron Ossetic,I,,ossetian,1,exact_name,oss:print_name,ossetic=0,,False,0
+pag,Pangasinan,I,,pangasinan,1,exact_name,pag:ref_name,,,False,0
+pmf,Pamona,I,,pamona,0,exact_name,pmf:ref_name,,,False,0
+quy,Ayacucho Quechua,I,que,quechua,1,macrolanguage,que:ref_name,,,False,0
+quz,Cusco Quechua,I,que,quechua,1,macrolanguage,que:ref_name,,,False,0
+sag,Sango,I,,sango,1,exact_name,sag:ref_name,,,False,0
+sah,Yakut,I,,yakut,0,exact_name,sah:ref_name,,,False,0
+sdh,Southern Kurdish,I,kur,kurdish,0,macrolanguage,kur:ref_name,,,False,0
+sgc,Kipsigis,I,kln,,unlisted,unlisted,,,,False,0
+shn,Shan,I,,shan,0,exact_name,shn:ref_name,,,False,0
+stq,Saterfriesisch,I,,,unlisted,unlisted,,,,False,0
+szl,Silesian,I,,silesian,1,exact_name,szl:ref_name,,,False,0
+szy,Sakizaya,I,,,unlisted,unlisted,,,,False,0
+tig,Tigre,I,,tigre,0,exact_name,tig:ref_name,,,False,0
+tum,Tumbuka,I,,tumbuka,1,exact_name,tum:ref_name,,,False,0
+tvl,Tuvalu,I,,,unlisted,unlisted,,,,False,0
+uzs,Southern Uzbek,I,uzb,uzbek,3,macrolanguage,uzb:ref_name,,,False,0
+vls,Vlaams,I,,,unlisted,unlisted,,,,False,0
+xal,Kalmyk,I,,kalmyk,1,exact_name,xal:ref_name,oirat=0,,False,0
+xmf,Mingrelian,I,,mingrelian,1,exact_name,xmf:ref_name,,,False,0
+ydd,Eastern Yiddish,I,yid,yiddish,1,macrolanguage,yid:ref_name,,,False,0
+yid,Yiddish,M,,yiddish,1,exact_name,yid:ref_name,,,False,0
+yuw,Yau (Morobe Province),I,,,unlisted,unlisted,,,,False,0
+zha,Zhuang,M,,zhuang,1,exact_name,zha:ref_name,,,False,0
