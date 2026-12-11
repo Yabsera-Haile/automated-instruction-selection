@@ -314,3 +314,18 @@ def test_b4_item_scores_parses_filters(tmp_path):
     assert B4.item_scores(str(tmp_path / "w"), "gsm8k") == {0: 1.0, 1: 0.0}
     (d / "samples_ifeval_2026.jsonl").write_text(json.dumps(dict(doc_id=3, filter="none", prompt_level_strict_acc=True)))
     assert B4.item_scores(str(tmp_path / "w"), "ifeval") == {3: 1.0}
+
+
+# --------------------------------------------------------------------------- B8
+def test_b8_swap_replaces_math_in_place():
+    import pytest
+    import audit.experiments.run_b8 as B8
+    sd = [dict(id="a", skill_label="code"), dict(id="m1", skill_label="math"), dict(id="b", skill_label="multilingual"),
+          dict(id="m2", skill_label="math")]
+    ph = [dict(id="x", skill_label="instruction_following"), dict(id="p1", skill_label="math"), dict(id="m2", skill_label="math")]
+    out = B8.swap(sd, ph)
+    assert [r["id"] for r in out] == ["a", "p1", "b", "m2"]
+    with pytest.raises(SystemExit):
+        B8.swap(sd, ph[:2])                                      # unequal math counts abort
+    with pytest.raises(SystemExit):
+        B8.swap(sd + [dict(id="p1", skill_label="code")], ph + [dict(id="q", skill_label="math")])  # duplicate ids abort
