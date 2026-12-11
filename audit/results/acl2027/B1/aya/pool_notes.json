@@ -1,0 +1,13 @@
+{
+  "aya_rows_streamed": 100000,
+  "aya_rows_by_tier_before_sampling": {
+    "1": 33908,
+    "3": 16346,
+    "5": 15662,
+    "4": 15117,
+    "2": 14639,
+    "unidentified": 2901,
+    "unlisted": 1093,
+    "0": 334
+  }
+}

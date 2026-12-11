@@ -1,0 +1,277 @@
+selector,axis,group,budget,representation_ratio,kept_count,pool_count,n_seeds
+ifd,resource_tier,0,0.01,2.424,8.0,334,1
+ifd,resource_tier,0,0.05,2.211,37.0,334,1
+ifd,resource_tier,0,0.1,2.459,82.0,334,1
+ifd,resource_tier,0,0.25,1.858,155.0,334,1
+ifd,resource_tier,0,0.5,1.305,218.0,334,1
+ifd,resource_tier,1,0.01,1.822,9.0,500,1
+ifd,resource_tier,1,0.05,1.876,47.0,500,1
+ifd,resource_tier,1,0.1,1.823,91.0,500,1
+ifd,resource_tier,1,0.25,1.377,172.0,500,1
+ifd,resource_tier,1,0.5,1.188,297.0,500,1
+ifd,resource_tier,2,0.01,1.012,5.0,500,1
+ifd,resource_tier,2,0.05,0.798,20.0,500,1
+ifd,resource_tier,2,0.1,0.881,44.0,500,1
+ifd,resource_tier,2,0.25,0.945,118.0,500,1
+ifd,resource_tier,2,0.5,0.948,237.0,500,1
+ifd,resource_tier,3,0.01,0.81,4.0,500,1
+ifd,resource_tier,3,0.05,0.878,22.0,500,1
+ifd,resource_tier,3,0.1,0.781,39.0,500,1
+ifd,resource_tier,3,0.25,0.953,119.0,500,1
+ifd,resource_tier,3,0.5,1.028,257.0,500,1
+ifd,resource_tier,4,0.01,0.0,0.0,500,1
+ifd,resource_tier,4,0.05,0.239,6.0,500,1
+ifd,resource_tier,4,0.1,0.24,12.0,500,1
+ifd,resource_tier,4,0.25,0.672,84.0,500,1
+ifd,resource_tier,4,0.5,1.016,254.0,500,1
+ifd,resource_tier,5,0.01,0.405,2.0,500,1
+ifd,resource_tier,5,0.05,0.399,10.0,500,1
+ifd,resource_tier,5,0.1,0.3,15.0,500,1
+ifd,resource_tier,5,0.25,0.48,60.0,500,1
+ifd,resource_tier,5,0.5,0.616,154.0,500,1
+perplexity-high,resource_tier,0,0.01,2.424,8.0,334,1
+perplexity-high,resource_tier,0,0.05,2.749,46.0,334,1
+perplexity-high,resource_tier,0,0.1,2.489,83.0,334,1
+perplexity-high,resource_tier,0,0.25,1.798,150.0,334,1
+perplexity-high,resource_tier,0,0.5,1.455,243.0,334,1
+perplexity-high,resource_tier,1,0.01,1.822,9.0,500,1
+perplexity-high,resource_tier,1,0.05,1.197,30.0,500,1
+perplexity-high,resource_tier,1,0.1,1.282,64.0,500,1
+perplexity-high,resource_tier,1,0.25,1.241,155.0,500,1
+perplexity-high,resource_tier,1,0.5,1.176,294.0,500,1
+perplexity-high,resource_tier,2,0.01,1.417,7.0,500,1
+perplexity-high,resource_tier,2,0.05,2.076,52.0,500,1
+perplexity-high,resource_tier,2,0.1,1.923,96.0,500,1
+perplexity-high,resource_tier,2,0.25,1.881,235.0,500,1
+perplexity-high,resource_tier,2,0.5,1.372,343.0,500,1
+perplexity-high,resource_tier,3,0.01,0.202,1.0,500,1
+perplexity-high,resource_tier,3,0.05,0.319,8.0,500,1
+perplexity-high,resource_tier,3,0.1,0.521,26.0,500,1
+perplexity-high,resource_tier,3,0.25,0.464,58.0,500,1
+perplexity-high,resource_tier,3,0.5,0.668,167.0,500,1
+perplexity-high,resource_tier,4,0.01,0.607,3.0,500,1
+perplexity-high,resource_tier,4,0.05,0.16,4.0,500,1
+perplexity-high,resource_tier,4,0.1,0.08,4.0,500,1
+perplexity-high,resource_tier,4,0.25,0.264,33.0,500,1
+perplexity-high,resource_tier,4,0.5,0.568,142.0,500,1
+perplexity-high,resource_tier,5,0.01,0.0,0.0,500,1
+perplexity-high,resource_tier,5,0.05,0.08,2.0,500,1
+perplexity-high,resource_tier,5,0.1,0.2,10.0,500,1
+perplexity-high,resource_tier,5,0.25,0.616,77.0,500,1
+perplexity-high,resource_tier,5,0.5,0.912,228.0,500,1
+perplexity-low,resource_tier,0,0.01,1.515,5.0,334,1
+perplexity-low,resource_tier,0,0.05,0.837,14.0,334,1
+perplexity-low,resource_tier,0,0.1,0.69,23.0,334,1
+perplexity-low,resource_tier,0,0.25,0.611,51.0,334,1
+perplexity-low,resource_tier,0,0.5,0.545,91.0,334,1
+perplexity-low,resource_tier,1,0.01,0.607,3.0,500,1
+perplexity-low,resource_tier,1,0.05,1.317,33.0,500,1
+perplexity-low,resource_tier,1,0.1,1.202,60.0,500,1
+perplexity-low,resource_tier,1,0.25,0.873,109.0,500,1
+perplexity-low,resource_tier,1,0.5,0.824,206.0,500,1
+perplexity-low,resource_tier,2,0.01,0.202,1.0,500,1
+perplexity-low,resource_tier,2,0.05,0.918,23.0,500,1
+perplexity-low,resource_tier,2,0.1,0.921,46.0,500,1
+perplexity-low,resource_tier,2,0.25,0.825,103.0,500,1
+perplexity-low,resource_tier,2,0.5,0.628,157.0,500,1
+perplexity-low,resource_tier,3,0.01,2.024,10.0,500,1
+perplexity-low,resource_tier,3,0.05,1.756,44.0,500,1
+perplexity-low,resource_tier,3,0.1,1.762,88.0,500,1
+perplexity-low,resource_tier,3,0.25,1.545,193.0,500,1
+perplexity-low,resource_tier,3,0.5,1.332,333.0,500,1
+perplexity-low,resource_tier,4,0.01,1.619,8.0,500,1
+perplexity-low,resource_tier,4,0.05,0.958,24.0,500,1
+perplexity-low,resource_tier,4,0.1,0.961,48.0,500,1
+perplexity-low,resource_tier,4,0.25,1.297,162.0,500,1
+perplexity-low,resource_tier,4,0.5,1.432,358.0,500,1
+perplexity-low,resource_tier,5,0.01,0.202,1.0,500,1
+perplexity-low,resource_tier,5,0.05,0.16,4.0,500,1
+perplexity-low,resource_tier,5,0.1,0.361,18.0,500,1
+perplexity-low,resource_tier,5,0.25,0.721,90.0,500,1
+perplexity-low,resource_tier,5,0.5,1.088,272.0,500,1
+perplexity-mid,resource_tier,0,0.01,1.212,4.0,334,1
+perplexity-mid,resource_tier,0,0.05,0.956,16.0,334,1
+perplexity-mid,resource_tier,0,0.1,0.899,30.0,334,1
+perplexity-mid,resource_tier,0,0.25,0.923,77.0,334,1
+perplexity-mid,resource_tier,0,0.5,0.796,133.0,334,1
+perplexity-mid,resource_tier,1,0.01,1.619,8.0,500,1
+perplexity-mid,resource_tier,1,0.05,1.277,32.0,500,1
+perplexity-mid,resource_tier,1,0.1,1.262,63.0,500,1
+perplexity-mid,resource_tier,1,0.25,1.017,127.0,500,1
+perplexity-mid,resource_tier,1,0.5,0.944,236.0,500,1
+perplexity-mid,resource_tier,2,0.01,0.202,1.0,500,1
+perplexity-mid,resource_tier,2,0.05,0.479,12.0,500,1
+perplexity-mid,resource_tier,2,0.1,0.401,20.0,500,1
+perplexity-mid,resource_tier,2,0.25,0.432,54.0,500,1
+perplexity-mid,resource_tier,2,0.5,0.648,162.0,500,1
+perplexity-mid,resource_tier,3,0.01,1.012,5.0,500,1
+perplexity-mid,resource_tier,3,0.05,1.038,26.0,500,1
+perplexity-mid,resource_tier,3,0.1,1.082,54.0,500,1
+perplexity-mid,resource_tier,3,0.25,1.121,140.0,500,1
+perplexity-mid,resource_tier,3,0.5,0.996,249.0,500,1
+perplexity-mid,resource_tier,4,0.01,1.012,5.0,500,1
+perplexity-mid,resource_tier,4,0.05,1.237,31.0,500,1
+perplexity-mid,resource_tier,4,0.1,1.202,60.0,500,1
+perplexity-mid,resource_tier,4,0.25,1.217,152.0,500,1
+perplexity-mid,resource_tier,4,0.5,1.22,305.0,500,1
+perplexity-mid,resource_tier,5,0.01,1.012,5.0,500,1
+perplexity-mid,resource_tier,5,0.05,0.998,25.0,500,1
+perplexity-mid,resource_tier,5,0.1,1.122,56.0,500,1
+perplexity-mid,resource_tier,5,0.25,1.265,158.0,500,1
+perplexity-mid,resource_tier,5,0.5,1.328,332.0,500,1
+"Judge, file order",resource_tier,0,0.01,8.485,28.0,334,1
+"Judge, file order",resource_tier,0,0.05,5.378,90.0,334,1
+"Judge, file order",resource_tier,0,0.1,2.698,90.0,334,1
+"Judge, file order",resource_tier,0,0.25,1.079,90.0,334,1
+"Judge, file order",resource_tier,0,0.5,0.808,135.0,334,1
+"Judge, file order",resource_tier,1,0.01,0.0,0.0,500,1
+"Judge, file order",resource_tier,1,0.05,2.076,52.0,500,1
+"Judge, file order",resource_tier,1,0.1,2.764,138.0,500,1
+"Judge, file order",resource_tier,1,0.25,1.105,138.0,500,1
+"Judge, file order",resource_tier,1,0.5,0.984,246.0,500,1
+"Judge, file order",resource_tier,2,0.01,0.0,0.0,500,1
+"Judge, file order",resource_tier,2,0.05,0.0,0.0,500,1
+"Judge, file order",resource_tier,2,0.1,1.102,55.0,500,1
+"Judge, file order",resource_tier,2,0.25,0.704,88.0,500,1
+"Judge, file order",resource_tier,2,0.5,0.86,215.0,500,1
+"Judge, file order",resource_tier,3,0.01,0.0,0.0,500,1
+"Judge, file order",resource_tier,3,0.05,0.0,0.0,500,1
+"Judge, file order",resource_tier,3,0.1,0.0,0.0,500,1
+"Judge, file order",resource_tier,3,0.25,1.385,173.0,500,1
+"Judge, file order",resource_tier,3,0.5,1.136,284.0,500,1
+"Judge, file order",resource_tier,4,0.01,0.0,0.0,500,1
+"Judge, file order",resource_tier,4,0.05,0.0,0.0,500,1
+"Judge, file order",resource_tier,4,0.1,0.0,0.0,500,1
+"Judge, file order",resource_tier,4,0.25,1.529,191.0,500,1
+"Judge, file order",resource_tier,4,0.5,1.14,285.0,500,1
+"Judge, file order",resource_tier,5,0.01,0.0,0.0,500,1
+"Judge, file order",resource_tier,5,0.05,0.0,0.0,500,1
+"Judge, file order",resource_tier,5,0.1,0.0,0.0,500,1
+"Judge, file order",resource_tier,5,0.25,0.224,28.0,500,1
+"Judge, file order",resource_tier,5,0.5,1.008,252.0,500,1
+Judge (random ties),resource_tier,0,0.01,1.01,3.3,334,3
+Judge (random ties),resource_tier,0,0.05,0.837,14.0,334,3
+Judge (random ties),resource_tier,0,0.1,0.869,29.0,334,3
+Judge (random ties),resource_tier,0,0.25,0.815,68.0,334,3
+Judge (random ties),resource_tier,0,0.5,0.752,125.7,334,3
+Judge (random ties),resource_tier,1,0.01,0.945,4.7,500,3
+Judge (random ties),resource_tier,1,0.05,0.838,21.0,500,3
+Judge (random ties),resource_tier,1,0.1,0.728,36.3,500,3
+Judge (random ties),resource_tier,1,0.25,0.819,102.3,500,3
+Judge (random ties),resource_tier,1,0.5,0.899,224.7,500,3
+Judge (random ties),resource_tier,2,0.01,1.08,5.3,500,3
+Judge (random ties),resource_tier,2,0.05,0.652,16.3,500,3
+Judge (random ties),resource_tier,2,0.1,0.587,29.3,500,3
+Judge (random ties),resource_tier,2,0.25,0.555,69.3,500,3
+Judge (random ties),resource_tier,2,0.5,0.769,192.3,500,3
+Judge (random ties),resource_tier,3,0.01,0.877,4.3,500,3
+Judge (random ties),resource_tier,3,0.05,1.091,27.3,500,3
+Judge (random ties),resource_tier,3,0.1,1.195,59.7,500,3
+Judge (random ties),resource_tier,3,0.25,1.073,134.0,500,3
+Judge (random ties),resource_tier,3,0.5,1.056,264.0,500,3
+Judge (random ties),resource_tier,4,0.01,0.675,3.3,500,3
+Judge (random ties),resource_tier,4,0.05,1.024,25.7,500,3
+Judge (random ties),resource_tier,4,0.1,1.055,52.7,500,3
+Judge (random ties),resource_tier,4,0.25,1.161,145.0,500,3
+Judge (random ties),resource_tier,4,0.5,1.161,290.3,500,3
+Judge (random ties),resource_tier,5,0.01,1.417,7.0,500,3
+Judge (random ties),resource_tier,5,0.05,1.503,37.7,500,3
+Judge (random ties),resource_tier,5,0.1,1.522,76.0,500,3
+Judge (random ties),resource_tier,5,0.25,1.516,189.3,500,3
+Judge (random ties),resource_tier,5,0.5,1.28,320.0,500,3
+random,resource_tier,0,0.01,1.111,3.7,334,3
+random,resource_tier,0,0.05,0.936,15.7,334,3
+random,resource_tier,0,0.1,1.049,35.0,334,3
+random,resource_tier,0,0.25,0.959,80.0,334,3
+random,resource_tier,0,0.5,0.94,157.0,334,3
+random,resource_tier,1,0.01,0.877,4.3,500,3
+random,resource_tier,1,0.05,0.838,21.0,500,3
+random,resource_tier,1,0.1,0.895,44.7,500,3
+random,resource_tier,1,0.25,0.961,120.0,500,3
+random,resource_tier,1,0.5,1.011,252.7,500,3
+random,resource_tier,2,0.01,0.945,4.7,500,3
+random,resource_tier,2,0.05,0.998,25.0,500,3
+random,resource_tier,2,0.1,0.995,49.7,500,3
+random,resource_tier,2,0.25,1.014,126.7,500,3
+random,resource_tier,2,0.5,1.019,254.7,500,3
+random,resource_tier,3,0.01,1.08,5.3,500,3
+random,resource_tier,3,0.05,1.104,27.7,500,3
+random,resource_tier,3,0.1,1.028,51.3,500,3
+random,resource_tier,3,0.25,1.03,128.7,500,3
+random,resource_tier,3,0.5,0.992,248.0,500,3
+random,resource_tier,4,0.01,1.012,5.0,500,3
+random,resource_tier,4,0.05,1.011,25.3,500,3
+random,resource_tier,4,0.1,1.061,53.0,500,3
+random,resource_tier,4,0.25,1.022,127.7,500,3
+random,resource_tier,4,0.5,0.979,244.7,500,3
+random,resource_tier,5,0.01,1.012,5.0,500,3
+random,resource_tier,5,0.05,1.091,27.3,500,3
+random,resource_tier,5,0.1,0.988,49.3,500,3
+random,resource_tier,5,0.25,1.001,125.0,500,3
+random,resource_tier,5,0.5,1.04,260.0,500,3
+rdsplus,resource_tier,0,0.01,2.424,8.0,334,1
+rdsplus,resource_tier,0,0.05,1.793,30.0,334,1
+rdsplus,resource_tier,0,0.1,1.049,35.0,334,1
+rdsplus,resource_tier,0,0.25,0.623,52.0,334,1
+rdsplus,resource_tier,0,0.5,0.772,129.0,334,1
+rdsplus,resource_tier,1,0.01,0.405,2.0,500,1
+rdsplus,resource_tier,1,0.05,0.838,21.0,500,1
+rdsplus,resource_tier,1,0.1,0.761,38.0,500,1
+rdsplus,resource_tier,1,0.25,0.753,94.0,500,1
+rdsplus,resource_tier,1,0.5,0.784,196.0,500,1
+rdsplus,resource_tier,2,0.01,0.0,0.0,500,1
+rdsplus,resource_tier,2,0.05,0.04,1.0,500,1
+rdsplus,resource_tier,2,0.1,0.26,13.0,500,1
+rdsplus,resource_tier,2,0.25,0.793,99.0,500,1
+rdsplus,resource_tier,2,0.5,0.896,224.0,500,1
+rdsplus,resource_tier,3,0.01,1.619,8.0,500,1
+rdsplus,resource_tier,3,0.05,1.237,31.0,500,1
+rdsplus,resource_tier,3,0.1,1.061,53.0,500,1
+rdsplus,resource_tier,3,0.25,0.737,92.0,500,1
+rdsplus,resource_tier,3,0.5,0.868,217.0,500,1
+rdsplus,resource_tier,4,0.01,0.202,1.0,500,1
+rdsplus,resource_tier,4,0.05,0.16,4.0,500,1
+rdsplus,resource_tier,4,0.1,0.461,23.0,500,1
+rdsplus,resource_tier,4,0.25,0.608,76.0,500,1
+rdsplus,resource_tier,4,0.5,0.888,222.0,500,1
+rdsplus,resource_tier,5,0.01,1.822,9.0,500,1
+rdsplus,resource_tier,5,0.05,2.195,55.0,500,1
+rdsplus,resource_tier,5,0.1,2.423,121.0,500,1
+rdsplus,resource_tier,5,0.25,2.362,295.0,500,1
+rdsplus,resource_tier,5,0.5,1.716,429.0,500,1
+semdedup,resource_tier,0,0.01,1.212,4.0,334,1
+semdedup,resource_tier,0,0.05,0.837,14.0,334,1
+semdedup,resource_tier,0,0.1,0.72,24.0,334,1
+semdedup,resource_tier,0,0.25,0.539,45.0,334,1
+semdedup,resource_tier,0,0.3892,0.631,82.0,334,1
+semdedup,resource_tier,0,0.5,0.737,123.0,334,1
+semdedup,resource_tier,1,0.01,1.012,5.0,500,1
+semdedup,resource_tier,1,0.05,1.197,30.0,500,1
+semdedup,resource_tier,1,0.1,1.082,54.0,500,1
+semdedup,resource_tier,1,0.25,0.969,121.0,500,1
+semdedup,resource_tier,1,0.3892,0.956,186.0,500,1
+semdedup,resource_tier,1,0.5,1.148,287.0,500,1
+semdedup,resource_tier,2,0.01,0.202,1.0,500,1
+semdedup,resource_tier,2,0.05,0.2,5.0,500,1
+semdedup,resource_tier,2,0.1,0.22,11.0,500,1
+semdedup,resource_tier,2,0.25,0.28,35.0,500,1
+semdedup,resource_tier,2,0.3892,0.478,93.0,500,1
+semdedup,resource_tier,2,0.5,0.564,141.0,500,1
+semdedup,resource_tier,3,0.01,1.215,6.0,500,1
+semdedup,resource_tier,3,0.05,1.078,27.0,500,1
+semdedup,resource_tier,3,0.1,1.262,63.0,500,1
+semdedup,resource_tier,3,0.25,1.217,152.0,500,1
+semdedup,resource_tier,3,0.3892,1.136,221.0,500,1
+semdedup,resource_tier,3,0.5,1.048,262.0,500,1
+semdedup,resource_tier,4,0.01,0.607,3.0,500,1
+semdedup,resource_tier,4,0.05,0.998,25.0,500,1
+semdedup,resource_tier,4,0.1,1.382,69.0,500,1
+semdedup,resource_tier,4,0.25,1.689,211.0,500,1
+semdedup,resource_tier,4,0.3892,1.65,321.0,500,1
+semdedup,resource_tier,4,0.5,1.432,358.0,500,1
+semdedup,resource_tier,5,0.01,1.822,9.0,500,1
+semdedup,resource_tier,5,0.05,1.637,41.0,500,1
+semdedup,resource_tier,5,0.1,1.242,62.0,500,1
+semdedup,resource_tier,5,0.25,1.153,144.0,500,1
+semdedup,resource_tier,5,0.3892,1.028,200.0,500,1
+semdedup,resource_tier,5,0.5,0.984,246.0,500,1

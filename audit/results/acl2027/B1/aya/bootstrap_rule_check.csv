@@ -1,0 +1,7 @@
+selector,rule_reproduces_selection,overlap
+quality,True,1.0
+perplexity-low,True,1.0
+perplexity-high,True,1.0
+perplexity-mid,True,1.0
+ifd,True,1.0
+rdsplus,True,1.0

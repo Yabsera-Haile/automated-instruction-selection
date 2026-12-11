@@ -1,0 +1,10 @@
+pool,selector,model,seconds,gpu
+aya,random (3 seeds),none,2.5,NVIDIA RTX A5000
+aya,perplexity (high/low/mid; one scoring pass),Qwen/Qwen2.5-1.5B,333.7,NVIDIA RTX A5000
+aya,ifd,Qwen/Qwen2.5-1.5B,608.5,NVIDIA RTX A5000
+aya,rdsplus,meta-llama/Llama-2-7b-hf,469.5,NVIDIA RTX A5000
+aya,semdedup (reuses the RDS+ index),RDS+ embeddings,16.3,NVIDIA RTX A5000
+aya,quality (Judge scoring + pool-order selection),Qwen/Qwen2.5-7B-Instruct,905.0,NVIDIA RTX A5000
+aya,quality random ties s0 (cached scores),Qwen/Qwen2.5-7B-Instruct,2.6,NVIDIA RTX A5000
+aya,quality random ties s1 (cached scores),Qwen/Qwen2.5-7B-Instruct,2.6,NVIDIA RTX A5000
+aya,quality random ties s2 (cached scores),Qwen/Qwen2.5-7B-Instruct,2.6,NVIDIA RTX A5000

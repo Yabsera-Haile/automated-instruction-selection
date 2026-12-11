@@ -1,0 +1,90 @@
+iso639_3,iso_ref_name,iso_scope,iso_macrolanguage,lang2tax_name,lang2tax_class,match_method,matched_via,conflict,note,builder_listed,builder_tier
+abt,Ambulas,I,,ambulas,0,exact_name,abt:ref_name,,,False,0
+ami,Amis,I,,amis,0,exact_name,ami:ref_name,,,False,0
+atj,Atikamekw,I,,atikamekw,1,exact_name,atj:ref_name,,,False,0
+avn,Avatime,I,,avatime,0,exact_name,avn:ref_name,,,False,0
+bcc,Southern Balochi,I,bal,baluchi,0,macrolanguage,bal:ref_name,,,False,0
+bcl,Central Bikol,I,bik,bikol,0,macrolanguage,bik:ref_name,,,False,0
+bef,Benabena,I,,benabena,0,exact_name,bef:ref_name,,,False,0
+bin,Bini,I,,bini,0,exact_name,bin:ref_name,,,False,0
+bos,Bosnian,I,hbs,bosnian,3,exact_name,bos:ref_name,,,False,0
+brh,Brahui,I,,brahui,0,exact_name,brh:ref_name,,,False,0
+bug,Buginese,I,,buginese,1,exact_name,bug:ref_name,,,False,0
+bzi,Bisu,I,,bisu,0,exact_name,bzi:ref_name,,,False,0
+cha,Chamorro,I,,chamorro,1,exact_name,cha:ref_name,,,False,0
+chk,Chuukese,I,,chuukese,0,exact_name,chk:ref_name,,,False,0
+crx,Carrier,I,,carrier,0,exact_name,crx:ref_name,,,False,0
+csb,Kashubian,I,,kashubian,1,exact_name,csb:ref_name,,,False,0
+dty,Dotyali,I,nep,nepali,1,macrolanguage,nep:ref_name,,,False,0
+dua,Duala,I,,duala,0,exact_name,dua:ref_name,,,False,0
+efi,Efik,I,,efik,0,exact_name,efi:ref_name,,,False,0
+ewo,Ewondo,I,,ewondo,0,exact_name,ewo:ref_name,,,False,0
+gbi,Galela,I,,galela,0,exact_name,gbi:ref_name,,,False,0
+geb,Kire,I,,kire,0,exact_name,geb:ref_name,,,False,0
+gmv,Gamo,I,,gamo,0,exact_name,gmv:ref_name,,,False,0
+gor,Gorontalo,I,,gorontalo,1,exact_name,gor:ref_name,,,False,0
+gsw,Swiss German,I,,alemannic,1,exact_name,gsw:print_name,alsatian=0,,False,0
+hoc,Ho,I,,ho,0,exact_name,hoc:ref_name,,,False,0
+hsb,Upper Sorbian,I,,upper sorbian,1,exact_name,hsb:ref_name,,,False,0
+hus,Huastec,I,,huastec,0,exact_name,hus:ref_name,,,False,0
+ibg,Ibanag,I,,ibanag,0,exact_name,ibg:ref_name,,,False,0
+idu,Idoma,I,,idoma,0,exact_name,idu:ref_name,,,False,0
+ige,Igede,I,,igede,0,exact_name,ige:ref_name,,,False,0
+ikk,Ika,I,,ika,0,exact_name,ikk:ref_name,,,False,0
+iso,Isoko,I,,isoko,0,exact_name,iso:ref_name,,,False,0
+ixl,Ixil,I,,ixil,0,exact_name,ixl:ref_name,,,False,0
+kde,Makonde,I,,makonde,0,exact_name,kde:ref_name,,,False,0
+kff,Koya,I,,koya,0,exact_name,kff:ref_name,,,False,0
+kmg,Kâte,I,,kate,0,exact_name,kmg:ref_name,,,False,0
+kpe,Kpelle,M,,kpelle,0,exact_name,kpe:ref_name,,,False,0
+krc,Karachay-Balkar,I,,karachay-balkar,1,exact_name,krc:ref_name,,,False,0
+ktu,Kituba (Democratic Republic of Congo),I,,kituba,0,exact_name,ktu:ref_name,,,False,0
+kum,Kumyk,I,,kumyk,0,exact_name,kum:ref_name,,,False,0
+kwy,San Salvador Kongo,I,kon,kongo,1,macrolanguage,kon:ref_name,,,False,0
+lam,Lamba,I,,lamba,0,exact_name,lam:ref_name,,,False,0
+lwg,Wanga,I,luy,luyia,0,macrolanguage,luy:ref_name,,,False,0
+mfy,Mayo,I,,mayo,0,exact_name,mfy:ref_name,,,False,0
+min,Minangkabau,I,msa,minangkabau,1,exact_name,min:ref_name,,,False,0
+mnf,Mundani,I,,mundani,0,exact_name,mnf:ref_name,,,False,0
+mnk,Mandinka,I,man,mandinka,0,exact_name,mnk:ref_name,,,False,0
+mnw,Mon,I,,mon,0,exact_name,mnw:ref_name,,,False,0
+mog,Mongondow,I,,mongondow,0,exact_name,mog:ref_name,,,False,0
+mrg,Mising,I,,mising,0,exact_name,mrg:ref_name,,,False,0
+mva,Manam,I,,manam,0,exact_name,mva:ref_name,,,False,0
+mwv,Mentawai,I,,mentawai,0,exact_name,mwv:ref_name,,,False,0
+nia,Nias,I,,nias,0,exact_name,nia:ref_name,,,False,0
+nnb,Nande,I,,nande,0,exact_name,nnb:ref_name,,,False,0
+nse,Nsenga,I,,nsenga,0,exact_name,nse:ref_name,,,False,0
+otw,Ottawa,I,oji,ojibwa,0,macrolanguage,oji:ref_name,,,False,0
+pio,Piapoco,I,,piapoco,0,exact_name,pio:ref_name,,,False,0
+pse,Central Malay,I,msa,malay,3,macrolanguage,msa:ref_name,,,False,0
+qve,Eastern Apurímac Quechua,I,que,quechua,1,macrolanguage,que:ref_name,,,False,0
+qvh,Huamalíes-Dos de Mayo Huánuco Quechua,I,que,quechua,1,macrolanguage,que:ref_name,,,False,0
+qxl,Salasaca Highland Quichua,I,que,quechua,1,macrolanguage,que:ref_name,,,False,0
+sba,Ngambay,I,,ngambay,0,exact_name,sba:ref_name,,,False,0
+sdh,Southern Kurdish,I,kur,kurdish,0,macrolanguage,kur:ref_name,,,False,0
+sel,Selkup,I,,selkup,0,exact_name,sel:ref_name,,,False,0
+shu,Chadian Arabic,I,ara,arabic,5,macrolanguage,ara:ref_name,,,False,0
+swc,Congo Swahili,I,swa,swahili,2,macrolanguage,swa:ref_name,,,False,0
+sxn,Sangir,I,,sangir,0,exact_name,sxn:ref_name,,,False,0
+szl,Silesian,I,,silesian,1,exact_name,szl:ref_name,,,False,0
+tah,Tahitian,I,,tahitian,1,exact_name,tah:ref_name,,,False,0
+tcc,Datooga,I,,datooga,0,exact_name,tcc:ref_name,,,False,0
+tcy,Tulu,I,,tulu,1,exact_name,tcy:ref_name,,,False,0
+tdx,Tandroy-Mahafaly Malagasy,I,mlg,malagasy,1,macrolanguage,mlg:ref_name,,,False,0
+teo,Teso,I,,teso,0,exact_name,teo:ref_name,,,False,0
+tet,Tetum,I,,tetum,1,exact_name,tet:ref_name,,,False,0
+tgo,Sudest,I,,sudest,0,exact_name,tgo:ref_name,,,False,0
+tll,Tetela,I,,tetela,0,exact_name,tll:ref_name,,,False,0
+tog,Tonga (Nyasa),I,,tonga,0,exact_name,tog:ref_name,,,False,0
+tsz,Purepecha,I,,purepecha,0,exact_name,tsz:ref_name,,,False,0
+uzs,Southern Uzbek,I,uzb,uzbek,3,macrolanguage,uzb:ref_name,,,False,0
+vep,Veps,I,,veps,0,exact_name,vep:ref_name,,,False,0
+vol,Volapük,I,,volapuk,1,exact_name,vol:ref_name,,,False,0
+wal,Wolaytta,I,,wolaytta,0,exact_name,wal:ref_name,,,False,0
+wos,Hanga Hundi,I,,hanga hundi,0,exact_name,wos:ref_name,,,False,0
+xal,Kalmyk,I,,kalmyk,1,exact_name,xal:ref_name,oirat=0,,False,0
+xmv,Antankarana Malagasy,I,mlg,malagasy,1,macrolanguage,mlg:ref_name,,,False,0
+yss,Yessan-Mayo,I,,yessan-mayo,0,exact_name,yss:ref_name,,,False,0
+zai,Isthmus Zapotec,I,zap,zapotec,0,macrolanguage,zap:ref_name,,,False,0
+zpz,Texmelucan Zapotec,I,zap,zapotec,0,macrolanguage,zap:ref_name,,,False,0
