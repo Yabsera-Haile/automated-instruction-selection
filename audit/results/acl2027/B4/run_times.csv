@@ -36,3 +36,12 @@ full:semdedup__skill__proportional__s2,3-full-headline,0,2026-12-10 06:42:59,202
 full:semdedup__skill__absolute__s0,3-full-headline,1,2026-12-10 09:11:50,2026-12-10 12:05:00,10390,OK
 full:semdedup__skill__absolute__s1,3-full-headline,0,2026-12-10 09:33:50,2026-12-10 12:15:50,9720,OK
 full:semdedup__skill__absolute__s2,3-full-headline,1,2026-12-10 12:05:10,2026-12-10 14:46:50,9700,OK
+full:perplexity-low__-__none__s0,4-full-ppl-low,0,2026-12-10 12:16:00,2026-12-10 15:06:31,10231,OK
+full:perplexity-low__-__none__s1,4-full-ppl-low,1,2026-12-10 14:47:01,2026-12-10 17:26:41,9580,OK
+full:perplexity-low__-__none__s2,4-full-ppl-low,0,2026-12-10 15:06:41,2026-12-10 17:44:41,9480,OK
+full:perplexity-low__skill__proportional__s0,4-full-ppl-low,1,2026-12-10 17:26:51,2026-12-10 20:29:51,10980,OK
+full:perplexity-low__skill__proportional__s1,4-full-ppl-low,0,2026-12-10 17:44:51,2026-12-10 20:39:01,10450,OK
+full:perplexity-low__skill__proportional__s2,4-full-ppl-low,1,2026-12-10 20:30:01,2026-12-10 23:28:41,10720,OK
+full:perplexity-low__skill__absolute__s0,4-full-ppl-low,0,2026-12-10 20:39:11,2026-12-10 23:35:31,10580,OK
+full:perplexity-low__skill__absolute__s1,4-full-ppl-low,1,2026-12-10 23:28:51,2026-12-11 02:10:42,9710,OK
+full:perplexity-low__skill__absolute__s2,4-full-ppl-low,0,2026-12-10 23:35:41,2026-12-11 02:16:02,9620,OK
