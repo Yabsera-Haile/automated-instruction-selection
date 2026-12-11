@@ -28,6 +28,7 @@ import math
 import os
 import random
 import subprocess
+import sys
 import time
 
 import numpy as np
@@ -185,40 +186,67 @@ def write_pool(name, rows, md, notes):
 
 
 # --------------------------------------------------------------------------- scoring (timed)
-def score(name: str):
-    """run_stage_a's selector calls, one by one, each timed; Judge also with random ties (seeds 0-2)."""
-    # The pool builder imports audit.metadata.build_metadata, which sets USE_TORCH=0 (a local-CPU workaround).
-    # Subprocesses inherit it and transformers then disables PyTorch, so clear it before any scorer runs.
-    os.environ.pop("USE_TORCH", None)
-    from audit.common import gpu_name
+def _steps(name: str):
+    """run_stage_a's selector calls in order: (label, fn, model). Judge also with random ties (seeds 0-2)."""
     from audit.selectors import run_ifd, run_perplexity, run_quality, run_random, run_rdsplus, run_semdedup
     wd = f"{WORK}/{name}"
     pool, md, sel = f"{wd}/pool.jsonl", f"{wd}/metadata.parquet", f"{wd}/selections"
     os.makedirs(sel, exist_ok=True)
-    rt = []
+    q = run_quality.QUALITY_REAL_MODEL
+    steps = [
+        ("random (3 seeds)", lambda: run_random.generate(md, sel, dev=False), "none"),
+        ("perplexity (high/low/mid; one scoring pass)", lambda: run_perplexity.generate(
+            pool, md, sel, f"{wd}/ppl_work", model=run_perplexity.PPL_REAL_MODEL, dev=False), run_perplexity.PPL_REAL_MODEL),
+        ("ifd", lambda: run_ifd.generate(pool, md, sel, f"{wd}/ifd_work", model=run_ifd.PPL_REAL_MODEL, dev=False),
+         run_ifd.PPL_REAL_MODEL),
+        ("rdsplus", lambda: run_rdsplus.generate(pool, md, sel, f"{wd}/rds_work", model=run_rdsplus.RDS_REAL_MODEL,
+                                                 dev=False), run_rdsplus.RDS_REAL_MODEL),
+        ("semdedup (reuses the RDS+ index)", lambda: run_semdedup.generate(
+            md, f"{wd}/rds_work/cosine_train_reps.pt", sel, False), "RDS+ embeddings"),
+        ("quality (Judge scoring + pool-order selection)", lambda: run_quality.generate(
+            pool, md, sel, f"{wd}/quality_work", model=q, dev=False), q),
+    ]
+    steps += [(f"quality random ties s{s} (cached scores)", lambda s=s: run_quality.generate(
+        pool, md, sel, f"{wd}/quality_work", model=q, dev=False, tie_break="random", tie_seed=s), q) for s in (0, 1, 2)]
+    return steps
 
-    def timed(label, fn, model):
+
+def _gpu_name() -> str | None:
+    """GPU model via nvidia-smi, so the parent never opens a CUDA context."""
+    try:
+        r = subprocess.run(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"], capture_output=True, text=True)
+        return r.stdout.strip().splitlines()[0] if r.returncode == 0 and r.stdout.strip() else None
+    except Exception:
+        return None
+
+
+def score(name: str):
+    """Each selector runs in its OWN subprocess (`--score_step`), timed by the parent. IFD and the Judge load their
+    model in-process; run inside one long-lived parent, that memory stayed reserved and the next scorer (RDS+,
+    Llama-2-7B) ran out of GPU memory. A subprocess returns all GPU memory when it exits.
+    Resumable: a selector with a row in scoring_runtime.csv finished earlier and is skipped (its timing kept)."""
+    # The pool builder imports audit.metadata.build_metadata, which sets USE_TORCH=0 (a local-CPU workaround).
+    # Subprocesses inherit it and transformers then disables PyTorch, so clear it before any scorer runs.
+    os.environ.pop("USE_TORCH", None)
+    os.makedirs(f"{OUT}/{name}", exist_ok=True)
+    path = f"{OUT}/{name}/scoring_runtime.csv"
+    rt = pd.read_csv(path).to_dict("records") if os.path.exists(path) else []
+    finished = {r["selector"] for r in rt}
+    gpu = _gpu_name()
+    for i, (label, _, model) in enumerate(_steps(name)):
+        if label in finished:
+            print(f"[{name}] {label}: finished earlier, skip (kept its timing)", flush=True)
+            continue
         t0 = time.time()
-        fn()
-        rt.append(dict(pool=name, selector=label, model=model, seconds=round(time.time() - t0, 1), gpu=gpu_name()))
-        print(f"[{name}] {label}: {rt[-1]['seconds']:.0f} s")
-        pd.DataFrame(rt).to_csv(f"{OUT}/{name}/scoring_runtime.csv", index=False)
+        subprocess.run([sys.executable, "-u", "-m", "audit.experiments.run_b1", "--score_step", name, str(i)], check=True)
+        rt.append(dict(pool=name, selector=label, model=model, seconds=round(time.time() - t0, 1), gpu=gpu))
+        print(f"[{name}] {label}: {rt[-1]['seconds']:.0f} s", flush=True)
+        pd.DataFrame(rt).to_csv(path, index=False)
 
-    timed("random (3 seeds)", lambda: run_random.generate(md, sel, dev=False), "none")
-    timed("perplexity (high/low/mid; one scoring pass)", lambda: run_perplexity.generate(
-        pool, md, sel, f"{wd}/ppl_work", model=run_perplexity.PPL_REAL_MODEL, dev=False), run_perplexity.PPL_REAL_MODEL)
-    timed("ifd", lambda: run_ifd.generate(pool, md, sel, f"{wd}/ifd_work", model=run_ifd.PPL_REAL_MODEL, dev=False),
-          run_ifd.PPL_REAL_MODEL)
-    timed("rdsplus", lambda: run_rdsplus.generate(pool, md, sel, f"{wd}/rds_work", model=run_rdsplus.RDS_REAL_MODEL,
-                                                  dev=False), run_rdsplus.RDS_REAL_MODEL)
-    timed("semdedup (reuses the RDS+ index)", lambda: run_semdedup.generate(md, f"{wd}/rds_work/cosine_train_reps.pt", sel, False),
-          "RDS+ embeddings")
-    timed("quality (Judge scoring + pool-order selection)", lambda: run_quality.generate(
-        pool, md, sel, f"{wd}/quality_work", model=run_quality.QUALITY_REAL_MODEL, dev=False), run_quality.QUALITY_REAL_MODEL)
-    for s in (0, 1, 2):
-        timed(f"quality random ties s{s} (cached scores)", lambda s=s: run_quality.generate(
-            pool, md, sel, f"{wd}/quality_work", model=run_quality.QUALITY_REAL_MODEL, dev=False,
-            tie_break="random", tie_seed=s), run_quality.QUALITY_REAL_MODEL)
+
+def score_step(name: str, i: int):
+    os.environ.pop("USE_TORCH", None)
+    _steps(name)[i][1]()
 
 
 def scores_table(name: str) -> pd.DataFrame:
@@ -369,4 +397,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if "--score_step" in sys.argv:
+        k = sys.argv.index("--score_step")
+        score_step(sys.argv[k + 1], int(sys.argv[k + 2]))
+    else:
+        main()
