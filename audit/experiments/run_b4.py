@@ -409,8 +409,11 @@ def report_base_template():
     _write(f"{OUT}/base_with_template.csv", rows)
     tok = json.load(open(os.path.join(TEMPLATE_SRC, "tokenizer_config.json"), encoding="utf-8")) \
         if os.path.exists(os.path.join(TEMPLATE_SRC, "tokenizer_config.json")) else {}
-    json.dump(dict(template_source=TEMPLATE_SRC, has_chat_template=bool(tok.get("chat_template")),
-                   chat_template=tok.get("chat_template"),
+    jinja = os.path.join(TEMPLATE_SRC, "chat_template.jinja")      # newer transformers save the template here
+    tmpl = tok.get("chat_template") or (open(jinja, encoding="utf-8").read() if os.path.exists(jinja) else None)
+    json.dump(dict(template_source=TEMPLATE_SRC, has_chat_template=bool(tmpl),
+                   chat_template_file="tokenizer_config.json" if tok.get("chat_template") else
+                   ("chat_template.jinja" if tmpl else None), chat_template=tmpl,
                    model_args=margs_for(None, TEMPLATE_SRC), apply_chat_template=True),
               open(f"{OUT}/base_template_config.json", "w"), indent=1)
     return rows
