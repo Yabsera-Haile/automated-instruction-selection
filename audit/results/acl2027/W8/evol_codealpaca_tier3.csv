@@ -1,0 +1,16 @@
+id,language,language_prob,tier_lang2tax,tier_lang2tax_muri_config_flagged,l2t_flag_math_or_code_source,l2t_flag_glotlid_conf_below_0p7,l2t_flagged_any
+ai2-adapt-dev/evol_codealpaca_heval_decontaminated_101978,dan,0.2776,3,3,False,False,False
+ai2-adapt-dev/evol_codealpaca_heval_decontaminated_75528,dan,0.1086,3,3,False,False,False
+ai2-adapt-dev/evol_codealpaca_heval_decontaminated_34557,glg,0.3895,3,3,False,False,False
+ai2-adapt-dev/evol_codealpaca_heval_decontaminated_75170,dan,0.0468,3,3,False,False,False
+ai2-adapt-dev/evol_codealpaca_heval_decontaminated_60909,glg,0.534,3,3,False,False,False
+ai2-adapt-dev/evol_codealpaca_heval_decontaminated_12928,glg,0.1455,3,3,False,False,False
+ai2-adapt-dev/evol_codealpaca_heval_decontaminated_30986,dan,0.2234,3,3,False,False,False
+ai2-adapt-dev/evol_codealpaca_heval_decontaminated_49783,glg,0.458,3,3,False,False,False
+ai2-adapt-dev/evol_codealpaca_heval_decontaminated_68943,slv,0.2254,3,3,False,False,False
+ai2-adapt-dev/evol_codealpaca_heval_decontaminated_46432,dan,0.1396,3,3,False,False,False
+ai2-adapt-dev/evol_codealpaca_heval_decontaminated_55234,zsm,0.2262,3,3,False,False,False
+ai2-adapt-dev/evol_codealpaca_heval_decontaminated_39117,ron,0.4251,3,3,False,False,False
+ai2-adapt-dev/evol_codealpaca_heval_decontaminated_56579,dan,0.0649,3,3,False,False,False
+ai2-adapt-dev/evol_codealpaca_heval_decontaminated_4661,dan,0.1584,3,3,False,False,False
+ai2-adapt-dev/evol_codealpaca_heval_decontaminated_58963,glg,0.3849,3,3,False,False,False

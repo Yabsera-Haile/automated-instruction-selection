@@ -329,3 +329,22 @@ def test_b8_swap_replaces_math_in_place():
         B8.swap(sd, ph[:2])                                      # unequal math counts abort
     with pytest.raises(SystemExit):
         B8.swap(sd + [dict(id="p1", skill_label="code")], ph + [dict(id="q", skill_label="math")])  # duplicate ids abort
+
+
+# --------------------------------------------------------------------------- W8
+def test_w8_source_groups_and_block_r2():
+    import numpy as np
+    import pandas as pd
+    from audit.labels.report_a5b import AYA
+    from audit.labels.report_w8 import add_source_group, ols_block
+    srcs = ["muri"] * 5 + [AYA] * 5 + [f"org/s{i}" for i in range(7) for _ in range(7 - i)]
+    a, top5 = add_source_group(pd.DataFrame(dict(source=srcs)))
+    assert top5 == [f"s{i}" for i in range(5)]
+    assert set(a.src) == {"MURI-IT", "Aya", "other Tulu 3", *top5}
+    rng = np.random.default_rng(0)
+    n = 400
+    df = pd.DataFrame(dict(tier=rng.choice(["1", "5"], n), x=rng.normal(size=n)))
+    df["y"] = (df.tier == "1") * 1.0 + rng.normal(size=n)
+    f, bl = ols_block(df, "y", ["C(tier, Treatment('5'))", "x"], {"tier": "C(tier, Treatment('5'))"})
+    dr2, pr2, p = bl["tier"]
+    assert 0 < dr2 <= pr2 < 1 and p < 1e-6

@@ -1,0 +1,18 @@
+tier,source,rows,top_languages,median_glotlid_conf,tier_rows,non_aya_muri_rows
+0,ai2-adapt-dev/tulu_v3.9_wildchat_100k,18,"ifa 7, pcm 3, kjh 1",0.9977,30,24
+0,ai2-adapt-dev/tulu_v3.9_synthetic_finalresp_wildguardmixtrain_decontaminated_50k,3,"pcm 2, gfk 1",0.9526,30,24
+0,ai2-adapt-dev/coconot_converted,1,pcm 1,0.9884,30,24
+0,ai2-adapt-dev/no_robots_converted,1,pcm 1,0.761,30,24
+0,ai2-adapt-dev/oasst1_converted,1,pcm 1,0.9758,30,24
+1,ai2-adapt-dev/tulu_v3.9_wildchat_100k,15,"jam 5, frp 2, khk 1",0.9287,1061,33
+1,ai2-adapt-dev/flan_v2_converted,12,"guj 3, tel 2, mal 2",0.9998,1061,33
+1,ai2-adapt-dev/coconot_converted,3,jam 3,0.8899,1061,33
+1,ai2-adapt-dev/oasst1_converted,2,"wuu 1, jam 1",0.92855,1061,33
+1,ai2-adapt-dev/no_robots_converted,1,jam 1,0.8126,1061,33
+2,ai2-adapt-dev/flan_v2_converted,2,pan 2,0.9594,188,2
+3,ai2-adapt-dev/tulu_v3.9_wildchat_100k,32,"dan 9, ind 9, zsm 3",0.4228,397,68
+3,ai2-adapt-dev/evol_codealpaca_heval_decontaminated,15,"dan 7, glg 5, slv 1",0.2254,397,68
+3,ai2-adapt-dev/flan_v2_converted,15,"glg 5, heb 3, ben 2",0.9602,397,68
+3,ai2-adapt-dev/numinamath_tir_math_decontaminated,4,"dan 2, lvs 1, ekk 1",0.1424,397,68
+3,ai2-adapt-dev/oasst1_converted,1,glg 1,0.5441,397,68
+3,ai2-adapt-dev/tulu_v3.9_synthetic_finalresp_wildguardmixtrain_decontaminated_50k,1,lit 1,0.3576,397,68
