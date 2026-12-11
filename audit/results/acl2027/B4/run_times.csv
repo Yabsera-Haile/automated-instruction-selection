@@ -45,3 +45,12 @@ full:perplexity-low__skill__proportional__s2,4-full-ppl-low,1,2026-12-10 20:30:0
 full:perplexity-low__skill__absolute__s0,4-full-ppl-low,0,2026-12-10 20:39:11,2026-12-10 23:35:31,10580,OK
 full:perplexity-low__skill__absolute__s1,4-full-ppl-low,1,2026-12-10 23:28:51,2026-12-11 02:10:42,9710,OK
 full:perplexity-low__skill__absolute__s2,4-full-ppl-low,0,2026-12-10 23:35:41,2026-12-11 02:16:02,9620,OK
+full:quality__-__none__s1,5-full-judge-file-order,0,2026-12-11 02:16:12,2026-12-11 04:37:52,8500,OK
+full:quality__-__none__s0,5-full-judge-file-order,1,2026-12-11 02:10:52,2026-12-11 04:46:42,9351,OK
+full:quality__-__none__s2,5-full-judge-file-order,0,2026-12-11 04:38:02,2026-12-11 07:05:32,8850,OK
+full:quality__skill__proportional__s0,5-full-judge-file-order,1,2026-12-11 04:46:52,2026-12-11 07:11:33,8680,OK
+full:quality__skill__proportional__s2,5-full-judge-file-order,1,2026-12-11 07:11:43,2026-12-11 09:32:53,8470,OK
+full:quality__skill__proportional__s1,5-full-judge-file-order,0,2026-12-11 07:05:42,2026-12-11 09:42:43,9420,OK
+full:quality__skill__absolute__s1,5-full-judge-file-order,0,2026-12-11 09:42:53,2026-12-11 12:11:33,8920,OK
+full:quality__skill__absolute__s0,5-full-judge-file-order,1,2026-12-11 09:33:03,2026-12-11 12:30:13,10630,OK
+full:quality__skill__absolute__s2,5-full-judge-file-order,0,2026-12-11 12:11:43,2026-12-11 15:02:03,10220,OK

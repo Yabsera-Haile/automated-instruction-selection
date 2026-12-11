@@ -14,6 +14,6 @@ Full data,0.400 (n=1),0.439 (n=1),0.039 (n=1),0.415 (n=1),0.395 (n=1),0.436 (n=1
 "PPL-low, none",0.365 ± 0.023 (n=3),0.398 ± 0.005 (n=3),0.033 ± 0.027 (n=3),0.383 ± 0.023 (n=3),0.158 ± 0.008 (n=3),0.196 ± 0.021 (n=3),0.038 ± 0.023 (n=3),0.165 ± 0.005 (n=3),3
 "PPL-low, proportional",MISSING,0.368 ± 0.003 (n=3),MISSING,0.352 ± 0.008 (n=3),0.218 ± 0.008 (n=3),0.264 ± 0.009 (n=3),0.045 ± 0.012 (n=3),0.213 ± 0.006 (n=3),3
 "PPL-low, absolute",MISSING,0.390 ± 0.008 (n=3),MISSING,0.367 ± 0.003 (n=3),0.357 ± 0.032 (n=3),0.389 ± 0.006 (n=3),0.033 ± 0.027 (n=3),0.348 ± 0.033 (n=3),3
-"Judge, file order (released), none",0.407 ± 0.003 (n=3),MISSING,MISSING,MISSING,0.302 ± 0.037 (n=3),MISSING,MISSING,MISSING,3
-"Judge, file order (released), proportional",0.383 ± 0.020 (n=3),MISSING,MISSING,MISSING,0.245 ± 0.017 (n=3),MISSING,MISSING,MISSING,3
-"Judge, file order (released), absolute",0.400 ± 0.010 (n=3),MISSING,MISSING,MISSING,0.367 ± 0.045 (n=3),MISSING,MISSING,MISSING,3
+"Judge, file order (released), none",0.407 ± 0.003 (n=3),0.425 ± 0.001 (n=3),0.018 ± 0.003 (n=3),0.412 ± 0.008 (n=3),0.302 ± 0.037 (n=3),0.338 ± 0.019 (n=3),0.036 ± 0.023 (n=3),0.298 ± 0.033 (n=3),3
+"Judge, file order (released), proportional",0.383 ± 0.020 (n=3),0.400 ± 0.008 (n=3),0.016 ± 0.013 (n=3),0.377 ± 0.020 (n=3),0.245 ± 0.017 (n=3),0.294 ± 0.022 (n=3),0.049 ± 0.005 (n=3),0.228 ± 0.013 (n=3),3
+"Judge, file order (released), absolute",0.400 ± 0.010 (n=3),0.417 ± 0.006 (n=3),0.017 ± 0.004 (n=3),0.393 ± 0.010 (n=3),0.367 ± 0.045 (n=3),0.397 ± 0.019 (n=3),0.030 ± 0.027 (n=3),0.365 ± 0.035 (n=3),3
