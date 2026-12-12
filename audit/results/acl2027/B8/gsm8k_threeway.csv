@@ -1,0 +1,7 @@
+benchmark,comparator,comparator_value,b8_value,b8_minus_comparator,welch_p
+GSM8K (200),"SemDeDup, absolute (own math floor)",0.302 ± 0.010 (n=3),0.298 ± 0.018 (n=3),-0.003333333333333355,0.794362880533274
+"GSM8K (full 1,319)","SemDeDup, absolute (own math floor)",0.328 ± 0.011 (n=3),0.356 ± 0.006 (n=3),0.027546120798584872,0.02724165180604917
+GSM8K (200),"PPL-high, absolute",0.407 ± 0.006 (n=3),0.298 ± 0.018 (n=3),-0.10833333333333334,0.004790784248144755
+"GSM8K (full 1,319)","PPL-high, absolute",0.418 ± 0.002 (n=3),0.356 ± 0.006 (n=3),-0.06267374273439469,0.0007690497430362428
+GSM8K (200),fraction of the SemDeDup→PPL-high gap closed,,,-0.032,
+"GSM8K (full 1,319)",fraction of the SemDeDup→PPL-high gap closed,,,0.305,

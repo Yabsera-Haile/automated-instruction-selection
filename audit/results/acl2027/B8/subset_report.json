@@ -1,0 +1,188 @@
+{
+ "s0": {
+  "semdedup_source": "audit/results/stagec/phase2/matrix/subsets_wave2/semdedup__skill__absolute__b10__s0.jsonl",
+  "ppl_high_source": "audit/results/stagec/phase2/matrix/subsets_wave1/perplexity-high__skill__absolute__b10__s0.jsonl",
+  "n_rows": 3709,
+  "n_semdedup_rows": 3709,
+  "math_rows_swapped": 150,
+  "math_overlap_semdedup_pplhigh": 25,
+  "new_math_equals_pplhigh_math": true,
+  "non_math_rows_unchanged": true,
+  "skills_semdedup": {
+   "math": 150,
+   "multilingual": 500,
+   "chat": 967,
+   "general": 681,
+   "safety": 558,
+   "science": 112,
+   "instruction_following": 467,
+   "code": 255,
+   "other": 19
+  },
+  "skills_swapped": {
+   "math": 150,
+   "multilingual": 500,
+   "chat": 967,
+   "general": 681,
+   "safety": 558,
+   "science": 112,
+   "instruction_following": 467,
+   "code": 255,
+   "other": 19
+  },
+  "target_langs_semdedup": {
+   "ceb": 13,
+   "hau": 28,
+   "kir": 1,
+   "mlt": 44,
+   "plt": 4,
+   "som": 74,
+   "zul": 12
+  },
+  "target_langs_swapped": {
+   "ceb": 13,
+   "hau": 28,
+   "kir": 1,
+   "mlt": 44,
+   "plt": 4,
+   "som": 74,
+   "zul": 12
+  },
+  "ids_sha_semdedup": "258ec0ef00d37ec9",
+  "ids_sha_swapped": "fcdc3c61ab5de2ad"
+ },
+ "s1": {
+  "semdedup_source": "audit/results/stagec/phase2/matrix/subsets_wave2/semdedup__skill__absolute__b10__s1.jsonl",
+  "ppl_high_source": "audit/results/stagec/phase2/matrix/subsets_wave1/perplexity-high__skill__absolute__b10__s1.jsonl",
+  "n_rows": 3709,
+  "n_semdedup_rows": 3709,
+  "math_rows_swapped": 150,
+  "math_overlap_semdedup_pplhigh": 25,
+  "new_math_equals_pplhigh_math": true,
+  "non_math_rows_unchanged": true,
+  "skills_semdedup": {
+   "math": 150,
+   "multilingual": 500,
+   "chat": 967,
+   "general": 681,
+   "safety": 558,
+   "science": 112,
+   "instruction_following": 467,
+   "code": 255,
+   "other": 19
+  },
+  "skills_swapped": {
+   "math": 150,
+   "multilingual": 500,
+   "chat": 967,
+   "general": 681,
+   "safety": 558,
+   "science": 112,
+   "instruction_following": 467,
+   "code": 255,
+   "other": 19
+  },
+  "target_langs_semdedup": {
+   "ceb": 13,
+   "hau": 28,
+   "kir": 1,
+   "mlt": 44,
+   "plt": 4,
+   "som": 74,
+   "zul": 12
+  },
+  "target_langs_swapped": {
+   "ceb": 13,
+   "hau": 28,
+   "kir": 1,
+   "mlt": 44,
+   "plt": 4,
+   "som": 74,
+   "zul": 12
+  },
+  "ids_sha_semdedup": "258ec0ef00d37ec9",
+  "ids_sha_swapped": "fcdc3c61ab5de2ad"
+ },
+ "s2": {
+  "semdedup_source": "audit/results/stagec/phase2/matrix/subsets_wave2/semdedup__skill__absolute__b10__s2.jsonl",
+  "ppl_high_source": "audit/results/stagec/phase2/matrix/subsets_wave1/perplexity-high__skill__absolute__b10__s2.jsonl",
+  "n_rows": 3709,
+  "n_semdedup_rows": 3709,
+  "math_rows_swapped": 150,
+  "math_overlap_semdedup_pplhigh": 25,
+  "new_math_equals_pplhigh_math": true,
+  "non_math_rows_unchanged": true,
+  "skills_semdedup": {
+   "math": 150,
+   "multilingual": 500,
+   "chat": 967,
+   "general": 681,
+   "safety": 558,
+   "science": 112,
+   "instruction_following": 467,
+   "code": 255,
+   "other": 19
+  },
+  "skills_swapped": {
+   "math": 150,
+   "multilingual": 500,
+   "chat": 967,
+   "general": 681,
+   "safety": 558,
+   "science": 112,
+   "instruction_following": 467,
+   "code": 255,
+   "other": 19
+  },
+  "target_langs_semdedup": {
+   "ceb": 13,
+   "hau": 28,
+   "kir": 1,
+   "mlt": 44,
+   "plt": 4,
+   "som": 74,
+   "zul": 12
+  },
+  "target_langs_swapped": {
+   "ceb": 13,
+   "hau": 28,
+   "kir": 1,
+   "mlt": 44,
+   "plt": 4,
+   "som": 74,
+   "zul": 12
+  },
+  "ids_sha_semdedup": "258ec0ef00d37ec9",
+  "ids_sha_swapped": "fcdc3c61ab5de2ad"
+ },
+ "server_report_semdedup": {
+  "total": 3709,
+  "overflow": 0,
+  "protected": [
+   "math",
+   "multilingual"
+  ],
+  "focus_kept": {
+   "math": 150,
+   "instruction_following": 467,
+   "multilingual": 500
+  }
+ },
+ "server_report_perplexity-high": {
+  "protected": [
+   "instruction_following",
+   "math"
+  ],
+  "focus_kept": {
+   "math": 150,
+   "instruction_following": 500,
+   "multilingual": 3034
+  }
+ },
+ "checks": {
+  "semdedup_math_150": true,
+  "n_rows_3709": true,
+  "semdedup_matches_report": true,
+  "same_subset_all_seeds": true
+ }
+}

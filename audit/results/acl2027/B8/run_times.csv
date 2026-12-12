@@ -1,0 +1,13 @@
+job,group,gpu,start_utc,end_utc,seconds,status
+train:semdedup-mathswap__skill__absolute__b10__s1,B8,2,2026-12-11 20:59:34,2026-12-11 22:51:54,6740,OK
+train:semdedup-mathswap__skill__absolute__b10__s0,B8,1,2026-12-11 20:59:34,2026-12-11 22:52:04,6750,OK
+ppl:semdedup-mathswap__skill__absolute__b10__s0,B8,1,2026-12-11 22:52:14,2026-12-11 23:11:44,1170,OK
+ppl:semdedup-mathswap__skill__absolute__b10__s1,B8,2,2026-12-11 22:52:04,2026-12-11 23:14:34,1350,OK
+skill:semdedup-mathswap__skill__absolute__b10__s0,B8,1,2026-12-11 23:11:54,2026-12-12 00:37:04,5110,OK
+full:semdedup-mathswap__skill__absolute__b10__s0,B8,2,2026-12-11 23:14:44,2026-12-12 01:53:15,9510,OK
+skill:semdedup-mathswap__skill__absolute__b10__s1,B8,1,2026-12-12 00:37:14,2026-12-12 01:59:25,4930,OK
+train:semdedup-mathswap__skill__absolute__b10__s2,B8,1,2026-12-12 01:59:35,2026-12-12 03:47:45,6490,OK
+ppl:semdedup-mathswap__skill__absolute__b10__s2,B8,1,2026-12-12 03:47:55,2026-12-12 04:06:45,1130,OK
+full:semdedup-mathswap__skill__absolute__b10__s1,B8,2,2026-12-12 01:53:25,2026-12-12 04:34:25,9660,OK
+skill:semdedup-mathswap__skill__absolute__b10__s2,B8,1,2026-12-12 04:06:55,2026-12-12 05:30:55,5040,OK
+full:semdedup-mathswap__skill__absolute__b10__s2,B8,2,2026-12-12 04:34:35,2026-12-12 07:08:35,9240,OK
