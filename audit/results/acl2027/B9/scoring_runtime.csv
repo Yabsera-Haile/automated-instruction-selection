@@ -1,0 +1,4 @@
+scorer,model,examples,seconds,gpu
+judge,Qwen/Qwen2.5-7B-Instruct,6000,668.6,NVIDIA RTX A5000
+response_loss,Qwen/Qwen2.5-1.5B,6000,374.9,NVIDIA RTX A5000
+ifd,Qwen/Qwen2.5-1.5B,6000,594.6,NVIDIA RTX A5000
