@@ -1,0 +1,53 @@
+{
+  "n_unique": 10816,
+  "n_analysis": 10558,
+  "excluded": {
+    "unidentified": 236,
+    "unlisted": 22
+  },
+  "sources": [
+    "MURI-IT",
+    "Aya",
+    "personahub_math_v5_regen_149960",
+    "evol_codealpaca_heval_decontaminated",
+    "tulu_v3.9_wildchat_100k",
+    "flan_v2_converted",
+    "numinamath_tir_math_decontaminated",
+    "other Tulu 3"
+  ],
+  "n_aya": 1104,
+  "n_muri": 816,
+  "muri_tiers": [
+    "1",
+    "3"
+  ],
+  "muri_tier_ref": "3",
+  "tier03_rows": 1676,
+  "tier03_non_aya_muri": 127,
+  "tier03_non_aya_muri_by_tier": {
+    "0": 24,
+    "1": 33,
+    "2": 2,
+    "3": 68
+  },
+  "evol_tier3": {
+    "n": 15,
+    "languages": {
+      "dan": 7,
+      "glg": 5,
+      "slv": 1,
+      "zsm": 1,
+      "ron": 1
+    },
+    "max_glotlid_conf": 0.534,
+    "source_in_math_code_list": true,
+    "flag_scope_tiers": [
+      "0",
+      "1",
+      "2",
+      "unlisted"
+    ],
+    "any_flagged": false
+  },
+  "length_units": "characters, all user turns (instruction) / all assistant turns (response), log(1 + chars)"
+}

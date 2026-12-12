@@ -12,6 +12,7 @@ datasets==3.2.0
 
 # --- metrics / nearest-neighbour ---
 scikit-learn==1.5.2
+statsmodels==0.15.0          # W8 regressions (HC3 OLS, ordinal logit)
 faiss-cpu==1.9.0
 
 # --- embeddings (also a core dep; pinned here for the audit) ---
