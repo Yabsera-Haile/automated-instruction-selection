@@ -348,3 +348,36 @@ def test_w8_source_groups_and_block_r2():
     f, bl = ols_block(df, "y", ["C(tier, Treatment('5'))", "x"], {"tier": "C(tier, Treatment('5'))"})
     dr2, pr2, p = bl["tier"]
     assert 0 < dr2 <= pr2 < 1 and p < 1e-6
+
+
+# --------------------------------------------------------------------------- B9
+def test_b9_pairs_and_report_tables():
+    import numpy as np
+    import pandas as pd
+    from audit.experiments import run_b9 as B
+    urls = ["a", "a", "a", "b", "c", "c", "c", "c"] * 60
+    p = B.choose_pairs(urls, n=50)
+    assert len(p) == 50 and p == sorted(p)
+    assert all(urls[i] == urls[j] and j == i + 1 for i, j in p)
+    assert len({k for ij in p for k in ij}) == 100                  # non-overlapping
+    # every tier/language present, tier 0 lower by 0.5 on the same items
+    rng = np.random.default_rng(0)
+    rows = []
+    for t, m in {**B.LANGS, "5": {**B.LANGS["5"], "eng": "eng_Latn"}}.items():
+        for l in m:
+            for it in range(40):
+                base = rng.normal() * 0.5 + it * 0.01
+                rows.append(dict(tier=t, language=l, flores=m[l], is_target=l in B.TARGETS, in_tier_comparison=l != "eng",
+                                 item=it, judge_score=float(np.clip(round(4 + base - (0.5 if t == "0" else 0)), 1, 5)),
+                                 ppl_nll=2 + base + (0.5 if t == "0" else 0), ifd_score=0.8 + 0.01 * base))
+    d = pd.DataFrame(rows)
+    d.loc[0, "ifd_score"] = np.inf
+    lang = B.per_language(d, {"spa": 0.6, "hau": 0.35, "eng": 0.7, "zul": 0.3})
+    assert lang.loc[lang.language == "awa", "ifd_discarded_inf"].iloc[0] == 1
+    tier = B.per_tier(lang)
+    assert set(tier.tier) == set("012345") and tier.loc[tier.tier == "5", "n_languages"].iloc[0] == 5   # English out
+    mc = B.mixed_contrasts(d)
+    r = mc[(mc.score == "response_loss") & (mc.term == "tier 0 - tier 5")].iloc[0]
+    assert r.ci_lo < 0.5 < r.ci_hi and r.n == 29 * 40
+    bc = B.belebele_corr(lang)
+    assert set(bc[~bc.with_english].n_languages) == {3} and set(bc[bc.with_english].n_languages) == {4}
