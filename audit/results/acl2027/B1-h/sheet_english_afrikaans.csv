@@ -1,0 +1,1037 @@
+﻿id,language,instruction,output,instruction_fluent,output_matches_instruction,notes
+muri:72b9759636b33a0f63df6c09,eng,"Title: Gave the wife a scare..... Review: The title is only relevant if you have seen the funny TV ad for the Air Hog filters. Anyway, They are similar to the K&N filter but the price is waaaaay better. Good deal for sure! Is the review positive or negative?
+Answer:",Positive,,,
+muri:a30e23260c9a330fda51abce,eng,"Definition: In this task you will be given two dialogues. You need to determine if both dialogues have the same underlying emotion. The possible emotions are happy, sad, angry, or other. If they do output 'yes', if not output 'no'.
+Input: Dialogue 1: 'my sisteraposs name is neha tell her to clean up the mess what mess'. Dialogue 2: 'i also miss to u hey you still up because'.
+Output:",yes,,,
+muri:2eee134dd0145659c596d41c,eng,"Q: Is this product review positive? Title: Total plot failure Review: Does the romance succeed? Yes. But does the plot succeed? No. This novel leads you on and makes you think that the plot is actually about the heroine's love life and her strained relations with her own family. But the second half of the novel is clearly about playing ""secret agent"" and has little to do with the emotional development of the heroine. [...] Save yourself the dissapointment of this unsatisfying read and pick up a different book. Answer:
+The answer is:",No,,,
+muri:55e3230ff0d2b92eed77d0a8,eng,"Based on this review, would the user recommend this product? === Review: My Sister was killed recently in a fire explosion; and it seems that listening to "" I'll be there "" is the only thing that makes me feel better. It's almost as if she wrote the song herself, especially for me. It's definately my all-time favorite. Answer:
+Answer:",Yes,,,
+muri:2572655f9ae9ee92ca6573e7,eng,"Question:
+Write a sentence not in English.
+Sentence:
+Le président géorgien, M. Saakachvili, s'est rendu en visite à Bruxelles en février 2007 et le président arménien, M. Kotcharian, a fait de même en octobre 2007.
+-+-+-+-
+Question:
+Write a sentence not in English.
+Sentence:
+Le point de vue du Grand Conseil des chefs à cet égard est primordial puisque celui-ci représente toutes les provinces du pays.
+-+-+-+-
+Question:
+Write a sentence not in English.
+Sentence:
+Vous avez dit que vous nous feriez voter sur le paragraphe 76, mais l'écran a indiqué le paragraphe 75.
+-+-+-+-
+Question:
+Write a sentence not in English.
+Sentence:","Ibid., par. 121.
+-+-+-+-",,,
+muri:21e694e6e6a76a72a9be1d81,eng,"test: Da möchte ich den Rat und die Kommission einladen, in den Papieren nicht so sehr über die Organigramme zu schreiben, wer welchen Posten aus den nationalen Delegationen bekommt, sondern die Rechte des Parlaments mal in diese COREPER-Papiere reinzuschreiben und nicht einfach zu sagen, die Rechte des Parlaments müssen gewahrt werden full stop.
+English?
+
+translation: I would like to invite the Council and the Commission to include in their documents less information about organigrams and about the members of the national delegations who will be appointed to specific posts. Instead, they must describe the rights of the Parliament in these COREPER documents and not simply say that the rights of Parliament must be maintained full stop.
+
+test: Um jedoch auch den Finanzsektor nicht allzu unangemessen zu belasten, darf dieses Recht nicht zu lange gelten.
+English?
+
+translation: But in order not to disadvantage the financial sector too much, the duration of that right must not be too long.
+
+test: VideoDesktop ist die neue Art um Ihren Windows Desktop zu individualisieren.
+English?
+
+translation: VideoDesktop is the new way to customise your Windows desktop.
+
+test: Ersatz des Verzugsschadens kann nur bis zur Höhe des Auftragwertes (Eigenleistung ausschließlich Vorleistung Material) verlangt werden; es sei denn, der Schaden ist aufgrund eines Umstandes entstanden, den wir oder unsere Erfüllungsgehilfen infolge Vorsatzes oder grober Fahrlässigkeit verursacht haben.
+English?
+
+translation:","Compensation tor the damage caused by the delay shall be limited to the amount of the order value (own work excluding previous werk and materials), unless the damage was caused by willful misconduct or gross negligence on our part or on the part of other persons employed by us in the performance of our obligation.",,,
+muri:108c84ef5c55e1c1919c8806,eng,"Problem: Given the question: On which island is found the main hub of the airline formerly known as Air Pacific?
+++++++++++++++++++++++++++++++++
+The answer is:
+Viti Levu
+
+
+Problem: Given the question: What actress starred in The Edge of Night and a film directed by Newt Arnold?
+++++++++++++++++++++++++++++++++
+The answer is:
+Leah Ayres
+
+
+Problem: Given the question: Winnisquam is an unincorporated community in the Lakes Region of New Hampshire, the village is centered on the U.S. Route 3 bridge over the narrows of Winnisquam Lake and covers portions of three towns, including Belmont, a town in Belknap County, New Hampshire in which country?
+++++++++++++++++++++++++++++++++
+The answer is:",United States,,,
+muri:0908fc70099d9de6c08ee78c,eng,"Le système des rapports fait que le Comité passe en revue les informations qui concernent les travailleurs exposés aux rayonnements ionisants en général.
+
+Translate to English",Within the reporting system the Committee reviews information about workers exposed to ionising radiation in general.,,,
+muri:9223b2efa37d72d4df010de9,eng,"Änderungsantrag 440
+
+Could you please translate this to English?",Amendment 440:,,,
+muri:8c70d563e38f01ce3f26a7c3,eng,"You are given an original reference as well as a system generated reference. Your task is to judge the naturaleness of the system generated reference. If the utterance could have been produced by a native speaker output 1, else output 0.
+Q: System Reference: there is a comfort food restaurant called chow.
+Original Reference: chow food is a nice restaurant that has comfort food.
+A:",1,,,
+muri:75e529793d3c90f479dd0bac,eng,"Consider the question. Test for natural language inference.
+Premise: ""A young boy washes himself off with water form an orange bucket at his feet.""
+Hypothesis: ""A boy cleans himself after working all day.""
+Is the hypothesis entailed by the premise?
+Options:
+- yes
+- no
+- it is not possible to tell
+ If the answer is 'it is not possible to tell'; explain the reasoning:",Working all day is not the only reason to clean one's self.,,,
+muri:5cb17f06eb146614de76fb63,eng,What would happen if everyone in the world suddenly spoke the same language?,"There are both advantages and disadvantages to everyone speaking the same language. On the one hand, it would be much easier to communicate with others and there would be a greater understanding between people. This would make it easier for people to travel and do business with each other, and could help to break down barriers between people of different cultures. On the other hand, it could also lead to a loss of identity for some people and cultures. Different languages can be used to communicate in different ways, and language is a key part of culture and identity.",,,
+muri:4703866ef2c453f8f95d141b,eng,"Question:
+Based on the premise ""well i i'll have to go get that one i guess"", can we conclude that ""I do not have to get that one I guess.""? OPTIONS:
+- yes
+- it is not possible to tell
+- no
+****
+Answer:
+no
+
+
+Question: Sentence A: He believed in a public health approach to screening which means we would not do it if the yield is low.
+
+Sentence B: A public health approach to screening was something he didn't believe in.
+
+If sentence A is true, how about sentence B?
+OPTIONS:
+- yes
+- it is not possible to tell
+- no
+
+Answer: no
+
+
+Question: On the basis of engineering estimates, the estimated cost of deferred maintenance ranges from $ 75 to $ 100 million in 199Z.
+Deferred maintenance costs are projected based on historical maintenance costs.
+OPTIONS:
+- yes
+- it is not possible to tell
+- no
+
+Answer: no
+
+
+Problem: Here is a premise:
+Was it a joke?
+
+Here is a hypothesis:
+It was not a joke
+
+Here are the options: OPTIONS:
+- yes
+- it is not possible to tell
+- no
+
+Answer: no
+
+
+Sentence 1: Here's another one, though I'm no Java evangelical (I'd much rather program in CommonLisp, thanks).
+
+Sentence 2: I'm pretty bad at Java, so I'd like to use CommonLisp instead.
+OPTIONS:
+- yes
+- it is not possible to tell
+- no
+Is this second sentence entailed by the first?
+
+Answer: it is not possible to tell
+
+
+Premise:
+""Beginning on the upper terrace with a splendid view of the bay, the hour-long guided tour (conducted in English, French, or German) takes you through three levels of abbey the church, cloister, and refectory at the top; the Salle des Chevaliers (Knights' Hall) and Salle des H??tes (Guests' Hall) in the middle; and the storeroom and almonry underneath.""
+Hypothesis: The hour-long tour is only conducted in English.
+OPTIONS:
+- yes
+- it is not possible to tell
+- no",no,,,
+muri:468cce62ce97d18c989a62a0,eng,"Translate to French:
+
+As you are aware, this project was blocked by the Swiss referendum in December 1992, when, albeit by a very narrow majority, the Swiss citizens decided to block the entry of the Swiss Confederation into the European Community.","Comme vous le savez tous, ce projet fut bloqué par le référendum suisse organisé en décembre 1992, par lequel les citoyens suisses décidèrent de rejeter, par une très courte majorité, certes, l'entrée de la Confédération suisse dans la Communauté européenne.",,,
+muri:6fb938535048c6e92b1b6714,eng,Write a sentence not in English.,Les notifications sont adressées aux points de contact spéciaux pour la notification des Parties touchées.,,,
+muri:0fa98754316999e11169e0c9,eng,concurrency in golang,"Concurrency is a core feature of the Go programming language (Golang). Go was designed with concurrency in mind, and provides several language features and standard library packages that make it easy to write concurrent programs.
+
+One of the key features of Go's concurrency model is goroutines, which are lightweight threads of execution that can be created easily and cheaply. Goroutines are managed by the Go runtime, which schedules them across multiple CPUs and manages their memory usage.
+
+Another important feature of Go's concurrency model is channels, which provide a mechanism for communication and synchronization between goroutines. Channels can be used to pass data between goroutines, or to coordinate the execution of different parts of a program.
+
+In addition to goroutines and channels, the Go standard library also provides several other concurrency-related packages, including the sync package for synchronization primitives like mutexes and condition variables, and the context package for managing the context of a request or operation across multiple goroutines.",,,
+muri:2d03e991792956da6dc5afa6,eng,Write a sentence not in English.,"(37) Afin d'assurer une mise en œuvre efficace de la libre circulation des services et de garantir aux destinataires et aux prestataires qu'ils puissent utiliser et fournir des services dans l'ensemble de la Communauté sans considération de frontières, il convient de préciser dans quelle mesure les prestataires de services sont soumis à la législation de l'État membre dans lequel ils sont établis et dans quelle mesure la législation de l'État membre dans lequel le service est fourni est applicable.",,,
+muri:ada0814cbb32f44ba58dac3f,eng,"Si vous commencez à paniquer en voyant tout le travail que vous avez à faire, sachez que vous vous sentirez moins stressé(e) si vous commencez seulement à vous y mettre. Travaillez sur une tâche très simple et rapide pour vous lancer. Par exemple, vous pourriez passer cinq minutes à relire votre liste de vocabulaire. Vous pourriez aussi essayer la méthode Pomodoro. Elle consiste à régler un compte à rebours de 25 minutes pour chaque tâche. Le temps va passer plus vite et vous aurez le sentiment d'avoir accompli quelque chose.   Près environ cinq minutes, les centres de la douleur dans votre cerveau qui envoient un signal d'alarme vous disant que vous ne voulez pas démarrer vont se calmer. Avec la méthode Pomodoro, chaque période de 25 minutes est appelée un Pomodoro et vous pouvez prendre cinq minutes de pause entre chaque période. Si 25 minutes vous semblent trop courtes, n'hésitez pas à continuer de travailler après, le but de cette période est de vous aider à démarrer. Cela peut être utile lorsque le professeur ne vous a pas donné de guide d'étude ou si le guide existant ne vous aide pas vraiment avec votre style d'apprentissage. Concevez un guide d'étude qui fonctionne pour vous. Essayez de créer des flashcards, de dresser une liste de chaque sujet que vous devez étudier ou de noter toutes les questions qui pourraient apparaitre pendant le contrôle. Consultez votre manuel pour trouver des questions à réviser ou transformez chaque entête en une question .  Si l'entête dans le manuel indique : « les thèmes anthropomorphiques dans les contes de fées », votre question d'étude pourrait être : « pourriez-vous décrire l'utilisation des thèmes anthropomorphiques dans les contes de fées ? » Trouvez en ligne des guides d'étude et des exemples pour trouver un point de départ. Si vous préférez le matériel visuel pour étudier, essayez de créer un schéma visuel ou un diagramme de Venn pour organiser les sujets que vous devez étudier. Dessinez une carte et utilisez des couleurs, des flèches et des icônes pour vous aider...
+
+===
+Write a summary of the previous text in English:",Force yourself to start working for just a few minutes to ease your anxiety. Develop a personalized study guide for each subject. Create something visual to help you connect and remember ideas. Use mnemonic devices to help you memorize facts. Refer to podcasts or YouTube videos to learn more about the subject. Reward yourself when you complete your study goal(s).,,,
+muri:743ed61aeae2baa5e31a68e8,eng,"Translate to French:
+
+The return marks a significant improvement in the Group’s ability not only to assist in providing humanitarian aid and assistance to those afflicted by the conflict, but also to implement other parts of its mandate.","Ce retour permet non seulement au Groupe d’être mieux à même de participer à la fourniture d’une aide humanitaire et d’une assistance aux personnes affectées par le conflit, mais également d’exécuter d’autres parties de son mandat.",,,
+muri:d2a362dbf2161672dc8fc8dc,eng,"palestinian national authority -lrb- pna -rrb- minister of culture ziad abu amr said on monday that the pna rejects the israeli preconditions for release of palestinian political prisoners .
+Can you generate a short summary of the above paragraph?",pna rejects israel 's preconditions for release of prisoners,,,
+muri:c65dad48efc938a2f4028c3b,eng,"Q:Title: Not too shabby Review: The maps were all very helpful, and the detail on doing the puzzles in the more complicated extra areas was great. The best part of the guide was in the list of Pokemon in the back that was extensive, with what moves were learned at what levels, evolutions, egg-evolutions, etc, including Pokemon from all the other games.The major drawback to the guide though was that only the major trainers--like the rival and the gym-leaders--had Pokemon lists. Even the big battles--like with the boss of Team Rocket--just had a sentence to help you along. There were also no lists of Pokemon for an area, so I had to find those myself to make sure I picked up the rare ones you don't immediately find. Does this product review convey a negative or positive sentiment?
+A:",Positive,,,
+muri:a0634bab3e89f5de81a5a159,eng,"Problem: Read the bio below and try to give details on caroline sohgian 's:    - position     - nationalcaps     - nationalyears     - nationalgoals     - ntupdate       - fullname     - name     - nationalteam     - birth place     Bio: caroline sohgian is a palestinian footballer who plays as aforward .
+
+A: - position is forward- nationalcaps is 2- nationalyears is 2009 --- nationalgoals is 2- ntupdate is 11:32 , 22 march 2015 -lrb- utc -rrb-- fullname is caroline sohgian- name is caroline sohgian- nationalteam is palestine- birth place is palestine
+
+
+Problem: Given the question: Read the bio below and try to give details on juan cruz Álvaro 's:    - clubs     - caps     - position     - currentclub     - years     - youthclubs     - youthyears       - birth date     - fullname     - name     - birth place     - goals     Bio: juan cruz alvaro armada -lrb- born 28 july 1992 -rrb- is an spanish footballer who plays for san marino calcio .
+++++++++++++++++++++++++++++++++
+The answer is:
+- clubs is atlético madrid bologna san marino- caps is 0 15 55- position is defender- currentclub is san marino- years is 2010-2012 2013 --- youthclubs is atlético madrid bologna- youthyears is 2010-2012- birth date is 28 july 1992- fullname is juan cruz alvaro armada- name is juan cruz- birth place is madrid , spain- goals is 0 0 6
+
+
+input question: Read the bio below and try to give details on alexander kutuzov 's:    - weight lb     - ntl team     - position     - height in     - caption     - league     - shoots     - team       - height ft     - birth date     - career start     - former teams     - image     - birth place     Bio: alexander kutuzov -lrb- born november 23 , 1985 -rrb- is a russian professional ice hockey defenceman who currently plays for hc cska moscow of the kontinental hockey league -lrb- khl -rrb- . kutuzov began his career with thk tver in 2002 who later became hc mvd in 2004 . in 2008 he moved to hc neftekhimik nizhnekamsk but after four games he moved to sibir novosibirsk . he remained until january 13 , 2012 when he moved to hc dynamo moscow and eventually won the gagarin cup . in june 2012 kutuzov moved back to sibir novosibirsk . on may 16 , 2014 it became known that kutuzov was signed by salavat yulaev ufa for 2014 -- 15 and 2015 -- 16 khl seasons .???
+output answer: - weight lb is 205- ntl team is russia- position is defence- height in is 0- caption is aleksandr kutuzov -lrb- 2014 -rrb-- league is khl- shoots is right- team is russia- height ft is 6- birth date is 23 november 1985- career start is 2002- former teams is hc dynamo moscow salavat yulaev ufa sibir novosibirsk hc mvd hc neftekhimik nizhnekamsk hc- image is aleksandr kutuzov may 4th , 2014.jpg- birth place is tver , russian sfsr , ussr
+
+
+Read the bio below and try to give details on alice hamilton 's:    - death date     - workplaces     - academic advisors     - spouse       - awards     - birth date     - name     - citizenship     - image     - birth place     - alma mater     Bio: alice hamilton -lrb- february 27 , 1869 , new york city -- september 22 , 1970 -rrb- was the first woman appointed to the faculty of harvard university and was a leading expert in the field of occupational health . she was a pioneer in the field of toxicology , studying occupational illnesses and the dangerous effects of industrial metals and chemical compounds on the human body .
+----
+Answer: - death date is 22 september 1970- workplaces is harvard medical school- academic advisors is simon flexner- spouse is n/a- awards is lasker award -lrb- 1947 -rrb-- birth date is 27 february 1869- name is alice hamilton- citizenship is american- image is alice hamilton.jpg- birth place is new york city , u.s.- alma mater is university -lrb- 1895-96 -rrb- johns hopkins university -lrb- research assistant -rrb- of michigan -lrb- 1893 -rrb- university of leipzig
+
+
+Q: Read the bio below and try to give details on ned lambe 's:    - sport     - county     - icallireland     - clubs     - province     - clcounty     - icyears     - code     - nickname       - birth date     - name     - counties     - occupation     - birth place     - irish     Bio: edmond `` ned '' lambe -lrb- born 1866 -rrb- was an irish hurler who played for the tipperary senior team . lambe made his first appearance for the team during the inaugural championship of 1887 . during that successful year he won one all-ireland medal . at club level lambe was a one-time county club championship medalist with upperchurch-drombane .
+A: - sport is hurling- county is tipperary- icallireland is 1- clubs is upperchurch-drombane- province is munster- clcounty is 1- icyears is 1887- code is hurling- nickname is ned- birth date is 1866- name is ned lambe- counties is tipperary- occupation is farmer- birth place is drombane , county tipperary , ireland- irish is Éamonn Ó luain
+
+
+[Q]: Read the bio below and try to give details on karen asatryan 's:    - position     - nationalcaps     - height     - nationalyears     - nationalgoals       - birth date     - name     - nationalteam     Bio: karen asatryan -lrb- born 21 december 1974 -rrb- is an armenian football player . he has played for armenia national team .
+****
+[A]:",- position is midfielder -lrb- retired -rrb-- nationalcaps is 2- height is 1.76- nationalyears is 1999-2000- nationalgoals is 0- birth date is 21 december 1974- name is karen asatryan- nationalteam is armenia,,,
+muri:0704eca66540c9990379e7d4,eng,Write a short biography of Herbert Richard Poole.,"Herbert Richard Poole (born 1930) is an Australian former rugby league footballer and coach. He was a  for the Australian national team. He played in ten Tests and three World Cup games between 1955 and 1957, as captain on three occasions.
+
+Background
+Poole was born in Surry Hills, New South Wales, Australia.
+
+Club career
+Poole played junior football at the De La Salle school in Marrickville and then with the Earlwood Christian Youth Organisation before being graded with Newtown in 1949. Initially he played mainly in reserve grade with occasional first grade appearances up until 1952 when he established himself as a centre in the top grade.
+
+He was captain-coach of Newtown in 1955 when they went down by one point to South Sydney in the Grand Final. He played for 133 games for Newtown over nine seasons till 1958, the last four seasons as captain-coach. In 1959 he moved to the Western Suburbs Magpies for his last two seasons.
+
+Representative career
+
+He first represented for New South Wales in 1954. Following his Kangaroo Tour appearances of 1957 he was selected as captain-coach of New South Wales in 1957.
+
+He made his Australian Test debut in 1955 in the series against France after having initially been picked as a reserve for the squad. His last minute call up was for the third Test played in Sydney in July 1955. He was selected for the three Tests of 1956 against New Zealand and then for the 1956–57 Kangaroo Tour of England and France. He appeared in six Tests and 11 minor tour matches scoring 17 tries in all.
+
+In 1957, he was a surprise selection as captain-coach ahead of the more experienced Ken Kearney in the squad for the World Cup tournament to be played in Australia. Poole's side included magnificent players such as Brian Carlson, Norm Provan, Kel O'Shea, Kearney and Brian Clay and they swept all before them. Poole enjoys a record of three times captaining his country for three victories.
+
+Post playing
+At the end of his playing career Poole returned to Newtown as coach from 1966–68. In 2008, the centenary year of rugby league in Australia, Poole was named in the Newtown Jets 18-man team of the century.
+
+Matches played
+
+References
+
+External links
+ Whiticker, Alan (2004) Captaining the Kangaroos, New Holland, Sydney
+ Andrews, Malcolm (2006) The ABC of Rugby League Austn Broadcasting Corpn, Sydney
+
+1930 births
+Living people
+Australia national rugby league team captains
+Australia national rugby league team coaches
+Australia national rugby league team players
+Australian rugby league coaches
+Australian rugby league players
+New South Wales rugby league team players
+Newtown Jets captains
+Newtown Jets coaches
+Newtown Jets players
+Rugby league centres
+Rugby league players from Sydney
+Sportsmen from New South Wales
+Western Suburbs Magpies players",,,
+muri:e7c264a5daacbc2afdfbacca,eng,Who or what is Markowitz?,"Markowitz may refer to:
+
+People
+ Deborah Markowitz, Vermont secretary of state
+ Gerald Markowitz, American historian
+ Harry Markowitz, a financial economist and Nobel Laureate
+ John Markowitz, professor of psychiatry at Weill Cornell Medical College
+ Kate Markowitz, American singer-songwriter
+ Marty Markowitz, Brooklyn borough president
+ Mitch Markowitz, Canadian television executive
+ Nicholas Markowitz (1984-2000), American murder victim 
+ Phil Markowitz, a pianist
+ William Markowitz, American astronomer
+
+Other uses
+ The Family Markowitz, 1996 novel
+
+Surnames of Jewish origin",,,
+muri:f203b5699a829e6d49088672,eng,"Q: I am verifying the answers generated by an automatic system to the following question: what channel is sec network? Suggested answer: The SEC Network typically airs in the noon eastern slot that was former home to the Raycom Sports SEC game of the week. Should I validate this answer? | OPTIONS:
+- No
+- Yes
+A: No
+
+Q: I am verifying the answers generated by an automatic system to the following question: who rules communism government Suggested answer: Map of countries that declared themselves to be socialist states under the Marxist–Leninist or Maoist definition - that is to say, ""Communist states"" - between 1979 and 1983. Should I validate this answer? | OPTIONS:
+- No
+- Yes
+A: No
+
+Q: I am verifying the answers generated by an automatic system to the following question: who is the girl in imagination movers Suggested answer: Traveling from mid-October to mid-December 2009 their live performances include lots of their favorite songs and dancing, as well as video appearances of Warehouse Mouse. Should I validate this answer? | OPTIONS:
+- No
+- Yes
+A: No
+
+Q: I am verifying the answers generated by an automatic system to the following question: where was kite runner filmed Suggested answer: The film was nominated for the Golden Globe Award for Best Foreign Language Film in 2007. Should I validate this answer? | OPTIONS:
+- No
+- Yes",A: No,,,
+muri:72096241d08a83db402d126a,afr,Gee inligting oor Psoralea arborea.,"Psoralea arborea is 'n plantspesie in die familie Fabaceae en is endemies aan die Wes-Kaap. Dit kom van Hermanus en Stanford in die weste voor tot by Mosselbaai in die ooste asook in die valleie van die Potberg en die Koudberg.
+
+Bronne 
+ REDLIST Sanbi
+ Plants of the World Online
+ ScienceDirect
+
+Psoralea
+Flora van Suid-Afrika
+Endemiese plante van Suid-Afrika",,,
+muri:705d693c181fa88d2af8c8ee,afr,Lys alle nuusartikels vir Maandag 15 Februarie 2016.,"15 Februarie 2016 | Maroela Media
+Alles vir Maandag 15 Februarie 2016
+African News Agency · 15 Februarie 2016
+Die stad Kaapstad het inwoners Maandag versoek om op die uitkyk te wees vir 'n indringerboom uit China, wat ook as die ""boom van die hemel"" bekend staan. Inwoners word gemaan om dit by die munisipaliteit aan te meld indien hulle een van dié bome iewers gewaar.
+Queenstown-gevangenes weer in hegtenis geneem
+Twee van die vyf gevangenes wat Saterdag uit Queenstown-polisieselle in die Oos-Kaap ontsnap het, is Sondag weer in hegtenis geneem.
+Ikey-student verlig ná aanvaller aangekeer is
+'n Eerstejaarstudent aan die Universiteit van Kaapstad het Maandag gesê sy is verlig nadat die twee mans, wat haar vroeër vandeesmaand aangeval het, in hegtenis geneem is.
+Metropolisiebeampte in Kaapstad doodgeskiet
+'n Metropolisiebeampte is Maandagmiddag naby sy huis in Eersterivier in die Wes-Kaap doodgeskiet.
+Sepie-akteur in hospitaal ná motorongeluk
+'n Bekende sepie-akteur is in die Milpark-hospitaal opgeneem ná 'n ongeluk op die N14 naby Diepsloot, in die noorde van Johannesburg, waartydens twee mans gesterf het.
+As jy langs Jesus op jou knieë staan, sal jy Hom in die rede val met allerhande argumente om Hom te probeer oortuig dat Hy nie hierdie gebed moet bid nie? As jy langs Jesus op jou knieë staan, klop jou hart soos syne, of staan jy in sy pad?
+Noodplan vir Witbank-afleggingskrisis
+Die vakbond Solidariteit en Helpende Hand het 'n noodplan van stapel gestuur om die 300 Solidariteit-lede in Witbank wat hul werk onlangs verloor het, by te staan. Dit volg ná die sluiting van die staalreus Highveld Steel, en Vanchem Vanadium Products.
+Helpende Hand Highveld Steel Witbank-afleggings
+Goue Leeus-rugbyunie klubrugby Senior Grootuitdaagbeker
+Rugbyklubs sak jaarliks in hul dertigtalle op Delmas toe wanneer dié klub sy gewilde jaarlikse rugbydag aanbied.
+Delmas East Rand United klubrugby rugbydag Valke
+Woord van die week: rammetjie-uitnek
+Suné van Heerden · 15 Februarie 2016
+Die Woord van die week is ""rammetjie-uitnek"". Taaltoffie stel ondersoek in.
+Vrou sterf toe weerlig huis tref
+'n Vrou is Sondagaand in KwaZulu-Natal dood toe weerlig haar huis getref het. Dit bring die getal mense wat oor die naweek dood is toe weerlig hulle getref het, op vier te staan.
+KwaZulu-Natal weerlig
+Lily-myn: 'Buitengewone maatreëls' nodig
+Mosebenzi Zwane, die minister van minerale hulpbronne, het Maandag versoek dat ""buitengewone maatreëls"" aangewend word om te verseker dat die drie vasgekeerde werkers in die Lily-myn in Barberton gered word.
+Bestuurder sterf in brandende vragmotor
+Een persoon is Maandag dood en nog drie beseer toe twee vragmotors en 'n motor in Durban gebots en die vragmotors aan die brand geslaan het.
+Herman Toerien · 15 Februarie 2016
+Twee sterf in Centurion-botsing
+Twee mense is dood en vier beseer toe twee motors Sondagaand op die N14-snelweg in Centurion gebots het.
+ER24 Pretoria Rapulana Seiphemo
+Bobotie bly altyd 'n gunsteling. Ek hou daarvan om vir elkeen sy eie bobotie te maak en het selfs al die bakkies met druiweblare uitgevoer vir die mooi.",,,
+muri:adad6cfb268afbd227f716cd,afr,Ek wil 'n webwerf bou met WordPress. Hoe pas ek dit aan?,"In die slegte ou dae moes u HTML ken om 'n webwerf te ontwerp. Namate die web meer gevorderd en ingewikkelder geraak het, moes u ook Javascript leer.
+Een manier om dit te vermy is om 'n inhoudbestuurstelsel (CMS) te gebruik. 'N CMS, soos WordPress of Wix, doen die swaar opheffing vir jou. Deur die gebruik van temas, 'n WYSIWYG-redakteur, en voorafgeboude widgets, kan u 'n professionele webwerf skep sonder om 'n enkele reël kode te skryf.
+WordPress is verreweg die gewildste CMS ter wêreld. Vanaf Maart 2020 word dit deur meer as 35 persent van die webwerwe gebruik. Maar hoekom is dit so gewild??
+Die antwoord is dat WordPress het 'n perfekte balans tussen aanpassing en gebruiksgemak. U kan 'n standaardtema gebruik en 'n vinnige en vuil blogwebwerf saamstel. Of u kan plugins installeer en 'n werklik professionele webwerf bou.
+Hier bespreek ons ​​alles wat u moet weet oor die aanpassing van u WordPress-webwerf. Ons praat oor basiese instellings, temas en widgets. Ons sal ook praat oor meer gevorderde funksies soos inproppe, analise en ander geïntegreerde instrumente.
+nota: As u self die ontwerp en aanpassing kan hanteer, verminder u die ontwikkelingskoste van u webwerf aansienlik.
+Kom ons kyk nader!
+1 Pasmaak WordPress 101
+1.0.1 Kan u WordPress volledig aanpas??
+1.1 Algemene instellings van WordPress
+1.1.1 'N Verskeidenheid verskillende gebruikersrolle
+1.2 Pasmaak WordPress-temas
+1.2.1 Gratis tema kan nie die veiligste opsie wees nie
+1.2.2 WordPress Premium temas
+1.4 Hoe om unieke inhoud by WordPress te voeg
+1.4.1 Dateer u blog gereeld op
+1.5 Hoe om WordPress Widgets te gebruik
+1.5.1 Kies widgets afhangend van u webwerf
+1.6 Hoe om WordPress-spyskaarte te wysig
+1.7 WordPress-integrasies
+1.7.2 Meer gereedskap & voorbeelde
+Pasmaak WordPress 101
+Daar is verskillende maniere waarop u u WordPress-webwerf kan aanpas. Miskien is die belangrikste ding om daarop te let dat WordPress geen gasheeronderneming is nie. Dit is net 'n CMS. As gevolg hiervan, moet u u eie gasheer kies en u eie domeinnaam registreer. Baie leërskare bied gehalte-toegewyde WordPress-hosting aan, met WordPress wat vooraf op u bediener geïnstalleer is.
+Sodra u u gasheersituasie uitgesorteer het, is die volgende stap om u webwerf te bou. Daar is twee primêre maniere om 'n WordPress-webwerf aan te pas:
+Die keuse van 'n tema
+Voeg widgets by
+Voeg 'n spyskaart by
+Ons sal later in meer diepte oor al drie hierdie opsies praat, maar dit is die belangrikste daarvan:
+Temas definieer die uitleg en kleurskema van u webwerf. U kan 'n basiese blogformaat, 'n prentegalery en ander algemene bladsytipes bou. U kan selfs 'n ander tema vir u tuisblad kies om u webwerf 'n beter ontwerp te gee.
+widgets is gereedskap, gewoonlik in die sidebar, wat toegevoegde waarde bied. Tipiese widgets bevat skakels op sosiale media of 'n e-posaanmeldingsvorm.
+spyskaarte maak dit maklik vir besoekers om op u webwerf te navigeer. Gestel u byvoorbeeld 'n motorherstelwinkel. Miskien het u 'n menu aan die bokant van die bladsy met skakels na onderdele, dienste, 'n Google-kaart van u ligging en 'n ""kontak ons"" -bladsy.
+Benewens hierdie opsies, is daar ander, meer gevorderde maniere om u webwerf aan te pas. Een hiervan is om 'n dalende stylblad (CSS) te skep. Met 'n CSS kan u lettertipes, kleure en lettergroottes vir verskillende teksstyle aanpas. Dus in plaas daarvan om lettergroottes en kleure handmatig in te stel vir elke bladsy, kan u vooraf ingestelde opsies vir kop-, onderkop- en gewone teks skep en dit vinnig en maklik kies.
+U kan selfs pasgemaakte opskrifte vir u WordPress-webwerf skep. 'N Pasgemaakte kopknop sal u hele webwerf aanmekaar bind. Elke bladsy sal soos 'n groter geheel lyk, selfs al is die tema anders.
+Kan u WordPress volledig aanpas??
+As u aan WordPress dink, dink u waarskynlik aan 'n blog of 'n ander inhoudgerigte webwerf. Dit word inderdaad gebruik deur maatskappye wat so gesog is soos Flickr, LinkedIn en BBC America. Maar veronderstel jy wil meer gevorderde funksies, soos forums, kletsbots of e-handel, integreer? WordPress ondersteun nie een van hierdie toepassings nie.
+Gelukkig is daar letterlik duisende plugins wat funksies op u webwerf voeg. Hierdie ryk ekosisteem bevat bykans enige webfunksie wat u kan voorstel. As u dus 'n forum of e-handelsbladsy by u webwerf wil voeg, is dit beslis moontlik.
+Die enigste probleem is dat hierdie inproppe nie goed skaal nie. Dit is ontwerp vir klein tot mediumgrootte webwerwe, en groter webwerwe sal al hoe meer omwikkelde kluise moet gebruik om prestasie te behou. In daardie geval wil u miskien 'n meer gevorderde CMS met meer inheemse funksies oorweeg.
+As u werf so groot geword het dat u WordPress ontgroei het, is dit 'n goeie probleem.
+Voordat u met die bou van u webwerf begin, sal WordPress u versoek om u basiese instellings op te stel, soos u gebruikersnaam, wagwoord en ander basiese bedienerinstellings. Dit is 'n goeie tyd om seker te maak dat u WordPress-webwerf veilig is, aangesien u basiese instellings verkeerd kan raak, kan u kwesbaar wees vir hackers.
+Voordat u eers aanmeld, sal WordPress u vra om 'n gebruikersnaam en wagwoord te skep. Gebruik 'n sterk wagwoord. en gebruik nooit ""admin"" as u gebruikersnaam nie. Dit is die eerste ding wat hackers sal probeer raai, aangesien baie skeppers dit nooit verander nie.
+As u eers aangemeld is, sien u die instrumentpaneel, waar u die grootste deel van u werk gaan doen. Aanvanklik is die dashboard effens vol. Daar is verskillende widgets op die skerm, maar nie almal is nodig vir alle gebruikers nie.
+Daar is 'n klein skakel regs bo op die skerm wat sê ""Skerminstellings"". Klik daarop, en u kan individuele widgets deaktiveer. Die widgets ""Welkom"", ""Quick Draft"" en ""WordPress Events and News"" behoort die eerste een te wees. Die meeste mense sal nooit hierdie funksies gebruik nie.
+Klik dan op die skakel ""Instellings"" aan die linkerkant van die bladsy en klik op die skakel vir ""Algemene instellings"".
+Daar sal u die mees basiese webwerfopsies sien. Met die eerste twee vakke kan u 'n titel en tagline vir u webwerf invoer. Die webwerf-titel sal op blaaieroortjies verskyn, terwyl die titel en tagline aan die bokant van die bladsy in baie WordPress-temas verskyn. Aangesien dit die eerste dinge is wat baie mense sal sien as hulle u webwerf besoek, is dit 'n goeie idee om daaraan te dink.
+Vervolgens moet u u WordPress-adres invoer. Dit moet die domein wees wat u vir u webwerf geregistreer het. WordPress sal outomaties in die WordPress-gids kyk om u tuisblad te vind. As u tuisblad anders is – byvoorbeeld, as dit op 'n ander bediener aangebied word, voer dan die URL in die 'Site Address' -kassie in. Vir die meeste werwe moet die WordPress-adres en die webwerfadres egter dieselfde wees.
+U kan ook u administrasie-e-posadres verander. Dit is standaard die admin-adres vir u webwerf. As u 'n ander e-posrekening soos Gmail het, kan u die inligting hier invoer.
+Vir die meeste mense is dit 'n goeie idee, aangesien dit moeilik sal wees vir hackers om die inligting te raai. As u 'n admin-e-posadres het wat nie op u WordPress-bediener is nie, kan dit in die ergste geval maklik wees om u administratiewe wagwoord in te stel..
+Onderaan die bladsy kan u u tydsone, datumformaat, tydformaat en taal van die webwerf kies. Dit is meestal administratiewe opsies, en dit beïnvloed nie die gebruikerservaring nie.
+'N Verskeidenheid verskillende gebruikersrolle
+Daar is nog 'n opsie waaroor ons moet praat: die nuwe rol vir die gebruiker se standaard. Hier is 'n vinnige oorsig oor wat hulle bedoel:
+Super admin gee 'n gebruiker aan alle administratiewe funksies op die webwerf, asook aan enige ander werwe op dieselfde netwerk. Tensy u 'n netwerk bestuur, dien hierdie instelling geen doel nie.
+admin gee 'n gebruiker al die administratiewe opsies wat u het. Vir die meeste werwe wil u die enigste bestuurder wees. Maar as u 'n webwerf met 'n betroubare vennoot bestuur, wil u hulle 'n administrateur maak.
+Die redakteur die rol laat 'n gebruiker toe om enige plasing op die webwerf te publiseer en te redigeer. Dit kan nuttig wees as u saam met ander vennote aan 'n samewerkingsprojek werk. In wese kan hulle die inhoud van die webwerf wysig, maar nie die algehele formaat of sekuriteitsfunksies nie.
+skrywer stel die gebruiker in staat om enige plasings wat hulle geskep het, te publiseer en te redigeer. Hulle kan egter nie die inhoud wat deur ander gebruikers geskep is, redigeer nie.
+A bydraer kan plasings skryf. Hulle kan dit egter nie publiseer nie. Enigiets wat hulle geskryf het, moet deur 'n redakteur of administrateur gepubliseer word.
+A intekenaar kan slegs hul eie profiel bestuur.
+Oor die algemeen wil u die standaardgebruikerrol as 'Intekenaar' laat staan. Sodra iemand 'n rekening op u bediener het, kan u altyd u administratiewe magte gebruik om hul rol te verander. As u meer as 'n handjievol gebruikers het, is die maklikste manier om dit te bestuur, om 'n derdeparty-instrument soos phpMyAdmin te gebruik.
+As u later een van hierdie instellings wil verander, is dit maklik om te doen. Navigeer eenvoudig na die bladsy Algemene instellings en maak die nodige veranderinge.
+Pasmaak WordPress-temas
+Noudat u u basiese instellings opgestel het, is dit tyd om die voorkoms en gevoel van u webwerf aan te pas. Die eerste stap in hierdie proses is om 'n WordPress-tema te kies. Daar is twee soorte temas: gratis temas en premium temas. Kom ons kyk eers hoe u 'n gratis tema kan installeer.
+Klik vanaf u dashboard op die link ""Voorkoms"" aan die linkerkant en klik dan op die ""Temas"" -knoppie. Daar sal u 'n geteëlde vertoon van al die temas wat tans op u bediener is, gestoor word.
+As u op 'n toegewyde WordPress-bediener aanbied, is daar reeds verskeie opsies. As u dit nie doen nie, of as u 'n ander voorkoms wil kies, moet u 'n nuwe tema installeer.
+Gratis tema kan nie die veiligste opsie wees nie
+Daar is verskillende WordPress-temageplekke op die web. Maar soos die spreekwoord sê: 'as dit te goed lyk om waar te wees, is dit waarskynlik'. Baie van hierdie ""gratis"" temas is ingebed met advertensie-spoorsnyers of selfs wanware wat die veiligheid van u webwerf kan benadeel.
+Om veilig te bly, is die beste plek om 'n tema te vind, een van die amptelike WordPress-bewaarplek te kies. Van daar af kan u temas deursoek om een ​​te vind wat pas by u behoeftes. Kies 'n speelse tema vir u tuinblog, of 'n meer knoppie-tema vir u professionele blog.
+Sodra u een gekry het wat u graag wil sien, klik eenvoudig op die ""Download"" -knoppie. Dit sal op u rekenaar as 'n zip-lêer gestoor word. Gaan van daar af terug na die temapagina van u WordPress-paneelbord en druk op die knoppie aan die bokant wat sê ""Voeg nuut by"". Kies die zip-lêer van u tema, en dit sal na u bediener opgelaai word.
+Kies u tema, en u het 'n paar opsies. Eerstens kan u op ""Details"" klik & Preview "", wat u 'n lewendige blik op die tema in aksie sal gee, met 'n bietjie vulsteks en -beelde. Hiermee kan u 'n beter idee kry van hoe dit lyk, sonder om dit op die internet te publiseer. As u gelukkig is, klik dan op ""Aktiveer"", en die tema sal dan verskyn.
+WordPress het 'n tema-redakteur waarmee u u tema handmatig kan redigeer. Selfs as u gemaklik is met HTML, PHP en CSS, moet u dit nie gebruik nie. WordPress waarsku selfs dat u dit nie doen nie. Die rede is dat u u werf permanent kan verbreek, en u sal dus die tema weer moet installeer en van voor af moet begin. Verder sal enige veranderinge verlore gaan met toekomstige tema-opdaterings.
+As u u tema wil aanpas, moet u dit oorweeg om 'n plugin vir temabewerking te installeer. Elementor is byvoorbeeld 'n uitstekende, veilige WYSIWYG-redakteur wat nie u webwerf sal verbreek nie. Daar is ook ander derdeparty-opsies beskikbaar, soos Gutenberg.
+As u die tema regtig met die hand wil wysig, wil u 'n kindertema skep. Dit sal verseker dat u tema nie deur toekomstige opdaterings gebreek word nie. Die nadeel is dat dit glad nie sal opdateer nie. As die tema 'n sekuriteitskwessie het wat later regkom, sal u die oplossing mis.
+Nog 'n belangrike oorweging is dat die meeste webgebruikers nou toegang tot die internet via hul slimfone het. Om 'n skoon, gemaklike ervaring vir hierdie mense te bied, wil u 'n tema met responsiewe ontwerp kies. Voordat u verder gaan, skep 'n dom bladsy en laat dit deur Google se mobiele vriendelike toets loop.
+WordPress Premium temas
+Benewens gratis temas, is daar verskeie ondernemings wat premium-temas verkoop. Behalwe dat u 'n groter verskeidenheid opsies gee, premium temas hou verskeie voordele in. Dit sluit in:
+Meer gereeld ontwikkelaaropdaterings wat u beter sekuriteit bied
+Verenigbaarheid met die nuutste WordPress-, HTML-, PHP- en CSS-standaarde
+Kliënte-ondersteuning van WordPress om foute en aanpassings te hanteer
+Nadat u 'n premietema afgelaai het, installeer dit eenvoudig op dieselfde manier as wat u 'n gratis tema installeer. Die vraag of dit die koste werd is al dan nie.
+As u die basiese funksionaliteit van WordPress wil oorskry, sal u die inproppe moet benut. Inprops is bykomende instrumente wat gebruik kan word om die veiligheid van u werf te verbeter, outomatiese rugsteun te skep en selfs u werf se werkverrigting te verhoog.
+Die nadeel van inproppe is dat u hulle toegang gee tot die data van u webwerf. Gevolglik kan 'n foutiewe inprop die veiligheid van u werf in die gedrang bring. Voordat u 'n inprop installeer, moet u seker maak dat u resensies op 'n derdeparty-webwerf lees om seker te maak dat dit nie enige veiligheidsfoute het nie. Die beste manier om 'n veilige inprop te vind, is om die amptelike WordPress-bewaarplek te gebruik.
+Net soos om 'n tema te installeer, om 'n inprop te installeer, moet u dit eers aflaai. 'N Inprop sal afgelaai word as 'n .zip-lêer wat u moet uitpak voordat u dit kan oplaai.
+Sodra u dit gedoen het, open u WordPress-dashboard, kies die ""Inprop-menu"" en klik op ""Voeg nuut by"". Boonop op die skerm sien u 'n knoppie wat sê ""Upload plugin"". Kies die knoppie, laai u inprop op, en u is gereed om dit op te stel.
+As die inprop suksesvol geïnstalleer is, sal u 'n vraag vra om dit op te stel. Die meeste WordPress-inproppe is vooraf gekonfigureer, maar dit is steeds 'n goeie idee om die opsies na te gaan. Aangesien opsies baie verskil tussen verskillende inproppe, moet u die ondersteuningsbladsy van u inprop raadpleeg as u meer inligting oor verskillende instellings wil hê.
+Dit is moeilik om 'n uitgebreide gids te gee vir watter inprop u benodig, aangesien die presiese tipe afhang van die tipe werf wat u bestuur. Dit gesê, daar is 'n paar wat u direk van die vlermuis moet installeer.
+Yoast is ontwerp om u te help om u webwerf se posisie in soekenjins te verhoog. Dit bevat 'n verskeidenheid ingeboude instrumente om u te help om soekenjinsvriendelike inhoud te skep, insluitend die keuse van die regte sleutelwoorde vir skakels. Die premiumweergawe bied selfs wenke oor ekstra sleutelwoorde om in u teks in te sluit.
+Akismet is 'n moet-hê as u webwerf kommentaar lewer. Dit is 'n anti-spamfilter wat bekende spam-skakels uitskakel om u kommentaarafdeling skoon te hou.
+Duplicator maak dit maklik om rugsteun vir u WordPress-webwerf te maak. Begin 'n rugsteun voordat u groot veranderinge aanbring. As u veranderinge daartoe lei dat die werf ineenstort, moet u die rugsteun herstel, dan is u weer aanlyn. Duplicator kan ook gebruik word om u webwerf maklik van een gasheer na 'n ander te migreer.
+Soos met temas, is nie alle WordPress-plugins gratis nie. Soms moet u betaal vir 'n premie-inprop. Dit kan óf 'n eenmalige koste óf 'n maandelikse intekening wees. Die voordeel hiervan is dat u beter ondersteuning kry, wat veral belangrik is vir veiligheidsverwante inproppe.
+Installeer Defender Security as u een premium-inprop gaan installeer. Hierdie inprop maak dit moontlik om 2-faktor-verifikasie vir beheerders, sowel as 'n hele paar ander sekuriteitsfunksies, te gebruik. Dit is gratis vir die eerste 30 dae en kos vanaf daardie stadium 'n maandelikse fooi.
+'N Ander goeie premium-inprop is Hummingbird. Dit help u om u webwerf te optimaliseer sodat dit so vinnig as moontlik gelaai word. Dit verbeter ook die doeltreffendheid van die blaaier-kas. Soos Defender Security, kom Hummingbird met 'n gratis proefperiode van 30 dae.
+Ongeag watter premium-inproppe u koop, u kan dit presies installeer soos in enige gratis inprop.
+Hoe om unieke inhoud by WordPress te voeg
+Op hierdie stadium het u die basiese instellings van u webwerf geskep, u tema gebou en plugins gekies vir doeltreffendheid, sekuriteit en SEO. Maar weet u wat u nog nie gedoen het nie? Eintlik enige inhoud geskep. Laat ons dit regstel.
+Gaan na u WordPress-dashboard om 'n nuwe webblad te skep en kies die menu ""Pages"". Daar sal u twee opsies sien: 'Alle bladsye' en 'Voeg nuut by'. WordPress sal standaard 'n bladsy met privaatheidbeleid skep, sowel as 'n voorbeeldbladsy wat u as 'n sandbox kan gebruik om rond te spot. Dit is sigbaar in die menu Alle bladsye..
+Klik op die Voeg 'n nuwe knoppie toe om 'n nuwe bladsy te skep.
+Op daardie stadium sien u 'n leë bladsy in die tema wat u gekies het. Afhangend van u tema, kan u 'n titel invoer, of u bladsytitel en kenteken kan vooraf ingevul word. Hier onder kan u u teks of prentjies plaas.
+As u Yoast geïnstalleer het – en dit behoort u regtig te doen – sien u 'n kassie onderaan die venster om u sleutelfrase in te voer. Tik u sleutelfrase in die vak, en Yoast sal u outomaties help om u bladsy te optimaliseer terwyl u skryf.
+Vir die meeste webwerwe wil u slegs 'n paar bladsye hê: u tuisblad, u 'ongeveer'-bladsy en 'n' kontak'-bladsy..
+Dit is weereens 'n blote minimum. In die praktyk wil u addisionele bladsye hê wat aangepas is vir die doel van u webwerf.
+As u byvoorbeeld 'n haarsalon bestuur, wil u miskien 'n galerie-afdeling hê wat u jongste resultate wys. Miskien kan u dit selfs verander in 'n promosie vir gereelde kliënte. ""Laat ek jou op my webwerf verskyn, en kry 'n gratis kapsel"" kan baie gaan.
+Om 'n ander voorbeeld te gebruik, as u 'n motorwinkel bedryf, wil u 'n bladsy met 'dienste' hê met pryse vir algemene dienste.
+Dateer u blog gereeld op
+En natuurlik, as u 'n blog bestuur, wil u plasings hê. Maak in hierdie geval seker dat u gereeld opdateer. Daar is geen beter manier om volgelinge te verloor nie, as om 'n maand en 'n half op te hou blog.
+Afhangend van watter tipe inhoud jy plaas, wil u dalk 'n ander uitleg gebruik. As u byvoorbeeld baie foto's plaas, wil u dalk 'n fotogalery byvoeg. Aan die ander kant, as jy net blog, sal eenvoudige teks met 'n aantreklike banier net so goed werk.
+As u van 'n banier praat, is dit waarskynlik 'n goeie tyd om 'n webwerf-logo by te voeg, as u dit nog nie doen nie. Om dit te doen, navigeer eenvoudig na die tema ""Header"" van u tema en klik op ""Select Logo"" om op te laai. Die ideaal is dat die logo in PNG- of WebP-formaat moet wees, waardeur die agtergrond deur enige gapings kan vertoon. Hou egter in gedagte dat u logo die titel van die werf in die meeste temas sal vervang.
+Op 'n soortgelyke noot, moet u 'n webwerf-ikoon kies. Dit is die klein prentjie wat op 'n blaaieroortjie verskyn, wat dit maklik maak om van ander oortjies te onderskei. Net soos met 'n logo, is 'n PNG- of WebP-formaat ideaal, tensy u ikoon 'n perfekte vierkant het. U kan u werfikoon op dieselfde manier as u logo kies, in die menu ""Site Identity"" van u tema.
+Hoe om WordPress Widgets te gebruik
+Met widgets kan u dit doen brei u werf se funksionaliteit uit. U kan byvoorbeeld 'n kalender, skakels op sosiale media of 'n e-posaanmelding byvoeg. In die meeste temas sal widgets in die sidebar van u werf verskyn, hoewel sommige temas widgets onderaan die bladsy plaas.
+Om u widgets op te stel, moet u uit die Tema-menu kies en in plaas daarvan op die Voorkoms-menu klik. Kies van daar af 'Widgets'. Afhangend van u tema, sien u 'n verskeidenheid potensiële widget-liggings. Daar kan ook 'n paar widgets vooraf geïnstalleer word as deel van u tema.
+U kan eenvoudig widgets na verskillende plekke sleep en aflaai om dit op die bladsy te skuif, en die voorkoms en gevoel van u webwerf verder aan te pas..
+As u nie van 'n widget wat reeds geïnstalleer is nie, kliek op die pyltjie op die widget-naam en klik dan op ""Delete"". Dit sal dit heeltemal van u bladsy verwyder.
+Alternatiewelik wil u dalk addisionele widgets byvoeg om u webwerf te verbeter. Om dit te doen, kies dit eenvoudig aan die linkerkant van die widget-menu en sleep dit na die gewenste deel van u bladsy.
+Anders as temas en inproppe, kan u nie widgets direk op u bladsy voeg nie. Dit gesê, WordPress bevat verskeie standaard-widgets, en die meeste temas bevat ook addisionele widgets.
+Alternatiewelik kan u widgets via 'n inprop voeg. Om dit te doen, soek 'n inprop met die widget wat u wil hê, en voeg dit dan op dieselfde manier as wat u enige ander inprop sou voeg. Sodra die inprop geïnstalleer is, keer terug na die Widgets-menu en die widget moet beskikbaar wees.
+Kies widgets afhangend van u webwerf
+Afhangend van die tipe werf wat u bou, sal u verskillende widgets wil gebruik. Dit gesê, daar is verskillende soorte wat nuttig moet wees vir byna enige webwerf. Hier is 'n vinnige uiteensetting:
+Skakels op sosiale media – Vir die meeste webwerwe is dit 'n no-brainer. Dit is 'n goeie manier om mense jou inhoud op Facebook, Twitter en ander sosiale media-webwerwe te deel, om jou sigbaarheid te verhoog.
+'N' Onlangse boodskappe 'widget – Nie alle webwerwe sal een daarvan gebruik nie. Maar dit is 'n wonderlike funksie vir blogs. As iemand jou boodskap via Google-soektog gevind het, waarom gee hulle dan nie 'n maklike manier om rond te hou en meer te lees nie?
+'N E-posaanmeldings-widget – As mense van jou inhoud hou, is dit 'n goeie idee om hulle aan te moedig om opdaterings te kry. 'N Inprop soos WPForms maak dit maklik om e-posadresse en ander inligting te versamel.
+'N Kalender-widget – Dit is 'n uitstekende opsie vir gemeenskapsorganisasies. U kan hierdie widget gebruik om mense uit te vind oor die komende spesiale geleenthede of fondsinsamelings.
+'N Advertensie-widget – Wees versigtig met hierdie dinge. Aan die een kant kan advertensies u help om geld uit u webwerf te verdien. Aan die ander kant kan meer as een advertensie jou webwerf deurmekaar laat lyk en mense afskakel.
+Hoe om WordPress-spyskaarte te wysig
+Noudat u inhoud het, is dit tyd om u webwerf maklik te navigeer. Om dit te doen, wil u 'n spyskaart byvoeg. Gaan na die ""Voorkoms"" -gedeelte van u dashboard en klik op die skakel ""Spyskaarte"".
+Moenie bekommerd wees oor die spyskaartnaam nie. U is die enigste wat dit gaan sien. Dit gesê, as u webwerf meer as een menu bevat, wil u hê dat verskillende name van mekaar onderskei word. Vir die meeste webwerwe is dit 'n slegte idee – meer as een menu sluit net die bladsy in.
+Klik op ""Create Menu"", en op die volgende skerm sal u vra waar die menu moet geplaas word. Vir die meeste webwerwe is dit bo-aan die bladsy, maar daar is uitsonderings. Met die opsie ""Mobile"" kan u die ligging van die menu op 'n mobiele toestel aanpas. Byvoorbeeld, u het miskien 'n sybalk-menu op u tafelbladwebwerf, maar u wil steeds 'n topmenu hê vir maklike mobiele gebruik.
+Moenie bekommerd wees oor die merkblokkie wat sê ""Voeg outomaties nuwe bladsy op die topvlak by hierdie menu nie"". Hierdie opsie lei tot slordige, slordige spyskaarte met die bladsye buite werking. Jy wil voeg bladsye handmatig by soos dit geskep is.
+Op die volgende skerm kan u bladsye by u menu voeg. Sodra u op ""Voeg by die menu"" klik, sal u 'n ander skerm sien waarmee u die menu-volgorde kan aanpas. Rangskik die bladsye soos u goedvind.
+U kan ook individuele menu-opsies uitbrei en addisionele bladsye as sub-opsies invoeg. Byvoorbeeld, as u doggy-dagsorg versorgings- en stapdienste aanbied, kan u albei bladsye onder die hoofdienste-menu kies. Dit sal u help om 'n skoon voorkoms te hou en vermy die hoofmenu van u werf te veel.
+Dit is ook belangrik om nie net op u spyskaart te vertrou vir navigasie nie. Deur verskillende webbladsye met mekaar te verbind, kan dit makliker wees om gebruikers te navigeer. Dit kan ook help om die verkeer te bevorder, saam met jou soekranglys.
+WordPress-integrasies
+Baie geluk! Jy het jou webwerf gebou!
+Maar jy is nog nie klaar nie. Nou moet u 'n paar analitiese instrumente integreer om u verkeer te verstaan. Dit hou 'n paar voordele in.
+Eerstens kan u verstaan ​​hoe mense u webwerf vind en hoe lank hulle bly.
+Tweedens gee dit u insig in watter tipe inhoud u verkeer lei. Blogs? Fotogalerye? Inligtingsbladsye? Dit kan u help om u webwerf verder te ontwikkel om die webverkeer te verbeter.
+Die gewildste WordPress-analise-instrument is Google Analytics, en dit is maklik om te verstaan ​​waarom. Google is verreweg die gewildste soekenjin op die web, dus u wil die werf van Google se soektog sien voordat u aan iets anders werk.
+Maar Google Analytics het baie meer om te bied. Hulle kan jou vertel hoe besoekers na jou webwerf kom. Vind hulle dit op Google? Op ander webwerwe soos Facebook? Of besoek hulle dit direk? As u hierdie inligting ken, sal u weet hoe u die verkeer bestuur, en wat u beter kan doen.
+Meer gereedskap & voorbeelde
+Google Analytics vertel nie alles wat u wil weet nie. U wil byvoorbeeld die ouderdom en geslagsindeling van u besoekers ken. Oorweeg in hierdie geval 'n meer gevorderde instrument soos ExactMetrics. ExactMetrics is nie goedkoop nie, maar dit gee jou 'n dieper insig in jou besoekers as Google Analytics.
+Miskien wil u sommige van u werf se funksies outomatiseer. Zapier Automation doen dit net. Met hierdie inprop kan u outomaties nuwe plasings op sosiale media deel. Dit kan die probleme wat met die handmatige plasing van elke daaglikse blogpos op verskeie sosiale media-webwerwe uitgeskakel word, uitskakel.",,,
+muri:2714999a30e6b9f0237edd56,afr,Skryf 'n paragraaf oor iets waaroor jy passievol is.,"Dis ‘n groot jammerte dat jy nou toe is. My ry huistoe sal nooit weer dieselfde wees nie. Persoonlik blameer ek James Murdoch. Ek vertel jou nou, niemand bereid sal wees om te betaal om koerante en nuus aanlyn te lees nie. En ook, die BBC is soveel beter as jou besigheid dat niemand omgee wat jy dink nie.
+Ek onthou nou wat ek wou skryf, ek wou oor die HIGCSE Afrikaans praat wat ek ‘n paar maande verlede bespreek het.
+Verlede Saterdag, voor die rugby, het ek na die SOAS taal skool se open day gegaan want ek het in die korte Zoeloe klas belanggestel. Ongelukkig is daar nie genoeg mense vir hierdie termyn nie maar hulle sê hulle sal miskien in April voor die Wêreldbeker die klas loop sodat joernaliste ‘n bietjie van ‘n inheemse Afrika-taal kan leer. Ek het ook gehoop om die onderwyseres te ontmoet want sy gee onderwys in in Afrikaans en Zoeloe maar sy was baie besig so het ek my selfoon nommer gegee.
+Ek hoop nou om die Afrikaans HIGCSE Cambridge eskamen te skryf en ek glo dit sal nie te groot ‘n probleem wees nie. Ek moet die besonderehede uitwerk maar hopelik kan ek dit en CIMA skryf.
+Dis snaaks hoe die bewonderaars van 'n klub wat vir Ierse mense in Londen gestig is, kla oor die hoeveel Suid-Afrikaners wat vir die ander klub speel. Dis ironies.",,,
+muri:945f9d3d8778e1721603ab91,afr,Skryf 'n blogpos oor die reis van Bloemfontein na Johannesburg.,"Versindaba » Blog Archive Bernard Odendaal. Woordroetes : Versindaba
+Bernard Odendaal. Woordroetes
+My skoonouers woon al sedert die vroeë 1980s in Johannesburg.
+Daardie jare was ek en my vrou nog kinderloos en albei onderwysers in Bloemfontein. Derhalwe kon ons maklik Vrydae, of op die dae as die skool vir die vakansie sluit, 'n tas pak en koerskry Rand toe. Dit was nog met die ou pad, die een wat by ál die dorpe op pad daarheen aan gekronkel het.
+As ons by Glen-stasie verbyhou, daar tussen die koppies noord van Bloemfontein, en die vlaktes vou oop op pad Brandfort en Theunissen toe, dan dink ek aan D.J. Opperman se Jorik wat die binneland van Suid-Afrika ingereis het. In 'n stadium sien Jorik mos
+[d]ie son bak neer op vlaktes, vlaktes gras,
+'n windmeul, stasie en drie peperbome;
+op vlaktes gras, klipkoppies, vlaktes gras,
+'n windmeul, stasie en twee peperbome.
+(Joernaal van Jorik, 1949)
+Ek kan sweer sy trein het ook by Glen verbygestoom.
+Steek ons Theunissen verby, onthou ek dat digter en prosaïs P.H. Roodt op 'n plaas daar iewers grootgeword het. Hy vertel ook mondeling alte lekker daarvan.
+Deesdae ry ons nie meer met die Vrystaatse Goudveld om nie, maar daardie tyd het ons dikwels ter wille van die afwisseling daarlangs, en nie oor Winburg nie, gereis. Lees ek Louis Esterhuizen se gedigte oor die moeilike verhouding met sy myner-pa op Virginia waar hy opgegroei het, dan onthou ek daardie plekke. Dan sien ek weer
+[..] die myndorp se alkant-sellekanthuise
+straatop, straataf, die opgehoopte slyk
+en klip, die rivier se logge vaart
+duskant die skagte waar met lewens
+klimtol gespeel word[.]
+(Sloper, 2007)
+Hennenman is die dorp waar Jesse skoolgegaan het. Sy wat agter in die bus geleer het om te rook en te vry en ""tekens te wys""; wat vir Johan van Wyk gewys het ""tot waar sy [haar] beenhare skeer"" (Bome gaan dood om jou, 1981).
+Anton Goosen en Jan Blohm is liedjieboere uit Kroonstad, maar dis Antjie Krog se woorde wat ek oral in daardie kontrei sien rondlê. Van ""alles wat verblindend vrystaat is / en winterwit gespan lê met 180 grade gras / […] die strak vrede van vertikale sonlig / van wilgers wat dubbel geknoop langs water staan"" (Januarie-suite, 1972) tot ""Lady Anne"" se ""susters in kombi's en stasiewaens / met stylvolle donkerbrille en hare teen die grys getint"" wat "" by mekaar op oorbrûe verbyjaag / in stofwolke stop langs sportvelde / aandagtig sit en tydhou voor musiekkamers / mekaar aan die huil bid op Bybelstudies"" (Lady Anne, 1989).
+Teen dié tyd het vroulief my gewoonlik al beskuldig van 'n tweedehandse lewe, 'n lewe deur die woorde van ander. Amper soos Danie Marais se eerste vrou, die een in Duitsland, wat naderhand by hom pleit dat hy
+[…] moet ophou ophou ophou
+met [sy] ewige
+sweeping statements en grand gestures
+dat [hy], o, ""Herr Gott weiß"" moet ophou
+om vir [haar] goedjies te fokken quote.
+(in die buitenste ruimte, 2006)
+Maar puur verniet.
+In Vredefort-distrik, oënskynlik ""sonder iets besonders"", het T.T. Cloete grootgeword. Eers later het hy ontdek hy het al die tyd gewoon ""op die koepel […] van 'n wonder"" – en dat ""die Skepper vandag nog sigbaar naby"" is daar (Driepas, 1989).
+Omdat ek en my wederhelf dikwels eers smiddags weggespring het uit Bloemfontein, het dit meermale gebeur dat dit al donker word as ons die Vaalrivier oorsteek. Veral winters, as die son vroeg sak. Baie kere was die winterveld daar dan plek-plek afgebrand, of aan 't brand. Onvermydelik kom Eugène Marais se ""Winternag"" dan by 'n mens op:
+[S]o wyd as die Heer se genade,
+Woed daar 'n tipiese Hoëveldse donderstorm-met-bliksems, dink ek aan Ronel Nel se 2002-debuutbundel met die hakie-geraamde titel [en die here het foto's geneem oor vanderbijlpark]. En daar naby, teenaan Vereeniging, lê Henley-on-Klip waar jare gelede 'n spooroorwegramp met 'n trein en 'n skoolbus plaasgevind het. Daaroor skryf J.C. Steyn in Die grammatika van liefhê (1975):
+drié-en-twíntig
+nooit weer sal belewe nie[.]
+Kort voor lank lê Johannesburg voor jou – met heeltemal te veel gedigherinneringe om almal hier te noem.
+Voorheen kon 'n mens jou mooi verbeel hoe sit die hooffiguur in Opperman se ""Ballade van die grysland"" vroegdag en tuur ""[u]it tonnels van die nag […] oor rook en mis as ysterspore / [hom] in kringe van die stad instuur"" (Negester oor Ninevé, 1947). Vandag stuur die verbypad jou weswaarts óm die Goudstad.
+Maar deur die poësie van iemand soos S.J. Pretorius kan ek nog die growwe werkers saans in die skemer strate van die arm suidelike buurte sien huis toe loop, hulle ""baarde dae-oud, / met krae opgeslaan, die wind is koud, / en [hulle] mompel oor die weer in Afrikaans"" (Die arbeider en ander gedigte, 1945).
+Sien ek die huise en meenthuiskomplekse oral teen die rante daar by Roodepoort, dink ek aan hoe Elisabeth Eybers vanuit 'n benouende, skemerdonker verdiepingpand in Amsterdam versug:
+'n Huis is iets wat teen 'n hellings staan
+(Balans, 1962)
+Eindelik draai ons by die noordelike voorstede in, waar my skoonouers woon. En skielik sit I.L. de Villiers ook in die kar, en beduie:
+waar punte van die takke hoog bo raak […]
+(Jerusalem tot Johannesburg, 2005)
+'n Ander roete wat ons dikwels ry, is die een van Bloemfontein na die suidkus van Natal, waar my skoonpa-hulle 'n vakansieplek het. Dan vertel ek van Gilbert Gibson as ons anderkant Winburg by die afdraai na Marquard verbyry, en van A.D. en Rosa Keet as ons water koop op Senekal; en later (weer) van Louis Esterhuizen wat jare lank skoolgehou het op Bethlehem. En waar presies uit daardie Oos-Vrystaatse kontreie kom Theunis Engelbrecht vandaan? Dis waar hy mos moes gesien het hoe bou mens 'n ""heimat-vers vir my lovely""
+van sandsteen son en skalie
+[met] 'n paar vet kuikens
+en cuddlesome katjies op die werf[.]
+('n Gedig so onskuldig soos 'n eier, 1982
+Ry ons Clarens en Golden Gate om, hou ek aspris daar iewers langs die pad stil om Gilbert Gibson se kar te hoor waar
+die dieselenjin […] tik-tik in afkoel
+die bloute deur die voorruit
+en die radio sjsjsj in
+swak ontvangs terwyl ek
+wag dat die middag uiteindelik
+skemer,
+en die skemer donker, en
+die donker 'n gitse swart word wat nou
+soos 'n fabel om my
+(boomplaats, 2005)
+Harrismith sal vir my skoon vreemd wees sonder 'n Lina Spies en veral 'n Johann Lodewyk Marais se herinneringe, sowaar!
+En as ons oor die bergpasse Natal in es, begin die grammadoelas op 'n haar na die woorduitbeeldings van D.J. Opperman en Roy Campbell lyk. Ek hoor Fanie Olivier oor die heuwels van kwaZulu. En C.M. van den Heever se elegiese ""Lied van die gevalle Zoeloe-indoena"". En die hawestad Durban eggo van onder meer Johan van Wyk se later bundels. Langs die Suidkus, op die loom deinings van die Indiese Oseaan, sien ek Douglas Livingstone se bootjie dryf waar hy met sy duikpak aan gereed maak om agteroor te val, binne-in
+[…] the pale liquid air
+of a blue cathedral[.]
+(Sjambok and other poems from Africa, 1964)
+So lewe talle van ons land se roetes vir my van die poësie. Soos dit vir voëlliefhebbers leef van voëls. Of vir geoloë van klip en tyd.
+Martjie Bosman verwoord in Landelik (2002) ook mý besef:
+Hoe lief het ek dit:
+Net die Boland en die Kaap wil g'n woord rep nie…
+Ek speel maar! Eintlik is daardie wêreld mos so roesemoesig vol geskryf dat jy kwalik iets daarvan nog helder kan hoor.",,,
+muri:11fe9b2598212b92d923dda3,afr,Wat is die ccTLD vir Isle of Man?,".im is die Internettopvlakdomein vir die Britse kroonbesitting eiland Man.
+
+Sien ook 
+ Lys van Internettopvlakdomeine
+
+Eksterne skakels 
+ IANA se whois-inligting vir .im
+
+im
+im
+
+sv:Toppdomän#I",,,
+muri:38d51266940a416c44f1c918,afr,Wie was die eerste Eerste Minister van die Franse Sosialistiese Republiek?,"Pierre Mauroy (gebore 5 Julie 1928 – oorlede 7 Junie 2013)   was 'n Franse sosialistiese politikus. Vanaf 21 Mei 1981 tot 17 Julie 1984 was hy die Eerste Minister van Frankryk.
+
+Eksterne skakels 
+
+Eerste Ministers van Frankryk
+Franse ministers
+Geboortes in 1928
+Sterftes in 2013",,,
+muri:509a545d0f9e1865f43f57b8,afr,Noem 'n paar somerkampe vir begaafde kinders.,"Top somerkampe vir begaafde kinders - aanneming en pleegsorgLees Meer
+Hoof aanneming en pleegsorgTop somerkampe vir begaafde kinders
+Begaafde kinders leer graag en dit hou nie op gedurende die somermaande nie. Gelukkig kan ouers hul kinders na somerkampe stuur wat geborg word deur universiteite of begaafde organisasies wat kursusse aanbied wat 'n diepgaande studie van 'n verskeidenheid vakke bied.
+Sommige somerkampe, soos Space Camp, is nie noodwendig ontwerp met begaafde kinders in gedagte nie, maar as gevolg van hul besonderse fokus, kan u 'n beroep daarop doen. Wat u kind se belangstellings en vermoëns ook al is, u sal 'n somerkamp vind wat in sy of haar behoeftes pas.
+Johns Hopkins Sentrum vir talentvolle jeug-somerprogramme
+Die Sentrum vir talentvolle jeug bied somerprogramme aan vir begaafde kinders in graad twee tot twaalf. Die kampe vir kinders in graad twee tot vier is slegs dagprogramme. Diegene vir kinders in graad vyf tot sewe is beide dag- en woongebiede, en dié vir alle ander grade (grade 10 tot 12 ingesluit) is woonagtig. Kampe is op 25 plekke aan die Ooskus, die Weskus en in Hong Kong.
+Die program van drie weke bied kursusse in geesteswetenskappe, wetenskappe, wiskunde, skryfkuns en rekenaarwetenskap aan, wat vir hoërskoolkrediet gebruik kan word.
+Somerinstituut vir begaafdes
+Die Somerinstituut vir die begaafde bied programme vir sowel dag- as residensiële programme in sewe verskillende lande vir kinders in die kleuterskool tot twaalf. Dit vind plaas in verskillende skole, waarvan elf kolleges is, wat Emory, Bryn Mawr, Princeton, UCLA en Vassar insluit.
+Die dagprogramme is vir kinders in die kleuterskool tot en met die sesde klas, terwyl die residensiële programme vir ouer kinders is. Die kursusse op elke kampus is wyd uiteenlopend, en feitlik elke belangstelling kan aangebied word.
+Benewens die kursusse gedurende die week, kan studente ook naweke kulturele aktiwiteite geniet.
+DINK Somerinstituut
+Die Davidson THINK Summer Institute, geleë in Reno op die kampus van die Universiteit van Nevada, is 'n drie-week residensiële program vir buitengewone begaafde kinders, tussen 12 en 15 jaar oud. Deelnemers kan tot ses oordraagbare universiteitskrediete in drie weke verdien.
+Hierdie kamp is ideaal vir buitengewoon begaafde kinders, wat nie in die skool se behoeftes voorsien nie, selfs nie as 'n begaafde program aangebied word nie. Aangesien min skoliere nog meer as een begaafde kind het, is dit moeilik vir hierdie kinders om tyd te spandeer met ander kinders wat hul belangstellings en vermoëns deel. Hierdie kamp gee hulle die kans om dit te doen.
+Noordwes-universiteitsentrum vir somerprogramme vir talentontwikkeling
+Die Noordwes-Universiteit se sentrum vir talentontwikkeling bied somerprogramme aan vir kinders in die voorskoolse klasse tot 12. Alle klasse is in Noord-Illinois, meestal op die Noordwes-Universiteit se kampus.
+Springklasse (voor-kleuterskool tot drie grade) is een tot drie weke dagklasse. Elke klas is drie uur lank. Apogee-klasse (grade vier tot ses) is een week- of drie-week lange dagklasse. Spektrumklasse (graad sewe tot nege) is drie-week residensiële of pendelkursusse. Equinox-klasse (grade 10 tot 12) vorm deel van 'n drie-weekprogram met 'n intense akademiese fokus.
+Duke University Youth Summer Programme
+Die Duke University Summer Camp-programme bevat 'n verskeidenheid kursusse wat die wetenskappe, geesteswetenskappe en die kunste insluit. Begaafde kinders wat in wetenskap belangstel, vind 'n kursus om te volg, maar ook kinders wat meer in kreatiewe skryfkuns en selfs die uitvoerende kunste belangstel.
+Die programme duur ongeveer twee weke en is beskikbaar vir kinders in graad vyf tot en met 11, hoewel die reeks wissel na gelang van die kursus. Plaaslike studente kan inskryf vir die dagkamp-opsie. 'N Huisplan is beskikbaar vir studente wat te ver woon.
+Concordia Taaldorpe Somerkampe
+Die Concordia-taaldorpe Somerkampe is taalonderdompingskampe. Die kinders wat hierdie kampe bywoon, luister en praat net die taal van 'n spesifieke 'dorp'. 'N Dorp is 'n kamp gewy aan een van 15 verskillende tale, waaronder Frans, Duits, Fins, Japannees, Russies en Arabies. Kampe is beskikbaar vir kinders so jonk as sewe en kan van een tot vier weke op 'n paar verskillende plekke duur, insluitend in die buiteland. Die meeste is egter in Minnesota geleë.
+Lawrence Hall of Science Somerkampe
+Die Lawrence Hall of Science aan die Universiteit van Kalifornië in Berkeley bied weeklikse wetenskapskampe aan vir kinders in die kleuterjare tot en met 12 jaar. Hierdie kampe is kampe vir 'n halwe dag, voltydse of woonagtig.
+Halfdagkampe is vir kinders wat tot en met graad nege voorloop. Die hele dag kampe is oop vir kinders in graad drie tot 12, en woonkampe is oop vir kinders van agt tot graad 12. Residensiële kampe is ook oop vir die hele gesin!
+Die residensiële kampe fokus op die omgewing, soos kusekologie en natuurlewe-biologie. Die half- en voltydse kampe het 'n bietjie meer verskeidenheid.
+Wiskunde- en wetenskapskampe vir begaafde kinders
+Die missie van die Green River Preserve is, ""om 'n uitdagende en koesterende leerervaring te bied en om 'n diepgaande waardering te skep vir onderlinge verbondenheid, ekologiese respek en die lewensvreugde."" Dit is 'n ideale missie vir begaafde kinders wat 'n diepe gehegtheid aan die omgewing ervaar.
+Daar is twee kampprogramme beskikbaar: Basiskamp en Ekspedisie. Die eerste is vir kinders in graad twee tot nege en vind plaas op die preserveer self. Hierdie basiskamp-programme duur vyf dae, een week, twee weke of drie weke. Die tweede is vir kinders in graad nege tot 12 en vind plaas in Buitenbanke of in die Blue Ridge Mountains. Hierdie ekspedisie-programme is avonture vir kano, rugsakke en kajak wat vir twee of drie weke duur.
+Interlochen Arts Camp, in die noordweste van Michigan, bied somerkampprogramme aan vir kinders in graad drie tot 12. Met sy programme in Creative Writing, Dance, Motion Picture Arts, Music, Theatre Arts en Visual Arts is Interlochen 'n ideale kamp vir kinders wie se vermoëns en belangstellings in die uitvoerende kunste lê.
+Nie al hierdie gebiede is oop vir kinders van alle ouderdomme nie. Musiek is byvoorbeeld oop vir kinders in graad drie tot en met 12, terwyl dans slegs beskikbaar is vir diegene in graad ses en hoër.
+Ruimtekamp vir begaafde kinders
+Copyright aanneming en pleegsorg: Top somerkampe vir begaafde kinders - aanneming en pleegsorgLees Meer",,,
+muri:6a4b9fd47d0aa30bf1793ee7,afr,Hier is 'n paar resepte vir hamburgers vir familie ete.,"Burgers vir 'n gesinsete | Voelgoed
+Burgers vir 'n gesinsete
+Gelaai deur admin op Ma, 09/21/2015 - 16:34
+Die meeste mense is lief vir 'n burger. Bederf jouself, vriende en familie met hierdie heerlike geurige burgers.
+Die allerbeste burger
+2 snye heelgraanbrood, korsies verwyder en verkrummel
+10 ml knoffel, fyngekap
+1 kg binneboudmaalvleis
+200 g tamaties aan die rank
+6 ciabattas, gehalveer
+'n groot hand vol vars roket, vir opdiening
+rooi-ui, in dun skyfies gesny, vir opdiening
+2 avokado's, in kwarte gesny, vir opdiening
+5-6 middelslag aartappels, in skyfies gesny
+kanola-olie, vir diepbraai
+1. Berei matige tot warm kole voor as jy die burgers oor die kole gaan braai
+2. Vir die patties: Week die brood in die jogurt en meng dit met 'n vurk totdat die brood fyn en sag is. Voeg die mosterd, knoffel en suurlemoenskil by en meng. Plaas die maalvleis en feta in 'n groot mengbak, voeg die broodmengsel by en meng met 'n vurk. Geur na smaak. Moenie die maalvleis te veel meng nie.
+3. Verdeel die maalvleismengsel in 6 patties. Verkoel die patties 10 minute.
+4. Vir die skyfies: Verhit die olie tot 'n matige hitte en gooi 'n handjievol skyfies in. Diepbraai die skyfies in sarsies tot dit sag is. Haal uit die olie en dreineer op papierhanddoek.
+5. Verhoog die hitte van die olie tot hoog en gooi die skyfies weer in sarsies in. Diepbraai die skyfies totdat goudbruin en bros. Dreineer op papierhanddoek en sprinkel die soutvlokkies oor.
+6. As jy die patties oor die kole gaan braai, vryf elke patty met 'n bietjie olyfolie in en plaas direk oor die vuur. Wag 6-8 minute voordat jy die patty omdraai om te verseker dat dit nie breek nie.
+7. As jy die patties in 'n pan vlakbraai, verhit 15 ml olyfolie en vlakbraai 3 patties op 'n slag 7 minute aan albei kante tot goudkleurig en gaar. Herhaal met die res van die patties.
+8. Stel die oond op 200 °C . Plaas die tamaties op 'n bakplaat, besprinkel met olyfolie en geur met sout. Rooster die tamaties ongeveer 15-20 minute in die oond totdat dit begin blasies vorm. Plaas eenkant.
+9. Maak nou die burger: Plaas 'n laag roket, uie, patty, geroosterde tamaties en avokado op die onderste deel van die broodrolletjie. Plaas die boonste deel van die broodrolletjie bo-op en sit voor saam met die skyfies.
+Krummelvisburger met dille-mayonnaise
+500 g (4) groot stokvisfilette
+100 g gegeurde droë broodkrummels
+100 ml goeie mayonnaise
+45 ml dille, fyngekap
+4 rogbroodrolletjies of ciabattas
+'n hand vol vars bronkors
+1. Klits die eier en melk saam. Doop die skoon visfilette in die mengsel en bedek dan met die krummels. Plaas die filette vir 15 minute in die yskas sodat die krummels goed kan vaskleef.
+2. Meng intussen die mayonnaise, dille en suurlemoensap. Verhit 'n bietjie olie vir diepbraai.
+3. Diepbraai die vis ongeveer 5 minute of tot dit goudbruin is en maklik vlok. Dreineer op papierhanddoek.
+4. Plaas bronkors op halwe broodrolletjie, plaas 'n visfilet bo-op en rond af met 'n rojale skep dille-mayonnaise bo-oor. Dit is heerlik saam met tuisgemaakte aartappelwiggies.
+Hoendertikkaburger
+30 ml olyf- of avokado-olie
+4 ciabattas, liggies gerooster
+1 rooi-ui, in dun skyfies gesny
+'n hand vol slaaiblare
+40 ml tikka-hoenderspeserye of invryfmengsel
+1. Sny elke hoenderborsie horisontaal in die helfte deur om 4 porsies te maak. Meng die jogurt en tikkaspeserye en vryf die hoender daarmee in. Marineer 10 minute.
+2. Meng die komkommer, knoffel en jogurt. Geur en plaas eenkant.
+3. Verhit 'n pan tot matig warm. Geur die hoender en braai in olie, 3 minute aan elke kant.
+4. Verdeel die slaaiblare tussen die broodrolletjies. Plaas 'n hoenderstukkie, rooi-ui en 'n skeppie tzatziki op die rolletjie, bedek met ander helfte en sit voor.
+Toebroodjies met repiesvleis
+Tyd: 31/2 ure
+Borsstuk (brisket)
+1 kg borsbraaistuk (beesvleis), bene verwyder
+5 ml peperkorrels
+5 ml heel koljandersaad
+5 ml droë rissievlokkies (opsioneel)
+2 lourierblare (opsioneel)
+goeie suurdeegbrood of broodrolletjies
+wortels, in dun repies gesny, vir opdiening
+sprietuie, in repies gesny, vir opdiening
+Vinnige jogurtslaaisous
+30 ml vars grasuie, fyngekap
+1. Plaas die borsstuk in 'n groot bakskottel of aftrekselpot. Voeg die water en speserye by en bring tot kookpunt. Kook 15 minute, verlaag die hitte en laat 1 uur prut.
+2. Plaas die bakskottel na 'n uur in 'n 180 °C oond vir nog 1½ uur of tot die vleis sag is.
+3. Haal die skottel of pot uit die oond en laat afkoel. Wanneer afgekoel, trek die vleis met 2 vurke of jou vingerpunte in repies.
+4. Meng 'n lepel of twee van die vloeistof wat oorgebly het met die vleisrepies of gebruik dit as 'n toebroodjiesous of in pasteivulsel.
+Om toebroodjies te maak
+1. Rooster die broodrolletjies in die oond.
+2. Smeer die brood met mosterd en plaas die roket en baie vleisrepies bo-op.
+3. Berei 'n vinnige jogurtslaaisous deur die Griekse jogurt met die mayonnaise, vars grasuie en 'n skeut suurlemoensap te meng. Geur goed.
+4. Bedek die vleisrepies met die jogurtslaaisous en garneer met die wortels en sprietuie. Sit voor.
+Panko-krummelsampioene met wasabi-mayonnaise
+200 g gemengde vars Oosterse sampioene
+60 g koekmeel
+150 g panko-broodkrummels (beskikbaar by Oosterse supermarkte)
+100 g goeie mayonnaise
+'n knippie fyn witpeper
+20 ml wasabi pasta
+lemmetjieskyfies, vir opdiening
+1. Vee die sampioene met 'n klam vadoek af. Plaas die meel in 'n bak en geur. Klits die eiers liggies in 'n tweede bak en die broodkrummels in 'n derde bak.
+2. Voeg die sampioene by die meel en skud sodat die meel die sampioene bedek. Skud die oortollige meel af. Doop die sampioene in die eier en dan in die broodkrummels. Herhaal met al die sampioene.
+3. Verhit die olie in 'n diepvetbraaier en braai die sampioene 1-2 minute aan elke kant tot goudkleurig en bros.
+4. Dreineer op 'n paperhand en geur met 'n bietjie sout.
+5. Vir die mayonnaise: Meng die mayonnaise, peper en wasabi en giet in 'n opdienbak. Sit die sampioene voor saam met die wasabi-mayonnaise en vars lemmetjieskyfies.",,,
+muri:62114c81380a5ee5f05a4394,afr,Wie was Wilhelmina van die Nederlande?,"Wilhelmina Helena Pauline Maria (Den Haag, 31 Augustus 1880 – Apeldoorn, 28 November 1962), Prinses der Nederlanden (1880-1890, 1948-1962), prinses van Oranje-Nassau en hertogin van Mecklenburg-Schwerin (1901-1962), was van 1890 tot 1948 koningin van Nederland en het regeer onder die naam Wilhelmina. Sy het haar vader, koning Willem III van Nederland, opgevolg.
+
+In werklikheid het sy eers vanaf 1898 regeer; gedurende die eerste agt jaar was Emma van Waldeck en Pyrmont - haar moeder - die koningin omdat Wilhelmina nog te jonk was.
+
+Nederlandse monarge
+Nederlanders in die Tweede Wêreldoorlog
+Geboortes in 1880
+Sterftes in 1962",,,
+muri:8de2777c32de83365ac1896d,afr,Hoe skep ek 'n natuurlike kinderkamer?,"Skep 'n Natuurlike Baby Kwekery - Hoe om dit te doen
+Maak jou kleuterskool eko-vriendelik met hierdie maklike wenke
+As jy verwag , kan jy soek na idees oor hoe om jou kwekery te versier. Terwyl sommige mense fokus op die vind van interessante temas en kleurskemas, is sommige bekommerd dat produkte wat algemeen in 'n kwekery voorkom, soos vars verf, sagte matte en nuwe meubels, chemikalieë soos vlugtige organiese verbindings (VOCs) in die lug kan uitstoot. Ook in verfverdunners, droogskoonmaakmiddels, petrol en naellak, kan VOC's bydra tot binnenshuise lugbesoedeling.
+Maar as jy natuurlike, eko-vriendelike alternatiewe soek, is twee van die grootste klagtes wat mense dikwels het, dat hulle meer kos en nie so goed lyk nie. Hier is 'n paar goeie opsies vir verskillende begrotings wat jou kleuterskool eco-stylvol kan maak:
+VOC's, wat in baie kleure voorkom, word in die lug vrygelaat soos verf op die muur droog. In teenstelling met konvensionele verf, word die volgende verf as laer in VOC en geur geadverteer.
+Een van die goedkoopste nie-VOC opsies is Paints. Hul standaard Premium Interior Paint is 'n lae reuk, geen VOC verf. (Www.olympic.com)
+San Diego-gebaseerde AFM Safecoat®-verf het geen VOC's nie. Volgens die maatskappy ontbreek die verf ook sommige van die oplosmiddels, swaar metale, chemiese residuale, formaldehied en ander preserveermiddels wat in konvensionele verf voorkom. Die maatskappy bied meer as 900 kleure. Sommige gebruikers rapporteer dat die verf geneig is om in die blik te skei, wat die gevolg is van die verskillende bindmiddels wat gebruik word, en beteken net dat jy die verf meer dikwels in die blik moet meng. (Www.afmsafecoat.com)
+Colorhouse ™, gebaseer in Portland, Oregon, is deur twee kunstenaars begin. Hulle het 'n wonderlike keuse van ontwerper kleure. Hul nul-VOC-verf kom oor 40 natuur-geïnspireerde skakerings, waaronder blaar, lug en water. (Www.colorhousepaint.com)
+Volgens hul webwerf is American Pride®-verf ontwikkel deur wetenskaplikes aan die Universiteit van Suid-Mississippi vir die Amerikaanse Departement van Verdediging, wat 'n lae-VOC, lae reuk-alternatief vir tradisionele verf wou hê. Die maatskappy bied 940 kleure en sal ooreenstem met ander verfmaatskappye se kleure. (Www.americanpridepaint.com)
+Die Sherwin Williams-Harmony®-lyn is vry van VOC's. Dit kom in hul volle reeks kleure. (Www.sherwin-williams.com)
+Benjamin Moore ® het 'n paar lae-VOC produkte. (Www.benjaminmoore.com)
+ECOS Organic Paints, gebaseer in die Verenigde Koninkryk, het 'n verskeidenheid verf en afwerkings, met 109 verf kleure beskikbaar. Volgens die webwerf is dit vry van ander oplosmiddels, swaar metale, ftalate, onder andere stowwe wat in konvensionele verf voorkom. (Www.ecospaints.com)
+Ander wenke (veral as jy konvensionele verf gebruik):
+Nadat die kwekery geverf is, maak seker dat die kamer goed geventileer is. Hou vensters oop en waaiers aan totdat enige reuk weg is.
+Kinders en swanger vroue moet onlangs geverfde kamers vir minstens 72 uur vermy of totdat daar geen geur is nie.
+As die skildery na die baba by die huis kom, hou dit vir 'n paar weke in 'n kamer in 'n ander kamer as die geverfde kwekery of totdat daar geen reuk is nie.
+Babas en klein kinders spandeer baie van hul tyd op die vloer, dus jy kan die volgende opsies oorweeg. Hou in gedagte dat dit 'n goeie idee is om die maatskappy te kontak om te vra oor hul gebruik van plaagdoders en ander chemikalieë tydens die groeiende, vervaardigings- en versendingsproses.
+Katoen geweefde matte is relatief goedkoop. Van die gewildste vervaardigers van katoenmatte is Pottery Barn® (www.potterybarn.com) en Dash & Albert (www.dashandalbert.com). Baie van hulle kom in prettige kleure en patrone, wat help om spoel en spoeg op te steek. Die nadele: hierdie matte is nie sagte nie, dus jy moet 'n dik onderlaag gebruik. Daarbenewens kan sommige katoenmatten residuen van bestrijdingsmiddelen bevat.
+Nature's Carpet van Colin Campbell & Sons in Kanada bied bioafbreekbare, 100% wol matte en matte. In plaas van chemiese latex word hierdie produkte gemaak met 'n latex gom van 'n natuurlike rubber bron. Die agtergrond is gemaak van jute, 'n natuurlike vesel, en word nie met plaagdoder gespuit nie. Slegs groente kleurstowwe word gebruik. (Www.naturescarpet.com)
+Die Bio-Floor ™ matte van Earth Weave is ook 100% wol en bioafbreekbaar. Hulle is vry van kleurstowwe, plaagdoders en vlekbeskerming, en word gerugsteun met jute en natuurlike latex. Die maatskappy maak ook wolgebaseerde matte- en matte onderpad en natuurlike rubber-nie-slip-rugblokkies wat met enige matte gebruik kan word. (Www.earthweave.com)
+Tapytteëls is nog 'n opsie. Alhoewel hulle dikwels met sintetiese vesel gemaak word en meer kos as gewone mat, kan individuele teëls maklik vervang word wanneer hulle gedra of gekleur word, wat hulle 'n eko-vriendelike opsie maak. 'N Gewilde merk tapytteel is FLOR® deur Interface. Hul 19,7 vierkante duim, lae VOC tapytteëls, wat in 'n verskeidenheid pretpatrone, teksture en materiale kom, is 'n goeie opsie as jy in 'n woonstel woon, want hulle kan maklik verwyder word as jy besluit om te beweeg.
+FLOR® teëls kan gereël word om te lyk soos 'n muur-tot-muur tapyt of 'n rugsak. FLOR® se Shirt Stripe is 'n kleurvolle gestreepte patroon wat parket-styl gereël kan word. Moderne Meng en Stap op Wolke is ander goeie baba kwekery opsies. (Www.florcatalog.com). As jy ou teëls moet vervang of as jou baba die dekor uitsteek, betaal Interface vir jou om die ou teëls terug te stuur vir herwinning.
+Oppervlakte matte gemaak van natuurlike vesels soos jute, sisal, seegras, kokos en hennep, het baie gewild geraak. Hulle lyk goed, is duursaam en kos minder as wolbedekkings. Maak seker dat jy kyk hoe die matte gemaak word, insluitende die gebruik van plaagdoders.
+Katoen lap matte is nog 'n alternatief. Prairie Karpetten in Minnesota (www.prairierugs.com) bied matte gemaak van gerecycleerde lappe uit katoenbeddegoed. Volgens die maatskappy is die matte gekleur met 'n kunsmisgebaseerde kleurstof en die kleurwater word dan gebruik om die velde rondom die fasiliteit te bemes. Matte word nie met 'n vlekafweermiddel behandel nie.
+Alhoewel sommige gebruikers sê dat hierdie matte nie so sag soos ander opsies is nie, beteken die digter weef ook dat hulle mettertyd sal ophou. Hulle kom in 'n verskeidenheid soliede kleure, insluitend kwekery-vriendelike Seafoam, Pink, en Desert.
+As jy 'n getooide mat of 'n tapyt koop, kyk vir diegene wat met 'n jute of natuurlike-latex-rug en groente-kleurstowwe gemaak word.
+As u 'n konvensionele tapyt of mat gebruik, moet u dit ten minste 'n week lank in 'n goed geventileerde area uitlee voordat dit geïnstalleer word. Indien moontlik, vra die kleinhandelaar om dit ten minste 'n week in die pakhuis te laat vaar voordat dit afgelewer word.
+Soek produkte met 'n groen etiket deur die Carpet and Rug Institute (www.carpet-rug.com). Dit is 'n vrywillige program. Vervaardigers kan inteken en hul produkte onafhanklik vir VOC's en ander uitstowwe toets.
+Kribbe, toilette, tafels en rakke gemaak met gelamineerde hout, gedrukte hout, medium digtheid veselbord en spaanplank kan formaldehied uitstoot as gevolg van die gom in die produkte. Vermy produkte wat met hierdie materiale gemaak word, soek na formaldehiedvrye produkte, of vind produkte gemaak met fenolformaldehied, wat minder gas as ander soorte kan uitstoot.
+Kies vir soliede hout wiegies en meubels met lae-VOC verf of afwerkings.
+Oorweeg dit om ongemaakte soliede hout meubels te koop en dan te verf in pret kleure met melkverf, wat natuurlik VOC-vry is. Die Ou-Mode-Melkverf Maatskappy (www.milkpaint.com) is een van die gewildste melkverfvervaardigers.
+Nog 'n opsie is om ongeverfde soliede hout meubels te koop en dit self te vlek met 'n lae VOC-vlek, soos een van die Livos-lyn (www.livos.us).
+As u nie 'n VOC-vrye produk gebruik of nie seker is nie, verwyder alle verpakking en verwyder die produk vir 'n paar weke in 'n goed geventileerde, onbesette area soos 'n stoep, garage of skuur.
+Alhoewel jy baie ander dinge kan doen om jou kwekery natuurlik en chemies vry te maak, soos die keuse van organiese beddegoed en matrasse , is dit 'n paar basiese, eenvoudige stappe wat jy kan neem.
+Let wel: Produkte en vervaardiging- en verskepingmetodes kan van tyd tot tyd verander. Kontroleer ook altyd met die maatskappy voordat u enige produkte koop, selfs diegene wat nie-giftig, eko-vriendelik of chemies vry is, vir die bevestiging van die gebruik van chemikalieë.
+Nasionale Geografiese Vereniging. ""Carpets"" Green Guide Product Report. Nasionale Geografiese Vereniging. 1 Januarie 2005.
+Verenigde State van Amerika Environmental Protection Agency. ""Organiese Gasse (Vlugtige Organiese Verbindings - VOC's"" 'n Inleiding tot Binne Luggehalte. Verenigde State van Amerika Environmental Protection Agency. 22 Mei 2007. .",,,
+muri:1301c881ff2709dcfeae394b,afr,Lees Exodus 3:10-12 en maak 'n besinning daaroor. Skryf hieroor na!,"» Om braaf te wees begin met 'n enkele tree van gehoorsaamheid!
+Om braaf te wees begin met 'n enkele tree van gehoorsaamheid!
+Eksodus 3:10-12
+10Gaan terug Egipte toe. Ek wil hê jy moet na die farao toe gaan. Jy moet my volk uit Egipte gaan uitlei."" 11Moses het toe vir die Here gesê: ""Wie is ék dan nou dat dit juis ek is wat na die farao toe moet gaan? En wie is ék dat ek die Israeliete uit Egipte moet uitlei?"" 12Die Here antwoord hom: ""Ek self sal saam met jou gaan. Wanneer jy die volk uit Egipte uitgelei het en hulle kom aanbid My by hierdie berg, sal dit die bewys wees dat dit Ek is wat jou gestuur het.""
+Het jy al ooit gedink aan wat jou gunsteling reuk is? Ek geniet die reuk van 'n vuurhoutjie wat pas aangesteek is. Maar ek verstaan ook dat vuur gevaarlik is, so ek blaas dit gewoonlik vinnig uit. Maar ek dink nie ek sou so braaf soos Moses gewees het om by 'n brandende bos te gaan staan en my hand daarin steek nie.
+Dis net die begin van God se journey met Moses. Hy was 'n skaam ou wat nie baie selfvertroue gehad het nie. So hy het nie verstaan hoekom God hóm van alle mense wou kies om groot dinge te doen nie. Ons is soms bang om groot tree te neem om te doen wat God verwag, want ons glo nie ons is goed genoeg nie.
+God gee ons tog die krag om Sy werk te doen aan die einde van die dag. En Hy het 'n spesiale doel met ons elkeen. Is ons braaf genoeg om daardie eerste stappie te neem om God te vertrou?
+Gebed: Here, help my om, soos Moses, braaf genoeg te wees om U te volg. Ek wil elke dag die klein treë neem wat my op U avontuur vir my neem … Amen.
+Uitdaging: Is daar iets wat God op jou hart geplaas het om te doen? Neem vandag die eerste tree om dit in werking te sit.",,,
+muri:73930421fc73bed4caba277e,afr,Beskryf aartappelbrood.,"Aartappelbrood is 'n soort brood waarin koringmeel (afhangende van die resep volledig of gedeeltelik) deur aartappelmeel, aartappelvlokkies of fyngedrukte aartappels vervang word.
+
+Geskiedenis 
+In die laat 18de eeu, toe koringmeel in Frankryk al hoe skaarser geword het, is wetenskaplike navorsing oor aartappelmeel en -stysel as alternatiewe gedoen. Die doelwit was om 'n einde te maak aan die algemene publiek se vereenselwiging van koringmeel met brood. Ook is daar pogings onderneem om jamwortels - 'n stapelvoedsel vir slawe - deur aartappelprodukte te vervang. Die geneeskundige joernaal Gazette de Santé, wat hervorming in die bakkery- en landboubedryf voorgestaan het, het gunstige kommentaar gelewer op die navorsing en eksperimente wat deur die Franse farmaseut en agronoom Antoine Parmentier (1737–1813) in hierdie verband gedoen is.
+
+Interessant genoeg is 'n brief in die joernaal gepubliseer wat ene Gérard, 'n Franse geneeskundige aan die Kaap die Goeie Hoop in 1783 aan Parmentier geskryf het. Gérard het aan die Kaap self met aartappelmeel as alternatief tot koringmeel geëksperimenteer en blykbaar uitstekende resultate behaal: ""Ek het 'n uitstekend goeie, wit, ligte, verteerbare brood verkry wat net so lank houbaar kan wees soos koringmeelbrood.""
+
+Verenigde State 
+In Amerikaanse deelstate soos Idaho met 'n lang tradisie van aartappelverbouing en -prosessering word dikwels (ontdooide) frozen mashed potatoes (fyngedrukte aartappels as diepvrieskos), wat in supermarkte aangebied word, vir die brooddeeg van selfgemaakte aartappelbrood gebruik. Klaar gebakte aartappelbrood word in die Verenigde State op groter skaal kommersieel vervaardig en in supermarkte te koop aangebied. Dit het 'n ligte (maar ietwat dikker) tekstuur net soos witbrood, maar met 'n gelerige kleur en 'n effense aartappelgeur.
+
+'n Ander gewilde variant is soetpatatbrood.
+
+Verwysings
+
+Eksterne skakels 
+Potato pancakes (fadge) as deel van die Ulster fry
+
+ BBC Food: The Ulster fry
+ All Recipes UK | Ireland: Irish potato bread
+ All Recipes: Irish Potato Farls
+Suid-Afrikaanse resepte
+
+ Netwerk24.com/Sarie.com: Aartappelbrood
+ Rooi Rose: Fantastiese aartappelbrood
+ Springbok Internetradio: aartappelbrood 
+Amerikaanse resepte
+
+ Simplyrecipes.com: Homemade Potato Bread
+ The Pioneer Woman: How to Make Potato Bread
+Scottish-Italian-Angeleno Deluxe
+
+ Christina's Cucina: Irish Potato Bread (Irish Potato Cakes or Farls)
+Taste Arkansas
+
+ Tastearkansas.com: Potato Bread French Toast
+
+Brode",,,
+muri:1ff51a6ba53f125493dd43a9,afr,"Lees die volgende verhaal en beantwoord dan die vrae met 'n T (waar), O (vals) of O B (onvoldoende details).","4.3 Kleredrag, Kwartaal 4, By OpenStax | Jobilize
+4.3 Kleredrag
+4.3 Kleredrag 2
+1. WATTER?
+Jy is na 'n partytjie toe genooi. Die partytjie vind oor 'n week plaas en jy sien reeds uit daarna. Jy begin ook reeds dink oor watter klere jy gaan aantrek.
+Kyk nou na hierdie prente.
+Kies een van die twee uitrustings waarin jy die beste sal voel. Kleur die uitrusting met jou gunsteling-kleur(e) in.
+Werk nou saam in pare. Gesels met jou maat oor die uitrusting wat jy gekies het en ook oor die kleur(e) wat jy verkies. Verduidelik waarom jy van die klere hou en hoe jou gunstelingkleur(e) jou laat voel.
+Jy en jou maat kan nou die volgende vrae vir mekaar vra:
+Hoekom is ____ jou gunsteling-kleur?
+Watter kleur sou jy graag jou kamermure wou verf?
+Van watter kleur(e) hou jy regtig niks nie?
+Die woorde in die raampie hieronder beskryf almal emosies en karaktereienskappe. Besluit watter woorde by watter kleure pas en skryf die woorde binne-in die reghoeke. Jy mag die woorde meer as een maal gebruik. 'n Swart pen moet gebruik word. (Skryf die woorde vir die swart reghoek maar langsaan, bo of onder).
+Maak seker dat jy die betekenisse van hierdie woorde ken.
+Verdeel in julle groepe en bespreek hoekom sekere woorde beter by sekere kleure pas. Verskil julle baie of is daar baie ooreenkomste?
+Gebruik nou kleurpotlode en druk die volgende gevoelens of emosies uit in kleur. Hierdie emosies sal ook 'n definitiewe vorm en tekstuur hê:
+2. MONDELING
+Jy en jou ma gaan winkel toe om vir jou klere vir die partytjie te gaan koop. Jy en jou ma stem nie altyd saam oor watter klere mooi is nie. Julle begin alreeds op pad na die winkelsentrum stry oor wat julle gaan koop.
+Hieronder is 'n tipiese reaksie van 'n dertienjarige kind wat sy/haar sê vir sy/haar ouers sê. Kies die regte woorde tussen hakies en onderstreep hulle.
+Wanneer gaan Pa en Ma ophou om altyd so aan my te (pla, lol, karring)! Ek dink ek is nou oud genoeg om my (uie, eier, eie) besluite te neem. Ek (ken, weet) hoe ek wil aantrek en ek weet waarvan ek (hoe, hou). Ek is die (enige, enigste) wat altyd so outyds aantrek en ek voel altyd so (yt, uit, eit). Julle sal moet begin om my te (betrou, vertrou, hertrou) om self te (kies, koes, koos).
+Selfasssessering onder leiding van die opvoeder.
+3. STILLEES
+Lees die volgende strokie en beantwoord dan die vrae met 'n W(waar), O(onwaar) of OB(onvoldoende besonderhede).
+1. Die seun hou van moderne klere.
+2. Sy ma is baie streng.
+3. Sy ma dink net aan haarself en nie hoe hy voel nie
+4. Die seun is baie ongehoorsaam.
+5. Die ma kry haar sin.
+6. Die seun voel baie gelukkig
+7. Die meisie wil nie saam met die seun gesien word nie.
+8. Die seun blameer sy ma vir sy voorkoms.
+9. Die meisie dink hy lyk soos sy pa.
+10. Die seun gaan partytjie toe, al lyk hy outyds.
+4. WOORDESKAT EN SPELLING
+WAT NOEM JY IEMAND WAT .....?
+Luister hoe 'n paar tieners reageer op die vraag hoe hulle sommige van hulle karaktereienskappe beskryf.
+Hierdie karaktereienskappe kan met een woord beskryf word. Hierdie woorde kan almal in hierdie woordraaisel gekry word. Omkring die woorde en skryf hulle neer as die spreker.",,,
+muri:1b608d028a26065b53e7254b,afr,Skryf 'n kortverhaal oor iemand wat Arno genoem word.,"Wynand Olivier - Old Gaol Eienaar - Arno Mocke
+Dit was 'n gewone dag in 'n gewone klein dorpie in die Overberg. Ek ontmoet vir Arno, die skaam en stil (amper verwarde) nuweling op die dorp. Sy ouers is wel bekend aan my en ek het gehoor hy kom dorp toe en hier sit hy voor my, kop omlaag en hy kyk skaars vir my terwyl hy praat.
+Ilze vertel dat hy werklik goed is met rekenaars, animasie, klank, musiek en en en, maar ek moet bieg ek het nie werklik klaar geluister nie. My vooroordeel, soos wat die gewoonte van Swellendam is, het die oorhand gekry. Stil wonder ek wat ek nou moet doen, want al kan hy alles doen, liewe ouers ek werk eerstens met 'n persoonlikheid…en so het dit begin met 'n koppie koffie.
+Nou kan ek net lag en met sekerheid ""brag"" dat ons vriende is en dat Arno een van die talentvolste mense is wie ek ken of ontmoet het. Sy humor, sy spitsvondigheid, sy erns en verstaan van sy werk maak dat ek net lag vir my eers ongegronde vooroordeel. En ja sy persoonlikheid en karakter is sterk, onbetwyfeld. Dankie vir jou eerlikheid, werksetiek en omgee vir elke projek waarmee jy werk.
+Try hom asb, gee hom die kans en ruimte om kreatief te wees en ek belowe jou, jy gaan verstom staan…",,,
+muri:1b386787976d8b55c11fbdc4,afr,Beskryf die peer Pakham.,"Pear Pakham: variëteitsbeskrywing, land van herkoms, voedingswaarde, samestelling en nuttige eienskappe van vrugte, rakleeftyd, resensies - Landing en versorging - 2020
+Peer ""Pakham"": variëteitsbeskrywing en nuttige eienskappe
+Peer ""Pakham"" het relatief onlangs onder plaaslike vrugteverbruikers bekend geword. Variety Packham is 'n verskeidenheid van Bartlett, of Bartlett. Hierdie variëteit, wat in die meeste lande bekend is, is in 1890 geteel deur die Australiër Charles Henry Peckham en behoort tans tot die kategorie van die geurigste peervariëteite.
+'N Peer genaamd ""Pakham"" vorm 'n redelike groot, volumineuse, met 'n oneweredige ruwe oppervlak, groen vrugte. Die pulp van 'n ryp vrug is ongewoon geurig, soet, sappig en bros. In die fase van rypheid van die verbruiker het die vrugte in die gedeelte 'n ligte roomkleur en 'n gladde struktuur. Smaak is uitstekend. Die smaak is baie delikaat, suur-soet.
+In vorm is die vrugte groter en ietwat breër as die vrugte van die Bartlett-verskeidenheid, en ryp ook vroeër. Dit is die belangrikste verskeidenheid wat vir uitvoer gekweek word. Tans val ongeveer 33% van die hoeveelheid uitgevoerde pere uit Chili op die verskeidenheid ""Pakham"", wat gekenmerk word deur 'n baie hoë produktiwiteit. Pere van hierdie variëteit word nie net uit Chili nie, maar ook na Argentinië en Suid-Afrika uitgevoer.
+Nuttige eienskappe en kalorie-inhoud
+Peer word sedert antieke tye as medisyne gebruik. Die samestelling van ryp vrugte bevat talle vitamiene, foliensuur, sowel as jodium, kalium, kalsium en ander elemente. Peer van die ""Pakham"" variëteit bevat 'n groot hoeveelheid koolhidrate met 'n lae kalorie-inhoud van die produk en het 'n aansienlike aantal voordele:
+die gebruik van ryp vrugte van hierdie variëteit stimuleer die uitskeiding van swaar metale en giftige komponente uit die menslike liggaam;
+in die stoep ""Pokham"" bevat 'n beduidende hoeveelheid onoplosbare vesel, wat bydra tot die normalisering van die maag en ingewande;
+vars en ryp vrugte word gekenmerk deur 'n lae suurgehalte en 'n hoë suikerinhoud, wat die smaak van pere van hierdie variëteit baie gebalanseerd maak;
+ryp vrugte is baie nuttig vir siektes van die skildklier en help die liggaam om nie net yster op te neem nie, maar verwyder ook oortollige water, en neem ook deel aan die vorming van hemoglobien;
+die vleis bevat klipperige selle wat soms knars as die fetus gebyt word. Dit het ook 'n positiewe uitwerking op die menslike liggaam;
+hoë pektien in peermassa is baie nuttig; pektien verlaag cholesterol;
+die voedingstowwe en vitamiene wat die peer uitmaak, help om die immuunstelsel te versterk.
+'N Harmoniese en baie aangename smaak word bepaal deur die chemiese samestelling van ryp vrugte.
+Volgens verbruikers het die Pakham-peer 'n baie ongewone voorkoms: knol en gewig, geelgroen van kleur, bedek met vel met kenmerkende ""sproete."" Om die vrugte sappiger en lekkerder te maak, word aanbeveel dat die peer effens gaan lê en ryp word. Die optimale opbergingsregime vir vrugte word voorgestel deur 'n temperatuurregime van 0 tot +2 ° C. Die standaard rakleeftyd van vrugte onder optimale omstandighede is nie langer as twee maande nie.
+Die smaak van peer verras aangenaam: die vlees is baie aangenaam, matig hard, ietwat soortgelyk aan 'n groen appel, maar korrelig, baie sappig en verfrissend. Peer ""Pakham"" is baie soortgelyk aan 'n peer van die variëteit ""Williams"" met die kleur van die vel en smaak. Die gebruikseisoen duur gewoonlik van Januarie tot September. ""Pakham"" is die perfekte nagereg na enige hartlike ete en gaan goed met hoofgeregte gebaseer op maaskaas en vrugtekaas.
+Copyright 2020 \ Aanlyn-joernaal van plante \ Peer ""Pakham"": variëteitsbeskrywing en nuttige eienskappe",,,
+muri:dd34715ca206b2067d264fcc,afr,Beskryf die geskiedenis van Tampa Internasionale Lughawe.,"Tampa Internasionale Lughawe (IATA: TPA, ICAO: KTPA, FAA LID: TPA) is 'n internasionale lughawe 10 km wes van die middestad van Tampa, in Hillsborough County, Florida, Verenigde State. Die lughawe word in die openbaar besit deur Hillsborough County Aviation Authority (HCAA). Die lughawe bedien 93 direkte bestemmings regoor Noord-Amerika, Sentraal-Amerika, die Karibiese Eilande en Europa deur verskeie lugrederye. Die lughawe was tot 1952 Drew Field Munisipale Lughawe genoem.
+
+Geskiedenis
+
+Vlieënde boot 
+Tampa Bay is die geboorteplek van kommersiële lugdiens, toe die pioniervlieënier Tony Jannus op 1 Januarie 1914 die eerste vlug van die St. Petersburg-Tampa Airboat Line gevlieg het van St. Petersburg na Tampa met 'n Benoist Flying Boat — die eerste geskeduleerde kommersiële lugrederyvlug in die wêreld wat 'n swaarder-as-lug-vliegtuig gebruik het.
+
+Drew Field 
+In 1928 het die stad die 65 ha Drew Field 6 myl wes van Tampa voltooi. Dit is vernoem na die plaaslike ontwikkelaar John H. Drew, wat voorheen die grond besit het waarop die lughawe ontstaan het. Die meer gewilde Peter O. Knight-lughawe is in 1935 op Davis-eiland naby Tampa se middestad geopen, waar beide Eastern en National Airlines tot 1946 bedrywig was.
+
+Tampa Internasionale Lughawe 
+
+Trans Canada Airlines het internasionale vlugte in 1950 begin en Drew Field is herdoop na Tampa Internasionale Lughawe. Die lughawe se tweede terminaal is in 1952 geopen naby die kruising van Columbusrylaan en West Shore Blvd. Die April 1957 Amptelike Lugdiensgids wys 30 vertrekke per dag vir Eastern Air Lines: ononderbroke na Chicago-Midway, Detroit (Willow Run), Cleveland, New York Idlewild (nou JFK), Boston, sewe direk na Atlanta en 18 binne Florida. Trans Canada het dertien ononderbroke vlugte per week na Toronto of Montreal gehad.
+
+Die 1952-terminaal, wat vir drie lugrederye gebou is, is oorweldig nadat die Burgerlike Lugvaartraad in die laat 1950's aan Capital, Delta, Northeast, Northwest en Trans World Airlines magtiging verleen het om vanaf Tampa te vlieg. 'n Anneks is oos van die terminaal gebou vir die nuwe rederye. Skroefaangedrewe vlugte het in 1959 op Eastern Air Lines se L-188 Electra begin; in 1960 het National, Eastern en Delta Air Lines begin met straalvlugte met die Douglas DC-8. National se DC-8 het direk gevlieg na Los Angeles en weeklikse Pan American stralers na Meksikostad het in 1961 begin. Die 1952-terminaal was oorlaai namate groter stralers suiervliegtuie vervang het en dit is weer uitgebrei.
+
+In sy vroeë jare sou die 1971-terminaal ook 'n groot aantal toeriste sien op pad na Walt Disney World, wat ook in 1971 geopen het. Dit was te wyte aan die feit dat Orlando Internasionale Lughawe destyds baie kleiner was met 'n beperkte kapasiteit. Shawnee Airlines het in die 1970's verbindingsvlugte vanaf Tampa na die nou ontbinde Walt Disney World-lughawe aangebied. Orlando Internasionaal het sy huidige terminaal in 1981 geopen met dieselfde goed-ontvangte land-/lugkant-uitleg as Tampa Internasionale Lughawe.
+
+Op 15 Julie 1972 het die 63 meterhoë lugverkeerbeheertoring geopen, die hoogste in die Verenigde State destyds. Die Host/Marriott Airport Hotel met sy draaiende dakrestaurant is in Desember 1973 geopen, met driedubbele vensters en klankdigte gastekamers.
+
+Northwest Airlines en National Airlines het die jumbo-straler laat in 1971 na die lughawe gebring met die bekendstelling van die Boeing 747 en McDonnell Douglas DC-10. Dit is gevolg deur die Lockheed L-1011 TriStar 'n jaar later deur Eastern Air Lines. National Airlines het in 1977 trans-Atlantiese DC-10-diens na Amsterdam en Parys begin.
+
+Fasiliteite
+
+Terminaal 
+Tampa Internasionale Lughawe se Landside/Airside-terminaal was die eerste van sy soort in die wêreld. Daar is 'n sentrale Landside-terminaal waar bagasie- en kaartjiefunksies plaasvind. Die Landside-terminaal word omring deur vier Airside-satelliete waar vliegtuiginstap plaasvind. Elke Airside is gekoppel aan die Landside-terminaal via 'n verhoogde outomatiese menseverhuiser (APM)-stelsel wat 16 Bombardier Innovia APM 100-pendelmotors gebruik. TPA was die eerste lughawe ter wêreld wat 'n ten volle geoutomatiseerde, bestuurdervrye menseverhuiserstelsel ontplooi het en is gasheer vir Bombardier Transportation se APM-stelsel wat die langste loop. Daar is vier aktiewe lugkante (A, C, E en F) met 59 hekke. Almal is na 1985 gebou en alle lugkante sluit 'n koshof en geskenkwinkel in, sowel as patio's vir rook buite. Airsides E en F bevat belastingvrye winkels bykomend tot die gewone geskenkwinkels om passasiers te bedien wat op internasionale vlugte aankom of vertrek.
+
+ Airside A bevat 16 hekke. 
+ Airside C bevat 16 hekke.
+ Airside E bevat 13 hekke.
+ Airside F bevat 14 hekke.
+
+Aanloopbane 
+Tampa Internasionale Lughawe beslaan 'n oppervlakte van 1300 hektaar op 'n hoogte van 8 meter bo seevlak. Dit het drie aanloopbane: 10/28 is 6 999 by 150 voet (2 133 × 46 m) met 'n asfalt-/betonoppervlak; 19L/1R is 8 300 by 150 voet (2 530 × 46 m) met 'n asfalt-/betonoppervlak; 19R/1L is 11 002 by 150 voet (3 353 × 46 m) met 'n betonoppervlak. Op 13 Januarie 2011 het die aanloopbaanbenamings verander as gevolg van 'n verskuiwing in die magnetiese rigtings. 09/27 het 10/28 geword, 18R/36L het 1L/19R geword, 18L/36R het 1R/19L geword.
+
+Lugrederye en bestemmings
+
+Top lugrederye
+
+Verwysings 
+
+Lughawens in die Verenigde State van Amerika",,,
+muri:33925f3ea1e26fac27402dd1,afr,Skryf 'n biografie van Luca Pacioli.,"Broeder Luca Bartolomeo de Pacioli (soms Paccioli of Paciolo; 1447 - 19 Junie 1517) was 'n Italiaanse wiskundige, 'n Fransiskaanse monnik, 'n medewerker van Leonardo da Vinci en 'n vroeë skrywer oor die dissipline wat vandag as rekeningkunde bekend staan. In Europa word inderdaad na hom verwys as ""Die Vader van Rekeningkunde en Boekhou"" omdat hy die eerste persoon was wat 'n werk oor die dubbelinskrywingstelsel gepubliseer het. Hy is ook genoem Luca di Borgo na sy geboorteplek, Borgo Sansepolcro, Toskane.
+
+Lewe 
+
+Luca Pacioli is tussen 1446 en 1448 in die Toskaanse dorp Sansepolcro gebore waar hy 'n opleiding met syferkundige inslag ontvang het en wel in die volkstaal (dws die plaaslike taal), eerder as Latyn. Dit het veral gefokus op die kennis wat van handelaars vereis word. Sy pa was Bartolomeo Pacioli. Luca Pacioli het egter gesê dat hy saam met die Befolci-familie as 'n kind in sy geboortestad Sansepolcro gewoon het. Hy het in 1464 na Venesië verhuis, waar hy sy eie onderwys voortgesit het, terwyl hy as 'n tutor vir die drie seuns van 'n handelaar gewerk het. Dit was gedurende hierdie tydperk dat hy sy eerste boek geskryf het, 'n stuk oor rekenkunde vir die seuns wat hy onderrig het. Tussen 1472 en 1475 word hy 'n Franciskaanse Monnik. Dus kan na hom verwys word as Broeder Luca.
+
+In 1475 het hy in Perugia as privaat onderwyser begin werk en vanaf 1477 beklee hy die eerste leerstoel in wiskunde. Gedurende hierdie tyd het hy 'n omvattende handboek in die omgangstaal vir sy studente geskryf. Hy het voortgegaan om as 'n private tutor van wiskunde te werk, maar hy is in 1491 opdrag gegee om hiermee in Sansepolcro te staak. In 1494 is sy eerste boek, Summa de arithmetica, geometria, Proportioni en proportionalita, in Venesië gepubliseer. In 1497 het hy 'n uitnodiging van Graaf Ludovico Sforza aanvaar om in Milaan te werk. Daar het hy Leonardo da Vinci ontmoet, met hom saamgewerk en wiskunde gedoseer. In 1499 is Pacioli en Leonardo gedwing om van Milaan te vlug toe Louis XII van Frankryk die stad ingeneem het. Hul paaie het blykbaar uiteindelik teen ongeveer 1506 geskei. Pacioli is op 19 Junie 1517 in die ouderdom van 70 oorlede, waarskynlik in Sansepolcro waar hy vermoedelik heelwat van sy laaste jare deurgebring het.
+
+Wiskunde 
+
+Pacioli het verskeie werke oor wiskunde gepubliseer , waaronder:
+
+ Tractatus mathematicus ad discipulos perusinos (Ms. Vatican Library, Lat. 3129), 'n handboek van byna 600 bladsye, opgedra aan sy studente aan die Universiteit van Perugia, waar Pacioli van 1477 tot 1480 gedoseer het. Die manuskrip is tussen Desember 1477 en 29 April 1478 geskryf. Dit bevat 16 afdelings oor handelsrekenkunde, soos ruilhandel, wissels, wins en algebra. Een deel van 25 bladsye ontbreek in die hoofstuk oor algebra. 'n Moderne transkripsie is deur Calzoni en Cavazzoni (1996) gepubliseer, tesame met 'n gedeeltelike vertaling van die hoofstuk oor partisieprobleme 
+ Summa die arithmetica, geometria. Proportioni et proportionalita ( Venesië 1494), 'n handboek vir gebruik in skole van Noord-Italië. Dit was 'n samevatting van die wiskundige kennis van sy tyd en bevat die eerste gedrukte werk oor algebra wat in die omgangstaal geskryf is ( dws die gesproke taal van die dag). Die werk bevat een van die eerste gepubliseerde beskrywings van die boekhoustelsel wat Venesiaanse handelaars tydens die Italiaanse Renaissance gebruik het, bekend as die dubbelinskrywing-rekeningkundige stelsel. Die publikasie sluit die grootste gedeelte van die rekeningkundige siklus, soos ons dit vandag ken, in. Hy het die gebruik van joernale en grootboeke beskryf en gewaarsku dat 'n mens nie snags behoort te gaan slaap voordat die debiete en die krediete gelyk aan mekaar is nie. Sy grootboek het rekeninge gehad vir bates (insluitend debiteure en voorrade), laste, kapitaal, inkomste en uitgawes - die rekeningkategorieë wat onderskeidelik op 'n entiteit se balansstaat en inkomstestaat gerapporteer word. Hy het die sluitingsinskrywings geïllustreer en voorgestel dat 'n proefbalans gebruik word om aan te toon dat die grootboek balanseer. Hy word wyd beskou as die ""Vader van Rekeningkunde"". Daarbenewens raak sy publikasie aan 'n wye reeks verwante onderwerpe van rekeningkundige etiek tot kosteberekening. Hy het meer as 100 jaar voor Napier en Briggs die Reël van 72 bekend gestel.
+ Die viribus quantitatis (Ms. Università degli Studi di Bologna, 1496-1508), 'n geskrif oor wiskunde en kulkuns. Geskryf tussen 1496 en 1508, bevat dit die eerste verwysing na kultoertjies met kaarte, asook leiding oor hoe om ewewigskuns te beoefen, vuur te eet en hoe om munte te laat dans. Dit is die eerste werk waarin aangedui word dat Leonardo linkshandig was. Die viribus quantitatis is verdeel in drie afdelings: wiskundige probleme, kopkrappers en kultoertjies, sowel as 'n versameling spreuke en verse. Die boek is beskryf as die ""grondslag van moderne towerkuns en numeriese kopkrappers"". Dit is nooit gepubliseer nie, maar is opgeneem in die argiewe van die Universiteit van Bologna waar dit deur slegs 'n klein aantal geleerdes gedurende die Middeleeue opgemerk is. Die boek is herontdek nadat David Singmaster , 'n wiskundige, 'n verwysing daarna in 'n 19de-eeuse manuskrip opgemerk het. 'n Engelse vertaling is in 2007 vir die eerste keer gepubliseer. 
+ Meetkunde (1509), 'n Latynse vertaling van Euclid se Elements . 
+ Divina proportione (geskryf in Milaan in 1496-98, gepubliseer in Venesië in 1509). Daar is twee weergawes van die oorspronklike manuskrip, een in die Biblioteca Ambrosiana in Milaan, die ander in die Biblioteek Publique et Universitaire in Genève. Die onderwerp was wiskundige en artistieke verwantskappe, veral die wiskunde van die goue verhouding en die toepassing daarvan in argitektuur . Leonardo da Vinci het die illustrasies van die reëlmatige vastestowwe in Divina proportione geteken terwyl hulle saamgebly het en hy wiskundelesse van Pacioli geneem het. Leonardo se tekeninge is waarskynlik die eerste illustrasies van skelette waarin maklik tussen die voor- en agterkante onderskei kon word. Die werk bespreek ook die gebruik van perspektief deur skilders soos Piero della Francesca , Melozzo da Forlì en Marco Palmezzano . Die ""M"" -logo wat deur die Metropolitan Museum of Art in New York City gebruik word, is van die Divina proportione ontleen.
+
+Vertaling van Piero della Francesca se werk 
+Die grootste gedeelte van die tweede volume van Summa de arithmetica, meetkunde. Proportioni et proportionalita was 'n effens herskrewe weergawe van een van Piero della Francesca se werke. Die derde bundel van Pacioli se Divina proportione was 'n Italiaanse vertaling van die Latynse geskrifte van Piero della Francesca On [the] Five Regular Solids . In nie een van die gevalle het Pacioli erkenning aan Piero verleen nie. Hiervoor is hy erg gekritiseer en deur die sestiende-eeuse kunshistorikus en biograaf Giorgio Vasari van plagiaat beskuldig. R. Emmett Taylor (1889–1956) het gesê dat Pacioli moontlik niks met die vertaalde bundel Divina proportione te doen gehad het nie, en dat dit miskien net by sy werk gevoeg is. Geen sodanige verweer kan egter aangebied word oor die insluiting van Piero della Francesca se materiaal in Pacioli se Summa nie.
+
+Impak op rekeningkunde en sake 
+Pacioli het 'n groot invloed op rekeningkundige praktyk gehad deur die beskrywing van die dubbele inskrywingstelsel wat in dele van Italië gebruik is. Dit het 'n omwenteling in die oorsig van sakebedrywighede te weeg gebring, waardeur ook groter doeltreffendheid en winsgewendheid moontlik gemaak is. Die Summa se afdeling oor rekeningkunde is tot die middel van die 16de eeu internasionaal gebruik as 'n rekeningkundige handboek. Die beginsels van die dubbelinskrywingstelsel is vir meer as 500 jaar bykans onveranderd. Rekeningkundige praktisyns in openbare praktyk, nywerhede en nie-winsgewende organisasies, sowel as beleggers, leningsinstellings, besighede en alle ander gebruikers van finansiële inligting is aan Luca Pacioli dank verskuldig vir sy monumentale rol in die ontwikkeling van rekeningkunde. 
+
+Die biblioteek van die Institute of Chartered Accountants in England and Wales (ICAEW) bevat die volledige gepubliseerde werke van Luca Pacioli. Gedeeltes van twee van Pacioli se boeke, 'Summa de arithmetica' en 'Divina proportione', kan aanlyn besoek word deur gebruik te maak van Turning the Pages, 'n interaktiewe platform wat deur die British Library ontwikkel is.
+
+Skaak 
+Luca Pacioli het ook 'n ongepubliseerde werk oor skaak, De ludo scachorum ( On the Game of Chess ), geskryf. Hoewel lank geglo is dat die manuskrip verlore geraak het, is dit in 2006 in die biblioteek van Count Guglielmo Coronini, 'n biblioteek van 22 000 volumes, herontdek. 'n Faksimilee-uitgawe van die boek is in 2008 in Pacioli se tuisdorp, Sansepolcro, gepubliseer. Op grond van Leonardo da Vinci se lang verbintenis met die skrywer en sy geïllustreerde Divina proportione, spekuleer sommige geleerdes dat Leonardo die skaakprobleme wat in die manuskrip verskyn, of ten minste die skaakstukke wat in die probleme gebruik is, ontwerp het.
+
+Bronne 
+  
+ Calzoni, Giuseppe en Gianfranco Cavazzoni (red.) (1996) Tractatus Mathematicus ad Discipulos Perusinos, Città di Castello, Perugia. 
+ Galassi, Giuseppe. ""Pacioli, Luca (ca. 1445-c.1517)."" In History of Accounting: an International Encyclopedia, onder redaksie van Michael Chatfield en Richard Vangermeersch . New York: Garland Publishing, 1996. pp.   445-447. 
+ Gleeson-White, Jane, ""Double Entry: How the Merchants of Venice Created Modern Finance,"" New York: Norton, 2012. 
+ Heeffer, Albrecht, ""Algebraic partitioning problems from Luca Paccioli's Perugia manuscript (Vat. Lat. 3129) "" in Sources and Commentaries in Exact Sciences, (2010), 11, pp.   3-52. 
+ Pacioli, Luca. De divina proportione (Engels: On the Divine Proportion ), (Antonio Capella) Venesië: Paganino Paganini (1509). 
+ Smith, Murphy, Luca Pacioli: The Father of Accounting (2018). Beskikbaar by SSRN: https://ssrn.com/abstract=2320658 of https://dx.doi.org/10.2139/ssrn.2320658 . 
+ Taylor, Emmet, R. No Royal Road: Luca Paccioli and his Times (1942) 
+ Volledige biografie van Pacioli (St.Andrews)  
+ Lucas Paccioli - Katolieke ensiklopedie- artikel 
+ Libellus de quinque corporibus regularibus, corredato della versione volgare di Luca Paccioli [faksimilee van Codice Vat. Urb. Lat. 632]; eds. Cecil Grayson,. . . Marisa Dalai Emiliani, Carlo Maccagni. Firenze, Giunti, 1995. 3 vol. (68 ff., XLIV-213, XXII-223 pp. ).  ISBN   88-09-01020-5 
+ Varisco, Alessio, Borgo Sansepolcro. Città di cavalieri e pellegrini Pessano con Bornago, Mimep-Docete (2012).
+
+Verwysings
+
+Notas
+
+Eksterne skakels 
+ Palladio se literêre voorgangers 
+ The Enigma of Luca Paccioli's Portrait 
+ Oorsig van die verhandeling van Paccioli - Particularis de Computis et Scripturis 
+ Volledige teks van De divina proportione 
+ Luca Paccioli se ekonomiese navorsingsprogram 
+ Pacioli Instituut vir 'n ware en billike siening van die kennisgebaseerde ekonomie 
+ Aanlyngalerye, History of Science Collections, University of Oklahoma Libraries  Prente met hoë resolusie van werke deur en / of portrette van Luca Pacioli in .jpg en .tiff-formaat. 
+ Diuina proportione, Venesië, 1509, gedigitaliseer by  , Biblioteca Nacional de España 
+ Lauwers, Luc & Willekens, Marleen: Five Hundred Years of Bookkeeping: A Portrait of Luca Pacioli (Tijdschrift voor Ekonomie en Management, Katholieke Universiteit Leuven, 1994, vol.   XXXIX probleem   3 pp.   289–304) pdf  
+
+Leonardo da Vinci
+Italiaanse wiskundiges
+Geboortes in die 1440's
+AS1-bronne in Italiaans (it)",,,
+muri:eeb3b39ece8819de2f9e6b63,afr,Noem 'n paar gewilde bladsye op die ABMS-webwerf.,"Gids: Onlangs bygewerk lyste
+Resultate 1 - 7 van 60
+Besigheid en hotelbestuur Skool gewilde
+Besigheid en hotelbestuur Skool, BHMS, is 'n betroubare Hotel Management School, & nbsp; BHMS is deel van die bekendheid Benedictus Skole Switserland wat die opvoeding van meer as 18'000 voltydse en deeltydse studente elke jaar. Benedictus skole in 1928, is 'n sterk en lewenskragtige organisasie en is een van die grootste private onderwys organisat ...
+kategorie:kanton Luzern
+Switserse Management Center gewilde
+aanvanklike opvoedkundige offer Switserse Management Center SMC se ingesluit Uitvoerende Opleiding en seminare. In 2002 ontwikkel die instelling in 'n internasionaal bekende bestuurskool, gespesialiseerde in buigsame afstandsonderrig Meester en doktorsgraad programme wat gerig is op die werk professioneel. Maak die kern van SMC se studentekorps, wat bestaan ​​uit h ...
+Switserse Skool vir Tale gewilde
+Toestande wat heers in die moderne wêreld sterk lê die noodsaaklikheid van die leer van vreemde tale omdat wêreld heeltemal verander in 'n globale dorp. Grense, afbakenings, grense hierdie dinge nie nou saak nie, want wetenskaplike ontwikkeling baie instrumente voorsien aan mense met behulp van wat hulle kan konnekteer met ander wat in diffe ...
+Hotel en Toerisme Skool in Switserland gewilde
+Ten einde vir jou om die beste kulinêre sertifikate te kry in die wêreld, moet jy bywoon een van die beste skole. Dit is die rede waarom ABMS hotel en toerisme skool die inisiatief van die aanbied van die beste in die bedryf geneem het. Jy moet net die regte registrasie besonderhede en jy is goed om te gaan. Die sentrum het die akkreditasie van offerin bereik ...
+kategorie:Hotel Management
+Internasionale Kollege - Switserse Hoërskool gewilde
+ABMS College, 'n aanlyn Switserse Hoërskool wat voorsiening maak en lewer uitstekende leeromgewing om talentvolle en gemotiveerde studente in graad 12. Dit is 'n skool waar transformasie en streng studierigtings via 'n gemeenskap van eensgesinde eweknieë en bekwame instrukteurs wat altyd bereid en gereed om te help studente ste bereik kan word nagestreef ...
+Inligtingstegnologie Instituut in Switserland gewilde
+ABMS IT Instituut - Switserland is die voorste verskaffer van die internet onderwys in Switserland en regoor die wêreld. Jy sal nie hoef te bekommer oor die manier waarop die opvoeding aangesien dit in die regte manier. Baie mense wat woon hul sertifikate van ons instelling het die vaardighede wat hulle skeer in staat gestel om te floreer in die ma versamel ...",,,
+muri:c920fa80ecf06780a9f81584,afr,Skryf ‘n artikel oor hoe om ’n kat na die hotel te neem.,"Vakansie met 'n kat in 'n hotel: is dit moontlik? - In detail - 2021
+Vakansie met 'n kat in 'n hotel: is dit moontlik?
+""Nie sonder my pot nie"" - is hierdie beginsel ook op u van toepassing op vakansie? Beplan u om u kat saam met u na die hotel te neem? Voordat u u planne uitvoer, is daar 'n paar dinge wat u moet oorweeg. Die kat mag nêrens in die hotel toegelaat word nie - Shutterstock / Bartosz Zakrzewski
+Vakansies is waarskynlik die beste tyd van die jaar. As u u kat na die bespreekte hotel neem, kan die goeie tye vinnig 'n oorlas word - want in geval van twyfel sal u fluweelpoot die beperkte ruimte as 'n speel- en krapgeleentheid gebruik. U sal waarskynlik daarna moet betaal vir die skade.
+Hotel met 'n kat: kyk na die omstandighede
+Voordat u u kat na die hotel neem, moet u dus seker maak of dit sonder probleme kan werk. Dit sluit twee verskillende aspekte in: eerstens, moet u altyd vra of die hotel selfs troeteldiere - en veral katte - toelaat. Dit is geensins vanselfsprekend nie. As dit egter die geval is, moet die volgende stap wees om so noukeurig moontlik uit te vind of u kat daar gemaklik sal voel. Hoe groot is die hotelkamer? Is daar genoeg ruimte om 'n paar speelgoed, soos 'n krappaal, daar te plaas? Hierdie vrae moet voor aankoms uitgeklaar word.
+Vervoer sakke vir katte: wenke en idees
+As u kamer tier na die veearts moet gaan, saam met u moet reis of verhuis, wil u hê dat hy natuurlik ...
+Spesiale vakansiehuise vir katte en hul eienaars
+As alternatief is daar nou verskillende hotelle waarin katte nie net geduld word nie, maar ook uitdruklik na wense. Dit is veral gerig op eienaars van troeteldiere wat hul kleintjies aan hul kant wil hê. Afhangend van die aanbieder, kan u kies tussen woonstelle of selfs u eie vakansiehuis met 'n tuinverbinding, waarheen die katjie vry kan beweeg. Dikwels sorg daar ook vir die reis van viervoetige vriende as u ander planne het.
+Copyright 2021 \ U troeteldiere en alles daaraan \ Vakansie met 'n kat in 'n hotel: is dit moontlik?",,,
+muri:d2c9dba12110a526c60f6c98,afr,Wat is die beste bekostigbare elektriese verwarmde deken op Amazon?,"BESTE BEKOSTIGBARE ELEKTRIESE VERWARMDE KOMBERS OP AMAZON - LEWE
+Amazon -beoordelaars sê dat hierdie $ 60 -vind die geheim is om geld te bespaar op energierekeninge
+Dit raak ysig buite, en dit is eers middel November, wat beteken dat ons nog ten minste drie en 'n half maande se koue weer moet deurkom. Maar voordat u na kaartjies na tropiese bestemmings begin soek, hou ons vas-ons het moontlik 'n maklike (en beursie-vriendelike) oplossing gevind om warm te bly deur al die sneeustorms en temperatuurstortings: Amazon se gewilde MaxKare elektriese kombers .
+Die robynkleurige kombers , wat vir $ 59,99 verkoop word, is omkeerbaar (kies tussen die sagte flanelkant of donsige sherpa!), het drie hitte-instellings, 'n ekstra lang koord, 'n tydsduur van vier uur, en dit kan selfs in die wasmasjien gewas word. En te oordeel na die 546 resensies, kan kliënte nie ophou om daaroor te jubel nie.
+MaxKare elektriese verhitte kombers$ 59,99Amazon Koop nou
+Hierdie gooi is ideaal vir die koue herfsdae. Dit is so sag en sagte, hou jou warm en bespaar op elektriese verblyf in 'n groot huis, het een resensent gesê. 'N Ander kliënt weerspieël die gevoel dat dit 'n geldbesparing is. Dit is ideaal om my in die vroeë oggende en in die nag warm te hou van die koue. Dit bespaar ook my verwarmingsrekening omdat ek nie die verwarmer hoef aan te skakel nie.
+Alhoewel die gesellige kombers goed op u bank of in u slaapkamer kan wees, is dit ook 'n wonderlike geskenk, soos een resensent ontdek het nadat hy dit aan 'n familielid gegee het.
+Ek het dit vir my skoonma vir Kersfees gegee, want dit is altyd koud. Sy was mal daaroor! het die resensent gesê. Sy kan in haar stoel by die venster sit en al opgesluit! Dit is so groot soos 'n gooi, so dit is lekker om te hê terwyl jy TV kyk. Nie te warm nie, maar perfek vir haar.
+Dit is ook perfek as u 'n bed deel met iemand wat verkies dat die kamer koud is voor slaaptyd, soos een kliënt opgemerk het. Hierdie kombers het my huwelik letterlik gered. lol. my man slaap graag in ysige toestande, wat veroorsaak dat ek nie kan slaap nie en boonop het hy die waaier aan die waai, maar hierdie verwarmingsdeken hou jou lekker lekker en bedek my teen die yskoue wind, ek hou van my kombers.
+Die enigste nadeel? U sal moontlik baklei oor wie die kombers moet gebruik.
+My 6 katte het dadelik eienaarskap geëis, het 'n resensent gesê. As hulle duime teenoor mekaar gehad het, sou hulle ook die beheer gehad het!",,,
+muri:4dbc7975f9f57a103c1ed437,afr,Beskryf die opvoedkundige benadering van Laerskool Constantiapark.,"Akademie - Laerskool Constantiapark
+UITNODIGENDE ONDERWYS
+IS ONS BENADERING
+Ons stuur graag op kreatiewe wyse die voorgeskrewe kurrikulum maan toe! Basisvaardighede aanleer en inoefen is in ons klaskamers 'n prioriteit . Die leerlinge se akademiese, emosionele en geestelike vorming vorm die kern van ons onderrig en ouers kry terugvoering oor hulle kinders se vordering. Die kurrikulum soos deur die onderwysdepartement voorgeskryf, word gevolg, maar hóé ons hierdie kurrikulum aanpak en onder die knie kry, maak dat ons spore op die maan gaan trap en ons leerlinge uitskieters is later as hulle in een van Gauteng se vyf top hoërskole, wat ons omring, hulle verdere onderrig voortsit! Opvoedkundig verantwoordbare onderrig is die CP- aksieplan vir sukses!
+ons speel skaak van gr r af!
+Skaak word by CP vanaf gr. R tot 7 beoefen. Leerlinge ontvang in die grondslagfase in skooltyd afrigting. Ons het 'n spesialis-skaakafrigter wat vir ons Grondslagfase van graad R af 'n periode skaak per week onderrig. Skaak oefen die breintjies. Skaak leer ons Cp's van kleins af analitiese denke en srategiese bewegings. Hierdie brein-ontwikkeling word aangevul met ons FLO-periode waar die spiere ontwikkel. Saam sorg skaak en sport vir onstuitbare langtermyn akademiese skitterplan!
+akademie is 'n avontuur!
+Laerskool Constantiapark volg die CAPS-kurrikulum soos voorgeskryf deur die Departement van Onderwys. Dis egter hóé Laerskool Constantiapark die wát doen met Akademie wat ons skool een van die voorkeur akademiese laerskole maak vir die vyf top hoërskole in Gauteng.
+Laerskool Constantiapark glo dat akademiese ontwikkeling die brandstof is om spore op die maan te trap en wyer te beweeg as die grense van 'n voorgeskrewe kurrikulum. Binne die skooldag moet daar ook tyd moet wees vir pret, want dan is die eindresultaat kreatiewe Rooikatte wat sonder keer pioniersvlae plant op die akademiese maan!
+CP se Grondslagfase praat Zoeloe!
+Laerskool Constantiapark fasseer die aanleer van Zoeloe van graad 1 in. Met die leer van liedjies en rympies en groepsgesprekke leer ons grondslagfase Zoeloe op 'n prettige manier aan as verryking. Hierdie is 'n weeklikse hoogtepunt!
+Ons is dubbel so bekkig!
+Taalontwikkeling en -vaardigheid is vir ons belangrik. Lees en die genot van lees is vir Laerskool Constantiapark soos asemhaal. Ons vier ons liefde vir lees deur Boekwurmdag vir die Grondslagfase wat deur meer as 500 ouers bygewoon word en waar ouers en kinders saam 'n storielees in 'n vroegogend storie-uur. Ons Mediasentrum het meer as 10 000 lekkerlees-boeke vir almal se ouderdom en belangstelling en ons grondslagfase-klasse het almal elke tweede week 'n Mediasentrum-periode waarheen hulle opgewonde huppel en stadig al lesend terugstap klas toe met 'n nuwe boek in die hand.
+Ons kweek by ons graad 4 tot 7 taalliefde deur 'n leesperiode in die Rekenaarsentrum, een week Afrikaans en die volgende week vir Engels. Soveel tale as jy kan soveel bekkiger raak elke CP, want so leer ons raakpraat en raakskryf en speel ons met taalleer.
+Kuns, Musiek ek kreatiwiteit
+Einstein + Picasso + Beethoven = Rooikatte sonder remme!
+Ons leerlinge se kreatiwiteit word in kuns en musiek gestimuleer en hulle vaardighede op so 'n manier ontwikkel dat elke kind 'n Picasso en Beethoven word. Laerskool Constantiapark ondersteun Einstein se woorde: ""Kreatiwiteit is intelligensie wat pret het!""
+Die analitiese ontleding en voorbereiding van 'n meesterstuk trek weg in die kuns- en musiekklas en bou voort op dit wat in die Wiskundeklas gebeur en saam met die syfers stuur die ontploffing van kleur, die aanleer van 'n tegniek en die verfyning van elke kind se fyn motoriese vaardigheid saam met analitiese denke elke CP in totaliteit op 'n ontdekkingsreis vol akademiese avontuur.
+Musieklesse met 'n verskil! Note sing!
+Slim plan vir voortreflike syfervaardigheid
+Wiskunde is 'n unieke ervaring. Ons graad 4 tot 7 klasse deel tydens die Wiskunde periode in twee kleiner klasse vir Wiskunde-onderrig wat beteken 'n wiskundeklas bestaan uit ongeveer 15 leerlinge. Hierdie volg op ons kleiner Grondslagfase-klasse waar intensiewe aandag aan Wiskunde-onderrig gegee word binne die kleiner kring. So maak ons seker elke leerling kry individuele aandag om Wiskunde-uitdagings in 'n wonderwêreld van oplossings te verander! Ons het ook dataprojektors, internettoegang in elke klas en visualiseerders asook 'n unieke klaskamer waar die hele muur voor in die klas 'n witbord is en leerlinge hulle somme kan skryf van die een kant van die klas tot aan die anderkant van die klas! Wiskunde-in-aksie laat ons leerlinge sommer-sonder-sukkel kafdraf.
+Lees oor ons wiskunde-rekenaarsentrum!
+Ons is woekerende Wetenskaplikes
+Bekend maak bemind. Dit is vir Laerskool Constantiapark belangrik dat die vakke wat uitdagend bly tot in graad 12, 'n veilige en vrolike wegtrek het. Natuurwetenskap en Tegnologie word met 'n unieke aanslag lewendig gemaak. Wie self voel en doen, leer hoe meer hulle self voel en vroetel, Ons aanslag is prakties en ons skep in die alledaagse werklikheid wetenskaplike stukkies wonder vir CP's en steek 'n lus vir ontdek aan met 'n jaarlikse Wetenskapweek.",,,
+muri:ac32bd6d4717014dfde69e2f,afr,Wie is Damien Dante Wayans en waarvoor staan hy bekend?,"Damien Dante Wayans is 'n Amerikaanse akteur, vervaardiger, en regisseur. Hy is bekend vir sy rolle in die rolprente Malibu's Most Wanted (2003) en Dance Flick (2009), en in die televisiereekse My Wife and Kids (2001) en The Underground (2006).
+
+Filmografie
+
+Rolprente 
+ 2003: Malibu's Most Wanted
+ 2009: Dance Flick
+
+Televisiereekse 
+ 2001: My Wife and Kids
+ 2006: The Underground
+ 2013: Second Generation Wayans
+
+Eksterne skakels 
+ 
+ 
+
+Amerikaanse rolprentregisseurs
+Amerikaanse rolprentvervaardigers
+Lewende mense
+Geboortes in 1980
+Amerikaanse manlike akteurs van die 20ste eeu
+Amerikaanse manlike akteurs van die 21ste eeu",,,
+muri:bd671cdfb58bac99ce1ab594,afr,Lees die artikel en vat dit op.,"Kyk: Pastoor sê vroue moet 'maer' wees sodat mans nie rondloop | Maroela Media
+Pastoor Stewart-Allen Clark. (Skermgreep van video)
+""Vroue, hier is wat jy van mans moet weet. Moenie hom 'n rede gee om rond te kyk nie.""
+Só sê pastoor Stewart-Allen Clark van die General Baptist Church in Missouri in die VSA in 'n preek wat regstreeks uitgesaai en op Facebook gedeel is. Die preek het sedertdien soveel negatiewe reaksie uitgelok dat die pastoor volgens die kerk se webtuiste op spesiale verlof geplaas is.
+""Hoekom laat vroue hulself so dikwels gaan nadat hulle getrou het? Ek sê nie alle vroue kan 'n trofeevrou soos Melania Trump [oudpres. Donald Trump se vrou] wees nie. Nie almal lyk soos sy nie. Maar jy hoef ook nie mannetjiesagtig te wees nie,"" sê hy in sy preek wat in Februarie opgeneem is.
+""Die eerste ding wat ek vir 'n paartjie sê wanneer hulle in my kantoor sit vir huweliksberading, is dat die vrou haar gewig onder beheer moet kry. Grimering en parfuum is 'n goeie ding. Jy wil nie lelik wees en stink nie."" Hy ontmoedig vroue ook om plakkies, pajamas en sweetpakke te dra.
+Die pastoor, wat self lyk of hy 'n paar kilogram kan afskud, het intussen op die kerk se webtuiste hiervoor om verskoning gevra.
+""Aan al die vroue van die kerk, in die gemeenskap en dié wat na ons regstreekse uitsendings kyk, wil ek sê ek is werklik jammer vir enige pyn of ongemak wat my woorde veroorsaak het. Ek wil ook vir die kerk jammer sê dat ek jou in die verleentheid gebring het,"" lui sy verklaring.
+Luidens die verklaring is hy sedert 28 Februarie op spesiale verlof geplaas en spreek hy gereeld 'n professionele berader.
+Die kerk het ook die pastoor se optrede veroordeel.
+Ag né… maybe moet hy na homself in spieel kyk…. seriously …. dit is hierdie tipe mense wat veroorsaak dat ons kerke leeg is…..
+Ag ja…….in SA gebeur erger dinge
+""Vrouens julle mag nie vet word nie!""… Lyk soos karatie Kallie.
+Ag please. Jy is nie vd maerste. Of is dit net dik mans wat dit mag sê
+Hy hoort nie op verhoog om vir ander te preek nie. Daar is baie redes vir man of vroue om buite hul huwelik ""rond te loop"". Miskien is daar gevalle waar mans rondkyk vir daai rede. Een keer 'n verneuker altyd 'n verneuker en hulle sal altyd redes hê daarvoor. Party mense kan maar net nie getrou bly nie, ongeag hoe vrou/man lyk. Die pastoortjie is self ook nie te maer nie en sy mond heeltemal te vinnig vir sy brein.",,,
+muri:b98864312c8813e3ad0dfad0,afr,Skryf 'n kort biografie van Theo Walcott.,"Teo Uolkott is gebore in 1989, op 16 Maart in Londen. Tot op datum, is dit wyd bekend nie net as 'n groot middelveldspeler en doelskieter, maar ook as die vinnigste sokkerspeler in die wêreld. En inderdaad het hy 'n baie interessante lewe, biografie en loopbaan, sodat moet jy al hierdie dinge vertel in detail.
+Teo Uolkott gekom om hierdie span toe hy net 15 jaar oud was. Hy is dadelik na die jeug span, met wie hy het in 2004/05 behaal groot sukses, om presies te wees, die eindstryd van die FA Jeug-toernooi bereik hy gesê. Plus, het hy die jongste speler ""Soton"" in reserwe. Toe het hy sy debuut op die ouderdom van 15 jaar.
+Voor die aanvang van die volgende seisoen, is Teo Uolkott genooi om die voorseisoense toer, wat in Skotland plaasgevind het. Hy het daar saam met die skoolhoof, die eerste span. Verder, wanneer hy 16 jaar oud was, het hy sy debuut in ""Southampton""! Toe het Teo Uolkott die jongste speler in die geskiedenis van die klub, wat in die eerste span het op die veld. 'N Volledige wedstryd, het hy dieselfde jaar, maar op 18 Oktober. Dit was 'n wedstryd teen FC ""Leed United."" Dan Teo Uolkott, 'n foto van wat hieronder getoon, links by die basis en het sy eerste doel. En vier dae later het hy herhaal die sukses en rol die bal in die doel van FC ""Millwall"". Met hierdie helder begin Theo aangebied 'n toekenning as ""Die jong sportman van die jaar deur die BBC weergawe."" Dit was 'n ordentlike en, bowenal, welverdiende rede om trots op hul prestasies wees.
+""Arsenal"": die begin
+Teo Uolkott verskuif na Londen ""Arsenal"" in 2006, 20 Januarie, vir 'n jong sokkerspeler het 5 miljoen pond. Dit was 'n pre-kontrak-ooreenkoms, en die deur sokkerspeler 16 Maart, toe hy 17 jaar oud was getekende kontrak. In sy debuut Premierliga sal nie gou - eers aan die einde van Augustus, 19de. Dit was die dag toe die nuwe Premierliga-seisoen.
+In die Champions League jong speler die eerste keer gespeel teen FC ""Dinamo Zagreb"". Dit was die derde kwalifiserende ronde. Daar het hy ook die jongste speler arsenalovskim. 'N Rukkie later, het hy die rekord vir 'n sokker speler deur die naam van Dzhek Uilshir - sy spanmaat.
+Die eerste doel behaal deur die wedstryd, wat in die League Cup plaasgevind het. Dan teenstanders van ""Arsenal"" gespeel ""Chelsea"". Hier is die hek van teenstanders en Theo tref. Dit is 'n jammerte dat dit nie 'n oorwinning gebring het: die spel is afgesluit met die telling 1: 2.
+In die seisoen 2007/08, Theo het sewe doele in alle kompetisies. En volgende jaar, ek het 'n ander kamer. In plaas 32 nou op sy hemp sported die figuur 14, wat aan Terri Anri, wat die klub verlaat. Hierdie hele seisoen 'n jong speler uit te kom van die beginspan. In die lente van 2009, het sy kontrak met die klub verleng.
+Maar die volgende jaar misluk. In 2009/10 selde verlaat die veld Teo Uolkott. Besering, en nie alleen nie, - dit is die skuld te gee. Die eerste helfte van die seisoen 'n besering as agtervolg speler. Dit beteken egter die speler nie hart, herstel verloor, aan die einde van die eerste ronde van alle siektes geslaag, en geen ander beserings was nie.
+Besonder suksesvol was die seisoen 2010/11. Dan behaal die speler 'n driekuns. Drie bal net gevlieg in die doel van FC ""Blackpool"". Maar weer, is ek beseer, maar was uit vir 'n maand - nie te lank. En weer het hy begin om aktief terugkeer na telling. Teen die middel van die seisoen op sy kerfstok was dit soveel as 9 doele. In daardie tyd het, het hy getoon uitstekende resultate - het 9 help en behaal 13 doelwitte in doel die teenstanders se.
+Oor die sukses van hierdie talentvolle speler, kan jy 'n lang tyd praat. Gedurende sy loopbaan in die ""Arsenal"", hy gaan voort (dit is die moeite werd om te onthou dat hy in die span van 10 jaar was), het hy op die veld 226 keer en die aantal wedstryde het 53 doele uitgereik.
+Maar die belangrikste prestasie wat dit in die Guinness Book of Records gebring, dit gebeur in 2012. Toe die vinnigste speler op die planeet is erken deur Teo Uolkott. Spoed, was hy in staat om te ontwikkel, is dit opvallend - 36,7 kilometer per uur! Die resultaat is werklik 'n pragtige, en, natuurlik, die speler sonder huiwering as die mees hoë-spoed sokker speler op die planeet het in die rekordboeke.
+Saam met die ""Arsenal"" Theo twee keer gewen die FA Cup en die Super Cup een keer. En behalwe, in 2013 het hy erken as die beste puntebehaler van die toernooi van Football League (in sy rekening was ses doelwitte). Dit bly nou om te wens gesondheid sokkerspeler en 'n nog groter hoogtes te bereik!",,,
