@@ -1,7 +1,7 @@
 score,with_english,n_languages,languages,spearman_rho,p
 judge,False,10,kir plt som hau mlt zul ceb arb cmn spa,0.8666666666666665,0.0011735381801554685
-response_loss,False,10,kir plt som hau mlt zul ceb arb cmn spa,-0.7212121212121211,0.01857315508946023
+response_loss,False,10,kir plt som hau mlt zul ceb arb cmn spa,-0.7212121212121211,0.018573155089460225
 ifd,False,10,kir plt som hau mlt zul ceb arb cmn spa,0.5515151515151515,0.09840117666963498
-judge,True,11,kir plt som hau mlt zul ceb arb cmn eng spa,0.8545454545454546,0.0008066741521648989
-response_loss,True,11,kir plt som hau mlt zul ceb arb cmn eng spa,-0.7454545454545456,0.008454728885061567
+judge,True,11,kir plt som hau mlt zul ceb arb cmn eng spa,0.8545454545454546,0.0008066741521648986
+response_loss,True,11,kir plt som hau mlt zul ceb arb cmn eng spa,-0.7454545454545456,0.008454728885061566
 ifd,True,11,kir plt som hau mlt zul ceb arb cmn eng spa,0.5545454545454546,0.07665233333978243
