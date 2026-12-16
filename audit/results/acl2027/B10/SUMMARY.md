@@ -1,0 +1,6 @@
+# B10: source × resource on the B1 pools (MURI-IT vs Aya × tiers 1-3 vs 4-5; gap = MURI-IT − Aya; 95% bootstrap CI, 5,000 resamples, seed 0)
+1. **Judge, additive:** MURI-IT is rated 0.41 lower than Aya at high resource and 0.43 lower at low resource, so the interaction is −0.02 [−0.16, 0.13]. Within each source, tiers 1-3 are rated about 0.47 lower than tiers 4-5. Source and resource each lower the rating independently.
+2. **Response loss, interacting:** MURI-IT loss is 0.42 lower at high resource but equal at low resource (+0.05). Interaction +0.47 [0.35, 0.58]: MURI-IT's lower loss holds only in high-resource languages.
+3. **IFD, additive:** MURI-IT is +0.20 / +0.18 higher. Interaction −0.02 [−0.10, 0.09].
+4. **Language-matched (35 languages, ≥ 20 rows in each pool):** the same language scores differently by source. MURI-IT is rated lower by the Judge in 29/35 (mean gap −0.48; English −0.97, French −0.65, Japanese −0.61, Spanish −0.27, German −0.07, Arabic −0.34), has lower loss in 23/35 (−0.19) and higher IFD in 32/35 (+0.24).
+5. **Labels:** row labels were rebuilt from `pool_languages.csv` using run_b1's tier-by-tier, round-robin write order. They match every row whose label is known from another pool (MURI-IT 105/105 via `muri_row_configs.csv`; Aya 129/129 via pinned GlotLID labels; `label_check.json`).
