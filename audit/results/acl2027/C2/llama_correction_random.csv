@@ -1,8 +1,8 @@
 cell,n,target_ppl,control_ppl,chrf_eng_to_xx,belebele,target_minus_random,welch_p
-Random @10% (C2),3,27.647 ± 0.364,18.643 ± 0.098,25.045 ± 0.072,0.372 ± 0.011,,
-PPL-low none,3,44.231 ± 0.838,25.335 ± 0.550,,,+16.58,0.00014
-PPL-low proportional,3,28.279 ± 0.241,18.984 ± 0.238,,,+0.63,0.076
-PPL-low absolute,3,24.685 ± 0.066,18.881 ± 0.068,,,-2.96,0.004
-"Judge, file order (cross-model) none",3,32.080 ± 0.284,19.700 ± 0.068,,,+4.43,0.00011
-"Judge, file order (cross-model) proportional",3,28.758 ± 0.065,19.236 ± 0.097,,,+1.11,0.031
-"Judge, file order (cross-model) absolute",3,24.276 ± 0.168,18.904 ± 0.252,,,-3.37,0.00097
+Random @10% (C2),3,27.647 ± 0.364,18.643 ± 0.098,25.045 ± 0.072,0.372 ± 0.011,reference,reference
+PPL-low none,3,44.231 ± 0.838,25.335 ± 0.550,MISSING,MISSING,+16.58,0.00014
+PPL-low proportional,3,28.279 ± 0.241,18.984 ± 0.238,MISSING,MISSING,+0.63,0.076
+PPL-low absolute,3,24.685 ± 0.066,18.881 ± 0.068,MISSING,MISSING,-2.96,0.004
+"Judge, file order (cross-model) none",3,32.080 ± 0.284,19.700 ± 0.068,MISSING,MISSING,+4.43,0.00011
+"Judge, file order (cross-model) proportional",3,28.758 ± 0.065,19.236 ± 0.097,MISSING,MISSING,+1.11,0.031
+"Judge, file order (cross-model) absolute",3,24.276 ± 0.168,18.904 ± 0.252,MISSING,MISSING,-3.37,0.00097

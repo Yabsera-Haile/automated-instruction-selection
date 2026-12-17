@@ -1,8 +1,8 @@
 model,selector,budget,Held-out ppl ↓,chrF++ eng→xx,chrF++ xx→eng,Belebele,Control ppl ↓,n seeds
-Gemma-3-4B-pt,Base,—,39.31,17.13,47.48,0.392,,1
-Gemma-3-4B-pt,Random,10%,27.94 ± 0.01,30.78 ± 0.51,50.18 ± 0.24,0.422 ± 0.016,,3
-Gemma-3-4B-pt,PPL-low,10%,37.31 ± 0.88,30.09 ± 1.43,50.07 ± 0.56,0.397 ± 0.001,,3
-Gemma-3-4B-pt,Judge,10%,30.46 ± 0.11,32.26 ± 0.75,51.08 ± 0.20,0.427 ± 0.015,,3
+Gemma-3-4B-pt,Base,—,39.31,17.13,47.48,0.392,MISSING,1
+Gemma-3-4B-pt,Random,10%,27.94 ± 0.01,30.78 ± 0.51,50.18 ± 0.24,0.422 ± 0.016,MISSING,3
+Gemma-3-4B-pt,PPL-low,10%,37.31 ± 0.88,30.09 ± 1.43,50.07 ± 0.56,0.397 ± 0.001,MISSING,3
+Gemma-3-4B-pt,Judge,10%,30.46 ± 0.11,32.26 ± 0.75,51.08 ± 0.20,0.427 ± 0.015,MISSING,3
 Llama-3.1-8B,Base,—,33.294,22.477,not run (C2 scope),0.367,20.671,1
 Llama-3.1-8B,Random,10%,26.259 ± 0.344,23.374 ± 1.523,not run (C2 scope),0.374 ± 0.007,18.530 ± 0.380,3
 Llama-3.1-8B,PPL-low,10%,40.204 ± 0.912,20.060 ± 1.228,not run (C2 scope),0.322 ± 0.002,23.640 ± 0.389,3

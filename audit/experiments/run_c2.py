@@ -274,12 +274,12 @@ def report():
         gm = gm[gm.selector.isin(["Base", "Random", "PPL-low", "Judge"]) & gm.budget.isin(["—", "10%"])]
         side = pd.concat([gm.assign(model="Gemma-3-4B-pt"), lt.assign(model="Llama-3.1-8B")], ignore_index=True)
         side = side[["model", "selector", "budget"] + [lab for _, lab in cols if lab in side] + ["n seeds"]]
-        side.to_csv(f"{OUT}/language_pool_gemma_vs_llama.csv", index=False)
+        side.fillna("MISSING").to_csv(f"{OUT}/language_pool_gemma_vs_llama.csv", index=False)
     # (b) correction pool: Random@10% and proportional - Random for the existing Llama cross-model cells
     rnd = ps[(ps.pool == "corr")]
     out = [dict(cell="Random @10% (C2)", n=int(rnd.target_ppl.notna().sum()), target_ppl=fmt(rnd.target_ppl.tolist())[0],
                 control_ppl=fmt(rnd.control_ppl.tolist())[0], chrf_eng_to_xx=fmt(rnd.chrf_eng_to_xx.tolist())[0],
-                belebele=fmt(rnd.belebele.tolist())[0])]
+                belebele=fmt(rnd.belebele.tolist())[0], target_minus_random="reference", welch_p="reference")]
     for sel in ("perplexity-low", "quality"):
         for fl in ("none", "proportional", "absolute"):
             pat = f"{CROSS}/{sel}__none__s*.json" if fl == "none" else f"{CROSS}/{sel}__lang__{fl}__s*.json"
@@ -295,8 +295,9 @@ def report():
             out.append(dict(cell=f"{'PPL-low' if sel == 'perplexity-low' else 'Judge, file order (cross-model)'} {fl}",
                             n=len(v), target_ppl=fmt(v)[0], control_ppl=fmt(c)[0],
                             target_minus_random="MISSING" if d is None else f"{d:+.2f}",
-                            welch_p="" if p is None else f"{p:.2g}"))
-    pd.DataFrame(out).to_csv(f"{OUT}/llama_correction_random.csv", index=False)
+                            welch_p="MISSING" if p is None else f"{p:.2g}"))
+    # cross-model cells: only held-out ppl is read here (their chrF / Belebele are not collected) -> MISSING
+    pd.DataFrame(out).fillna("MISSING").to_csv(f"{OUT}/llama_correction_random.csv", index=False)
     # sanity: this base run vs the cross-model base run
     old = f"{CROSS}/base.json"
     if os.path.exists(old) and pd.notna(ps.loc[0, "target_ppl"]):
