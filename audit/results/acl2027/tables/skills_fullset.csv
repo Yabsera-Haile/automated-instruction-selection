@@ -1,0 +1,19 @@
+cell,protects,GSM8K,IFEval,MBPP,MMLU,"MMLU (full, skill pass)",Target-lang ppl ↓,Control ppl ↓,n seeds
+Base,,0.328,0.198,0.485,0.625,MISSING,39.31,32.95,1
+Full data,,0.439,0.436,0.475,0.618,MISSING,29.12,33.35,1
+"Random, proportional",,0.400 ± 0.008,0.298 ± 0.008,0.503 ± 0.010,0.609 ± 0.001,MISSING,29.27 ± 0.46,27.47 ± 0.77,3
+"PPL-high, none",,0.290 ± 0.008,0.187 ± 0.019,0.485 ± 0.013,0.604 ± 0.001,MISSING,26.81 ± 0.34,28.35 ± 0.67,3
+"PPL-high, proportional",,0.409 ± 0.009,0.351 ± 0.006,0.500 ± 0.017,0.605 ± 0.001,MISSING,31.52 ± 0.21,30.06 ± 0.44,3
+"PPL-high, absolute",instruction-following + math,0.418 ± 0.002,0.382 ± 0.017,0.480 ± 0.010,0.607 ± 0.001,MISSING,27.71 ± 0.63,28.20 ± 0.14,3
+"PPL-low, none",,0.398 ± 0.005,0.196 ± 0.021,0.510 ± 0.005,0.618 ± 0.002,MISSING,36.43 ± 0.93,30.10 ± 1.13,3
+"PPL-low, proportional",,0.368 ± 0.003,0.264 ± 0.009,MISSING,0.621 ± 0.000,MISSING,MISSING,MISSING,3
+"PPL-low, absolute",instruction-following,0.390 ± 0.008,0.389 ± 0.006,MISSING,0.620 ± 0.001,MISSING,MISSING,MISSING,3
+"Judge, none",,0.419 ± 0.007,0.354 ± 0.018,0.507 ± 0.008,0.607 ± 0.002,MISSING,32.03 ± 0.09,28.48 ± 0.66,3
+"Judge, proportional",,0.408 ± 0.008,0.331 ± 0.023,0.498 ± 0.006,0.607 ± 0.002,MISSING,30.47 ± 0.15,28.23 ± 0.33,3
+"Judge, absolute",instruction-following + multilingual,0.418 ± 0.007,0.397 ± 0.013,0.498 ± 0.029,0.603 ± 0.002,MISSING,31.75 ± 0.52,28.33 ± 0.28,3
+"SemDeDup, none",,0.329 ± 0.005,0.412 ± 0.009,0.482 ± 0.008,MISSING,0.625 ± 0.001,32.66 ± 0.93,29.99 ± 0.75,3
+"SemDeDup, proportional",,0.407 ± 0.012,0.373 ± 0.019,0.482 ± 0.003,MISSING,0.623 ± 0.001,29.68 ± 0.36,28.36 ± 0.13,3
+"SemDeDup, absolute",math + multilingual,0.328 ± 0.011,0.416 ± 0.020,0.495 ± 0.005,MISSING,0.625 ± 0.001,31.47 ± 0.59,29.48 ± 0.61,3
+"Judge, file order (released), none",,0.425 ± 0.001,0.338 ± 0.019,0.490 ± 0.010,0.608 ± 0.002,MISSING,35.52 ± 0.37,29.78 ± 0.03,3
+"Judge, file order (released), proportional",,0.400 ± 0.008,0.294 ± 0.022,0.502 ± 0.016,0.607 ± 0.002,MISSING,31.15 ± 0.30,28.11 ± 0.58,3
+"Judge, file order (released), absolute",instruction-following + multilingual,0.417 ± 0.006,0.397 ± 0.019,0.488 ± 0.010,0.605 ± 0.002,MISSING,33.67 ± 0.11,28.45 ± 0.30,3
