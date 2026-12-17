@@ -1,0 +1,14 @@
+{
+ "muri": {
+  "label_source": "rebuilt from pool_languages.csv",
+  "rows_checked": 105,
+  "agree": 105,
+  "mismatches": []
+ },
+ "aya": {
+  "label_source": "rebuilt from pool_languages.csv",
+  "rows_checked": 129,
+  "agree": 129,
+  "mismatches": []
+ }
+}

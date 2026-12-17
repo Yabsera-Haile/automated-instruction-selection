@@ -381,3 +381,18 @@ def test_b9_pairs_and_report_tables():
     assert r.ci_lo < 0.5 < r.ci_hi and r.n == 29 * 40
     bc = B.belebele_corr(lang)
     assert set(bc[~bc.with_english].n_languages) == {3} and set(bc[bc.with_english].n_languages) == {4}
+
+
+# --------------------------------------------------------------------------- B10
+def test_b10_round_robin_rebuild_matches_builder():
+    import collections
+    from audit.experiments.run_b1 import round_robin
+    from audit.metrics.source_x_resource import round_robin_order
+    groups = {"zul": [f"z{i}" for i in range(3)], "ara": [f"a{i}" for i in range(40)], "eng": [f"e{i}" for i in range(7)],
+              "kir": [f"k{i}" for i in range(12)]}
+    for n in (10, 25, 62, 100):
+        rows = round_robin(groups, n)
+        lang = [r[0] for r in rows]
+        counts = collections.Counter(lang)
+        full = {"z": "zul", "a": "ara", "e": "eng", "k": "kir"}
+        assert [full[x] for x in lang] == round_robin_order({full[k]: v for k, v in counts.items()})
