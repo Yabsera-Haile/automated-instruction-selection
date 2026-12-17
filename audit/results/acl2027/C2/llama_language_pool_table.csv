@@ -1,0 +1,5 @@
+selector,budget,Held-out ppl ↓,chrF++ eng→xx,chrF++ xx→eng,Belebele,Control ppl ↓,n seeds,ppl: minus Random (Welch p),belebele: minus Random (Welch p),chrF: minus Random (Welch p)
+Base,—,33.294,22.477,not run (C2 scope),0.367,20.671,1,,,
+Random,10%,26.259 ± 0.344,23.374 ± 1.523,not run (C2 scope),0.374 ± 0.007,18.530 ± 0.380,3,,,
+PPL-low,10%,40.204 ± 0.912,20.060 ± 1.228,not run (C2 scope),0.322 ± 0.002,23.640 ± 0.389,3,+13.944 (p=0.00041),-0.052 (p=0.0025),-3.314 (p=0.045)
+Judge,10%,28.772 ± 0.372,25.644 ± 0.490,not run (C2 scope),0.384 ± 0.002,19.287 ± 0.131,3,+2.512 (p=0.001),+0.011 (p=0.096),+2.270 (p=0.11)
