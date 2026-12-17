@@ -70,3 +70,19 @@ def test_roles_and_rounding():
     assert D.same((0.008, ".008", "="), 0.00751) and not D.same((0.008, ".008", "="), 0.00749)
     assert D.same((1061.0, "1,061", "="), 1061)
     assert D.clean_cell(r"\textbf{$-$0.52}")[0] == "-0.52" and D.clean_cell(r"\textbf{1}")[1]
+
+
+def test_continuation_rows_do_not_carry_numbers(tmp_path, monkeypatch):
+    tex = r"""\begin{table}\begin{tabular}{lrl}\toprule
+Pool & $N$ & Construction \\ \midrule
+Audit & 10{,}842 & 10{,}000 rows \\
+      &          & \quad (1,279 in tiers 0--2) \\
+\bottomrule\end{tabular}\label{tab:p}\end{table}"""
+    f = tmp_path / "m.tex"
+    f.write_text(tex, encoding="utf-8")
+    cells = _cells({"Audit": {"N": Num("10,842", main=10842), "Construction": "10,000 rows"},
+                    "Audit (cont.)": {"N": "", "Construction": "(1,279 in tiers [0, 2])"}})
+    monkeypatch.setattr(D, "LABEL_MAP", {"tab:p": ["p"]})
+    d = D.diff(str(f), {"p": cells})
+    assert (d.status == "match").all() and len(d) == 3
+    assert set(d.regenerated_row) == {"Audit", "Audit (cont.)"}

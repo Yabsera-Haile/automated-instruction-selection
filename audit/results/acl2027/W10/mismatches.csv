@@ -1,0 +1,6 @@
+table,row,column,paper_value,regenerated_value,source,status,detail,regenerated_table,regenerated_row,regenerated_column
+tab:rr,PPL-high,Skill Safety,0.04,0.03,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),MISMATCH,main: paper 0.04 vs regenerated 0.0348909,tab_rr,PPL-high,Skill Safety
+tab:rr,SemDeDup,Skill Sci.,3.38,3.39,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),MISMATCH,main: paper 3.38 vs regenerated 3.38535,tab_rr,SemDeDup,Skill Sci.
+tab:rr,SemDeDup,Skill Other,1.42,1.43,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),MISMATCH,main: paper 1.42 vs regenerated 1.42541,tab_rr,SemDeDup,Skill Other
+tab:rr,RDS+,Resource tier (0 = lowest) 3,0.95,0.96,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,MISMATCH,main: paper 0.95 vs regenerated 0.95506,tab_rr,RDS+,Resource tier (0 = lowest) 3
+tab:allocation,"Judge UniMax, grouped",Control ppl ↓,27.70,27.69,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,MISMATCH,main: paper 27.70 vs regenerated 27.6949,tab_allocation,"Judge | UniMax, grouped",Control ppl ↓

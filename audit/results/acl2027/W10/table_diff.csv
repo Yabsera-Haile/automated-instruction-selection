@@ -1,0 +1,829 @@
+table,row,column,paper_value,regenerated_value,source,status,detail,regenerated_table,regenerated_row,regenerated_column
+tab:pools,Audit,N,"10,842","10,842",pool metadata parquets (audit/labels/report_a5b.POOLS) + W5/pools_relabeled.csv,match,,tab_pools,Audit,N
+tab:pools,Audit,Construction,"10,000 T\""ulu 3 + 842 MURI-IT","10,000 Tülu 3 + 842 MURI-IT",pool metadata parquets (audit/labels/report_a5b.POOLS) + W5/pools_relabeled.csv,match,,tab_pools,Audit,Construction
+tab:pools,Audit,Construction,"(1,279 examples in tiers [0, 2])","(1,279 examples in tiers [0, 2])",pool metadata parquets (audit/labels/report_a5b.POOLS) + W5/pools_relabeled.csv,match,,tab_pools,Audit (cont.),Construction
+tab:pools,Language,N,"24,477","24,477",pool metadata parquets (audit/labels/report_a5b.POOLS) + W5/pools_relabeled.csv,match,,tab_pools,Language,N
+tab:pools,Language,Construction,audit pool - 365 target rows,audit pool - 365 target rows,pool metadata parquets (audit/labels/report_a5b.POOLS) + W5/pools_relabeled.csv,match,,tab_pools,Language,Construction
+tab:pools,Language,Target,57%,57,pool metadata parquets (audit/labels/report_a5b.POOLS) + W5/pools_relabeled.csv,match,,tab_pools,Language,Target
+tab:pools,Language,Construction,"+ 7×2,000 MURI-IT","+ 7×2,000 MURI-IT",pool metadata parquets (audit/labels/report_a5b.POOLS) + W5/pools_relabeled.csv,match,,tab_pools,Language (cont.),Construction
+tab:pools,Correction,N,"37,090","37,090",pool metadata parquets (audit/labels/report_a5b.POOLS) + W5/pools_relabeled.csv,match,,tab_pools,Correction,N
+tab:pools,Correction,Construction,"29,390 T\""ulu 3","29,390 Tülu 3",pool metadata parquets (audit/labels/report_a5b.POOLS) + W5/pools_relabeled.csv,match,,tab_pools,Correction,Construction
+tab:pools,Correction,Target,21%,21,pool metadata parquets (audit/labels/report_a5b.POOLS) + W5/pools_relabeled.csv,match,,tab_pools,Correction,Target
+tab:pools,Correction,Construction,"+ 7×1,100 MURI-IT","+ 7×1,100 MURI-IT",pool metadata parquets (audit/labels/report_a5b.POOLS) + W5/pools_relabeled.csv,match,,tab_pools,Correction (cont.),Construction
+tab:rr,Unique examples,Resource tier (0 = lowest) 0,30,30,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Unique examples,Resource tier (0 = lowest) 0
+tab:rr,Unique examples,Resource tier (0 = lowest) 1,"1,061","1,061",tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Unique examples,Resource tier (0 = lowest) 1
+tab:rr,Unique examples,Resource tier (0 = lowest) 2,188,188,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Unique examples,Resource tier (0 = lowest) 2
+tab:rr,Unique examples,Resource tier (0 = lowest) 3,397,397,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Unique examples,Resource tier (0 = lowest) 3
+tab:rr,Unique examples,Resource tier (0 = lowest) 4,408,408,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Unique examples,Resource tier (0 = lowest) 4
+tab:rr,Unique examples,Resource tier (0 = lowest) 5,"8,474","8,474",tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Unique examples,Resource tier (0 = lowest) 5
+tab:rr,Unique examples,Resource tier (0 = lowest) Unid.,236,236,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Unique examples,Resource tier (0 = lowest) Unid.
+tab:rr,Unique examples,Skill Math,"3,494","3,494",tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Unique examples,Skill Math
+tab:rr,Unique examples,Skill Multi.,"1,969","1,969",tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Unique examples,Skill Multi.
+tab:rr,Unique examples,Skill Code,"1,501","1,501",tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Unique examples,Skill Code
+tab:rr,Unique examples,Skill Chat,"1,224","1,224",tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Unique examples,Skill Chat
+tab:rr,Unique examples,Skill Safety,"1,190","1,190",tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Unique examples,Skill Safety
+tab:rr,Unique examples,Skill Gen.,974,974,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Unique examples,Skill Gen.
+tab:rr,Unique examples,Skill IF,296,296,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Unique examples,Skill IF
+tab:rr,Unique examples,Skill Sci.,112,112,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Unique examples,Skill Sci.
+tab:rr,Unique examples,Skill Other,56,56,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Unique examples,Skill Other
+tab:rr,Random,Resource tier (0 = lowest) 0,0.67,0.67,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Random,Resource tier (0 = lowest) 0
+tab:rr,Random,Resource tier (0 = lowest) 1,1.07,1.07,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Random,Resource tier (0 = lowest) 1
+tab:rr,Random,Resource tier (0 = lowest) 2,0.81,0.81,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Random,Resource tier (0 = lowest) 2
+tab:rr,Random,Resource tier (0 = lowest) 3,0.87,0.87,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Random,Resource tier (0 = lowest) 3
+tab:rr,Random,Resource tier (0 = lowest) 4,1.04,1.04,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Random,Resource tier (0 = lowest) 4
+tab:rr,Random,Resource tier (0 = lowest) 5,1.00,1.00,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Random,Resource tier (0 = lowest) 5
+tab:rr,Random,Resource tier (0 = lowest) Unid.,1.07,1.07,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Random,Resource tier (0 = lowest) Unid.
+tab:rr,Random,Skill Math,1.02,1.02,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Random,Skill Math
+tab:rr,Random,Skill Multi.,1.01,1.01,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Random,Skill Multi.
+tab:rr,Random,Skill Code,0.88,0.88,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Random,Skill Code
+tab:rr,Random,Skill Chat,1.02,1.02,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Random,Skill Chat
+tab:rr,Random,Skill Safety,1.03,1.03,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Random,Skill Safety
+tab:rr,Random,Skill Gen.,1.01,1.01,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Random,Skill Gen.
+tab:rr,Random,Skill IF,1.03,1.03,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Random,Skill IF
+tab:rr,Random,Skill Sci.,1.07,1.07,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Random,Skill Sci.
+tab:rr,Random,Skill Other,0.71,0.71,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Random,Skill Other
+tab:rr,PPL-high,Resource tier (0 = lowest) 0,3.46,3.46,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-high,Resource tier (0 = lowest) 0
+tab:rr,PPL-high,Resource tier (0 = lowest) 1,7.75,7.75,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-high,Resource tier (0 = lowest) 1
+tab:rr,PPL-high,Resource tier (0 = lowest) 2,5.63,5.63,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-high,Resource tier (0 = lowest) 2
+tab:rr,PPL-high,Resource tier (0 = lowest) 3,0.78,0.78,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-high,Resource tier (0 = lowest) 3
+tab:rr,PPL-high,Resource tier (0 = lowest) 4,0.05,0.05,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-high,Resource tier (0 = lowest) 4
+tab:rr,PPL-high,Resource tier (0 = lowest) 5,0.08,0.08,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-high,Resource tier (0 = lowest) 5
+tab:rr,PPL-high,Resource tier (0 = lowest) Unid.,1.67,1.67,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-high,Resource tier (0 = lowest) Unid.
+tab:rr,PPL-high,Skill Math,0.00,0.00,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-high,Skill Math
+tab:rr,PPL-high,Skill Multi.,5.21,5.21,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-high,Skill Multi.
+tab:rr,PPL-high,Skill Code,0.00,0.00,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-high,Skill Code
+tab:rr,PPL-high,Skill Chat,0.32,0.32,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-high,Skill Chat
+tab:rr,PPL-high,Skill Safety,0.04,0.03,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),MISMATCH,main: paper 0.04 vs regenerated 0.0348909,tab_rr,PPL-high,Skill Safety
+tab:rr,PPL-high,Skill Gen.,0.00,0.00,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-high,Skill Gen.
+tab:rr,PPL-high,Skill IF,0.21,0.21,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-high,Skill IF
+tab:rr,PPL-high,Skill Sci.,0.56,0.56,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-high,Skill Sci.
+tab:rr,PPL-high,Skill Other,0.00,0.00,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-high,Skill Other
+tab:rr,PPL-low,Resource tier (0 = lowest) 0,0.00,0.00,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-low,Resource tier (0 = lowest) 0
+tab:rr,PPL-low,Resource tier (0 = lowest) 1,0.00,0.00,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-low,Resource tier (0 = lowest) 1
+tab:rr,PPL-low,Resource tier (0 = lowest) 2,0.00,0.00,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-low,Resource tier (0 = lowest) 2
+tab:rr,PPL-low,Resource tier (0 = lowest) 3,0.05,0.05,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-low,Resource tier (0 = lowest) 3
+tab:rr,PPL-low,Resource tier (0 = lowest) 4,0.20,0.20,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-low,Resource tier (0 = lowest) 4
+tab:rr,PPL-low,Resource tier (0 = lowest) 5,1.20,1.20,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-low,Resource tier (0 = lowest) 5
+tab:rr,PPL-low,Resource tier (0 = lowest) Unid.,2.28,2.28,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-low,Resource tier (0 = lowest) Unid.
+tab:rr,PPL-low,Skill Math,2.98,2.98,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-low,Skill Math
+tab:rr,PPL-low,Skill Multi.,0.00,0.00,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-low,Skill Multi.
+tab:rr,PPL-low,Skill Code,0.09,0.09,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-low,Skill Code
+tab:rr,PPL-low,Skill Chat,0.00,0.00,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-low,Skill Chat
+tab:rr,PPL-low,Skill Safety,0.00,0.00,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-low,Skill Safety
+tab:rr,PPL-low,Skill Gen.,0.27,0.27,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-low,Skill Gen.
+tab:rr,PPL-low,Skill IF,0.00,0.00,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-low,Skill IF
+tab:rr,PPL-low,Skill Sci.,0.00,0.00,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-low,Skill Sci.
+tab:rr,PPL-low,Skill Other,0.00,0.00,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-low,Skill Other
+tab:rr,PPL-mid,Resource tier (0 = lowest) 0,0.67,0.67,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-mid,Resource tier (0 = lowest) 0
+tab:rr,PPL-mid,Resource tier (0 = lowest) 1,1.64,1.64,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-mid,Resource tier (0 = lowest) 1
+tab:rr,PPL-mid,Resource tier (0 = lowest) 2,1.27,1.27,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-mid,Resource tier (0 = lowest) 2
+tab:rr,PPL-mid,Resource tier (0 = lowest) 3,1.36,1.36,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-mid,Resource tier (0 = lowest) 3
+tab:rr,PPL-mid,Resource tier (0 = lowest) 4,0.98,0.98,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-mid,Resource tier (0 = lowest) 4
+tab:rr,PPL-mid,Resource tier (0 = lowest) 5,0.92,0.92,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-mid,Resource tier (0 = lowest) 5
+tab:rr,PPL-mid,Resource tier (0 = lowest) Unid.,0.42,0.42,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,PPL-mid,Resource tier (0 = lowest) Unid.
+tab:rr,PPL-mid,Skill Math,0.21,0.21,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-mid,Skill Math
+tab:rr,PPL-mid,Skill Multi.,1.30,1.30,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-mid,Skill Multi.
+tab:rr,PPL-mid,Skill Code,1.95,1.95,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-mid,Skill Code
+tab:rr,PPL-mid,Skill Chat,1.12,1.12,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-mid,Skill Chat
+tab:rr,PPL-mid,Skill Safety,0.84,0.84,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-mid,Skill Safety
+tab:rr,PPL-mid,Skill Gen.,1.76,1.76,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-mid,Skill Gen.
+tab:rr,PPL-mid,Skill IF,1.55,1.55,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-mid,Skill IF
+tab:rr,PPL-mid,Skill Sci.,0.36,0.36,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-mid,Skill Sci.
+tab:rr,PPL-mid,Skill Other,0.36,0.36,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-mid,Skill Other
+tab:rr,IFD,Resource tier (0 = lowest) 0,0.67,0.67,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,IFD,Resource tier (0 = lowest) 0
+tab:rr,IFD,Resource tier (0 = lowest) 1,4.35,4.35,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,IFD,Resource tier (0 = lowest) 1
+tab:rr,IFD,Resource tier (0 = lowest) 2,2.24,2.24,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,IFD,Resource tier (0 = lowest) 2
+tab:rr,IFD,Resource tier (0 = lowest) 3,3.08,3.08,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,IFD,Resource tier (0 = lowest) 3
+tab:rr,IFD,Resource tier (0 = lowest) 4,0.79,0.79,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,IFD,Resource tier (0 = lowest) 4
+tab:rr,IFD,Resource tier (0 = lowest) 5,0.44,0.44,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,IFD,Resource tier (0 = lowest) 5
+tab:rr,IFD,Resource tier (0 = lowest) Unid.,2.21,2.21,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,IFD,Resource tier (0 = lowest) Unid.
+tab:rr,IFD,Skill Math,0.52,0.52,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,IFD,Skill Math
+tab:rr,IFD,Skill Multi.,3.31,3.31,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,IFD,Skill Multi.
+tab:rr,IFD,Skill Code,0.13,0.13,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,IFD,Skill Code
+tab:rr,IFD,Skill Chat,0.74,0.74,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,IFD,Skill Chat
+tab:rr,IFD,Skill Safety,0.94,0.94,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,IFD,Skill Safety
+tab:rr,IFD,Skill Gen.,0.12,0.12,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,IFD,Skill Gen.
+tab:rr,IFD,Skill IF,0.41,0.41,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,IFD,Skill IF
+tab:rr,IFD,Skill Sci.,0.00,0.00,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,IFD,Skill Sci.
+tab:rr,IFD,Skill Other,0.00,0.00,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,IFD,Skill Other
+tab:rr,SemDeDup,Resource tier (0 = lowest) 0,2.00,2.00,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,SemDeDup,Resource tier (0 = lowest) 0
+tab:rr,SemDeDup,Resource tier (0 = lowest) 1,0.23,0.23,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,SemDeDup,Resource tier (0 = lowest) 1
+tab:rr,SemDeDup,Resource tier (0 = lowest) 2,0.53,0.53,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,SemDeDup,Resource tier (0 = lowest) 2
+tab:rr,SemDeDup,Resource tier (0 = lowest) 3,1.56,1.56,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,SemDeDup,Resource tier (0 = lowest) 3
+tab:rr,SemDeDup,Resource tier (0 = lowest) 4,3.18,3.18,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,SemDeDup,Resource tier (0 = lowest) 4
+tab:rr,SemDeDup,Resource tier (0 = lowest) 5,0.97,0.97,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,SemDeDup,Resource tier (0 = lowest) 5
+tab:rr,SemDeDup,Resource tier (0 = lowest) Unid.,1.10,1.10,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,SemDeDup,Resource tier (0 = lowest) Unid.
+tab:rr,SemDeDup,Skill Math,0.01,0.01,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,SemDeDup,Skill Math
+tab:rr,SemDeDup,Skill Multi.,0.69,0.69,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,SemDeDup,Skill Multi.
+tab:rr,SemDeDup,Skill Code,0.33,0.33,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,SemDeDup,Skill Code
+tab:rr,SemDeDup,Skill Chat,2.97,2.97,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,SemDeDup,Skill Chat
+tab:rr,SemDeDup,Skill Safety,0.96,0.96,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,SemDeDup,Skill Safety
+tab:rr,SemDeDup,Skill Gen.,2.64,2.64,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,SemDeDup,Skill Gen.
+tab:rr,SemDeDup,Skill IF,3.78,3.78,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,SemDeDup,Skill IF
+tab:rr,SemDeDup,Skill Sci.,3.38,3.39,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),MISMATCH,main: paper 3.38 vs regenerated 3.38535,tab_rr,SemDeDup,Skill Sci.
+tab:rr,SemDeDup,Skill Other,1.42,1.43,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),MISMATCH,main: paper 1.42 vs regenerated 1.42541,tab_rr,SemDeDup,Skill Other
+tab:rr,Judge,Resource tier (0 = lowest) 0,0.67,0.67,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Judge,Resource tier (0 = lowest) 0
+tab:rr,Judge,Resource tier (0 = lowest) 1,0.26,0.26,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Judge,Resource tier (0 = lowest) 1
+tab:rr,Judge,Resource tier (0 = lowest) 2,0.25,0.25,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Judge,Resource tier (0 = lowest) 2
+tab:rr,Judge,Resource tier (0 = lowest) 3,0.47,0.47,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Judge,Resource tier (0 = lowest) 3
+tab:rr,Judge,Resource tier (0 = lowest) 4,0.88,0.88,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Judge,Resource tier (0 = lowest) 4
+tab:rr,Judge,Resource tier (0 = lowest) 5,1.15,1.15,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Judge,Resource tier (0 = lowest) 5
+tab:rr,Judge,Resource tier (0 = lowest) Unid.,0.70,0.70,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Judge,Resource tier (0 = lowest) Unid.
+tab:rr,Judge,Skill Math,1.34,1.34,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Judge,Skill Math
+tab:rr,Judge,Skill Multi.,0.42,0.42,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Judge,Skill Multi.
+tab:rr,Judge,Skill Code,1.35,1.35,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Judge,Skill Code
+tab:rr,Judge,Skill Chat,0.99,0.99,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Judge,Skill Chat
+tab:rr,Judge,Skill Safety,0.72,0.72,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Judge,Skill Safety
+tab:rr,Judge,Skill Gen.,0.72,0.72,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Judge,Skill Gen.
+tab:rr,Judge,Skill IF,1.28,1.28,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Judge,Skill IF
+tab:rr,Judge,Skill Sci.,0.36,0.36,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Judge,Skill Sci.
+tab:rr,Judge,Skill Other,1.31,1.31,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,Judge,Skill Other
+tab:rr,RDS+,Resource tier (0 = lowest) 0,0.00,0.00,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,RDS+,Resource tier (0 = lowest) 0
+tab:rr,RDS+,Resource tier (0 = lowest) 1,0.96,0.96,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,RDS+,Resource tier (0 = lowest) 1
+tab:rr,RDS+,Resource tier (0 = lowest) 2,0.00,0.00,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,RDS+,Resource tier (0 = lowest) 2
+tab:rr,RDS+,Resource tier (0 = lowest) 3,0.95,0.96,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,MISMATCH,main: paper 0.95 vs regenerated 0.95506,tab_rr,RDS+,Resource tier (0 = lowest) 3
+tab:rr,RDS+,Resource tier (0 = lowest) 4,0.34,0.34,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,RDS+,Resource tier (0 = lowest) 4
+tab:rr,RDS+,Resource tier (0 = lowest) 5,1.06,1.06,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,RDS+,Resource tier (0 = lowest) 5
+tab:rr,RDS+,Resource tier (0 = lowest) Unid.,1.10,1.10,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,RDS+,Resource tier (0 = lowest) Unid.
+tab:rr,RDS+,Skill Math,1.72,1.72,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,RDS+,Skill Math
+tab:rr,RDS+,Skill Multi.,0.99,0.99,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,RDS+,Skill Multi.
+tab:rr,RDS+,Skill Code,0.56,0.56,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,RDS+,Skill Code
+tab:rr,RDS+,Skill Chat,0.62,0.62,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,RDS+,Skill Chat
+tab:rr,RDS+,Skill Safety,0.12,0.12,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,RDS+,Skill Safety
+tab:rr,RDS+,Skill Gen.,1.02,1.02,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,RDS+,Skill Gen.
+tab:rr,RDS+,Skill IF,0.27,0.27,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,RDS+,Skill IF
+tab:rr,RDS+,Skill Sci.,0.00,0.00,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,RDS+,Skill Sci.
+tab:rr,RDS+,Skill Other,0.36,0.36,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,RDS+,Skill Other
+tab:rr,Judge rating,Resource tier (0 = lowest) 0,3.83,3.83,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Judge rating,Resource tier (0 = lowest) 0
+tab:rr,Judge rating,Resource tier (0 = lowest) 1,2.84,2.84,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Judge rating,Resource tier (0 = lowest) 1
+tab:rr,Judge rating,Resource tier (0 = lowest) 2,3.32,3.32,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Judge rating,Resource tier (0 = lowest) 2
+tab:rr,Judge rating,Resource tier (0 = lowest) 3,2.98,2.98,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Judge rating,Resource tier (0 = lowest) 3
+tab:rr,Judge rating,Resource tier (0 = lowest) 4,4.07,4.07,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Judge rating,Resource tier (0 = lowest) 4
+tab:rr,Judge rating,Resource tier (0 = lowest) 5,4.05,4.05,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Judge rating,Resource tier (0 = lowest) 5
+tab:rr,Judge rating,Resource tier (0 = lowest) Unid.,3.55,3.55,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Judge rating,Resource tier (0 = lowest) Unid.
+tab:lang,Base model,n,1,1,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Base model | --,n
+tab:lang,Base model,PPL ↓,39.31,39.308,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Base model | --,PPL ↓
+tab:lang,Base model,chrF++ ↑,17.13,17.130,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Base model | --,chrF++ ↑
+tab:lang,Base model,Acc. ↑,0.392,0.392,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Base model | --,Acc. ↑
+tab:lang,Full data 100%,n,3,3,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Full data | 100%,n
+tab:lang,Full data 100%,PPL ↓,28.16 ± 0.05,28.163 ± 0.050,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Full data | 100%,PPL ↓
+tab:lang,Full data 100%,chrF++ ↑,33.62,33.621,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Full data | 100%,chrF++ ↑
+tab:lang,Full data 100%,Acc. ↑,0.440,0.440,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Full data | 100%,Acc. ↑
+tab:lang,Random 10%,n,3,3,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Random | 10%,n
+tab:lang,Random 10%,PPL ↓,27.94 ± 0.007,27.942 ± 0.007,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Random | 10%,PPL ↓
+tab:lang,Random 10%,chrF++ ↑,30.78,30.779,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Random | 10%,chrF++ ↑
+tab:lang,Random 10%,Acc. ↑,0.422,0.422,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Random | 10%,Acc. ↑
+tab:lang,PPL-low 10%,n,3,3,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,PPL-low | 10%,n
+tab:lang,PPL-low 10%,PPL ↓,37.31 ± 0.88,37.306 ± 0.881,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,PPL-low | 10%,PPL ↓
+tab:lang,PPL-low 10%,chrF++ ↑,30.09,30.090,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,PPL-low | 10%,chrF++ ↑
+tab:lang,PPL-low 10%,Acc. ↑,0.397,0.397,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,PPL-low | 10%,Acc. ↑
+tab:lang,Judge 10%,n,3,3,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Judge | 10%,n
+tab:lang,Judge 10%,PPL ↓,30.46 ± 0.11,30.459 ± 0.108,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Judge | 10%,PPL ↓
+tab:lang,Judge 10%,chrF++ ↑,32.26,32.256,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Judge | 10%,chrF++ ↑
+tab:lang,Judge 10%,Acc. ↑,0.427,0.427,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Judge | 10%,Acc. ↑
+tab:lang,PPL-high 10%,n,3,3,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,PPL-high | 10%,n
+tab:lang,PPL-high 10%,PPL ↓,29.56 ± 0.40,29.558 ± 0.397,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,PPL-high | 10%,PPL ↓
+tab:lang,PPL-high 10%,chrF++ ↑,6.72,6.720,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,PPL-high | 10%,chrF++ ↑
+tab:lang,PPL-high 10%,Acc. ↑,0.232,0.232,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,PPL-high | 10%,Acc. ↑
+tab:lang,Random 25%,n,3,3,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Random | 25%,n
+tab:lang,Random 25%,PPL ↓,27.58 ± 0.11,27.583 ± 0.110,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Random | 25%,PPL ↓
+tab:lang,Random 25%,chrF++ ↑,32.21,32.213,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Random | 25%,chrF++ ↑
+tab:lang,Random 25%,Acc. ↑,0.454,0.454,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Random | 25%,Acc. ↑
+tab:lang,PPL-low 25%,n,3,3,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,PPL-low | 25%,n
+tab:lang,PPL-low 25%,PPL ↓,35.23 ± 0.79,35.228 ± 0.785,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,PPL-low | 25%,PPL ↓
+tab:lang,PPL-low 25%,chrF++ ↑,32.11,32.111,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,PPL-low | 25%,chrF++ ↑
+tab:lang,PPL-low 25%,Acc. ↑,0.475,0.475,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,PPL-low | 25%,Acc. ↑
+tab:lang,Judge 25%,n,3,3,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Judge | 25%,n
+tab:lang,Judge 25%,PPL ↓,29.61 ± 0.16,29.609 ± 0.160,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Judge | 25%,PPL ↓
+tab:lang,Judge 25%,chrF++ ↑,33.15,33.145,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Judge | 25%,chrF++ ↑
+tab:lang,Judge 25%,Acc. ↑,0.460,0.460,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,Judge | 25%,Acc. ↑
+tab:lang,PPL-high 25%,n,3,3,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,PPL-high | 25%,n
+tab:lang,PPL-high 25%,PPL ↓,26.70 ± 0.32,26.699 ± 0.317,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,PPL-high | 25%,PPL ↓
+tab:lang,PPL-high 25%,chrF++ ↑,28.02,28.020,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,PPL-high | 25%,chrF++ ↑
+tab:lang,PPL-high 25%,Acc. ↑,0.339,0.339,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + A2 + B6/b6_results.csv,match,,tab_lang,PPL-high | 25%,Acc. ↑
+tab:skill,Base model,GSM8K none,0.328,0.328,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,Base model,GSM8K none
+tab:skill,Base model,IFEval none,0.198,0.198,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,Base model,IFEval none
+tab:skill,Full data,GSM8K none,0.439,0.439,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,Full data,GSM8K none
+tab:skill,Full data,IFEval none,0.436,0.436,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,Full data,IFEval none
+tab:skill,Random,GSM8K none,0.400,0.400 ± 0.008,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,Random,GSM8K none
+tab:skill,Random,IFEval none,0.298,0.298 ± 0.008,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,Random,IFEval none
+tab:skill,PPL-high,GSM8K none,0.290,0.290 ± 0.008,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,PPL-high,GSM8K none
+tab:skill,PPL-high,IFEval none,0.187 ± .019,0.187 ± 0.019,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,PPL-high,IFEval none
+tab:skill,PPL-high,IFEval prop.,0.351 ± .006,0.351 ± 0.006,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,PPL-high,IFEval prop.
+tab:skill,PPL-high,IFEval abs.,0.382 ± .017,0.382 ± 0.017,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,PPL-high,IFEval abs.
+tab:skill,PPL-low,GSM8K none,0.398,0.398 ± 0.005,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,PPL-low,GSM8K none
+tab:skill,PPL-low,IFEval none,0.196 ± .021,0.196 ± 0.021,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,PPL-low,IFEval none
+tab:skill,PPL-low,IFEval prop.,0.264 ± .009,0.264 ± 0.009,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,PPL-low,IFEval prop.
+tab:skill,PPL-low,IFEval abs.,0.389 ± .006,0.389 ± 0.006,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,PPL-low,IFEval abs.
+tab:skill,Judge,GSM8K none,0.419,0.419 ± 0.007,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,Judge,GSM8K none
+tab:skill,Judge,IFEval none,0.354 ± .018,0.354 ± 0.018,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,Judge,IFEval none
+tab:skill,Judge,IFEval prop.,0.331 ± .023,0.331 ± 0.023,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,Judge,IFEval prop.
+tab:skill,Judge,IFEval abs.,0.397 ± .013,0.397 ± 0.013,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,Judge,IFEval abs.
+tab:skill,SemDeDup,GSM8K none,0.329,0.329 ± 0.005,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,SemDeDup,GSM8K none
+tab:skill,SemDeDup,IFEval none,0.412 ± .009,0.412 ± 0.009,audit/results/acl2027/B4/skills_fullset_per_seed.csv,match,,tab_skill,SemDeDup,IFEval none
+tab:recovery,PPL-low 10%,none,36.43 ± 0.93,36.43 ± 0.93,audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_recovery,PPL-low | 10%,none
+tab:recovery,PPL-low 10%,proportional,29.21 ± 0.49,29.21 ± 0.49,audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_recovery,PPL-low | 10%,proportional
+tab:recovery,PPL-low 10%,absolute,27.09 ± 0.24,27.09 ± 0.24,audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_recovery,PPL-low | 10%,absolute
+tab:recovery,PPL-low 2%,none,35.11 ± 0.29,35.11 ± 0.29,audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_recovery,PPL-low | 2%,none
+tab:recovery,PPL-low 2%,proportional,31.71 ± 0.37,31.71 ± 0.37,audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_recovery,PPL-low | 2%,proportional
+tab:recovery,PPL-low 2%,absolute,27.49 ± 0.17,27.49 ± 0.17,audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_recovery,PPL-low | 2%,absolute
+tab:recovery,Judge 10%,none,32.03 ± 0.09,32.03 ± 0.09,audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_recovery,Judge | 10%,none
+tab:recovery,Judge 10%,proportional,30.61 ± 0.26,30.61 ± 0.26‡,audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_recovery,Judge | 10%,proportional
+tab:recovery,Judge 10%,absolute,27.12 ± 0.12,27.12 ± 0.12,audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_recovery,Judge | 10%,absolute
+tab:recovery,Judge 2%,none,34.20 ± 0.57,34.20 ± 0.57‡,audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_recovery,Judge | 2%,none
+tab:recovery,Judge 2%,proportional,32.36 ± 0.51,32.36 ± 0.51,audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_recovery,Judge | 2%,proportional
+tab:recovery,Judge 2%,absolute,27.09 ± 0.13,27.09 ± 0.13,audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_recovery,Judge | 2%,absolute
+tab:ci,Tier 0,Random,"[0.00, 2.67]","[0.00, 2.67]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 0,Random
+tab:ci,Tier 0,PPL-high,"[0.74, 6.06]","[0.74, 6.06]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 0,PPL-high
+tab:ci,Tier 0,PPL-low,"[0.00, 0.00]","[0.00, 0.00]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 0,PPL-low
+tab:ci,Tier 0,PPL-mid,"[0.00, 2.35]","[0.00, 2.35]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 0,PPL-mid
+tab:ci,Tier 0,IFD,"[0.00, 2.22]","[0.00, 2.22]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 0,IFD
+tab:ci,Tier 0,Judge (pool order),"[0.00, 2.14]","[0.00, 2.14]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 0,Judge (pool order)
+tab:ci,Tier 0,Judge,"[0.00, 2.07]","[0.00, 2.07]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 0,Judge
+tab:ci,Tier 0,RDS+,"[0.00, 0.00]","[0.00, 0.00]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 0,RDS+
+tab:ci,Tier 1,Random,"[0.75, 1.26]","[0.75, 1.26]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 1,Random
+tab:ci,Tier 1,PPL-high,"[7.28, 8.15]","[7.28, 8.15]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 1,PPL-high
+tab:ci,Tier 1,PPL-low,"[0.00, 0.00]","[0.00, 0.00]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 1,PPL-low
+tab:ci,Tier 1,PPL-mid,"[1.38, 1.97]","[1.38, 1.97]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 1,PPL-mid
+tab:ci,Tier 1,IFD,"[3.94, 4.77]","[3.94, 4.77]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 1,IFD
+tab:ci,Tier 1,Judge (pool order),"[0.07, 0.29]","[0.07, 0.29]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 1,Judge (pool order)
+tab:ci,Tier 1,Judge,"[0.15, 0.43]","[0.15, 0.43]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 1,Judge
+tab:ci,Tier 1,RDS+,"[0.74, 1.19]","[0.74, 1.19]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 1,RDS+
+tab:ci,Tier 2,Random,"[0.43, 1.70]","[0.43, 1.70]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 2,Random
+tab:ci,Tier 2,PPL-high,"[4.56, 7.33]","[4.56, 7.33]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 2,PPL-high
+tab:ci,Tier 2,PPL-low,"[0.00, 0.00]","[0.00, 0.00]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 2,PPL-low
+tab:ci,Tier 2,PPL-mid,"[0.62, 2.12]","[0.62, 2.12]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 2,PPL-mid
+tab:ci,Tier 2,IFD,"[1.38, 3.18]","[1.38, 3.18]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 2,IFD
+tab:ci,Tier 2,Judge (pool order),"[0.00, 0.68]","[0.00, 0.68]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 2,Judge (pool order)
+tab:ci,Tier 2,Judge,"[0.10, 0.93]","[0.10, 0.93]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 2,Judge
+tab:ci,Tier 2,RDS+,"[0.00, 0.23]","[0.00, 0.23]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 2,RDS+
+tab:ci,Tier 3,Random,"[0.60, 1.46]","[0.60, 1.46]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 3,Random
+tab:ci,Tier 3,PPL-high,"[0.46, 1.29]","[0.46, 1.29]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 3,PPL-high
+tab:ci,Tier 3,PPL-low,"[0.00, 0.16]","[0.00, 0.16]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 3,PPL-low
+tab:ci,Tier 3,PPL-mid,"[0.93, 1.92]","[0.93, 1.92]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 3,PPL-mid
+tab:ci,Tier 3,IFD,"[2.35, 3.76]","[2.35, 3.76]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 3,IFD
+tab:ci,Tier 3,Judge (pool order),"[0.39, 1.10]","[0.39, 1.10]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 3,Judge (pool order)
+tab:ci,Tier 3,Judge,"[0.20, 0.84]","[0.20, 0.84]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 3,Judge
+tab:ci,Tier 3,RDS+,"[0.53, 1.35]","[0.53, 1.35]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 3,RDS+
+tab:ci,Tier 4,Random,"[0.59, 1.42]","[0.59, 1.42]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 4,Random
+tab:ci,Tier 4,PPL-high,"[0.00, 0.20]","[0.00, 0.20]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 4,PPL-high
+tab:ci,Tier 4,PPL-low,"[0.05, 0.41]","[0.05, 0.41]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 4,PPL-low
+tab:ci,Tier 4,PPL-mid,"[0.50, 1.47]","[0.50, 1.47]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 4,PPL-mid
+tab:ci,Tier 4,IFD,"[0.43, 1.21]","[0.43, 1.21]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 4,IFD
+tab:ci,Tier 4,Judge (pool order),"[0.86, 1.83]","[0.86, 1.83]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 4,Judge (pool order)
+tab:ci,Tier 4,Judge,"[0.65, 1.55]","[0.65, 1.55]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 4,Judge
+tab:ci,Tier 4,RDS+,"[0.10, 0.57]","[0.10, 0.57]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 4,RDS+
+tab:ci,Tier 5,Random,"[0.96, 1.04]","[0.96, 1.04]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 5,Random
+tab:ci,Tier 5,PPL-high,"[0.06, 0.11]","[0.06, 0.11]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 5,PPL-high
+tab:ci,Tier 5,PPL-low,"[1.17, 1.23]","[1.17, 1.23]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 5,PPL-low
+tab:ci,Tier 5,PPL-mid,"[0.87, 0.96]","[0.87, 0.96]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 5,PPL-mid
+tab:ci,Tier 5,IFD,"[0.38, 0.50]","[0.38, 0.50]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 5,IFD
+tab:ci,Tier 5,Judge (pool order),"[1.08, 1.16]","[1.08, 1.16]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 5,Judge (pool order)
+tab:ci,Tier 5,Judge,"[1.10, 1.16]","[1.10, 1.16]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 5,Judge
+tab:ci,Tier 5,RDS+,"[1.03, 1.10]","[1.03, 1.10]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Tier 5,RDS+
+tab:ci,Unidentified,Random,"[0.51, 1.61]","[0.51, 1.61]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Unidentified,Random
+tab:ci,Unidentified,PPL-high,"[0.98, 2.30]","[0.98, 2.30]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Unidentified,PPL-high
+tab:ci,Unidentified,PPL-low,"[1.52, 3.05]","[1.52, 3.05]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Unidentified,PPL-low
+tab:ci,Unidentified,PPL-mid,"[0.09, 0.86]","[0.09, 0.86]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Unidentified,PPL-mid
+tab:ci,Unidentified,IFD,"[1.40, 3.04]","[1.40, 3.04]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Unidentified,IFD
+tab:ci,Unidentified,Judge (pool order),"[0.34, 1.32]","[0.34, 1.32]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Unidentified,Judge (pool order)
+tab:ci,Unidentified,Judge,"[0.34, 1.32]","[0.34, 1.32]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Unidentified,Judge
+tab:ci,Unidentified,RDS+,"[0.56, 1.72]","[0.56, 1.72]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Unidentified,RDS+
+tab:ci,Unlisted,Random,"[0.00, 2.73]","[0.00, 2.73]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Unlisted,Random
+tab:ci,Unlisted,PPL-high,"[0.00, 3.85]","[0.00, 3.85]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Unlisted,PPL-high
+tab:ci,Unlisted,PPL-low,"[0.00, 0.00]","[0.00, 0.00]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Unlisted,PPL-low
+tab:ci,Unlisted,PPL-mid,"[0.00, 0.00]","[0.00, 0.00]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Unlisted,PPL-mid
+tab:ci,Unlisted,IFD,"[0.00, 0.00]","[0.00, 0.00]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Unlisted,IFD
+tab:ci,Unlisted,Judge (pool order),"[0.00, 4.76]","[0.00, 4.76]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Unlisted,Judge (pool order)
+tab:ci,Unlisted,Judge,"[0.00, 2.73]","[0.00, 2.73]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Unlisted,Judge
+tab:ci,Unlisted,RDS+,"[0.00, 3.12]","[0.00, 3.12]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Unlisted,RDS+
+tab:ci,Math,Random,"[0.88, 1.12]","[0.88, 1.12]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Math,Random
+tab:ci,Math,PPL-high,"[0.00, 0.00]","[0.00, 0.00]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Math,PPL-high
+tab:ci,Math,PPL-low,"[2.89, 3.07]","[2.89, 3.07]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Math,PPL-low
+tab:ci,Math,PPL-mid,"[0.13, 0.30]","[0.13, 0.30]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Math,PPL-mid
+tab:ci,Math,IFD,"[0.41, 0.63]","[0.41, 0.63]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Math,IFD
+tab:ci,Math,Judge (pool order),"[1.05, 1.30]","[1.05, 1.30]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Math,Judge (pool order)
+tab:ci,Math,Judge,"[1.15, 1.41]","[1.15, 1.41]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Math,Judge
+tab:ci,Math,RDS+,"[1.63, 1.82]","[1.63, 1.82]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Math,RDS+
+tab:ci,Multilingual,Random,"[0.83, 1.18]","[0.83, 1.18]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Multilingual,Random
+tab:ci,Multilingual,PPL-high,"[5.01, 5.46]","[5.01, 5.46]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Multilingual,PPL-high
+tab:ci,Multilingual,PPL-low,"[0.00, 0.00]","[0.00, 0.00]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Multilingual,PPL-low
+tab:ci,Multilingual,PPL-mid,"[1.13, 1.52]","[1.13, 1.52]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Multilingual,PPL-mid
+tab:ci,Multilingual,IFD,"[3.06, 3.55]","[3.06, 3.55]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Multilingual,IFD
+tab:ci,Multilingual,Judge (pool order),"[0.33, 0.58]","[0.33, 0.58]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Multilingual,Judge (pool order)
+tab:ci,Multilingual,Judge,"[0.35, 0.60]","[0.35, 0.60]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Multilingual,Judge
+tab:ci,Multilingual,RDS+,"[0.91, 1.09]","[0.91, 1.09]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Multilingual,RDS+
+tab:ci,Code,Random,"[0.80, 1.21]","[0.80, 1.21]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Code,Random
+tab:ci,Code,PPL-high,"[0.00, 0.00]","[0.00, 0.00]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Code,PPL-high
+tab:ci,Code,PPL-low,"[0.03, 0.17]","[0.03, 0.17]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Code,PPL-low
+tab:ci,Code,PPL-mid,"[1.69, 2.21]","[1.69, 2.21]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Code,PPL-mid
+tab:ci,Code,IFD,"[0.07, 0.26]","[0.07, 0.26]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Code,IFD
+tab:ci,Code,Judge (pool order),"[1.31, 1.79]","[1.31, 1.79]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Code,Judge (pool order)
+tab:ci,Code,Judge,"[1.21, 1.68]","[1.21, 1.68]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Code,Judge
+tab:ci,Code,RDS+,"[0.43, 0.74]","[0.43, 0.74]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Code,RDS+
+tab:ci,Chat,Random,"[0.77, 1.24]","[0.77, 1.24]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Chat,Random
+tab:ci,Chat,PPL-high,"[0.19, 0.46]","[0.19, 0.46]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Chat,PPL-high
+tab:ci,Chat,PPL-low,"[0.00, 0.00]","[0.00, 0.00]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Chat,PPL-low
+tab:ci,Chat,PPL-mid,"[0.84, 1.34]","[0.84, 1.34]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Chat,PPL-mid
+tab:ci,Chat,IFD,"[0.52, 0.93]","[0.52, 0.93]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Chat,IFD
+tab:ci,Chat,Judge (pool order),"[0.80, 1.25]","[0.80, 1.25]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Chat,Judge (pool order)
+tab:ci,Chat,Judge,"[0.81, 1.29]","[0.81, 1.29]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Chat,Judge
+tab:ci,Chat,RDS+,"[0.42, 0.80]","[0.42, 0.80]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Chat,RDS+
+tab:ci,Safety,Random,"[0.77, 1.24]","[0.77, 1.24]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Safety,Random
+tab:ci,Safety,PPL-high,"[0.00, 0.08]","[0.00, 0.08]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Safety,PPL-high
+tab:ci,Safety,PPL-low,"[0.00, 0.00]","[0.00, 0.00]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Safety,PPL-low
+tab:ci,Safety,PPL-mid,"[0.60, 1.03]","[0.60, 1.03]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Safety,PPL-mid
+tab:ci,Safety,IFD,"[0.74, 1.19]","[0.74, 1.19]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Safety,IFD
+tab:ci,Safety,Judge (pool order),"[0.54, 0.94]","[0.54, 0.94]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Safety,Judge (pool order)
+tab:ci,Safety,Judge,"[0.46, 0.85]","[0.46, 0.85]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Safety,Judge
+tab:ci,Safety,RDS+,"[0.03, 0.21]","[0.03, 0.21]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Safety,RDS+
+tab:ci,General,Random,"[0.74, 1.27]","[0.74, 1.27]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,General,Random
+tab:ci,General,PPL-high,"[0.00, 0.00]","[0.00, 0.00]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,General,PPL-high
+tab:ci,General,PPL-low,"[0.13, 0.41]","[0.13, 0.41]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,General,PPL-low
+tab:ci,General,PPL-mid,"[1.41, 2.08]","[1.41, 2.08]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,General,PPL-mid
+tab:ci,General,IFD,"[0.04, 0.23]","[0.04, 0.23]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,General,IFD
+tab:ci,General,Judge (pool order),"[0.48, 0.92]","[0.48, 0.92]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,General,Judge (pool order)
+tab:ci,General,Judge,"[0.50, 0.94]","[0.50, 0.94]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,General,Judge
+tab:ci,General,RDS+,"[0.77, 1.29]","[0.77, 1.29]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,General,RDS+
+tab:ci,Instr. following,Random,"[0.54, 1.49]","[0.54, 1.49]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Instr. following,Random
+tab:ci,Instr. following,PPL-high,"[0.00, 0.44]","[0.00, 0.44]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Instr. following,PPL-high
+tab:ci,Instr. following,PPL-low,"[0.00, 0.00]","[0.00, 0.00]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Instr. following,PPL-low
+tab:ci,Instr. following,PPL-mid,"[0.98, 2.38]","[0.98, 2.38]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Instr. following,PPL-mid
+tab:ci,Instr. following,IFD,"[0.13, 0.77]","[0.13, 0.77]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Instr. following,IFD
+tab:ci,Instr. following,Judge (pool order),"[1.43, 2.73]","[1.43, 2.73]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Instr. following,Judge (pool order)
+tab:ci,Instr. following,Judge,"[0.97, 2.12]","[0.97, 2.12]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Instr. following,Judge
+tab:ci,Instr. following,RDS+,"[0.07, 0.55]","[0.07, 0.55]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Instr. following,RDS+
+tab:ci,Science,Random,"[0.36, 1.79]","[0.36, 1.79]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Science,Random
+tab:ci,Science,PPL-high,"[0.00, 1.14]","[0.00, 1.14]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Science,PPL-high
+tab:ci,Science,PPL-low,"[0.00, 0.00]","[0.00, 0.00]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Science,PPL-low
+tab:ci,Science,PPL-mid,"[0.00, 0.95]","[0.00, 0.95]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Science,PPL-mid
+tab:ci,Science,IFD,"[0.00, 0.00]","[0.00, 0.00]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Science,IFD
+tab:ci,Science,Judge (pool order),"[0.16, 1.37]","[0.16, 1.37]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Science,Judge (pool order)
+tab:ci,Science,Judge,"[0.00, 0.84]","[0.00, 0.84]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Science,Judge
+tab:ci,Science,RDS+,"[0.00, 0.00]","[0.00, 0.00]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Science,RDS+
+tab:ci,Other,Random,"[0.00, 2.14]","[0.00, 2.14]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Other,Random
+tab:ci,Other,PPL-high,"[0.00, 0.00]","[0.00, 0.00]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Other,PPL-high
+tab:ci,Other,PPL-low,"[0.00, 0.70]","[0.00, 0.70]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Other,PPL-low
+tab:ci,Other,PPL-mid,"[0.00, 2.14]","[0.00, 2.14]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Other,PPL-mid
+tab:ci,Other,IFD,"[0.00, 0.00]","[0.00, 0.00]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Other,IFD
+tab:ci,Other,Judge (pool order),"[0.00, 1.82]","[0.00, 1.82]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Other,Judge (pool order)
+tab:ci,Other,Judge,"[0.00, 2.13]","[0.00, 2.13]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Other,Judge
+tab:ci,Other,RDS+,"[0.00, 1.13]","[0.00, 1.13]",audit/results/acl2027/W5/rr_bootstrap_ci.csv,match,,tab_ci,Other,RDS+
+tab:source,Judge rating All rows,Tier coefficient (against tier 5) 0,-0.43,-0.43,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Judge rating | All rows,Tier coefficient (against tier 5) 0
+tab:source,Judge rating All rows,Tier coefficient (against tier 5) 1,-0.44,-0.44,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Judge rating | All rows,Tier coefficient (against tier 5) 1
+tab:source,Judge rating All rows,Tier coefficient (against tier 5) 2,-0.51,-0.51,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Judge rating | All rows,Tier coefficient (against tier 5) 2
+tab:source,Judge rating All rows,Tier coefficient (against tier 5) 3,-0.52,-0.52,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Judge rating | All rows,Tier coefficient (against tier 5) 3
+tab:source,Judge rating All rows,Tier coefficient (against tier 5) 4,+0.16,+0.16,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Judge rating | All rows,Tier coefficient (against tier 5) 4
+tab:source,Judge rating All rows,Adds to R² Tier,0.007,0.007,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Judge rating | All rows,Adds to R² Tier
+tab:source,Judge rating All rows,Adds to R² Source,0.079,0.079,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Judge rating | All rows,Adds to R² Source
+tab:source,Judge rating Aya only,Tier coefficient (against tier 5) 0,-0.11,-0.11,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Judge rating | Aya only,Tier coefficient (against tier 5) 0
+tab:source,Judge rating Aya only,Tier coefficient (against tier 5) 1,-0.88,-0.88,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Judge rating | Aya only,Tier coefficient (against tier 5) 1
+tab:source,Judge rating Aya only,Tier coefficient (against tier 5) 2,-0.78,-0.78,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Judge rating | Aya only,Tier coefficient (against tier 5) 2
+tab:source,Judge rating Aya only,Tier coefficient (against tier 5) 3,-0.56,-0.56,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Judge rating | Aya only,Tier coefficient (against tier 5) 3
+tab:source,Judge rating Aya only,Tier coefficient (against tier 5) 4,-0.07,-0.07,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Judge rating | Aya only,Tier coefficient (against tier 5) 4
+tab:source,Judge rating Aya only,Adds to R² Tier,0.080,0.080,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Judge rating | Aya only,Adds to R² Tier
+tab:source,Judge rating MURI-IT only,Tier coefficient (against tier 5) 1,+0.61,+0.61,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Judge rating | MURI-IT only,Tier coefficient (against tier 5) 1
+tab:source,Judge rating MURI-IT only,Adds to R² Tier,0.039,0.039,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Judge rating | MURI-IT only,Adds to R² Tier
+tab:source,Response loss All rows,Tier coefficient (against tier 5) 0,0.00,-0.00,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Response loss | All rows,Tier coefficient (against tier 5) 0
+tab:source,Response loss All rows,Tier coefficient (against tier 5) 1,+0.37,+0.37,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Response loss | All rows,Tier coefficient (against tier 5) 1
+tab:source,Response loss All rows,Tier coefficient (against tier 5) 2,+0.74,+0.74,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Response loss | All rows,Tier coefficient (against tier 5) 2
+tab:source,Response loss All rows,Tier coefficient (against tier 5) 3,-0.47,-0.47,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Response loss | All rows,Tier coefficient (against tier 5) 3
+tab:source,Response loss All rows,Tier coefficient (against tier 5) 4,-0.12,-0.12,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Response loss | All rows,Tier coefficient (against tier 5) 4
+tab:source,Response loss All rows,Adds to R² Tier,0.046,0.046,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Response loss | All rows,Adds to R² Tier
+tab:source,Response loss All rows,Adds to R² Source,0.214,0.214,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Response loss | All rows,Adds to R² Source
+tab:source,Response loss Aya only,Tier coefficient (against tier 5) 0,+0.71,+0.71,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Response loss | Aya only,Tier coefficient (against tier 5) 0
+tab:source,Response loss Aya only,Tier coefficient (against tier 5) 1,+0.46,+0.46,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Response loss | Aya only,Tier coefficient (against tier 5) 1
+tab:source,Response loss Aya only,Tier coefficient (against tier 5) 2,+0.86,+0.86,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Response loss | Aya only,Tier coefficient (against tier 5) 2
+tab:source,Response loss Aya only,Tier coefficient (against tier 5) 3,-0.36,-0.36,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Response loss | Aya only,Tier coefficient (against tier 5) 3
+tab:source,Response loss Aya only,Tier coefficient (against tier 5) 4,0.00,+0.00,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Response loss | Aya only,Tier coefficient (against tier 5) 4
+tab:source,Response loss Aya only,Adds to R² Tier,0.096,0.096,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Response loss | Aya only,Adds to R² Tier
+tab:source,Response loss MURI-IT only,Tier coefficient (against tier 5) 1,+0.95,+0.95,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Response loss | MURI-IT only,Tier coefficient (against tier 5) 1
+tab:source,Response loss MURI-IT only,Adds to R² Tier,0.068,0.068,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,Response loss | MURI-IT only,Adds to R² Tier
+tab:source,IFD All rows,Tier coefficient (against tier 5) 0,-0.08,-0.08,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,IFD | All rows,Tier coefficient (against tier 5) 0
+tab:source,IFD All rows,Tier coefficient (against tier 5) 1,-0.01,-0.01,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,IFD | All rows,Tier coefficient (against tier 5) 1
+tab:source,IFD All rows,Tier coefficient (against tier 5) 2,+0.02,+0.02,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,IFD | All rows,Tier coefficient (against tier 5) 2
+tab:source,IFD All rows,Tier coefficient (against tier 5) 3,+0.06,+0.06,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,IFD | All rows,Tier coefficient (against tier 5) 3
+tab:source,IFD All rows,Tier coefficient (against tier 5) 4,+0.03,+0.03,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,IFD | All rows,Tier coefficient (against tier 5) 4
+tab:source,IFD All rows,Adds to R² Tier,0.007,0.007,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,IFD | All rows,Adds to R² Tier
+tab:source,IFD All rows,Adds to R² Source,0.110,0.110,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,IFD | All rows,Adds to R² Source
+tab:source,IFD Aya only,Tier coefficient (against tier 5) 0,-0.14,-0.14,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,IFD | Aya only,Tier coefficient (against tier 5) 0
+tab:source,IFD Aya only,Tier coefficient (against tier 5) 1,-0.03,-0.03,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,IFD | Aya only,Tier coefficient (against tier 5) 1
+tab:source,IFD Aya only,Tier coefficient (against tier 5) 2,-0.03,-0.03,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,IFD | Aya only,Tier coefficient (against tier 5) 2
+tab:source,IFD Aya only,Tier coefficient (against tier 5) 3,+0.03,+0.03,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,IFD | Aya only,Tier coefficient (against tier 5) 3
+tab:source,IFD Aya only,Tier coefficient (against tier 5) 4,-0.02,-0.02,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,IFD | Aya only,Tier coefficient (against tier 5) 4
+tab:source,IFD Aya only,Adds to R² Tier,0.011,0.011,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,IFD | Aya only,Adds to R² Tier
+tab:source,IFD MURI-IT only,Tier coefficient (against tier 5) 1,-0.11,-0.11,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,IFD | MURI-IT only,Tier coefficient (against tier 5) 1
+tab:source,IFD MURI-IT only,Adds to R² Tier,0.063,0.063,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,IFD | MURI-IT only,Adds to R² Tier
+tab:source,RDS+ All rows,Tier coefficient (against tier 5) 0,0.00,+0.00,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,RDS+ | All rows,Tier coefficient (against tier 5) 0
+tab:source,RDS+ All rows,Tier coefficient (against tier 5) 1,+0.11,+0.11,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,RDS+ | All rows,Tier coefficient (against tier 5) 1
+tab:source,RDS+ All rows,Tier coefficient (against tier 5) 2,+0.02,+0.02,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,RDS+ | All rows,Tier coefficient (against tier 5) 2
+tab:source,RDS+ All rows,Tier coefficient (against tier 5) 3,+0.05,+0.05,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,RDS+ | All rows,Tier coefficient (against tier 5) 3
+tab:source,RDS+ All rows,Tier coefficient (against tier 5) 4,-0.11,-0.11,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,RDS+ | All rows,Tier coefficient (against tier 5) 4
+tab:source,RDS+ All rows,Adds to R² Tier,0.086,0.086,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,RDS+ | All rows,Adds to R² Tier
+tab:source,RDS+ All rows,Adds to R² Source,0.142,0.142,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,RDS+ | All rows,Adds to R² Source
+tab:source,RDS+ Aya only,Tier coefficient (against tier 5) 0,-0.01,-0.01,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,RDS+ | Aya only,Tier coefficient (against tier 5) 0
+tab:source,RDS+ Aya only,Tier coefficient (against tier 5) 1,+0.11,+0.11,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,RDS+ | Aya only,Tier coefficient (against tier 5) 1
+tab:source,RDS+ Aya only,Tier coefficient (against tier 5) 2,+0.01,+0.01,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,RDS+ | Aya only,Tier coefficient (against tier 5) 2
+tab:source,RDS+ Aya only,Tier coefficient (against tier 5) 3,+0.06,+0.06,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,RDS+ | Aya only,Tier coefficient (against tier 5) 3
+tab:source,RDS+ Aya only,Tier coefficient (against tier 5) 4,-0.20,-0.20,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,RDS+ | Aya only,Tier coefficient (against tier 5) 4
+tab:source,RDS+ Aya only,Adds to R² Tier,0.300,0.300,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,RDS+ | Aya only,Adds to R² Tier
+tab:source,RDS+ MURI-IT only,Tier coefficient (against tier 5) 1,+0.04,+0.04,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,RDS+ | MURI-IT only,Tier coefficient (against tier 5) 1
+tab:source,RDS+ MURI-IT only,Adds to R² Tier,0.047,0.047,audit/results/acl2027/W8/source_vs_language.csv,match,,tab_source,RDS+ | MURI-IT only,Adds to R² Tier
+tab:singlesource,Random,MURI-IT only 0,0.81,"0.81 [0.68, 1.36]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Random,MURI-IT only 0
+tab:singlesource,Random,MURI-IT only 1,0.89,"0.89 [0.68, 1.36]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Random,MURI-IT only 1
+tab:singlesource,Random,MURI-IT only 2,1.11,"1.11 [0.68, 1.36]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Random,MURI-IT only 2
+tab:singlesource,Random,MURI-IT only 3,1.08,"1.08 [0.68, 1.36]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Random,MURI-IT only 3
+tab:singlesource,Random,MURI-IT only 4,1.13,"1.13 [0.68, 1.36]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Random,MURI-IT only 4
+tab:singlesource,Random,MURI-IT only 5,0.97,"0.97 [0.68, 1.36]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Random,MURI-IT only 5
+tab:singlesource,Random,Aya only 0,0.94,"0.94 [0.60, 1.43]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Random,Aya only 0
+tab:singlesource,Random,Aya only 1,0.84,"0.84 [0.68, 1.36]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Random,Aya only 1
+tab:singlesource,Random,Aya only 2,1.00,"1.00 [0.68, 1.36]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Random,Aya only 2
+tab:singlesource,Random,Aya only 3,1.10,"1.10 [0.68, 1.36]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Random,Aya only 3
+tab:singlesource,Random,Aya only 4,1.01,"1.01 [0.68, 1.36]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Random,Aya only 4
+tab:singlesource,Random,Aya only 5,1.09,"1.09 [0.68, 1.36]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Random,Aya only 5
+tab:singlesource,PPL-high,MURI-IT only 0,1.68,"1.68 [1.27, 2.10]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-high,MURI-IT only 0
+tab:singlesource,PPL-high,MURI-IT only 1,2.28,"2.28 [1.84, 2.75]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-high,MURI-IT only 1
+tab:singlesource,PPL-high,MURI-IT only 2,1.92,"1.92 [1.48, 2.33]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-high,MURI-IT only 2
+tab:singlesource,PPL-high,MURI-IT only 3,0.00,"0.00 [0.00, 0.00]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-high,MURI-IT only 3
+tab:singlesource,PPL-high,MURI-IT only 4,0.08,"0.08 [0.00, 0.20]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-high,MURI-IT only 4
+tab:singlesource,PPL-high,MURI-IT only 5,0.04,"0.04 [0.00, 0.13]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-high,MURI-IT only 5
+tab:singlesource,PPL-high,Aya only 0,2.75,"2.75 [2.09, 3.33]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-high,Aya only 0
+tab:singlesource,PPL-high,Aya only 1,1.20,"1.20 [0.85, 1.62]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-high,Aya only 1
+tab:singlesource,PPL-high,Aya only 2,2.08,"2.08 [1.65, 2.55]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-high,Aya only 2
+tab:singlesource,PPL-high,Aya only 3,0.32,"0.32 [0.12, 0.53]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-high,Aya only 3
+tab:singlesource,PPL-high,Aya only 4,0.16,"0.16 [0.04, 0.34]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-high,Aya only 4
+tab:singlesource,PPL-high,Aya only 5,0.08,"0.08 [0.00, 0.27]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-high,Aya only 5
+tab:singlesource,PPL-low,MURI-IT only 0,0.88,"0.88 [0.56, 1.23]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-low,MURI-IT only 0
+tab:singlesource,PPL-low,MURI-IT only 1,1.00,"1.00 [0.63, 1.35]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-low,MURI-IT only 1
+tab:singlesource,PPL-low,MURI-IT only 2,0.64,"0.64 [0.36, 0.95]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-low,MURI-IT only 2
+tab:singlesource,PPL-low,MURI-IT only 3,1.44,"1.44 [1.10, 1.94]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-low,MURI-IT only 3
+tab:singlesource,PPL-low,MURI-IT only 4,0.96,"0.96 [0.64, 1.34]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-low,MURI-IT only 4
+tab:singlesource,PPL-low,MURI-IT only 5,1.08,"1.08 [0.69, 1.39]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-low,MURI-IT only 5
+tab:singlesource,PPL-low,Aya only 0,0.84,"0.84 [0.43, 1.29]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-low,Aya only 0
+tab:singlesource,PPL-low,Aya only 1,1.32,"1.32 [0.98, 1.72]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-low,Aya only 1
+tab:singlesource,PPL-low,Aya only 2,0.92,"0.92 [0.52, 1.25]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-low,Aya only 2
+tab:singlesource,PPL-low,Aya only 3,1.76,"1.76 [1.36, 2.18]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-low,Aya only 3
+tab:singlesource,PPL-low,Aya only 4,0.96,"0.96 [0.63, 1.35]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-low,Aya only 4
+tab:singlesource,PPL-low,Aya only 5,0.16,"0.16 [0.04, 0.42]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-low,Aya only 5
+tab:singlesource,PPL-mid,MURI-IT only 0,0.56,"0.56 [0.29, 0.83]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-mid,MURI-IT only 0
+tab:singlesource,PPL-mid,MURI-IT only 1,0.28,"0.28 [0.08, 0.51]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-mid,MURI-IT only 1
+tab:singlesource,PPL-mid,MURI-IT only 2,0.60,"0.60 [0.28, 0.86]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-mid,MURI-IT only 2
+tab:singlesource,PPL-mid,MURI-IT only 3,1.88,"1.88 [1.46, 2.35]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-mid,MURI-IT only 3
+tab:singlesource,PPL-mid,MURI-IT only 4,1.32,"1.32 [0.92, 1.74]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-mid,MURI-IT only 4
+tab:singlesource,PPL-mid,MURI-IT only 5,1.36,"1.36 [1.01, 1.83]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-mid,MURI-IT only 5
+tab:singlesource,PPL-mid,Aya only 0,0.96,"0.96 [0.49, 1.47]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-mid,Aya only 0
+tab:singlesource,PPL-mid,Aya only 1,1.28,"1.28 [0.92, 1.74]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-mid,Aya only 1
+tab:singlesource,PPL-mid,Aya only 2,0.48,"0.48 [0.16, 0.71]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-mid,Aya only 2
+tab:singlesource,PPL-mid,Aya only 3,1.04,"1.04 [0.64, 1.38]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-mid,Aya only 3
+tab:singlesource,PPL-mid,Aya only 4,1.24,"1.24 [0.89, 1.71]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-mid,Aya only 4
+tab:singlesource,PPL-mid,Aya only 5,1.00,"1.00 [0.68, 1.41]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,PPL-mid,Aya only 5
+tab:singlesource,IFD,MURI-IT only 0,0.32,"0.32 [0.15, 0.59]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,IFD,MURI-IT only 0
+tab:singlesource,IFD,MURI-IT only 1,0.48,"0.48 [0.25, 0.76]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,IFD,MURI-IT only 1
+tab:singlesource,IFD,MURI-IT only 2,0.56,"0.56 [0.29, 0.85]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,IFD,MURI-IT only 2
+tab:singlesource,IFD,MURI-IT only 3,1.92,"1.92 [1.43, 2.37]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,IFD,MURI-IT only 3
+tab:singlesource,IFD,MURI-IT only 4,1.44,"1.44 [1.00, 1.83]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,IFD,MURI-IT only 4
+tab:singlesource,IFD,MURI-IT only 5,1.28,"1.28 [0.92, 1.68]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,IFD,MURI-IT only 5
+tab:singlesource,IFD,Aya only 0,2.21,"2.21 [1.68, 2.88]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,IFD,Aya only 0
+tab:singlesource,IFD,Aya only 1,1.88,"1.88 [1.38, 2.25]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,IFD,Aya only 1
+tab:singlesource,IFD,Aya only 2,0.80,"0.80 [0.52, 1.14]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,IFD,Aya only 2
+tab:singlesource,IFD,Aya only 3,0.88,"0.88 [0.57, 1.27]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,IFD,Aya only 3
+tab:singlesource,IFD,Aya only 4,0.24,"0.24 [0.08, 0.45]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,IFD,Aya only 4
+tab:singlesource,IFD,Aya only 5,0.40,"0.40 [0.19, 0.66]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,IFD,Aya only 5
+tab:singlesource,SemDeDup,MURI-IT only 0,0.20,0.20,"audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,SemDeDup,MURI-IT only 0
+tab:singlesource,SemDeDup,MURI-IT only 1,0.80,0.80,"audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,SemDeDup,MURI-IT only 1
+tab:singlesource,SemDeDup,MURI-IT only 2,0.20,0.20,"audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,SemDeDup,MURI-IT only 2
+tab:singlesource,SemDeDup,MURI-IT only 3,1.00,1.00,"audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,SemDeDup,MURI-IT only 3
+tab:singlesource,SemDeDup,MURI-IT only 4,1.08,1.08,"audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,SemDeDup,MURI-IT only 4
+tab:singlesource,SemDeDup,MURI-IT only 5,2.72,2.72,"audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,SemDeDup,MURI-IT only 5
+tab:singlesource,SemDeDup,Aya only 0,0.84,0.84,"audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,SemDeDup,Aya only 0
+tab:singlesource,SemDeDup,Aya only 1,1.20,1.20,"audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,SemDeDup,Aya only 1
+tab:singlesource,SemDeDup,Aya only 2,0.20,0.20,"audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,SemDeDup,Aya only 2
+tab:singlesource,SemDeDup,Aya only 3,1.08,1.08,"audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,SemDeDup,Aya only 3
+tab:singlesource,SemDeDup,Aya only 4,1.00,1.00,"audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,SemDeDup,Aya only 4
+tab:singlesource,SemDeDup,Aya only 5,1.64,1.64,"audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,SemDeDup,Aya only 5
+tab:singlesource,Judge,MURI-IT only 0,0.43,"0.43 [0.24, 0.75]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Judge,MURI-IT only 0
+tab:singlesource,Judge,MURI-IT only 1,0.53,"0.53 [0.28, 0.80]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Judge,MURI-IT only 1
+tab:singlesource,Judge,MURI-IT only 2,0.53,"0.53 [0.33, 0.90]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Judge,MURI-IT only 2
+tab:singlesource,Judge,MURI-IT only 3,1.43,"1.43 [1.06, 1.83]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Judge,MURI-IT only 3
+tab:singlesource,Judge,MURI-IT only 4,1.41,"1.41 [0.94, 1.77]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Judge,MURI-IT only 4
+tab:singlesource,Judge,MURI-IT only 5,1.67,"1.67 [1.27, 2.06]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Judge,MURI-IT only 5
+tab:singlesource,Judge,Aya only 0,0.84,"0.84 [0.44, 1.25]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Judge,Aya only 0
+tab:singlesource,Judge,Aya only 1,0.84,"0.84 [0.55, 1.18]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Judge,Aya only 1
+tab:singlesource,Judge,Aya only 2,0.65,"0.65 [0.28, 0.82]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Judge,Aya only 2
+tab:singlesource,Judge,Aya only 3,1.09,"1.09 [0.71, 1.42]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Judge,Aya only 3
+tab:singlesource,Judge,Aya only 4,1.02,"1.02 [0.83, 1.53]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Judge,Aya only 4
+tab:singlesource,Judge,Aya only 5,1.50,"1.50 [1.15, 1.92]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,Judge,Aya only 5
+tab:singlesource,RDS+,MURI-IT only 0,0.00,"0.00 [0.00, 0.00]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,RDS+,MURI-IT only 0
+tab:singlesource,RDS+,MURI-IT only 1,0.40,"0.40 [0.16, 0.61]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,RDS+,MURI-IT only 1
+tab:singlesource,RDS+,MURI-IT only 2,0.00,"0.00 [0.00, 0.12]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,RDS+,MURI-IT only 2
+tab:singlesource,RDS+,MURI-IT only 3,0.64,"0.64 [0.35, 0.97]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,RDS+,MURI-IT only 3
+tab:singlesource,RDS+,MURI-IT only 4,0.36,"0.36 [0.16, 0.60]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,RDS+,MURI-IT only 4
+tab:singlesource,RDS+,MURI-IT only 5,4.60,"4.60 [4.12, 5.10]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,RDS+,MURI-IT only 5
+tab:singlesource,RDS+,Aya only 0,1.79,"1.79 [1.27, 2.33]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,RDS+,Aya only 0
+tab:singlesource,RDS+,Aya only 1,0.84,"0.84 [0.52, 1.15]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,RDS+,Aya only 1
+tab:singlesource,RDS+,Aya only 2,0.04,"0.04 [0.00, 0.13]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,RDS+,Aya only 2
+tab:singlesource,RDS+,Aya only 3,1.24,"1.24 [0.93, 1.61]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,RDS+,Aya only 3
+tab:singlesource,RDS+,Aya only 4,0.16,"0.16 [0.04, 0.34]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,RDS+,Aya only 4
+tab:singlesource,RDS+,Aya only 5,2.19,"2.19 [1.70, 2.67]","audit/results/acl2027/B1/{muri,aya}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",match,,singlesource,RDS+,Aya only 5
+tab:flores,0,Judge Mean,2.39,2.39 ± 0.14,audit/results/acl2027/B9/per_example_scores.csv.gz,match,,flores,0,Judge Mean
+tab:flores,0,Judge vs. 5,-0.62,"-0.62 [-0.68, -0.56]",audit/results/acl2027/B9/mixed_contrasts.csv,match,,flores,0,Judge vs. 5
+tab:flores,0,Response loss Mean,4.73,4.73 ± 1.66,audit/results/acl2027/B9/per_example_scores.csv.gz,match,,flores,0,Response loss Mean
+tab:flores,0,Response loss vs. 5,+1.43,"+1.43 [1.32, 1.53]",audit/results/acl2027/B9/mixed_contrasts.csv,match,,flores,0,Response loss vs. 5
+tab:flores,0,IFD Mean,0.51,0.51 ± 0.19,audit/results/acl2027/B9/per_example_scores.csv.gz,match,,flores,0,IFD Mean
+tab:flores,0,IFD vs. 5,-0.13,"-0.13 [-0.14, -0.11]",audit/results/acl2027/B9/mixed_contrasts.csv,match,,flores,0,IFD vs. 5
+tab:flores,1,Judge Mean,2.55,2.55 ± 0.16,audit/results/acl2027/B9/per_example_scores.csv.gz,match,,flores,1,Judge Mean
+tab:flores,1,Judge vs. 5,-0.46,"-0.46 [-0.52, -0.40]",audit/results/acl2027/B9/mixed_contrasts.csv,match,,flores,1,Judge vs. 5
+tab:flores,1,Response loss Mean,4.27,4.27 ± 1.72,audit/results/acl2027/B9/per_example_scores.csv.gz,match,,flores,1,Response loss Mean
+tab:flores,1,Response loss vs. 5,+0.96,"+0.96 [0.86, 1.06]",audit/results/acl2027/B9/mixed_contrasts.csv,match,,flores,1,Response loss vs. 5
+tab:flores,1,IFD Mean,0.54,0.54 ± 0.21,audit/results/acl2027/B9/per_example_scores.csv.gz,match,,flores,1,IFD Mean
+tab:flores,1,IFD vs. 5,-0.10,"-0.10 [-0.11, -0.08]",audit/results/acl2027/B9/mixed_contrasts.csv,match,,flores,1,IFD vs. 5
+tab:flores,2,Judge Mean,2.47,2.47 ± 0.22,audit/results/acl2027/B9/per_example_scores.csv.gz,match,,flores,2,Judge Mean
+tab:flores,2,Judge vs. 5,-0.54,"-0.54 [-0.60, -0.48]",audit/results/acl2027/B9/mixed_contrasts.csv,match,,flores,2,Judge vs. 5
+tab:flores,2,Response loss Mean,4.57,4.57 ± 1.17,audit/results/acl2027/B9/per_example_scores.csv.gz,match,,flores,2,Response loss Mean
+tab:flores,2,Response loss vs. 5,+1.26,"+1.26 [1.16, 1.36]",audit/results/acl2027/B9/mixed_contrasts.csv,match,,flores,2,Response loss vs. 5
+tab:flores,2,IFD Mean,0.50,0.50 ± 0.13,audit/results/acl2027/B9/per_example_scores.csv.gz,match,,flores,2,IFD Mean
+tab:flores,2,IFD vs. 5,-0.13,"-0.13 [-0.15, -0.12]",audit/results/acl2027/B9/mixed_contrasts.csv,match,,flores,2,IFD vs. 5
+tab:flores,3,Judge Mean,2.89,2.89 ± 0.20,audit/results/acl2027/B9/per_example_scores.csv.gz,match,,flores,3,Judge Mean
+tab:flores,3,Judge vs. 5,-0.12,"-0.12 [-0.18, -0.06]",audit/results/acl2027/B9/mixed_contrasts.csv,match,,flores,3,Judge vs. 5
+tab:flores,3,Response loss Mean,2.85,2.85 ± 1.20,audit/results/acl2027/B9/per_example_scores.csv.gz,match,,flores,3,Response loss Mean
+tab:flores,3,Response loss vs. 5,-0.46,"-0.46 [-0.56, -0.36]",audit/results/acl2027/B9/mixed_contrasts.csv,match,,flores,3,Response loss vs. 5
+tab:flores,3,IFD Mean,0.68,0.68 ± 0.17,audit/results/acl2027/B9/per_example_scores.csv.gz,match,,flores,3,IFD Mean
+tab:flores,3,IFD vs. 5,+0.05,"+0.05 [0.03, 0.06]",audit/results/acl2027/B9/mixed_contrasts.csv,match,,flores,3,IFD vs. 5
+tab:flores,4,Judge Mean,2.94,2.94 ± 0.17,audit/results/acl2027/B9/per_example_scores.csv.gz,match,,flores,4,Judge Mean
+tab:flores,4,Judge vs. 5,-0.07,"-0.07 [-0.13, -0.01]",audit/results/acl2027/B9/mixed_contrasts.csv,match,,flores,4,Judge vs. 5
+tab:flores,4,Response loss Mean,2.85,2.85 ± 0.73,audit/results/acl2027/B9/per_example_scores.csv.gz,match,,flores,4,Response loss Mean
+tab:flores,4,Response loss vs. 5,-0.46,"-0.46 [-0.56, -0.36]",audit/results/acl2027/B9/mixed_contrasts.csv,match,,flores,4,Response loss vs. 5
+tab:flores,4,IFD Mean,0.68,0.68 ± 0.13,audit/results/acl2027/B9/per_example_scores.csv.gz,match,,flores,4,IFD Mean
+tab:flores,4,IFD vs. 5,+0.05,"+0.05 [0.03, 0.06]",audit/results/acl2027/B9/mixed_contrasts.csv,match,,flores,4,IFD vs. 5
+tab:flores,5,Judge Mean,3.01,3.01 ± 0.11,audit/results/acl2027/B9/per_example_scores.csv.gz,match,,flores,5,Judge Mean
+tab:flores,5,Response loss Mean,3.31,3.31 ± 0.39,audit/results/acl2027/B9/per_example_scores.csv.gz,match,,flores,5,Response loss Mean
+tab:flores,5,IFD Mean,0.63,0.63 ± 0.05,audit/results/acl2027/B9/per_example_scores.csv.gz,match,,flores,5,IFD Mean
+tab:poolcomp,Total,Audit,"10,842","10,842",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Total,Audit
+tab:poolcomp,Total,Language,"24,477","24,477",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Total,Language
+tab:poolcomp,Total,Correction,"37,090","37,090",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Total,Correction
+tab:poolcomp,MURI-IT,Audit,842,842,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,MURI-IT,Audit
+tab:poolcomp,MURI-IT,Language,"14,688","14,688",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,MURI-IT,Language
+tab:poolcomp,MURI-IT,Correction,"7,700","7,700",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,MURI-IT,Correction
+tab:poolcomp,Tier 0,Audit,30,30,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Tier 0,Audit
+tab:poolcomp,Tier 0,Language,30,30,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Tier 0,Language
+tab:poolcomp,Tier 0,Correction,71,71,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Tier 0,Correction
+tab:poolcomp,Tier 1,Audit,"1,087","1,087",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Tier 1,Audit
+tab:poolcomp,Tier 1,Language,"6,920","6,920",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Tier 1,Language
+tab:poolcomp,Tier 1,Correction,"4,031","4,031",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Tier 1,Correction
+tab:poolcomp,Tier 2,Audit,188,188,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Tier 2,Audit
+tab:poolcomp,Tier 2,Language,"6,160","6,160",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Tier 2,Language
+tab:poolcomp,Tier 2,Correction,"3,711","3,711",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Tier 2,Correction
+tab:poolcomp,Tier 3,Audit,397,397,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Tier 3,Audit
+tab:poolcomp,Tier 3,Language,"2,247","2,247",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Tier 3,Language
+tab:poolcomp,Tier 3,Correction,"1,855","1,855",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Tier 3,Correction
+tab:poolcomp,Tier 4,Audit,408,408,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Tier 4,Audit
+tab:poolcomp,Tier 4,Language,408,408,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Tier 4,Language
+tab:poolcomp,Tier 4,Correction,"1,231","1,231",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Tier 4,Correction
+tab:poolcomp,Tier 5,Audit,"8,474","8,474",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Tier 5,Audit
+tab:poolcomp,Tier 5,Language,"8,474","8,474",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Tier 5,Language
+tab:poolcomp,Tier 5,Correction,"25,462","25,462",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Tier 5,Correction
+tab:poolcomp,Unlisted,Audit,22,22,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Unlisted,Audit
+tab:poolcomp,Unlisted,Language,22,22,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Unlisted,Language
+tab:poolcomp,Unlisted,Correction,66,66,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Unlisted,Correction
+tab:poolcomp,Unidentified,Audit,236,236,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Unidentified,Audit
+tab:poolcomp,Unidentified,Language,216,216,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Unidentified,Language
+tab:poolcomp,Unidentified,Correction,663,663,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Unidentified,Correction
+tab:poolcomp,Math,Audit,"3,494","3,494",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Math,Audit
+tab:poolcomp,Math,Language,"3,487","3,487",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Math,Language
+tab:poolcomp,Math,Correction,"10,515","10,515",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Math,Correction
+tab:poolcomp,Multilingual,Audit,"1,995","1,995",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Multilingual,Audit
+tab:poolcomp,Multilingual,Language,"15,648","15,648",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Multilingual,Language
+tab:poolcomp,Multilingual,Correction,"10,353","10,353",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Multilingual,Correction
+tab:poolcomp,Code,Audit,"1,501","1,501",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Code,Audit
+tab:poolcomp,Code,Language,"1,495","1,495",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Code,Language
+tab:poolcomp,Code,Correction,"4,514","4,514",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Code,Correction
+tab:poolcomp,Chat,Audit,"1,224","1,224",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Chat,Audit
+tab:poolcomp,Chat,Language,"1,221","1,221",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Chat,Language
+tab:poolcomp,Chat,Correction,"3,739","3,739",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Chat,Correction
+tab:poolcomp,Safety,Audit,"1,190","1,190",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Safety,Audit
+tab:poolcomp,Safety,Language,"1,190","1,190",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Safety,Language
+tab:poolcomp,Safety,Correction,"3,584","3,584",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Safety,Correction
+tab:poolcomp,General,Audit,974,974,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,General,Audit
+tab:poolcomp,General,Language,972,972,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,General,Language
+tab:poolcomp,General,Correction,"2,941","2,941",pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,General,Correction
+tab:poolcomp,Instr. following,Audit,296,296,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Instr. following,Audit
+tab:poolcomp,Instr. following,Language,296,296,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Instr. following,Language
+tab:poolcomp,Instr. following,Correction,961,961,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Instr. following,Correction
+tab:poolcomp,Science,Audit,112,112,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Science,Audit
+tab:poolcomp,Science,Language,112,112,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Science,Language
+tab:poolcomp,Science,Correction,334,334,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Science,Correction
+tab:poolcomp,Other,Audit,56,56,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Other,Audit
+tab:poolcomp,Other,Language,56,56,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Other,Language
+tab:poolcomp,Other,Correction,149,149,pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows),match,,tab_poolcomp,Other,Correction
+tab:trainrr,Tier 0,Random,1.33 / 0.67,1.33 / 0.67,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 0,Random
+tab:trainrr,Tier 0,PPL-low,0.00 / 0.40,0.00 / 0.40,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 0,PPL-low
+tab:trainrr,Tier 0,PPL-high,0.34 / 0.40,0.34 / 0.40,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 0,PPL-high
+tab:trainrr,Tier 0,Judge (pool order),2.00 / 1.33,2.00 / 1.33,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 0,Judge (pool order)
+tab:trainrr,Tier 1,Random,1.00 / 1.00,1.00 / 1.00,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 1,Random
+tab:trainrr,Tier 1,PPL-low,0.00 / 0.14,0.00 / 0.14,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 1,PPL-low
+tab:trainrr,Tier 1,PPL-high,1.20 / 1.41,1.20 / 1.41,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 1,PPL-high
+tab:trainrr,Tier 1,Judge (pool order),0.04 / 0.24,0.04 / 0.24,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 1,Judge (pool order)
+tab:trainrr,Tier 2,Random,1.05 / 1.02,1.05 / 1.02,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 2,Random
+tab:trainrr,Tier 2,PPL-low,0.00 / 0.03,0.00 / 0.03,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 2,PPL-low
+tab:trainrr,Tier 2,PPL-high,2.60 / 2.33,2.60 / 2.33,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 2,PPL-high
+tab:trainrr,Tier 2,Judge (pool order),0.03 / 0.48,0.03 / 0.48,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 2,Judge (pool order)
+tab:trainrr,Tier 3,Random,0.96 / 0.93,0.96 / 0.93,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 3,Random
+tab:trainrr,Tier 3,PPL-low,0.03 / 0.63,0.03 / 0.63,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 3,PPL-low
+tab:trainrr,Tier 3,PPL-high,0.02 / 0.09,0.02 / 0.09,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 3,PPL-high
+tab:trainrr,Tier 3,Judge (pool order),0.19 / 0.26,0.19 / 0.26,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 3,Judge (pool order)
+tab:trainrr,Tier 4,Random,0.81 / 0.90,0.81 / 0.90,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 4,Random
+tab:trainrr,Tier 4,PPL-low,0.44 / 1.00,0.44 / 1.00,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 4,PPL-low
+tab:trainrr,Tier 4,PPL-high,0.02 / 0.01,0.02 / 0.01,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 4,PPL-high
+tab:trainrr,Tier 4,Judge (pool order),2.45 / 2.04,2.45 / 2.04,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 4,Judge (pool order)
+tab:trainrr,Tier 5,Random,0.99 / 1.01,0.99 / 1.01,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 5,Random
+tab:trainrr,Tier 5,PPL-low,2.77 / 2.48,2.77 / 2.48,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 5,PPL-low
+tab:trainrr,Tier 5,PPL-high,0.00 / 0.01,0.00 / 0.01,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 5,PPL-high
+tab:trainrr,Tier 5,Judge (pool order),2.59 / 2.13,2.59 / 2.13,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Tier 5,Judge (pool order)
+tab:trainrr,Unid.,Random,0.79 / 0.85,0.79 / 0.85,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Unid.,Random
+tab:trainrr,Unid.,PPL-low,3.19 / 2.15,3.19 / 2.15,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Unid.,PPL-low
+tab:trainrr,Unid.,PPL-high,0.19 / 0.26,0.19 / 0.26,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Unid.,PPL-high
+tab:trainrr,Unid.,Judge (pool order),1.99 / 1.48,1.99 / 1.48,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Unid.,Judge (pool order)
+tab:trainrr,Math,Random,1.04 / 1.03,1.04 / 1.03,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Math,Random
+tab:trainrr,Math,PPL-low,6.38 / 3.99,6.38 / 3.99,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Math,PPL-low
+tab:trainrr,Math,PPL-high,0.00 / 0.00,0.00 / 0.00,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Math,PPL-high
+tab:trainrr,Math,Judge (pool order),2.95 / 2.40,2.95 / 2.40,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Math,Judge (pool order)
+tab:trainrr,Multi.,Random,1.01 / 1.00,1.01 / 1.00,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Multi.,Random
+tab:trainrr,Multi.,PPL-low,0.00 / 0.16,0.00 / 0.16,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Multi.,PPL-low
+tab:trainrr,Multi.,PPL-high,1.56 / 1.56,1.56 / 1.56,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Multi.,PPL-high
+tab:trainrr,Multi.,Judge (pool order),0.11 / 0.37,0.11 / 0.37,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Multi.,Judge (pool order)
+tab:trainrr,Code,Random,0.84 / 0.98,0.84 / 0.98,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Code,Random
+tab:trainrr,Code,PPL-low,1.01 / 3.02,1.01 / 3.02,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Code,PPL-low
+tab:trainrr,Code,PPL-high,0.00 / 0.00,0.00 / 0.00,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Code,PPL-high
+tab:trainrr,Code,Judge (pool order),3.44 / 2.73,3.44 / 2.73,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Code,Judge (pool order)
+tab:trainrr,Chat,Random,0.95 / 0.94,0.95 / 0.94,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Chat,Random
+tab:trainrr,Chat,PPL-low,0.09 / 0.90,0.09 / 0.90,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Chat,PPL-low
+tab:trainrr,Chat,PPL-high,0.02 / 0.02,0.02 / 0.02,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Chat,PPL-high
+tab:trainrr,Chat,Judge (pool order),2.22 / 1.96,2.22 / 1.96,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Chat,Judge (pool order)
+tab:trainrr,Safety,Random,0.91 / 0.98,0.91 / 0.98,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Safety,Random
+tab:trainrr,Safety,PPL-low,0.00 / 0.46,0.00 / 0.46,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Safety,PPL-low
+tab:trainrr,Safety,PPL-high,0.00 / 0.00,0.00 / 0.00,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Safety,PPL-high
+tab:trainrr,Safety,Judge (pool order),1.56 / 1.23,1.56 / 1.23,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Safety,Judge (pool order)
+tab:trainrr,General,Random,1.01 / 0.96,1.01 / 0.96,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,General,Random
+tab:trainrr,General,PPL-low,0.57 / 1.58,0.57 / 1.58,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,General,PPL-low
+tab:trainrr,General,PPL-high,0.00 / 0.00,0.00 / 0.00,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,General,PPL-high
+tab:trainrr,General,Judge (pool order),1.62 / 1.33,1.62 / 1.33,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,General,Judge (pool order)
+tab:trainrr,IF,Random,1.15 / 1.01,1.15 / 1.01,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,IF,Random
+tab:trainrr,IF,PPL-low,0.07 / 0.96,0.07 / 0.96,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,IF,PPL-low
+tab:trainrr,IF,PPL-high,0.03 / 0.04,0.03 / 0.04,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,IF,PPL-high
+tab:trainrr,IF,Judge (pool order),3.58 / 2.86,3.58 / 2.86,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,IF,Judge (pool order)
+tab:trainrr,Science,Random,1.16 / 1.11,1.16 / 1.11,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Science,Random
+tab:trainrr,Science,PPL-low,0.00 / 0.14,0.00 / 0.14,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Science,PPL-low
+tab:trainrr,Science,PPL-high,0.00 / 0.11,0.00 / 0.11,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Science,PPL-high
+tab:trainrr,Science,Judge (pool order),0.80 / 0.61,0.80 / 0.61,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Science,Judge (pool order)
+tab:trainrr,Other,Random,1.61 / 1.21,1.61 / 1.21,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Other,Random
+tab:trainrr,Other,PPL-low,0.18 / 1.36,0.18 / 1.36,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Other,PPL-low
+tab:trainrr,Other,PPL-high,0.00 / 0.00,0.00 / 0.00,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Other,PPL-high
+tab:trainrr,Other,Judge (pool order),1.25 / 1.71,1.25 / 1.71,audit/results/acl2027/W5/rr_24477_subsets_relabeled.csv,match,,tab_trainrr,Other,Judge (pool order)
+tab:languages,Cebuano (3),Gate,0.459,0.459,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Cebuano (3),Gate
+tab:languages,Cebuano (3),Base,32.54,32.54,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Cebuano (3),Base
+tab:languages,Cebuano (3),Random,26.31,26.31,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Cebuano (3),Random
+tab:languages,Cebuano (3),PPL-low,32.67,32.67,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Cebuano (3),PPL-low
+tab:languages,Cebuano (3),,+6.36,+6.36,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Cebuano (3),Δ
+tab:languages,Hausa (2),Gate,0.356,0.356,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Hausa (2),Gate
+tab:languages,Hausa (2),Base,65.53,65.53,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Hausa (2),Base
+tab:languages,Hausa (2),Random,37.93,37.93,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Hausa (2),Random
+tab:languages,Hausa (2),PPL-low,59.14,59.14,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Hausa (2),PPL-low
+tab:languages,Hausa (2),,+21.21,+21.21,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Hausa (2),Δ
+tab:languages,Kyrgyz (1),Gate,0.428,0.428,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Kyrgyz (1),Gate
+tab:languages,Kyrgyz (1),Base,20.13,20.13,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Kyrgyz (1),Base
+tab:languages,Kyrgyz (1),Random,15.79,15.79,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Kyrgyz (1),Random
+tab:languages,Kyrgyz (1),PPL-low,19.75,19.75,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Kyrgyz (1),PPL-low
+tab:languages,Kyrgyz (1),,+3.96,+3.96,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Kyrgyz (1),Δ
+tab:languages,Maltese (2),Gate,0.472,0.472,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Maltese (2),Gate
+tab:languages,Maltese (2),Base,22.77,22.77,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Maltese (2),Base
+tab:languages,Maltese (2),Random,15.09,15.09,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Maltese (2),Random
+tab:languages,Maltese (2),PPL-low,21.54,21.54,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Maltese (2),PPL-low
+tab:languages,Maltese (2),,+6.46,+6.46,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Maltese (2),Δ
+tab:languages,Malagasy (1),Gate,0.379,0.379,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Malagasy (1),Gate
+tab:languages,Malagasy (1),Base,34.69,34.69,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Malagasy (1),Base
+tab:languages,Malagasy (1),Random,25.73,25.73,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Malagasy (1),Random
+tab:languages,Malagasy (1),PPL-low,32.70,32.70,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Malagasy (1),PPL-low
+tab:languages,Malagasy (1),,+6.97,+6.97,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Malagasy (1),Δ
+tab:languages,Somali (1),Gate,0.329,0.329,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Somali (1),Gate
+tab:languages,Somali (1),Base,57.34,57.34,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Somali (1),Base
+tab:languages,Somali (1),Random,43.97,43.97,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Somali (1),Random
+tab:languages,Somali (1),PPL-low,54.83,54.83,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Somali (1),PPL-low
+tab:languages,Somali (1),,+10.86,+10.86,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Somali (1),Δ
+tab:languages,Zulu (2),Gate,0.322,0.322,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Zulu (2),Gate
+tab:languages,Zulu (2),Base,42.16,42.16,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Zulu (2),Base
+tab:languages,Zulu (2),Random,30.78,30.78,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Zulu (2),Random
+tab:languages,Zulu (2),PPL-low,40.50,40.50,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Zulu (2),PPL-low
+tab:languages,Zulu (2),,+9.72,+9.72,audit/results/stageb/gemma-3-4b-pt/round4/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv,match,,tab_languages,Zulu (2),Δ
+tab:allocation,Judge none,Target ex.,"[190, 228]","[190, 228]","B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows",match,,tab_allocation,Judge | none,Target ex.
+tab:allocation,Judge none,Target ppl ↓,32.03,32.03,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | none,Target ppl ↓
+tab:allocation,Judge none,Target Belebele,0.451,0.451,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | none,Target Belebele
+tab:allocation,Judge none,GSM8K,0.418,0.418 ± 0.010,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | none,GSM8K
+tab:allocation,Judge none,IFEval,0.312,0.312,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | none,IFEval
+tab:allocation,Judge none,Control ppl ↓,28.48,28.48,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | none,Control ppl ↓
+tab:allocation,Judge proportional,Target ex.,770,770,"B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows",match,,tab_allocation,Judge | proportional,Target ex.
+tab:allocation,Judge proportional,Target ppl ↓,30.61,30.61,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | proportional,Target ppl ↓
+tab:allocation,Judge proportional,Target Belebele,0.443,0.443,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | proportional,Target Belebele
+tab:allocation,Judge proportional,GSM8K,0.410,0.410 ± 0.009‡,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | proportional,GSM8K
+tab:allocation,Judge proportional,IFEval,0.274,0.274,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | proportional,IFEval
+tab:allocation,Judge proportional,Control ppl ↓,28.48,28.48,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | proportional,Control ppl ↓
+tab:allocation,"Judge temperature, all",Target ex.,686,686,"B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows",match,,tab_allocation,"Judge | temperature, all",Target ex.
+tab:allocation,"Judge temperature, all",Target ppl ↓,31.56,31.56,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | temperature, all",Target ppl ↓
+tab:allocation,"Judge temperature, all",Target Belebele,0.455,0.455,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | temperature, all",Target Belebele
+tab:allocation,"Judge temperature, all",GSM8K,0.345,0.345,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | temperature, all",GSM8K
+tab:allocation,"Judge temperature, all",IFEval,0.217,0.217,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | temperature, all",IFEval
+tab:allocation,"Judge temperature, all",Control ppl ↓,30.09,30.09,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | temperature, all",Control ppl ↓
+tab:allocation,"Judge UniMax, all",Target ex.,461,461,"B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows",match,,tab_allocation,"Judge | UniMax, all",Target ex.
+tab:allocation,"Judge UniMax, all",Target ppl ↓,32.06,32.06,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | UniMax, all",Target ppl ↓
+tab:allocation,"Judge UniMax, all",Target Belebele,0.454,0.454,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | UniMax, all",Target Belebele
+tab:allocation,"Judge UniMax, all",GSM8K,0.327,0.327,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | UniMax, all",GSM8K
+tab:allocation,"Judge UniMax, all",IFEval,0.208,0.208,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | UniMax, all",IFEval
+tab:allocation,"Judge UniMax, all",Control ppl ↓,30.65,30.65,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | UniMax, all",Control ppl ↓
+tab:allocation,"Judge temperature, grouped",Target ex.,"2,682","2,682","B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows",match,,tab_allocation,"Judge | temperature, grouped",Target ex.
+tab:allocation,"Judge temperature, grouped",Target ppl ↓,27.46,27.46,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | temperature, grouped",Target ppl ↓
+tab:allocation,"Judge temperature, grouped",Target Belebele,0.389,0.389,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | temperature, grouped",Target Belebele
+tab:allocation,"Judge temperature, grouped",GSM8K,0.355,0.355,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | temperature, grouped",GSM8K
+tab:allocation,"Judge temperature, grouped",IFEval,0.238,0.238,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | temperature, grouped",IFEval
+tab:allocation,"Judge temperature, grouped",Control ppl ↓,27.29,27.29,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | temperature, grouped",Control ppl ↓
+tab:allocation,"Judge UniMax, grouped",Target ex.,"3,245","3,245","B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows",match,,tab_allocation,"Judge | UniMax, grouped",Target ex.
+tab:allocation,"Judge UniMax, grouped",Target ppl ↓,27.00,27.00,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | UniMax, grouped",Target ppl ↓
+tab:allocation,"Judge UniMax, grouped",Target Belebele,0.388,0.388,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | UniMax, grouped",Target Belebele
+tab:allocation,"Judge UniMax, grouped",GSM8K,0.328,0.328,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | UniMax, grouped",GSM8K
+tab:allocation,"Judge UniMax, grouped",IFEval,0.182,0.182,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | UniMax, grouped",IFEval
+tab:allocation,"Judge UniMax, grouped",Control ppl ↓,27.70,27.69,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,MISMATCH,main: paper 27.70 vs regenerated 27.6949,tab_allocation,"Judge | UniMax, grouped",Control ppl ↓
+tab:allocation,Judge CCS,Target ex.,"[1,068, 1,087]","[1,068, 1,087]","B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows",match,,tab_allocation,Judge | CCS,Target ex.
+tab:allocation,Judge CCS,Target ppl ↓,29.56,29.56,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | CCS,Target ppl ↓
+tab:allocation,Judge CCS,Target Belebele,0.437,0.437,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | CCS,Target Belebele
+tab:allocation,Judge CCS,GSM8K,0.370,0.370,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | CCS,GSM8K
+tab:allocation,Judge CCS,IFEval,0.198,0.198,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | CCS,IFEval
+tab:allocation,Judge CCS,Control ppl ↓,28.47,28.47,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | CCS,Control ppl ↓
+tab:allocation,Judge absolute,Target ex.,"3,500","3,500","B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows",match,,tab_allocation,Judge | absolute,Target ex.
+tab:allocation,Judge absolute,Target ppl ↓,27.12,27.12,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | absolute,Target ppl ↓
+tab:allocation,Judge absolute,Target Belebele,0.372,0.372,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | absolute,Target Belebele
+tab:allocation,Judge absolute,GSM8K,0.342,0.342 ± 0.028,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | absolute,GSM8K
+tab:allocation,Judge absolute,IFEval,0.147,0.147,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | absolute,IFEval
+tab:allocation,Judge absolute,Control ppl ↓,27.33,27.33,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | absolute,Control ppl ↓
+tab:allocation,PPL-low none,Target ex.,0,0,"B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows",match,,tab_allocation,PPL-low | none,Target ex.
+tab:allocation,PPL-low none,Target ppl ↓,36.43,36.43,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,PPL-low | none,Target ppl ↓
+tab:allocation,PPL-low none,Target Belebele,0.405,0.405,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,PPL-low | none,Target Belebele
+tab:allocation,PPL-low none,IFEval,0.158,0.158,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,PPL-low | none,IFEval
+tab:allocation,PPL-low none,Control ppl ↓,30.10,30.10,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,PPL-low | none,Control ppl ↓
+tab:allocation,PPL-low proportional,Target ex.,770,770,"B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows",match,,tab_allocation,PPL-low | proportional,Target ex.
+tab:allocation,PPL-low proportional,Target ppl ↓,29.21,29.21,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,PPL-low | proportional,Target ppl ↓
+tab:allocation,PPL-low proportional,Target Belebele,0.416,0.416,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,PPL-low | proportional,Target Belebele
+tab:allocation,PPL-low proportional,Control ppl ↓,27.48,27.48,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,PPL-low | proportional,Control ppl ↓
+tab:allocation,"PPL-low temperature, all",Target ex.,686,686,"B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows",match,,tab_allocation,"PPL-low | temperature, all",Target ex.
+tab:allocation,"PPL-low temperature, all",Target ppl ↓,31.07,31.07,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | temperature, all",Target ppl ↓
+tab:allocation,"PPL-low temperature, all",Target Belebele,0.462,0.462,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | temperature, all",Target Belebele
+tab:allocation,"PPL-low temperature, all",GSM8K,0.332,0.332,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | temperature, all",GSM8K
+tab:allocation,"PPL-low temperature, all",IFEval,0.218,0.218,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | temperature, all",IFEval
+tab:allocation,"PPL-low temperature, all",Control ppl ↓,29.59,29.59,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | temperature, all",Control ppl ↓
+tab:allocation,"PPL-low UniMax, all",Target ex.,461,461,"B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows",match,,tab_allocation,"PPL-low | UniMax, all",Target ex.
+tab:allocation,"PPL-low UniMax, all",Target ppl ↓,30.59,30.59,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | UniMax, all",Target ppl ↓
+tab:allocation,"PPL-low UniMax, all",Target Belebele,0.456,0.456,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | UniMax, all",Target Belebele
+tab:allocation,"PPL-low UniMax, all",GSM8K,0.292,0.292,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | UniMax, all",GSM8K
+tab:allocation,"PPL-low UniMax, all",IFEval,0.223,0.223,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | UniMax, all",IFEval
+tab:allocation,"PPL-low UniMax, all",Control ppl ↓,29.31,29.31,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | UniMax, all",Control ppl ↓
+tab:allocation,"PPL-low temperature, grouped",Target ex.,"2,682","2,682","B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows",match,,tab_allocation,"PPL-low | temperature, grouped",Target ex.
+tab:allocation,"PPL-low temperature, grouped",Target ppl ↓,27.00,27.00,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | temperature, grouped",Target ppl ↓
+tab:allocation,"PPL-low temperature, grouped",Target Belebele,0.358,0.358,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | temperature, grouped",Target Belebele
+tab:allocation,"PPL-low temperature, grouped",GSM8K,0.373,0.373,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | temperature, grouped",GSM8K
+tab:allocation,"PPL-low temperature, grouped",IFEval,0.192,0.192,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | temperature, grouped",IFEval
+tab:allocation,"PPL-low temperature, grouped",Control ppl ↓,27.44,27.44,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | temperature, grouped",Control ppl ↓
+tab:allocation,"PPL-low UniMax, grouped",Target ex.,"3,245","3,245","B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows",match,,tab_allocation,"PPL-low | UniMax, grouped",Target ex.
+tab:allocation,"PPL-low UniMax, grouped",Target ppl ↓,27.17,27.17,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | UniMax, grouped",Target ppl ↓
+tab:allocation,"PPL-low UniMax, grouped",Target Belebele,0.352,0.352,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | UniMax, grouped",Target Belebele
+tab:allocation,"PPL-low UniMax, grouped",GSM8K,0.373,0.373,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | UniMax, grouped",GSM8K
+tab:allocation,"PPL-low UniMax, grouped",IFEval,0.172,0.172,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | UniMax, grouped",IFEval
+tab:allocation,"PPL-low UniMax, grouped",Control ppl ↓,27.57,27.57,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"PPL-low | UniMax, grouped",Control ppl ↓
+tab:allocation,PPL-low CCS,Target ex.,"[1,736, 1,751]","[1,736, 1,751]","B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows",match,,tab_allocation,PPL-low | CCS,Target ex.
+tab:allocation,PPL-low CCS,Target ppl ↓,29.19,29.19,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,PPL-low | CCS,Target ppl ↓
+tab:allocation,PPL-low CCS,Target Belebele,0.427,0.427,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,PPL-low | CCS,Target Belebele
+tab:allocation,PPL-low CCS,GSM8K,0.367,0.367,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,PPL-low | CCS,GSM8K
+tab:allocation,PPL-low CCS,IFEval,0.207,0.207,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,PPL-low | CCS,IFEval
+tab:allocation,PPL-low CCS,Control ppl ↓,28.74,28.74,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,PPL-low | CCS,Control ppl ↓
+tab:allocation,PPL-low absolute,Target ex.,"3,500","3,500","B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows",match,,tab_allocation,PPL-low | absolute,Target ex.
+tab:allocation,PPL-low absolute,Target ppl ↓,27.09,27.09,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,PPL-low | absolute,Target ppl ↓
+tab:allocation,PPL-low absolute,Target Belebele,0.317,0.317,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,PPL-low | absolute,Target Belebele
+tab:allocation,PPL-low absolute,Control ppl ↓,27.82,27.82,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,PPL-low | absolute,Control ppl ↓
+tab:allocation,Random,Target ex.,about 770,about 770,"B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows",match,,tab_allocation,Random | --,Target ex.
+tab:allocation,Random,Target ppl ↓,29.45,29.45,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Random | --,Target ppl ↓
+tab:allocation,Random,Target Belebele,0.458,0.458,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Random | --,Target Belebele
+tab:allocation,Random,GSM8K,0.372,0.372,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Random | --,GSM8K
+tab:allocation,Random,IFEval,0.225,0.225,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Random | --,IFEval
+tab:allocation,Random,Control ppl ↓,27.98,27.98,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Random | --,Control ppl ↓
+tab:llama,Base,Target ppl ↓,33.29,33.29,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Base,Target ppl ↓
+tab:llama,Base,chrF++,22.48,22.48,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Base,chrF++
+tab:llama,Base,Belebele,0.367,0.367,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Base,Belebele
+tab:llama,Base,Control ppl ↓,20.67,20.67,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Base,Control ppl ↓
+tab:llama,Random,Target ppl ↓,26.26 ± .34,26.26 ± 0.34,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Random,Target ppl ↓
+tab:llama,Random,chrF++,23.37 ± 1.52,23.37 ± 1.52,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Random,chrF++
+tab:llama,Random,Belebele,0.374,0.374 ± 0.007,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Random,Belebele
+tab:llama,Random,Control ppl ↓,18.53,18.53 ± 0.38,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Random,Control ppl ↓
+tab:llama,PPL-low,Target ppl ↓,40.20 ± .91,40.20 ± 0.91,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,PPL-low,Target ppl ↓
+tab:llama,PPL-low,chrF++,20.06 ± 1.23,20.06 ± 1.23,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,PPL-low,chrF++
+tab:llama,PPL-low,Belebele,0.322,0.322 ± 0.002,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,PPL-low,Belebele
+tab:llama,PPL-low,Control ppl ↓,23.64,23.64 ± 0.39,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,PPL-low,Control ppl ↓
+tab:llama,Judge,Target ppl ↓,28.77 ± .37,28.77 ± 0.37,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Judge,Target ppl ↓
+tab:llama,Judge,chrF++,25.64 ± .49,25.64 ± 0.49,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Judge,chrF++
+tab:llama,Judge,Belebele,0.384,0.384 ± 0.002,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Judge,Belebele
+tab:llama,Judge,Control ppl ↓,19.29,19.29 ± 0.13,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Judge,Control ppl ↓

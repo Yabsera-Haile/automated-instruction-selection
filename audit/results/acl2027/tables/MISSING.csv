@@ -115,3 +115,8 @@ llama_correction,"Judge, file order (released), proportional",chrF,cross-model c
 llama_correction,"Judge, file order (released), proportional",Belebele,cross-model cells: Belebele not collected
 llama_correction,"Judge, file order (released), absolute",chrF,cross-model cells: chrF not collected
 llama_correction,"Judge, file order (released), absolute",Belebele,cross-model cells: Belebele not collected
+tab_allocation,PPL-low none,GSM8K,not on disk
+tab_allocation,PPL-low proportional,GSM8K,not on disk
+tab_allocation,PPL-low proportional,IFEval,not on disk
+tab_allocation,PPL-low absolute,GSM8K,not on disk
+tab_allocation,PPL-low absolute,IFEval,not on disk

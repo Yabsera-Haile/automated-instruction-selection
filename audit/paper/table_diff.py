@@ -32,24 +32,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OUT = "audit/results/acl2027/W10"
 TEX = "paper/main.tex"
 
-# paper \label -> regenerated tables (tables.py names). Labels not listed are matched automatically.
-LABEL_MAP = {
-    "tab:source": ["source"],
-    "tab:singlesource": ["singlesource"],
-    "tab:flores": ["flores"],
-    "tab:llama": ["llama", "llama_correction"],
-    "tab:skills": ["skills_fullset"],
-    "tab:allocation": ["allocation"],
-    "tab:pools": ["pools"],
-    "tab:audit": ["audit_rr5"],
-    "tab:rr5": ["audit_rr5"],
-    "tab:language": ["language_downstream"],
-    "tab:floor": ["floor_recovery"],
-    "tab:gate": ["gate_ablation"],
-    "tab:crossmodel": ["crossmodel"],
-    "tab:targets": ["target_languages"],
-    "tab:codesafety": ["skills_code_safety"],
-}
+# paper \label -> regenerated table(s): the paper-layout generators in tables.py (PAPER_TABLES); labels not listed
+# are matched automatically. Tables without numbers to check are skipped.
+def label_map() -> dict:
+    from audit.paper.tables import PAPER_TABLES
+    return {k: [v] for k, v in PAPER_TABLES.items()}
+
+
+LABEL_MAP: dict | None = None
+SKIP = {"tab:selectors"}        # model names only (Qwen2.5-1.5B etc.), no results
+BOLD_RULE = {"tab_rr": "ratio of 0.10 or less", "tab_ci": "interval excludes 1", "singlesource": "bootstrap interval excludes 1"}
 # paper header / row text -> regenerated column / row text (normalised forms), filled in once main.tex is read
 COL_ALIAS: dict[str, dict[str, str]] = {}
 ROW_ALIAS: dict[str, dict[str, str]] = {}
@@ -132,13 +124,20 @@ def split_unescaped(s: str, sep: str) -> list[str]:
     return out
 
 
+MACROS = [(r"\\sd\s*\{([^}]*)\}", r" ± \1"), (r"\\phantom\s*\{[^}]*\}", ""), (r"\$\^\{?p\}?\$", " (pool order)")]
 RULES = re.compile(r"\\(toprule|midrule|bottomrule|hline|addlinespace|endhead|endfirsthead|endfoot|endlastfoot)(\[[^\]]*\])?")
+
+
+def has_star(raw: str) -> bool:
+    return bool(re.search(r"\^\s*\{?\s*(\*|\\ast)\s*\}?", raw))
 
 
 def clean_cell(raw: str) -> tuple[str, bool]:
     """Plain text of a cell and whether it is bold."""
     s = raw
     bold = bool(re.search(r"\\textbf|\\bfseries|\\mathbf|\\bf\b|\\boldsymbol", s))
+    for pat, rep_ in MACROS:
+        s = re.sub(pat, rep_, s)
     s = re.sub(r"\\cmidrule(\([^)]*\))?\{[^}]*\}", "", s)
     s = RULES.sub("", s)
     s = re.sub(r"\\(rowcolor|cellcolor)(\[[^\]]*\])?\{[^}]*\}", "", s)
@@ -147,7 +146,7 @@ def clean_cell(raw: str) -> tuple[str, bool]:
     s = re.sub(r"\^\{[^}]*\}|\^\\?\w+", "", s)                     # superscript markers (dagger, a, *)
     s = re.sub(r"(\d(?:\.\d+)?)\s*\\times\s*10\s*([-+]?\d+)", r"\1e\2", s)   # after ^ removal: a\times10{-4}
     for c in ("textbf", "textit", "emph", "underline", "mathbf", "mathrm", "textrm", "text", "textsc", "texttt",
-              "boldsymbol", "makecell", "shortstack", "mbox", "hbox", "ensuremath", "num"):
+              "boldsymbol", "makecell", "shortstack", "mbox", "hbox", "ensuremath", "num", "sel", "textsf"):
         s = unwrap(s, c, 1, 0)
     s = unwrap(s, "multirow", 3, 2)
     s = unwrap(s, "rotatebox", 2, 1)
@@ -156,11 +155,12 @@ def clean_cell(raw: str) -> tuple[str, bool]:
            (r"\rightarrow", "→"), (r"\to", "→"), (r"\downarrow", "↓"), (r"\uparrow", "↑"), (r"\%", "%"),
            (r"\&", "&"), (r"\_", "_"), (r"\,", " "), (r"\;", " "), (r"\ ", " "), ("~", " "), (r"\leq", "≤"),
            (r"\le", "≤"), (r"\geq", "≥"), (r"\approx", "≈"), (r"\textless", "<"), (r"\textgreater", ">"),
-           (r"\dagger", ""), (r"\ddagger", "‡"), (r"\ast", ""), ("\\\\", " ")]
+           (r"\dagger", ""), (r"\ddagger", "‡"), (r"\ast", ""), ("\\\\", " "), (r"\times", "×"), ("{,}", ",")]
     for a, b in rep:
         s = s.replace(a, b)
+    s = re.sub(r"\\[a-zA-Z]+\*?", "", s)                      # drop remaining commands before their braces
     s = s.replace("$", "").replace("{", "").replace("}", "")
-    s = re.sub(r"\\[a-zA-Z]+\*?", "", s)
+    s = re.sub(r"(" + NUM + r")\s*--\s*(" + NUM + r")", r"[\1, \2]", s)        # ranges a--b
     s = re.sub(r"(?<![\w.])--(?=\s*\d)", "-", s)
     return re.sub(r"\s+", " ", s).strip(), bold
 
@@ -233,7 +233,7 @@ def parse_tables(tex: str) -> list[dict]:
                 if in_head:
                     header.append(cells)
                 else:
-                    rows.append([(clean_cell(c)[0], clean_cell(c)[1], n) for c, n in cells])
+                    rows.append([(clean_cell(c)[0], (clean_cell(c)[1], has_star(c)), n) for c, n in cells])
             if not has_mid and rows and not header:
                 header = [[(t, n) for t, _, n in rows[0]]]
                 rows = rows[1:]
@@ -260,7 +260,7 @@ def expand_row(row):
     out = []
     for t, b, n in row:
         out.append((t, b))
-        out += [("", b)] * (n - 1)
+        out += [("", (False, False))] * (n - 1)
     return out
 
 
@@ -389,14 +389,23 @@ def match_table(t: dict, cells: pd.DataFrame, name: str, transpose: bool) -> lis
             context = texts[0]
             continue
         # multirow: carry forward empty leading cells
+        # multirow / continuation lines: carry forward empty leading *label* cells (never numbers)
         for i, x in enumerate(texts[:3]):
-            if not x and i < len(carry):
-                texts[i] = carry[i]
-            elif x and not roles(x):
-                pass
-        carry = texts[:3]
+            if x or i >= len(carry) or not carry[i]:
+                break
+            texts[i] = carry[i]
+        carried = not ex[0][0] and bool(carry) and bool(carry[0])
+        carry = []
+        for x in texts[:3]:
+            if not x or roles(x):
+                break
+            carry.append(x)
         key, used = None, 0
-        for loose in (False, True):                      # strict matches on any label length before loose ones
+        if carried:                                    # continuation line of the previous row (e.g. tab:pools)
+            hit = find_keys(texts[0] + " (cont.)", rkeys, ralias, loose=False)
+            if len(hit) == 1:
+                key, used = hit[0], 1
+        for loose in ((False, True) if key is None else ()):   # strict matches on any label length before loose ones
             for lab, k in label_candidates(texts, context):
                 hit = find_keys(lab, rkeys, ralias, loose=loose)
                 if len(hit) == 1:
@@ -406,7 +415,7 @@ def match_table(t: dict, cells: pd.DataFrame, name: str, transpose: bool) -> lis
                 break
         rowlab = " ".join(x for x in texts[:max(used, 1)] if x)
         for j in range(used if key else 1, len(texts)):
-            txt, bold = texts[j], ex[j][1]
+            txt, (bold, star) = texts[j], ex[j][1]
             pr = roles(txt)
             if not pr:
                 continue
@@ -449,31 +458,36 @@ def match_table(t: dict, cells: pd.DataFrame, name: str, transpose: bool) -> lis
             st = "MISMATCH" if bad else "UNVERIFIED" if unver and len(unver) == len(pr) else "match"
             rec = dict(base, status=st, detail="; ".join(bad + ([f"not in regenerated: {', '.join(unver)}"] if unver else [])))
             recs.append(rec)
-            if c.bold is not None and not (isinstance(c.bold, float) and math.isnan(c.bold)) and bool(c.bold) != bold:
-                recs.append(dict(base, status="BOLD_MISMATCH",
-                                 detail=f"paper bold={bold}, regenerated bold={bool(c.bold)} (interval excludes 1)"))
+            defined = lambda v: v is not None and not (isinstance(v, float) and math.isnan(v))
+            if defined(c.bold) and bool(c.bold) != bold:
+                recs.append(dict(base, status="BOLD_MISMATCH", detail=f"paper bold={bold}, regenerated bold={bool(c.bold)} "
+                                 f"({BOLD_RULE.get(name, 'see generator')})"))
+            if defined(getattr(c, "mark", None)) and bool(c.mark) != star:
+                recs.append(dict(base, status="STAR_MISMATCH",
+                                 detail=f"paper star={star}, regenerated star={bool(c.mark)} (95% interval excludes 0)"))
     return recs
 
 
 def diff(tex_path: str, cells: dict[str, pd.DataFrame]) -> pd.DataFrame:
     tex = read_tex(tex_path)
     recs = []
+    lm = LABEL_MAP if LABEL_MAP is not None else label_map()
     for t in parse_tables(tex):
         n_num = sum(1 for row in t["rows"] for x in row if roles(x[0]))
-        if n_num == 0:
+        if n_num == 0 or t["label"] in SKIP:
             continue
-        cands = LABEL_MAP.get(t["label"]) or list(cells)
+        cands = lm.get(t["label"]) or list(cells)
         best = []
         for name in cands:
             if name not in cells:
                 continue
             for tr in (False, True):
                 r = match_table(t, cells[name], name, tr)
-                best.append((sum(x["status"] in ("match", "MISMATCH", "BOLD_MISMATCH", "MISSING_REGENERATED") for x in r), name, tr, r))
-        if t["label"] in LABEL_MAP and len(LABEL_MAP[t["label"]]) > 1:
+                best.append((sum(x["status"] in ("match", "MISMATCH", "MISSING_REGENERATED") for x in r), name, tr, r))
+        if t["label"] in lm and len(lm[t["label"]]) > 1:
             # several regenerated tables feed one paper table: per paper number keep the best-matching record
             merged = {}
-            rank = {"match": 0, "MISMATCH": 1, "BOLD_MISMATCH": 1, "MISSING_REGENERATED": 2, "UNVERIFIED": 3,
+            rank = {"match": 0, "MISMATCH": 1, "BOLD_MISMATCH": 1, "STAR_MISMATCH": 1, "MISSING_REGENERATED": 2, "UNVERIFIED": 3,
                     "UNMATCHED_COLUMN": 4, "UNMATCHED_ROW": 5}
             for score, name, tr, rr in sorted(best, key=lambda x: -x[0]):
                 for x in rr:
