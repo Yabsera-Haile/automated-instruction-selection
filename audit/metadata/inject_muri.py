@@ -56,11 +56,11 @@ def existing_bucket_counts(metadata_path: str) -> dict[int, int]:
     return {b: int(vc.get(b, 0)) for b in LOW_BUCKETS}
 
 
-def candidate_configs(muri_dataset: str, resource_mapper: ResourceMapper) -> list[str]:
+def candidate_configs(muri_dataset: str, resource_mapper: ResourceMapper, revision=None) -> list[str]:
     """All MURI language configs whose nominal (config-name) Joshi bucket is 0-2,
     ordered to prioritize the scarce buckets (1, then 2, then 0)."""
     from datasets import get_dataset_config_names
-    configs = [c for c in get_dataset_config_names(muri_dataset)
+    configs = [c for c in get_dataset_config_names(muri_dataset, revision=revision)
                if c not in NON_LANGUAGE_CONFIGS and c not in SKIP_CONFIGS]
     by_bucket = collections.defaultdict(list)
     for c in configs:
@@ -73,8 +73,10 @@ def candidate_configs(muri_dataset: str, resource_mapper: ResourceMapper) -> lis
 
 
 def sample_muri(muri_dataset, configs, quotas, langid, resource_mapper,
-                per_config_cap, muri_n, max_scan):
+                per_config_cap, muri_n, max_scan, revision=None, tag_config=False):
     """Stream configs; assign each example to its GlotLID bucket and fill quotas.
+    `revision` pins the MURI-IT commit; `tag_config` adds the config a row was drawn from as `muri_config`
+    (C1 needs it for the headline labels). Both default to the original behaviour.
 
     Returns (muri_rows, achieved counts per bucket).
     """
@@ -87,7 +89,7 @@ def sample_muri(muri_dataset, configs, quotas, langid, resource_mapper,
         if sum(quotas.values()) <= 0 or len(rows) >= muri_n or scanned >= max_scan:
             break
         try:
-            ds = load_dataset(muri_dataset, cfg, split="train", streaming=True)
+            ds = load_dataset(muri_dataset, cfg, split="train", streaming=True, revision=revision)
         except Exception as exc:  # pragma: no cover - network/config dependent
             logger.warning("Skipping config %s (%s)", cfg, exc)
             continue
@@ -116,6 +118,7 @@ def sample_muri(muri_dataset, configs, quotas, langid, resource_mapper,
                     "source": "muri",
                     "messages": [{"role": "user", "content": inp},
                                  {"role": "assistant", "content": out}],
+                    **({"muri_config": cfg} if tag_config else {}),
                 })
                 quotas[bucket] -= 1
                 achieved[bucket] += 1

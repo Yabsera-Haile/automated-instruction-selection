@@ -396,3 +396,60 @@ def test_b10_round_robin_rebuild_matches_builder():
         counts = collections.Counter(lang)
         full = {"z": "zul", "a": "ara", "e": "eng", "k": "kir"}
         assert [full[x] for x in lang] == round_robin_order({full[k]: v for k, v in counts.items()})
+
+
+# --------------------------------------------------------------------------- C1 (10x audit pool) + C2b
+def test_c1_recipe_is_10x_of_the_10842_build():
+    from audit.experiments import run_c1 as C
+    r = C.recipe()
+    assert r == dict(n_tulu=100_000, target_per_bucket=5_000, per_config_cap=1_500, muri_n=20_000, max_scan=2_000_000)
+    assert C.recipe(1) == C.RECIPE_1X
+
+
+def test_c1_lid_adapter_matches_inject_muri_interface():
+    from audit.experiments.run_c1 import Lid4
+
+    class Fake:
+        def predict(self, text):
+            return "hau", 0.93
+    iso, script, prob, backend = Lid4(Fake()).predict("x")
+    assert (iso, prob) == ("hau", 0.93) and backend == "glotlid_v3"
+
+
+def _tidy(sel, rr_by_group, seeds=(0,), pool=100):
+    import pandas as pd
+    rows = []
+    for s in seeds:
+        for g, rr in rr_by_group.items():
+            rows.append(dict(selector=sel, budget=0.05, seed=s, counting="unique", group_col="resource_bucket", group=g,
+                             pool_count=pool, kept_count=rr * 5, representation_ratio=rr + 0.1 * s))
+    return pd.DataFrame(rows)
+
+
+def test_c1_compare_diff_classes_and_wide():
+    import pandas as pd
+    from audit.experiments import run_c1 as C
+    t10 = pd.concat([_tidy("random", {"0": 1.0, "5": 1.0}, seeds=(0, 1, 2), pool=30), _tidy("ifd", {"0": 0.5, "5": 1.1}, pool=30)])
+    t100 = pd.concat([_tidy("random", {"0": 1.0, "5": 1.0}, seeds=(0, 1, 2), pool=300), _tidy("ifd", {"0": 0.9, "5": 1.1}, pool=300),
+                      _tidy("rdsplus", {"0": 2.0}, pool=300)])
+    c = C.compare(C.aggregate(t10), C.aggregate(t100))
+    r = c[(c.selector == "random") & (c.group == "0")].iloc[0]
+    assert r.n_seeds_10k == 3 and abs(r.rr_10k - 1.1) < 1e-9 and abs(r.rr_sd_10k - 0.1) < 1e-9   # mean of 1.0/1.1/1.2, ddof=1
+    i = c[(c.selector == "ifd") & (c.group == "0")].iloc[0]
+    assert abs(i.rr_diff_100k_minus_10k - 0.4) < 1e-9 and i.class_10k == "eroded" and i.class_100k == "neutral" and not i.same_class
+    assert bool(i.small_group_10k)                                               # 30 rows < 50
+    rd = c[c.selector == "rdsplus"].iloc[0]
+    assert pd.isna(rd.rr_10k) and pd.isna(rd.rr_diff_100k_minus_10k)              # only in one pool -> no difference
+    w = C.wide(c, "resource_tier")
+    row = w[w.group == "0"].iloc[0]
+    assert row["IFD"] == "0.50 → 0.90 (+0.40)" and row["RDS+"] == "MISSING → 2.00" and row["Judge"] == "MISSING"
+    assert row["n unique 10k"] == 30 and row["n unique 100k"] == 300
+
+
+def test_c2b_delta_and_format():
+    from audit.experiments import run_c2b as B
+    d, p = B.delta([30.0, 31.0, 32.0], [27.0, 28.0, 27.5])
+    assert abs(d - (31.0 - 27.5)) < 1e-9 and 0 < p < 0.05
+    assert B.delta([], [1.0, 2.0]) == (None, None) and B.fd(None, None) == "MISSING"
+    assert B.fd(1.234, 0.031) == "+1.23 (p=0.031)"
+    assert B.cell_name("proportional", 2) == "corr__quality-rt__proportional__b10__s2"

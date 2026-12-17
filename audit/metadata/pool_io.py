@@ -47,6 +47,7 @@ def materialize_pilot_pool(
     buffer_size: int = 50_000,
     force: bool = False,
     strategy: str = "reservoir",
+    revision: Optional[str] = None,
 ) -> str:
     """Ensure a pilot pool jsonl exists at ``out_path`` and return that path.
 
@@ -79,7 +80,7 @@ def materialize_pilot_pool(
 
     from datasets import load_dataset  # imported lazily; heavy dependency
 
-    stream = load_dataset(source, split="train", streaming=True)
+    stream = load_dataset(source, split="train", streaming=True, revision=revision)
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
 
     if strategy == "head_buffer":
