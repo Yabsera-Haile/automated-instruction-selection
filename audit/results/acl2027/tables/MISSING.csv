@@ -57,3 +57,66 @@ floor_recovery,"PPL-low, absolute@2%",chrF++ xx→eng,not on disk
 floor_recovery,"PPL-low, absolute@2%",MMLU,not on disk
 floor_recovery,"PPL-low, absolute@2%",GSM8K,not on disk
 floor_recovery,"PPL-low, absolute@2%",IFEval,not on disk
+skills_fullset,Base,"MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU
+skills_fullset,Full data,"MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU
+skills_fullset,"Random, proportional","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU
+skills_fullset,"PPL-high, none","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU
+skills_fullset,"PPL-high, proportional","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU
+skills_fullset,"PPL-high, absolute","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU
+skills_fullset,"PPL-low, none","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU
+skills_fullset,"PPL-low, proportional",MBPP,not on disk
+skills_fullset,"PPL-low, proportional","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU
+skills_fullset,"PPL-low, proportional",Target-lang ppl ↓,not on disk
+skills_fullset,"PPL-low, proportional",Control ppl ↓,not on disk
+skills_fullset,"PPL-low, absolute",MBPP,not on disk
+skills_fullset,"PPL-low, absolute","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU
+skills_fullset,"PPL-low, absolute",Target-lang ppl ↓,not on disk
+skills_fullset,"PPL-low, absolute",Control ppl ↓,not on disk
+skills_fullset,"Judge, none","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU
+skills_fullset,"Judge, proportional","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU
+skills_fullset,"Judge, absolute","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU
+skills_fullset,"SemDeDup, none",MMLU,SemDeDup Wave-2 cells had no language eval
+skills_fullset,"SemDeDup, proportional",MMLU,SemDeDup Wave-2 cells had no language eval
+skills_fullset,"SemDeDup, absolute",MMLU,SemDeDup Wave-2 cells had no language eval
+skills_fullset,"Judge, file order (released), none","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU
+skills_fullset,"Judge, file order (released), proportional","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU
+skills_fullset,"Judge, file order (released), absolute","MMLU (full, skill pass)",only SemDeDup cells were evaluated with full MMLU
+allocation,Judge none,GSM8K,not on disk
+allocation,Judge proportional,GSM8K,not on disk
+allocation,Judge T-all,GSM8K,not on disk
+allocation,Judge U-all,GSM8K,not on disk
+allocation,Judge T-grouped,GSM8K,not on disk
+allocation,Judge U-grouped,GSM8K,not on disk
+allocation,Judge absolute,GSM8K,not on disk
+allocation,PPL-low none,GSM8K,not on disk
+allocation,PPL-low proportional,GSM8K,not on disk
+allocation,PPL-low proportional,IFEval,not on disk
+allocation,PPL-low T-all,GSM8K,not on disk
+allocation,PPL-low U-all,GSM8K,not on disk
+allocation,PPL-low T-grouped,GSM8K,not on disk
+allocation,PPL-low U-grouped,GSM8K,not on disk
+allocation,PPL-low absolute,GSM8K,not on disk
+allocation,PPL-low absolute,IFEval,not on disk
+llama,Gemma-3-4B-pt base,Control ppl ↓,control ppl not in the Gemma R4 eval
+llama,Gemma-3-4B-pt random,Control ppl ↓,control ppl not in the Gemma R4 eval
+llama,Gemma-3-4B-pt perplexity-low,Control ppl ↓,control ppl not in the Gemma R4 eval
+llama,Gemma-3-4B-pt perplexity-low,Control ppl ↓ minus Random,not on disk
+llama,Gemma-3-4B-pt quality-rt,Control ppl ↓,control ppl not in the Gemma R4 eval
+llama,Gemma-3-4B-pt quality-rt,Control ppl ↓ minus Random,not on disk
+llama_correction,"PPL-low, none",chrF,cross-model cells: chrF not collected
+llama_correction,"PPL-low, none",Belebele,cross-model cells: Belebele not collected
+llama_correction,"PPL-low, proportional",chrF,cross-model cells: chrF not collected
+llama_correction,"PPL-low, proportional",Belebele,cross-model cells: Belebele not collected
+llama_correction,"PPL-low, absolute",chrF,cross-model cells: chrF not collected
+llama_correction,"PPL-low, absolute",Belebele,cross-model cells: Belebele not collected
+llama_correction,"Judge, file order (released), none",chrF,cross-model cells: chrF not collected
+llama_correction,"Judge, file order (released), none",Belebele,cross-model cells: Belebele not collected
+llama_correction,"Judge, file order (released), proportional",chrF,cross-model cells: chrF not collected
+llama_correction,"Judge, file order (released), proportional",Belebele,cross-model cells: Belebele not collected
+llama_correction,"Judge, file order (released), absolute",chrF,cross-model cells: chrF not collected
+llama_correction,"Judge, file order (released), absolute",Belebele,cross-model cells: Belebele not collected
+tab_allocation,PPL-low none,GSM8K,not on disk
+tab_allocation,PPL-low proportional,GSM8K,not on disk
+tab_allocation,PPL-low proportional,IFEval,not on disk
+tab_allocation,PPL-low absolute,GSM8K,not on disk
+tab_allocation,PPL-low absolute,IFEval,not on disk

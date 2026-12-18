@@ -1,0 +1,8 @@
+cell,Target ppl ↓,Control ppl ↓,chrF++ eng→xx,Belebele,Target ppl minus Random,n seeds
+Random @10% (C2),27.65 ± 0.36,18.64 ± 0.10,25.04 ± 0.07,0.372 ± 0.011,reference,3
+"PPL-low, none",44.23 ± 0.84,25.33 ± 0.55,MISSING,MISSING,+16.58 (p = 0.00014),3
+"PPL-low, proportional",28.28 ± 0.24,18.98 ± 0.24,MISSING,MISSING,+0.63 (p = 0.076),3
+"PPL-low, absolute",24.68 ± 0.07,18.88 ± 0.07,MISSING,MISSING,-2.96 (p = 0.004),3
+"Judge, file order (released), none",32.08 ± 0.28,19.70 ± 0.07,MISSING,MISSING,+4.43 (p = 0.00011),3
+"Judge, file order (released), proportional",28.76 ± 0.06,19.24 ± 0.10,MISSING,MISSING,+1.11 (p = 0.031),3
+"Judge, file order (released), absolute",24.28 ± 0.17,18.90 ± 0.25,MISSING,MISSING,-3.37 (p = 0.00097),3

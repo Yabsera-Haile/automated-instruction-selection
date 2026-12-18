@@ -3,6 +3,8 @@
 
     python -m audit.paper.tables              # every table + the two budget-curve figures
     python -m audit.paper.tables --only floor_recovery skills
+    (W10) if paper/main.tex exists, every numeric table in it is then diffed against these values
+    (audit/paper/table_diff.py -> audit/results/acl2027/W10/table_diff.csv); --no_diff skips that.
 
 Conventions
   * mean ± sample SD (ddof=1) over seeds; n = number of seeds. One seed -> the value alone.
@@ -75,6 +77,32 @@ FLOOR = {"none": "none", "proportional": "proportional", "absolute": "absolute",
          "proportional-nogate": "proportional, no gate"}
 DEC = {"heldout_ppl": 2, "chrf_eng_to_xx": 2, "chrf_xx_to_eng": 2, "decisive_ppl": 2}
 _missing: list[dict] = []
+CELLS: dict[str, pd.DataFrame] = {}      # table -> every display cell with its full-precision numbers (for W10 diff)
+
+
+class Num(str):
+    """A display string that also carries its full-precision numbers by role (main, sd, p, lo, hi, n)."""
+    def __new__(cls, text, **roles):
+        o = str.__new__(cls, text)
+        o.roles = {k: float(v) for k, v in roles.items() if v is not None and not (isinstance(v, float) and np.isnan(v))}
+        o.bold = None
+        o.mark = None
+        return o
+
+
+def keep(new: str, old) -> str:
+    """Re-wrap a string built from a Num so its numbers survive (e.g. appended "(n=2)" or "‡")."""
+    if isinstance(old, Num):
+        o = Num(new, **old.roles)
+        o.bold, o.mark = old.bold, old.mark
+        return o
+    return new
+
+
+def boldify(v, flag: bool):
+    v = v if isinstance(v, Num) else Num(str(v))
+    v.bold = bool(flag)
+    return v
 
 
 # --------------------------------------------------------------------------- helpers
@@ -93,7 +121,9 @@ def fmt(mean, sd, n, dec=3, table="", row="", col="", reason="not on disk") -> s
     if n == 0 or mean is None or (isinstance(mean, float) and np.isnan(mean)):
         _missing.append(dict(table=table, row=row, column=col, reason=reason))
         return MISSING
-    return f"{mean:.{dec}f}" if n < 2 or np.isnan(sd) else f"{mean:.{dec}f} ± {sd:.{dec}f}"
+    if n < 2 or np.isnan(sd):
+        return Num(f"{mean:.{dec}f}", main=mean)
+    return Num(f"{mean:.{dec}f} ± {sd:.{dec}f}", main=mean, sd=sd)
 
 
 def tex_escape(s) -> str:
@@ -104,9 +134,24 @@ def tex_escape(s) -> str:
             .replace("—", "---"))
 
 
-def write(name: str, df: pd.DataFrame, tex_cols: list[str] | None = None, long: pd.DataFrame | None = None) -> None:
-    """<name>.csv (display table), <name>.tex (tabular body), optional <name>_long.csv (numbers)."""
+def write(name: str, df: pd.DataFrame, tex_cols: list[str] | None = None, long: pd.DataFrame | None = None,
+          keys: list[str] | None = None, source: str | dict = "") -> None:
+    """<name>.csv (display table), <name>.tex (tabular body), optional <name>_long.csv (numbers).
+    Every cell is also registered in CELLS[name] (row key = `keys` columns, default the first) with its
+    full-precision numbers, the source file(s) and the bold flag, for the W10 paper diff."""
     os.makedirs(P(OUT), exist_ok=True)
+    keys = keys or [df.columns[0]]
+    reg = []
+    for _, r in df.iterrows():
+        rk = " | ".join(str(r[k]) for k in keys)
+        for c in df.columns:
+            if c in keys:
+                continue
+            v = r[c]
+            reg.append(dict(row=rk, col=c, display=str(v), roles=getattr(v, "roles", {}), bold=getattr(v, "bold", None),
+                            mark=getattr(v, "mark", None),
+                            source=source.get(c, source.get("*", "")) if isinstance(source, dict) else source))
+    CELLS[name] = pd.DataFrame(reg)
     df.to_csv(P(OUT, f"{name}.csv"), index=False)
     if long is not None:
         long.to_csv(P(OUT, f"{name}_long.csv"), index=False, float_format="%.6g")
@@ -145,7 +190,7 @@ def mark_n(r: dict, labs: list[str], ns: list[int]) -> int:
     top = max(ns) if ns else 0
     for lab, n in zip(labs, ns):
         if 0 < n < top:
-            r[lab] = f"{r[lab]} (n={n})"
+            r[lab] = keep(f"{r[lab]} (n={n})", r[lab])
     return top
 
 
@@ -158,7 +203,7 @@ def cell(summ: pd.DataFrame, where: dict, k: str, table: str, row: str, col: str
         return fmt(np.nan, np.nan, 0, table=table, row=row, col=col, reason=reason), 0
     r = x.iloc[0]
     v = fmt(r["mean"], r["sd"], int(r["n"]), DEC.get(k.split(":")[-1], 3), table, row, col)
-    return (v + N5 if int(r["n"]) == 5 else v), int(r["n"])
+    return (keep(v + N5, v) if int(r["n"]) == 5 else v), int(r["n"])
 
 
 # --------------------------------------------------------------------------- Stage C long table
@@ -260,7 +305,7 @@ def table_pools():
                 x = L[(L.axis == ax) & (L.group == g) & (L.pool == p)]
                 r[names[p]] = f"{int(x.unique_ids.iloc[0]):,}" if len(x) else "0"
             rows.append(r)
-    write(t, pd.DataFrame(rows), long=L)
+    write(t, pd.DataFrame(rows), long=L, source=W5 + "/pools_relabeled.csv + pool metadata parquets")
 
 
 # --------------------------------------------------------------------------- 2. audit 5% ratios (+ figures)
@@ -315,7 +360,8 @@ def table_audit_rr5(tidy=None):
             long.append(dict(axis=ax, group=g, selector=SEL["quality"], rr_mean=m, rr_sd=sd, n_seeds=n, ci_p025=np.nan,
                              ci_p975=np.nan, ci_method=""))
             rows.append(r)
-    write(t, pd.DataFrame(rows), long=pd.DataFrame(long))
+    write(t, pd.DataFrame(rows), long=pd.DataFrame(long),
+          source={"*": "audit/results/pilot_selections/*.json (10,842 pool)", "Judge": W5 + "/quality_ties/rr_quality_ties_lang2tax_all_budgets.csv"})
 
 
 def figures_budget_curves(tidy=None):
@@ -441,7 +487,8 @@ def table_language_downstream():
             ns.append(n)
         r["n seeds"] = mark_n(r, [lab for _, lab in cols], ns)
         rows.append(r)
-    write(t, pd.DataFrame(rows), long=ps)
+    write(t, pd.DataFrame(rows), long=ps, keys=["selector", "budget"],
+          source=R4 + "/eval/round4_results.parquet + A2 + B6/b6_results.csv")
 
 
 # --------------------------------------------------------------------------- 4. skills
@@ -473,7 +520,7 @@ def table_skills(summ=None):
             ns.append(n)
         r["n seeds"] = mark_n(r, [lab for _, lab in cols], ns)
         rows.append(r)
-    write(t, pd.DataFrame(rows), long=summ[summ.selector.isin([x[0] for x in spec])])
+    write(t, pd.DataFrame(rows), long=summ[summ.selector.isin([x[0] for x in spec])], source=PHASE2 + " + B6/B6b + A2 (SemDeDup W2)")
     # Part B: code (HumanEval, MBPP) and safety (XSTest)
     t2 = "skills_code_safety"
     c = pd.read_parquet(P("audit/results/stagec/partb/eval_code/skill_cells_results.parquet")).rename(columns={"benchmark": "k"})
@@ -492,7 +539,8 @@ def table_skills(summ=None):
             r[lab] = fmt(*(x[["mean", "sd", "n"]].iloc[0]), 3, t2, f"{sel} {mode}", lab) if len(x) else fmt(np.nan, np.nan, 0, table=t2, row=f"{sel} {mode}", col=lab)
         r["n seeds"] = int(g.n.max())
         rows.append(r)
-    write(t2, pd.DataFrame(rows), long=ps)
+    write(t2, pd.DataFrame(rows), long=ps, keys=["selector", "cell"],
+          source="audit/results/stagec/partb/eval_code + eval_safety parquets")
 
 
 # --------------------------------------------------------------------------- 5. floor recovery (language axis)
@@ -523,7 +571,8 @@ def table_floor_recovery(summ=None):
             ns.append(n)
         r["n seeds"] = mark_n(r, [cl for _, cl in cols], ns)
         rows.append(r)
-    write(t, pd.DataFrame(rows), long=summ[summ.axis.isin(["-", "language"])])
+    write(t, pd.DataFrame(rows), long=summ[summ.axis.isin(["-", "language"])], keys=["cell", "budget"],
+          source=PHASE2 + " + B6/B6b")
 
 
 # --------------------------------------------------------------------------- 6. gate ablation
@@ -559,7 +608,7 @@ def table_gate_ablation(summ=None):
                  "n seeds": str(n)})
     df = pd.DataFrame(rows).astype(object).fillna("")
     df["n seeds"] = df["n seeds"].map(lambda v: str(int(v)) if isinstance(v, (int, float)) and v != "" else v)
-    write(t, df, long=pd.DataFrame(long))
+    write(t, df, long=pd.DataFrame(long), source="audit/results/acl2027/A2/derived/gate_ablation_per_seed.csv")
 
 
 # --------------------------------------------------------------------------- 7. cross-model
@@ -580,7 +629,8 @@ def table_crossmodel():
                 r[lab] = "—" if base.startswith("Aya") and k != "decisive_ppl" else fmt(np.nan, np.nan, 0, table=t, row=f"{base} {sel} {pur} {fl}", col=lab)
         r["n seeds"] = int(g.n.max())
         rows.append(r)
-    write(t, pd.DataFrame(rows), long=ps)
+    write(t, pd.DataFrame(rows), long=ps, keys=["model", "selector", "protects", "floor"],
+          source="audit/results/crossmodel/results.parquet")
 
 
 # --------------------------------------------------------------------------- 8. target-language appendix
@@ -604,7 +654,590 @@ def table_target_languages(summ=None):
              fmt(np.nan, np.nan, 0, table=t, row=x.iso639_3, col="base held-out ppl"),
              "rows 10,842": x.rows_10842, "rows 24,477": x.rows_24477, "rows 37,090": x.rows_37090}
         rows.append(r)
-    write(t, pd.DataFrame(rows))
+    write(t, pd.DataFrame(rows), source="A5c/target_language_tiers.csv + R4 above-chance gate + Stage C base ppl")
+
+
+# --------------------------------------------------------------------------- 9. skills on the full GSM8K / IFEval (B4)
+B4 = "audit/results/acl2027/B4"
+
+
+def table_skills_fullset(summ=None):
+    """The skill table with GSM8K (all 1,319) and IFEval (all 541) from B4; Judge = random ties.
+    MBPP, MMLU and the language ppl columns are the Stage C values (as in `skills`)."""
+    t = "skills_fullset"
+    summ = stagec_summary() if summ is None else summ
+    b4 = pd.read_csv(P(B4, "skills_fullset_per_seed.csv"))
+    spec = [("base", "-", "base", 0.0), ("full", "-", "full", 1.0), ("random", "skill", "proportional", 0.1)]
+    for s in ("perplexity-high", "perplexity-low", "quality-rt", "semdedup", "quality"):
+        spec += [(s, "-", "none", 0.1), (s, "skill", "proportional", 0.1), (s, "skill", "absolute", 0.1)]
+    cols_b4 = [("gsm8k_full", "GSM8K"), ("ifeval_full", "IFEval")]
+    cols_sc = [("mbpp", "MBPP"), ("mmlu", "MMLU"), ("mmlu_full", "MMLU (full, skill pass)"),
+               ("dec:heldout_ppl", "Target-lang ppl ↓"), ("con:heldout_ppl", "Control ppl ↓")]
+    rows = []
+    for s, ax, fl, b in spec:
+        name = SEL[s] + ("" if s in ("base", "full") else f", {FLOOR.get(fl, fl)}")
+        r = {"cell": name}
+        prot = skill_protected(s.replace("-rt", "")) if fl == "absolute" else None
+        if s == "perplexity-low" and fl == "absolute":
+            prot = ["instruction_following"]                     # C2-9 arm C
+        r["protects"] = " + ".join(x.replace("_", "-") for x in prot) if prot else ""
+        ns = []
+        g = b4[b4.cell == name]
+        for k, lab in cols_b4:
+            r[lab] = fmt(*stats(g[k]), 3, t, name, lab, reason="no B4 full-set value")
+            ns.append(int(g[k].notna().sum()))
+        for k, lab in cols_sc:
+            reason = ("only SemDeDup cells were evaluated with full MMLU" if k == "mmlu_full" and s != "semdedup"
+                      else "SemDeDup Wave-2 cells had no language eval" if s == "semdedup" and k != "mmlu_full" and k != "mbpp"
+                      else "not on disk")
+            if (s, fl, k) == ("perplexity-low", "none", "mbpp"):      # B4 (b): Part B adapters, MBPP-200
+                v = pd.read_csv(P(B4, "ppl_low_none_skills.csv"))
+                v = pd.to_numeric(v[v.seed.astype(str).str.isdigit()].mbpp_200_pass1)
+                r[lab], n = fmt(*stats(v), 3, t, name, lab), len(v)
+            else:
+                r[lab], n = cell(summ, dict(selector=s, axis=ax, floor=fl, budget=b), k, t, name, lab, reason)
+            ns.append(n)
+        r["n seeds"] = mark_n(r, [lab for _, lab in cols_b4 + cols_sc], ns)
+        rows.append(r)
+    src = {"GSM8K": B4 + "/skills_fullset_per_seed.csv", "IFEval": B4 + "/skills_fullset_per_seed.csv",
+           "MBPP": "Stage C (PPL-low none: " + B4 + "/ppl_low_none_skills.csv)",
+           "*": PHASE2 + " + B6/B6b + A2 (SemDeDup W2)"}
+    write(t, pd.DataFrame(rows), long=b4, source=src)
+
+
+# --------------------------------------------------------------------------- 10. allocation rules (B2, B2b)
+def _welch(a, b):
+    from scipy.stats import ttest_ind
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    a, b = a[~np.isnan(a)], b[~np.isnan(b)]
+    return float(ttest_ind(a, b, equal_var=False).pvalue) if len(a) > 1 and len(b) > 1 else np.nan
+
+
+def _vs(vals, ref, dec, table, row, col, with_p=True):
+    """mean ± SD (p = Welch vs ref), carrying full precision."""
+    m, sd, n = stats(vals)
+    if n == 0:
+        return fmt(np.nan, np.nan, 0, table=table, row=row, col=col)
+    base = f"{m:.{dec}f}" + ("" if n < 2 else f" ± {sd:.{dec}f}")
+    p = _welch(vals, ref) if with_p and ref is not None else np.nan
+    txt = base + (f" (p = {p:.2g})" if not np.isnan(p) else "") + (" (n = 1)" if n == 1 else "")
+    return Num(txt, main=m, sd=sd if n > 1 else None, p=p if not np.isnan(p) else None)
+
+
+def random10_per_seed(summ_long=None) -> pd.DataFrame:
+    """Random@10% (37,090 pool) per seed: Phase 2 seeds 0-2 + B6b seeds 3-4, as macros."""
+    keys = ["selector", "axis", "floor", "budget"]
+    m = macros(stagec_long() if summ_long is None else summ_long, keys)
+    return m[(m.selector == "random") & (m.floor == "random") & np.isclose(m.budget.astype(float), 0.1)]
+
+
+def table_allocation():
+    t = "allocation"
+    b2 = pd.read_csv(P("audit/results/acl2027/B2/b2_per_seed.csv"))
+    b2b = pd.read_csv(P("audit/results/acl2027/B2b/b2b_per_seed.csv"))
+    b2b = b2b.assign(rule=b2b.rule.replace({"ccs (B2)": "ccs", "ccs (B2b)": "ccs"}))
+    d = pd.concat([b2b, b2], ignore_index=True).drop_duplicates(["selector", "rule", "metric", "seed"], keep="first")
+    rnd = random10_per_seed()
+    kmap = {"target ppl": "dec:heldout_ppl", "target Belebele": "dec:belebele", "GSM8K": "gsm8k", "IFEval": "ifeval",
+            "control ppl": "con:heldout_ppl"}
+    cols = [("target ppl", "Target ppl ↓", 2), ("target Belebele", "Target Belebele", 3), ("GSM8K", "GSM8K", 3),
+            ("IFEval", "IFEval", 3), ("control ppl", "Control ppl ↓", 2)]
+    rules = ["none", "proportional", "T-all", "U-all", "T-grouped", "U-grouped", "ccs", "absolute"]
+    rname = {"ccs": "CCS", "none": "none", "proportional": "proportional", "absolute": "absolute"}
+    rows = []
+    for sel in ("Judge", "PPL-low"):
+        for ru in rules:
+            g = d[(d.selector == sel) & (d.rule == ru)]
+            if g.empty:
+                continue
+            r = {"selector": sel, "rule": rname.get(ru, ru),
+                 "source": "B2b" if (sel, ru) == ("PPL-low", "ccs") else "B2" if ru in ("T-all", "U-all", "T-grouped", "U-grouped", "ccs") else "Stage C"}
+            ns = []
+            for met, lab, dec in cols:
+                v = g[g.metric == met].sort_values("seed").value.to_numpy()
+                ref = rnd[rnd.k == kmap[met]].value.to_numpy()
+                r[lab] = _vs(v, ref, dec, t, f"{sel} {ru}", lab)
+                ns.append(len(v))
+            r["n seeds"] = max(ns)
+            rows.append(r)
+    r = {"selector": "Random", "rule": "(reference)", "source": "Phase 2 + B6b"}
+    for met, lab, dec in cols:
+        v = rnd[rnd.k == kmap[met]].value.to_numpy()
+        m, sd, n = stats(v)
+        r[lab] = keep(f"{fmt(m, sd, n, dec, t, 'Random', lab)} (n = {n})", fmt(m, sd, n, dec))
+    r["n seeds"] = int(rnd[rnd.k == "dec:heldout_ppl"].seed.nunique())
+    rows.append(r)
+    write(t, pd.DataFrame(rows), long=d, keys=["selector", "rule"],
+          source={"*": "audit/results/acl2027/B2/b2_per_seed.csv + B2b/b2b_per_seed.csv; Random: " + PHASE2 + " + B6b"})
+
+
+# --------------------------------------------------------------------------- 11. source vs language (W8)
+SCORE_NAME = {"judge": "Judge", "response_loss": "Response loss", "ifd": "IFD", "rdsplus": "RDS+"}
+FIT_NAME = {"all": "", "aya_only": " (Aya only)", "muri_only": " (MURI-IT only)", "aya_muri_sensitivity": " (Aya + MURI-IT)"}
+
+
+def table_source():
+    """W8: OLS (HC3) tier coefficients (vs tier 5; tier 3 within MURI-IT) and entered-last partial R²."""
+    t = "source"
+    f = "audit/results/acl2027/W8/source_vs_language.csv"
+    d = pd.read_csv(P(f), dtype={"term": str, "tier_ref": str})
+    d = d[d.method == "ols_hc3"]
+    rows = []
+    for fit in FIT_NAME:
+        for sc in SCORE_NAME:
+            g = d[(d.fit == fit) & (d.score == sc)]
+            if g.empty:
+                continue
+            r = {"score": SCORE_NAME[sc] + FIT_NAME[fit], "reference tier": g.tier_ref.iloc[0], "n": int(g.n.iloc[0])}
+            for k in ["0", "1", "2", "3", "4"]:
+                x = g[(g.term_type == "tier") & (g.term == k)]
+                r[f"tier {k}"] = (Num(f"{x.coef.iloc[0]:+.2f} [{x.ci_lo.iloc[0]:.2f}, {x.ci_hi.iloc[0]:.2f}]",
+                                      main=x.coef.iloc[0], lo=x.ci_lo.iloc[0], hi=x.ci_hi.iloc[0], p=x.p.iloc[0])
+                                  if len(x) else "—")
+            for blk in ("tier", "source"):
+                x = g[(g.term_type == "block_entered_last") & (g.term == blk)]
+                r[f"partial R² {blk}"] = (Num(f"{x.partial_r2.iloc[0]:.3f}", main=x.partial_r2.iloc[0])
+                                          if len(x) and pd.notna(x.partial_r2.iloc[0]) else "—")
+            r["R²"] = Num(f"{g.r2.iloc[0]:.3f}", main=g.r2.iloc[0])
+            rows.append(r)
+    write(t, pd.DataFrame(rows), long=d, source=f)
+
+
+# --------------------------------------------------------------------------- 12. single-source pools (B1)
+def table_singlesource():
+    """B1: 5% representation ratios by tier in the mixed 10,842 pool (headline) and the two single-source pools.
+    Bold = the A6 bootstrap (Random: hypergeometric) 95% interval excludes 1. SemDeDup has no interval."""
+    t = "singlesource"
+    B1 = "audit/results/acl2027/B1"
+    head = pd.read_csv(P(OUT, "audit_rr5_long.csv"), dtype={"group": str})
+    head = head[head.axis == "resource_tier"]
+    order = [("random", "Random"), ("perplexity-high", "PPL-high"), ("perplexity-low", "PPL-low"),
+             ("perplexity-mid", "PPL-mid"), ("ifd", "IFD"), ("semdedup", "SemDeDup"),
+             ("Judge (random ties)", "Judge"), ("rdsplus", "RDS+")]
+    boot_name = {"Judge (random ties)": "quality (random ties)"}
+    pools = {}
+    for p in ("muri", "aya"):
+        rr = pd.read_csv(P(B1, p, "rr_by_tier_all_budgets.csv"), dtype={"group": str})
+        ci = pd.read_csv(P(B1, p, "rr_bootstrap_ci.csv"), dtype={"group": str})
+        pools[p] = (rr[np.isclose(rr.budget, 0.05)], ci[np.isclose(ci.budget, 0.05)])
+    rows = []
+    for key, name in order:
+        r = {"selector": name}
+        for g in ["0", "1", "2", "3", "4", "5"]:
+            h = head[(head.selector == name) & (head.group == g)]
+            r[f"Headline {g}"] = (Num(f"{h.rr_mean.iloc[0]:.2f}", main=h.rr_mean.iloc[0]) if len(h)
+                                  else fmt(np.nan, np.nan, 0, table=t, row=name, col=f"Headline {g}"))
+        for p, lab in (("muri", "MURI-IT only"), ("aya", "Aya only")):
+            rr, ci = pools[p]
+            for g in ["0", "1", "2", "3", "4", "5"]:
+                x = rr[(rr.selector == key) & (rr.group == g)]
+                c = ci[(ci.selector == boot_name.get(key, key)) & (ci.group == g)]
+                if x.empty:
+                    r[f"{lab} {g}"] = fmt(np.nan, np.nan, 0, table=t, row=name, col=f"{lab} {g}")
+                    continue
+                v = x.representation_ratio.iloc[0]
+                if len(c):
+                    lo, hi = c.rr_p025.iloc[0], c.rr_p975.iloc[0]
+                    r[f"{lab} {g}"] = boldify(Num(f"{v:.2f} [{lo:.2f}, {hi:.2f}]", main=v, lo=lo, hi=hi),
+                                              lo > 1 or hi < 1)
+                else:
+                    r[f"{lab} {g}"] = boldify(Num(f"{v:.2f}", main=v), False)
+        rows.append(r)
+    write(t, pd.DataFrame(rows), source={"*": f"{B1}/{{muri,aya}}/rr_by_tier_all_budgets.csv + rr_bootstrap_ci.csv",
+                                         **{f"Headline {g}": "tables/audit_rr5_long.csv" for g in "012345"}})
+
+
+# --------------------------------------------------------------------------- 13. FLORES parallel probe (B9)
+def table_flores():
+    """B9: tier means of each scorer on identical FLORES content (recomputed from per-example scores) and the
+    item-paired mixed-model contrasts vs tier 5 (mixed_contrasts.csv)."""
+    t = "flores"
+    B9 = "audit/results/acl2027/B9"
+    e = pd.read_csv(P(B9, "per_example_scores.csv.gz"))
+    e = e[e.in_tier_comparison]
+    lang = e.groupby(["tier", "language"]).agg(judge=("judge_score", "mean"), loss=("ppl_nll", "mean"),
+                                               ifd=("ifd_score", "mean"), five=("judge_score", lambda x: (x == 5).mean()))
+    mc = pd.read_csv(P(B9, "mixed_contrasts.csv"))
+    rows = []
+    for tier in sorted(e.tier.unique()):
+        x = e[e.tier == tier]
+        langs = lang.loc[tier]
+        r = {"tier": str(tier), "languages": " ".join(sorted(x.language.unique())), "examples": len(x)}
+        for col, k, sc, dec in (("judge_score", "judge", "judge", 2), ("ppl_nll", "loss", "response_loss", 2),
+                                ("ifd_score", "ifd", "ifd", 2)):
+            nm = {"judge": "Judge", "loss": "Response loss", "ifd": "IFD"}[k]
+            m, sd = x[col].mean(), langs[k].std(ddof=1)
+            r[f"{nm} Mean"] = Num(f"{m:.{dec}f} ± {sd:.{dec}f}", main=m, sd=sd)
+            c = mc[(mc.score == sc) & (mc.term == f"tier {tier} - tier 5")]
+            r[f"{nm} vs. 5"] = (Num(f"{c.coef.iloc[0]:+.2f} [{c.ci_lo.iloc[0]:.2f}, {c.ci_hi.iloc[0]:.2f}]",
+                                       main=c.coef.iloc[0], lo=c.ci_lo.iloc[0], hi=c.ci_hi.iloc[0], p=c.p.iloc[0])
+                                   if len(c) else "—")
+        r["Judge share of 5s"] = Num(f"{(x.judge_score == 5).mean():.3f}", main=(x.judge_score == 5).mean())
+        rows.append(r)
+    write(t, pd.DataFrame(rows), source={"*": B9 + "/per_example_scores.csv.gz",
+                                         **{f"{n} vs. 5": B9 + "/mixed_contrasts.csv" for n in ("Judge", "Response loss", "IFD")}})
+
+
+# --------------------------------------------------------------------------- 14. Llama-3.1-8B (C2)
+C2 = "audit/results/acl2027/C2"
+C2_CROSS = "audit/results/crossmodel/llama-3.1-8b/eval/metrics/heldout_ppl"
+
+
+def table_llama():
+    """C2: language pool (24,477) at 10% on Llama-3.1-8B beside Gemma-3-4B, with each selector minus Random
+    (Welch p); and the correction pool (37,090) cells against C2's Random@10%."""
+    t = "llama"
+    ps = pd.read_csv(P(C2, "c2_per_seed.csv"))
+    g4 = r4_per_seed()
+    cols = [("target_ppl", "heldout_ppl", "Held-out ppl ↓", 2), ("chrf_eng_to_xx", "chrf_eng_to_xx", "chrF++ eng→xx", 2),
+            ("belebele", "belebele", "Belebele", 3), ("control_ppl", None, "Control ppl ↓", 2)]
+    rows = []
+    for model in ("Llama-3.1-8B", "Gemma-3-4B-pt"):
+        for sel in ("base", "random", "perplexity-low", "quality-rt"):
+            r = {"model": model, "selector": SEL[sel]}
+            for kl, kg, lab, dec in cols:
+                if model.startswith("Llama"):
+                    v = ps[(ps.selector == sel) & ps.pool.isin(["lang", "-"])][kl].dropna().to_numpy()
+                    ref = ps[(ps.selector == "random") & (ps.pool == "lang")][kl].dropna().to_numpy()
+                else:
+                    b = 0.0 if sel == "base" else 0.1
+                    v = g4[(g4.selector == sel) & np.isclose(g4.budget, b) & (g4.k == kg)].value.to_numpy() if kg else np.array([])
+                    ref = g4[(g4.selector == "random") & np.isclose(g4.budget, 0.1) & (g4.k == kg)].value.to_numpy() if kg else None
+                r[lab] = fmt(*stats(v), dec, t, f"{model} {sel}", lab,
+                             reason="control ppl not in the Gemma R4 eval" if kg is None else "not on disk")
+                if sel in ("perplexity-low", "quality-rt"):
+                    if len(v) and ref is not None and len(ref):
+                        dlt, p = np.mean(v) - np.mean(ref), _welch(v, ref)
+                        r[f"{lab} minus Random"] = Num(f"{dlt:+.{dec}f} (p = {p:.2g})", main=dlt, p=p)
+                    else:
+                        r[f"{lab} minus Random"] = fmt(np.nan, np.nan, 0, table=t, row=f"{model} {sel}", col=f"{lab} minus Random")
+                else:
+                    r[f"{lab} minus Random"] = "—"
+            r["n seeds"] = int(len(ps[(ps.selector == sel) & ps.pool.isin(["lang", "-"])])) if model.startswith("Llama") \
+                else int(g4[(g4.selector == sel) & np.isclose(g4.budget, 0.0 if sel == "base" else 0.1) & (g4.k == "heldout_ppl")].seed.nunique())
+            rows.append(r)
+    write(t, pd.DataFrame(rows), keys=["model", "selector"],
+          source={"*": C2 + "/c2_per_seed.csv (Llama); " + R4 + " + B6 (Gemma)"})
+    # correction pool
+    t2 = "llama_correction"
+    rnd = ps[ps.pool == "corr"]
+    rows = []
+    r = {"cell": "Random @10% (C2)"}
+    for k, lab, dec in (("target_ppl", "Target ppl ↓", 2), ("control_ppl", "Control ppl ↓", 2),
+                        ("chrf_eng_to_xx", "chrF++ eng→xx", 2), ("belebele", "Belebele", 3)):
+        r[lab] = fmt(*stats(rnd[k]), dec, t2, "Random", lab)
+    r["Target ppl minus Random"] = "reference"
+    r["n seeds"] = int(rnd.target_ppl.notna().sum())
+    rows.append(r)
+    for sel, nm in (("perplexity-low", "PPL-low"), ("quality", "Judge, file order (released)")):
+        for fl in ("none", "proportional", "absolute"):
+            pat = f"{C2_CROSS}/{sel}__none__s*.json" if fl == "none" else f"{C2_CROSS}/{sel}__lang__{fl}__s*.json"
+            v, c = [], []
+            for f in sorted(glob.glob(P(pat))):
+                L = json.load(open(f, encoding="utf-8"))["languages"]
+                if all(l in L for l in DECISIVE):
+                    v.append(float(np.mean([L[l]["ppl"] for l in DECISIVE])))
+                if all(l in L for l in CONTROL):
+                    c.append(float(np.mean([L[l]["ppl"] for l in CONTROL])))
+            r = {"cell": f"{nm}, {fl}", "Target ppl ↓": fmt(*stats(v), 2, t2, nm, "target"),
+                 "Control ppl ↓": fmt(*stats(c), 2, t2, nm, "control"),
+                 "chrF++ eng→xx": fmt(np.nan, np.nan, 0, table=t2, row=f"{nm}, {fl}", col="chrF", reason="cross-model cells: chrF not collected"),
+                 "Belebele": fmt(np.nan, np.nan, 0, table=t2, row=f"{nm}, {fl}", col="Belebele", reason="cross-model cells: Belebele not collected")}
+            if v:
+                dlt, p = np.mean(v) - rnd.target_ppl.mean(), _welch(v, rnd.target_ppl)
+                r["Target ppl minus Random"] = Num(f"{dlt:+.2f} (p = {p:.2g})", main=dlt, p=p)
+            else:
+                r["Target ppl minus Random"] = fmt(np.nan, np.nan, 0, table=t2, row=f"{nm}, {fl}", col="minus Random")
+            r["n seeds"] = len(v)
+            rows.append(r)
+    write(t2, pd.DataFrame(rows), source={"*": C2_CROSS + "/*.json", "Target ppl ↓": C2_CROSS + "/*.json; Random: " + C2 + "/c2_per_seed.csv"})
+
+
+# --------------------------------------------------------------------------- 15. main.tex layouts (W10)
+# One function per numeric table of the paper, in the paper's own rows and columns, so that
+# audit/paper/table_diff.py can compare every printed number. Written as tables/tab_<label>.csv/.tex.
+def _n(v, dec, **kw):
+    return Num(f"{v:.{dec}f}", main=v, **kw) if v is not None and pd.notna(v) else MISSING
+
+
+def _mark(v, flag):
+    v = v if isinstance(v, Num) else Num(str(v))
+    v.mark = bool(flag)
+    return v
+
+
+def _range(vals) -> str:
+    vals = sorted(int(x) for x in vals)
+    if not vals:
+        return MISSING
+    return f"{vals[0]:,}" if vals[0] == vals[-1] else Num(f"[{vals[0]:,}, {vals[-1]:,}]", lo=vals[0], hi=vals[-1])
+
+
+TIER_ROW = {**{g: f"Tier {g}" for g in "012345"}, "unidentified": "Unidentified", "unlisted": "Unlisted"}
+
+
+def tab_pools():
+    from audit.labels.report_a5b import POOLS
+    md = {p: pd.read_parquet(P(s["md"])) for p, s in POOLS.items()}
+    pr = pd.read_csv(P(W5 + "/pools_relabeled.csv"), dtype={"tier": str, "pool": str})
+    pr = pr[pr.labeling == "lang2tax_muri_config_flagged"]
+    muri = {p: int((d.source == "muri").sum()) for p, d in md.items()}
+    tgt = {p: int(d.language.isin(DECISIVE).sum()) for p, d in md.items()}
+    low = int(pr[(pr.pool == "10842") & pr.tier.isin(["0", "1", "2"])].unique_examples.sum())
+    a, l, c = len(md["10842"]), len(md["24477"]), len(md["37090"])
+    per = lambda p: tgt[p] // len(DECISIVE)                  # target-language rows per language
+    rows = [
+        {"Pool": "Audit", "N": f"{a:,}", "Construction": f"{a - muri['10842']:,} Tülu 3 + {muri['10842']:,} MURI-IT", "Target": "--"},
+        {"Pool": "Audit (cont.)", "N": "", "Construction": f"({low:,} examples in tiers [0, 2])", "Target": ""},
+        {"Pool": "Language", "N": f"{l:,}", "Construction": f"audit pool - {a + tgt['24477'] - l:,} target rows",
+         "Target": _n(100 * tgt["24477"] / l, 0)},
+        {"Pool": "Language (cont.)", "N": "", "Construction": f"+ 7×{per('24477'):,} MURI-IT", "Target": ""},
+        {"Pool": "Correction", "N": f"{c:,}", "Construction": f"{c - muri['37090']:,} Tülu 3", "Target": _n(100 * tgt["37090"] / c, 0)},
+        {"Pool": "Correction (cont.)", "N": "", "Construction": f"+ 7×{per('37090'):,} MURI-IT", "Target": ""},
+    ]
+    write("tab_pools", pd.DataFrame(rows), source="pool metadata parquets (audit/labels/report_a5b.POOLS) + W5/pools_relabeled.csv")
+
+
+RR_SKILLS = [("math", "Math"), ("multilingual", "Multi."), ("code", "Code"), ("chat", "Chat"), ("safety", "Safety"),
+             ("general", "Gen."), ("instruction_following", "IF"), ("science", "Sci."), ("other", "Other")]
+
+
+def tab_rr(tidy=None):
+    tidy = audit_tidy() if tidy is None else tidy
+    long = pd.read_csv(P(OUT, "audit_rr5_long.csv"), dtype={"group": str})
+    x = tidy[np.isclose(tidy.budget, 0.05)]
+    tiers = [(g, g) for g in "012345"] + [("unidentified", "Unid.")]
+    col = lambda ax, lab: f"Resource tier (0 = lowest) {lab}" if ax == "resource_tier" else f"Skill {lab}"
+    groups = [("resource_tier", g, lab) for g, lab in tiers] + [("skill", g, lab) for g, lab in RR_SKILLS]
+    rows = [{"Selector": "Unique examples", **{col(ax, lab): Num(f"{int(x[(x.group == g)].pool_count.iloc[0]):,}",
+                                                                 main=int(x[(x.group == g)].pool_count.iloc[0]))
+                                               for ax, g, lab in groups}}]
+    for s in FIG_ORDER:
+        name = SEL[s]
+        r = {"Selector": name}
+        for ax, g, lab in groups:
+            v = long[(long.selector == name) & (long.axis == ax) & (long.group == g)].rr_mean
+            r[col(ax, lab)] = boldify(_n(v.iloc[0], 2), round(v.iloc[0], 2) <= 0.10) if len(v) else \
+                fmt(np.nan, np.nan, 0, table="tab_rr", row=name, col=lab)
+        rows.append(r)
+    jb = pd.read_csv(P(W5 + "/judge_by_tier.csv"), dtype={"tier": str})
+    jb = jb[jb.labeling == "lang2tax_muri_config_flagged"].set_index("tier")["mean"]
+    rows.append({"Selector": "Judge rating", **{col("resource_tier", lab): _n(jb.get(g), 2) for g, lab in tiers},
+                 **{col("skill", lab): "" for _, lab in RR_SKILLS}})
+    write("tab_rr", pd.DataFrame(rows), source={"*": "tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties)",
+                                                **{col("resource_tier", lab): "tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv" for _, lab in tiers}})
+
+
+def tab_ci():
+    c = pd.read_csv(P(W5 + "/rr_bootstrap_ci.csv"), dtype={"group": str})
+    c = c[np.isclose(c.budget, 0.05)]
+    sels = [("random", "Random"), ("perplexity-high", "PPL-high"), ("perplexity-low", "PPL-low"), ("perplexity-mid", "PPL-mid"),
+            ("ifd", "IFD"), ("quality", "Judge (pool order)"), ("quality (random ties)", "Judge"), ("rdsplus", "RDS+")]
+    names = {**TIER_ROW, "math": "Math", "multilingual": "Multilingual", "code": "Code", "chat": "Chat", "safety": "Safety",
+             "general": "General", "instruction_following": "Instr. following", "science": "Science", "other": "Other"}
+    rows = []
+    for g in ["0", "1", "2", "3", "4", "5", "unidentified", "unlisted", "math", "multilingual", "code", "chat", "safety",
+              "general", "instruction_following", "science", "other"]:
+        r = {"Group": names[g]}
+        for s, lab in sels:
+            x = c[(c.selector == s) & (c.group == g)]
+            if x.empty:
+                r[lab] = fmt(np.nan, np.nan, 0, table="tab_ci", row=g, col=lab)
+                continue
+            lo, hi = x.rr_p025.iloc[0], x.rr_p975.iloc[0]
+            r[lab] = boldify(Num(f"[{lo:.2f}, {hi:.2f}]", lo=lo, hi=hi), lo > 1 or hi < 1)
+        rows.append(r)
+    write("tab_ci", pd.DataFrame(rows), source=W5 + "/rr_bootstrap_ci.csv")
+
+
+def tab_lang():
+    summ = summarise(r4_per_seed(), ["selector", "budget"])
+    rows = []
+    spec = [("base", 0.0, "Base model", "--"), ("full", 1.0, "Full data", "100%")] + \
+        [(s, b, SEL[s], f"{b:.0%}") for b in (0.1, 0.25) for s in ("random", "perplexity-low", "quality-rt", "perplexity-high")]
+    for s, b, name, bl in spec:
+        r = {"Selector": name, "b": bl}
+        ns = []
+        for k, lab, sd in (("heldout_ppl", "PPL ↓", True), ("chrf_eng_to_xx", "chrF++ ↑", False), ("belebele", "Acc. ↑", False)):
+            x = summ[(summ.selector == s) & np.isclose(summ.budget, b) & (summ.k == k)]
+            if x.empty:
+                r[lab] = fmt(np.nan, np.nan, 0, table="tab_lang", row=name, col=lab)
+                continue
+            m, d, n = x[["mean", "sd", "n"]].iloc[0]
+            r[lab] = Num(f"{m:.3f}" + (f" ± {d:.3f}" if sd and n > 1 else ""), main=m, sd=d if sd and n > 1 else None)
+            ns.append(int(n))
+        r["n"] = str(max(ns)) if ns else MISSING
+        rows.append(r)
+    df = pd.DataFrame(rows)[["Selector", "b", "n", "PPL ↓", "chrF++ ↑", "Acc. ↑"]]
+    write("tab_lang", df, keys=["Selector", "b"], source=R4 + "/eval/round4_results.parquet + A2 + B6/b6_results.csv")
+
+
+def tab_skill():
+    b4 = pd.read_csv(P(B4, "skills_fullset_per_seed.csv"))
+    sd = lambda cell, k: (lambda v: Num(f"{v.mean():.3f} ± {v.std(ddof=1):.3f}", main=v.mean(), sd=v.std(ddof=1))
+                          if len(v) > 1 else _n(v.mean(), 3) if len(v) else MISSING)(b4[b4.cell == cell][k].dropna())
+    rows = []
+    for lab, base in (("Base model", "Base"), ("Full data", "Full data"), ("Random", "Random, proportional")):
+        rows.append({"Selector": lab, "GSM8K none": sd(base, "gsm8k_full"), "IFEval none": sd(base, "ifeval_full"),
+                     "IFEval prop.": "", "IFEval abs.": ""})
+    for s in ("PPL-high", "PPL-low", "Judge", "SemDeDup"):
+        rows.append({"Selector": s, "GSM8K none": sd(f"{s}, none", "gsm8k_full"), "IFEval none": sd(f"{s}, none", "ifeval_full"),
+                     "IFEval prop.": sd(f"{s}, proportional", "ifeval_full"), "IFEval abs.": sd(f"{s}, absolute", "ifeval_full")})
+    write("tab_skill", pd.DataFrame(rows), source=B4 + "/skills_fullset_per_seed.csv")
+
+
+def tab_recovery(summ=None):
+    summ = stagec_summary() if summ is None else summ
+    rows = []
+    for s, nm in (("perplexity-low", "PPL-low"), ("quality-rt", "Judge")):
+        for b, bl in ((0.1, "10%"), (0.02, "2%")):
+            r = {"Selector": nm, "b": bl}
+            for fl, ax in (("none", "-"), ("proportional", "language"), ("absolute", "language")):
+                r[fl], _ = cell(summ, dict(selector=s, axis=ax, floor=fl, budget=b), "dec:heldout_ppl", "tab_recovery", nm, fl)
+            rows.append(r)
+    write("tab_recovery", pd.DataFrame(rows), keys=["Selector", "b"], source=PHASE2 + " + B6/B6b")
+
+
+def tab_source():
+    f = "audit/results/acl2027/W8/source_vs_language.csv"
+    d = pd.read_csv(P(f), dtype={"term": str})
+    d = d[d.method == "ols_hc3"]
+    rows = []
+    for sc, sn in (("judge", "Judge rating"), ("response_loss", "Response loss"), ("ifd", "IFD"), ("rdsplus", "RDS+")):
+        for fit, fn in (("all", "All rows"), ("aya_only", "Aya only"), ("muri_only", "MURI-IT only")):
+            g = d[(d.fit == fit) & (d.score == sc)]
+            r = {"Score": sn, "Fit": fn}
+            for k in "01234":
+                x = g[(g.term_type == "tier") & (g.term == k)]
+                if len(x):
+                    v = x.iloc[0]
+                    r[f"Tier coefficient (against tier 5) {k}"] = _mark(
+                        Num(f"{v.coef:+.2f}", main=v.coef, lo=None, hi=None), v.ci_lo > 0 or v.ci_hi < 0)
+                else:
+                    r[f"Tier coefficient (against tier 5) {k}"] = "ref." if (fit == "muri_only" and k == "3") else ""
+            for blk, lab in (("tier", "Tier"), ("source", "Source")):
+                x = g[(g.term_type == "block_entered_last") & (g.term == blk)]
+                r[f"Adds to R² {lab}"] = _n(x.partial_r2.iloc[0], 3) if len(x) and pd.notna(x.partial_r2.iloc[0]) else ""
+            rows.append(r)
+    write("tab_source", pd.DataFrame(rows), keys=["Score", "Fit"], source=f)
+
+
+def tab_poolcomp():
+    from audit.labels.report_a5b import POOLS
+    pr = pd.read_csv(P(W5 + "/pools_relabeled.csv"), dtype={"tier": str, "pool": str})
+    pr = pr[pr.labeling == "lang2tax_muri_config_flagged"]
+    md = {p: pd.read_parquet(P(s["md"])) for p, s in POOLS.items()}
+    cols = {"10842": "Audit", "24477": "Language", "37090": "Correction"}
+    rows = [{"Group": "Total", **{cols[p]: f"{len(d):,}" for p, d in md.items()}},
+            {"Group": "MURI-IT", **{cols[p]: f"{int((d.source == 'muri').sum()):,}" for p, d in md.items()}}]
+    for g in ["0", "1", "2", "3", "4", "5", "unlisted", "unidentified"]:
+        rows.append({"Group": TIER_ROW[g], **{cols[p]: f"{int(pr[(pr.pool == p) & (pr.tier == g)].rows.iloc[0]):,}" for p in cols}})
+    for sk, lab in (("math", "Math"), ("multilingual", "Multilingual"), ("code", "Code"), ("chat", "Chat"), ("safety", "Safety"),
+                    ("general", "General"), ("instruction_following", "Instr. following"), ("science", "Science"), ("other", "Other")):
+        rows.append({"Group": lab, **{cols[p]: f"{int((d.skill_label.fillna('multilingual') == sk).sum()):,}" for p, d in md.items()}})
+    write("tab_poolcomp", pd.DataFrame(rows), source="pool metadata parquets (rows) + W5/pools_relabeled.csv (tier rows)")
+
+
+def tab_trainrr():
+    r = pd.read_csv(P(W5 + "/rr_24477_subsets_relabeled.csv"), dtype={"group": str})
+    names = {**{g: f"Tier {g}" for g in "012345"}, "unidentified": "Unid.", "math": "Math", "multilingual": "Multi.",
+             "code": "Code", "chat": "Chat", "safety": "Safety", "general": "General", "instruction_following": "IF",
+             "science": "Science", "other": "Other"}
+    rows = []
+    for g, lab in names.items():
+        row = {"Group": lab}
+        for s, sl in (("random", "Random"), ("perplexity-low", "PPL-low"), ("perplexity-high", "PPL-high"), ("quality", "Judge (pool order)")):
+            v = [r[(r.selector == s) & (r.group == g) & np.isclose(r.budget, b)].rr for b in (0.1, 0.25)]
+            row[sl] = Num(f"{v[0].iloc[0]:.2f} / {v[1].iloc[0]:.2f}", main=v[0].iloc[0], x1=v[1].iloc[0]) if all(len(x) for x in v) \
+                else fmt(np.nan, np.nan, 0, table="tab_trainrr", row=lab, col=sl)
+        rows.append(row)
+    write("tab_trainrr", pd.DataFrame(rows), source=W5 + "/rr_24477_subsets_relabeled.csv")
+
+
+def tab_languages():
+    tl = pd.read_csv(P("audit/results/acl2027/A5c/target_language_tiers.csv"), dtype=str).set_index("iso639_3")
+    gate = pd.read_csv(P(R4, "paper_exports/stageb_abovechance_gate.csv")).set_index("iso")
+    r = pd.read_parquet(P(R4, "eval/round4_results.parquet"))
+    r = r[r.metric == "heldout_ppl"]
+    name = {"ceb": "Cebuano", "hau": "Hausa", "kir": "Kyrgyz", "mlt": "Maltese", "plt": "Malagasy", "som": "Somali", "zul": "Zulu"}
+    rows = []
+    for l in DECISIVE:
+        m = lambda s, b: r[(r.selector == s) & np.isclose(r.budget, b) & (r.group == l)].value.mean()
+        rnd, low = m("random", 0.1), m("perplexity-low", 0.1)
+        rows.append({"Language": f"{name[l]} ({tl.loc[l, 'tier_lang2tax']})", "Gate": _n(gate.loc[l, "base_belebele_acc"], 3),
+                     "Base": _n(m("base", 0.0), 2), "Random": _n(rnd, 2), "PPL-low": _n(low, 2), "Δ": Num(f"{low - rnd:+.2f}", main=low - rnd)})
+    write("tab_languages", pd.DataFrame(rows), source=R4 + "/eval/round4_results.parquet + paper_exports/stageb_abovechance_gate.csv")
+
+
+def tab_allocation(summ=None):
+    summ = stagec_summary() if summ is None else summ
+    A = "audit/results/acl2027/"
+    ps = pd.concat([pd.read_csv(P(A + "B2b/b2b_per_seed.csv")), pd.read_csv(P(A + "B2/b2_per_seed.csv"))], ignore_index=True)
+    ps["rule"] = ps.rule.replace({"ccs (B2)": "ccs", "ccs (B2b)": "ccs"})
+    ps = ps.drop_duplicates(["selector", "rule", "metric", "seed"])
+    res = pd.read_csv(P(A + "B2/b2_results.csv"))
+    gsm = res[res.metric == "gsm8k"].assign(rule=lambda x: x.cell.str.split("__").str[2],
+                                            selector=lambda x: x.cell.str.split("__").str[0].map({"quality": "Judge", "perplexity-low": "PPL-low"}))
+    cnt = pd.concat([pd.read_csv(P(A + "B2/selection_counts.csv")), pd.read_csv(P(A + "B2b/selection_counts.csv"))])
+    b6 = pd.read_csv(P(A + "B6/selection_counts.csv"))
+    dry = pd.read_csv(P(A + "B2/dry_run_allocation.csv"))
+    rules = [("none", "none"), ("proportional", "proportional"), ("T-all", "temperature, all"), ("U-all", "UniMax, all"),
+             ("T-grouped", "temperature, grouped"), ("U-grouped", "UniMax, grouped"), ("ccs", "CCS"), ("absolute", "absolute")]
+    stagec = {"none": ("-", "none"), "proportional": ("language", "proportional"), "absolute": ("language", "absolute")}
+    rows = []
+    for sel, key, cs in (("Judge", "quality", "quality-rt"), ("PPL-low", "perplexity-low", "perplexity-low")):
+        for ru, lab in rules:
+            r = {"Selector": sel, "Rule": lab}
+            # target-language examples kept: trained subsets per seed (B2/B2b; B6 for Judge Stage C cells; PPL-low Stage C is deterministic)
+            c = cnt[(cnt.selector == key) & (cnt.rule == ru)].ALL_TARGET
+            if c.empty and sel == "Judge" and ru in stagec:
+                ax, fl = stagec[ru]
+                c = b6[(b6.tie_break == "random") & (b6.pool == "37,090") & (b6.axis == "language") & (b6.floor == fl)
+                       & np.isclose(b6.budget, 0.1)].ALL_TARGET
+            if c.empty:
+                c = dry[(dry.selector == key) & (dry.rule == ru)].ALL_TARGET
+            r["Target ex."] = _range(c)
+            for met, k, lab2, dec in (("target ppl", "dec:heldout_ppl", "Target ppl ↓", 2), ("target Belebele", "dec:belebele", "Target Belebele", 3),
+                                      ("GSM8K", "gsm8k", "GSM8K", 3), ("IFEval", "ifeval", "IFEval", 3), ("control ppl", "con:heldout_ppl", "Control ppl ↓", 2)):
+                v = ps[(ps.selector == sel) & (ps.rule == ru) & (ps.metric == met)].value
+                if v.empty and met == "GSM8K":
+                    v = gsm[(gsm.selector == sel) & (gsm.rule == ru)].value
+                if v.empty and ru in stagec:
+                    ax, fl = stagec[ru]
+                    r[lab2], _ = cell(summ, dict(selector=cs, axis=ax, floor=fl, budget=0.1), k, "tab_allocation", f"{sel} {ru}", lab2)
+                    continue
+                r[lab2] = _n(v.mean(), dec) if len(v) else fmt(np.nan, np.nan, 0, table="tab_allocation", row=f"{sel} {ru}", col=lab2)
+            rows.append(r)
+    rnd = random10_per_seed()
+    from audit.labels.report_a5b import POOLS
+    ntarget = int(pd.read_parquet(P(POOLS["37090"]["md"])).language.isin(DECISIVE).sum())
+    r = {"Selector": "Random", "Rule": "--", "Target ex.": Num(f"about {round(0.1 * ntarget):,}", main=round(0.1 * ntarget))}
+    for k, lab2, dec in (("dec:heldout_ppl", "Target ppl ↓", 2), ("dec:belebele", "Target Belebele", 3), ("gsm8k", "GSM8K", 3),
+                         ("ifeval", "IFEval", 3), ("con:heldout_ppl", "Control ppl ↓", 2)):
+        r[lab2] = _n(rnd[rnd.k == k].value.mean(), dec)
+    rows.append(r)
+    write("tab_allocation", pd.DataFrame(rows), keys=["Selector", "Rule"],
+          source={"*": "B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: " + PHASE2 + " + B6/B6b",
+                  "Target ex.": "B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows"})
+
+
+def tab_llama():
+    ps = pd.read_csv(P(C2, "c2_per_seed.csv"))
+    rows = []
+    for sel in ("base", "random", "perplexity-low", "quality-rt"):
+        g = ps[(ps.selector == sel) & ps.pool.isin(["lang", "-"])]
+        r = {"Selector": "Base" if sel == "base" else SEL[sel]}
+        for k, lab, dec in (("target_ppl", "Target ppl ↓", 2), ("chrf_eng_to_xx", "chrF++", 2), ("belebele", "Belebele", 3),
+                            ("control_ppl", "Control ppl ↓", 2)):
+            r[lab] = fmt(*stats(g[k]), dec, "tab_llama", sel, lab)
+        rows.append(r)
+    write("tab_llama", pd.DataFrame(rows), source=C2 + "/c2_per_seed.csv")
+
+
+PAPER_TABLES = {"tab:pools": "tab_pools", "tab:rr": "tab_rr", "tab:ci": "tab_ci", "tab:lang": "tab_lang", "tab:skill": "tab_skill",
+                "tab:recovery": "tab_recovery", "tab:allocation": "tab_allocation", "tab:source": "tab_source",
+                "tab:singlesource": "singlesource", "tab:flores": "flores", "tab:poolcomp": "tab_poolcomp",
+                "tab:trainrr": "tab_trainrr", "tab:languages": "tab_languages", "tab:llama": "tab_llama"}
 
 
 # --------------------------------------------------------------------------- Stage C row reconciliation
@@ -649,32 +1282,53 @@ def phase2_row_reconciliation():
 
 TABLES = {"pools": table_pools, "audit_rr5": table_audit_rr5, "language_downstream": table_language_downstream,
           "skills": table_skills, "floor_recovery": table_floor_recovery, "gate_ablation": table_gate_ablation,
-          "crossmodel": table_crossmodel, "target_languages": table_target_languages}
+          "crossmodel": table_crossmodel, "target_languages": table_target_languages,
+          "skills_fullset": table_skills_fullset, "allocation": table_allocation, "source": table_source,
+          "singlesource": table_singlesource, "flores": table_flores, "llama": table_llama,
+          "tab_pools": tab_pools, "tab_rr": tab_rr, "tab_ci": tab_ci, "tab_lang": tab_lang, "tab_skill": tab_skill,
+          "tab_recovery": tab_recovery, "tab_allocation": tab_allocation, "tab_source": tab_source,
+          "tab_poolcomp": tab_poolcomp, "tab_trainrr": tab_trainrr, "tab_languages": tab_languages, "tab_llama": tab_llama}
+SUMM_TABLES = ("skills", "floor_recovery", "gate_ablation", "target_languages", "skills_fullset", "tab_recovery", "tab_allocation")
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--only", nargs="*", default=None, choices=list(TABLES) + ["figures", "reconcile"])
-    a = ap.parse_args()
+def run(todo: list[str]) -> None:
     os.chdir(ROOT)
     os.makedirs(P(OUT), exist_ok=True)
-    todo = a.only or list(TABLES) + ["figures", "reconcile"]
-    tidy = audit_tidy() if {"audit_rr5", "figures"} & set(todo) else None
-    summ = stagec_summary() if {"skills", "floor_recovery", "gate_ablation", "target_languages"} & set(todo) else None
+    _missing.clear()
+    tidy = audit_tidy() if {"audit_rr5", "figures", "tab_rr"} & set(todo) else None
+    summ = stagec_summary() if set(SUMM_TABLES) & set(todo) else None
+    if "singlesource" in todo and "audit_rr5" not in todo and not os.path.exists(P(OUT, "audit_rr5_long.csv")):
+        todo = ["audit_rr5"] + list(todo)
+        tidy = audit_tidy()
     for name in todo:
         if name == "figures":
             figures_budget_curves(tidy)
         elif name == "reconcile":
             phase2_row_reconciliation()
-        elif name in ("audit_rr5",):
+        elif name in ("audit_rr5", "tab_rr"):
             TABLES[name](tidy)
-        elif name in ("skills", "floor_recovery", "gate_ablation", "target_languages"):
+        elif name in SUMM_TABLES:
             TABLES[name](summ)
         else:
             TABLES[name]()
     ms = pd.DataFrame(_missing, columns=["table", "row", "column", "reason"])
     ms.to_csv(P(OUT, "MISSING.csv"), index=False)
     print(f"MISSING cells: {len(ms)}" + ("" if ms.empty else "\n" + ms.groupby(["table", "reason"]).size().to_string()))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--only", nargs="*", default=None, choices=list(TABLES) + ["figures", "reconcile"])
+    ap.add_argument("--tex", default="paper/main.tex", help="W10: diff the paper's tables against the regenerated ones")
+    ap.add_argument("--no_diff", action="store_true")
+    a = ap.parse_args()
+    run(a.only or list(TABLES) + ["figures", "reconcile"])
+    if not a.no_diff:
+        if os.path.exists(P(a.tex)):
+            from audit.paper.table_diff import diff, write_diff
+            write_diff(diff(P(a.tex), CELLS))
+        else:
+            print(f"W10 diff skipped: {a.tex} not found")
 
 
 if __name__ == "__main__":
