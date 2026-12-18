@@ -1,0 +1,107 @@
+{
+ "file_order__none": {
+  "n": 3709,
+  "ids_sha": "431457c919937a0b",
+  "b6_sha": "431457c919937a0b",
+  "crossmodel_subset": "audit/results/crossmodel/subsets/quality__none__s0.jsonl",
+  "crossmodel_sha": "431457c919937a0b"
+ },
+ "corr__quality-rt__none__b10__s0": {
+  "subset": "audit/results/crossmodel/llama-3.1-8b/c2/c2b/subsets/corr__quality-rt__none__b10__s0.jsonl",
+  "n_rows": 3709,
+  "ids_sha": "dcefff126c81dc85",
+  "b6_sha": "dcefff126c81dc85",
+  "ceb": 8,
+  "hau": 39,
+  "kir": 29,
+  "mlt": 64,
+  "plt": 36,
+  "som": 37,
+  "zul": 15,
+  "ALL_TARGET": 228
+ },
+ "corr__quality-rt__none__b10__s1": {
+  "subset": "audit/results/crossmodel/llama-3.1-8b/c2/c2b/subsets/corr__quality-rt__none__b10__s1.jsonl",
+  "n_rows": 3709,
+  "ids_sha": "22e6fa084a3bd2a5",
+  "b6_sha": "22e6fa084a3bd2a5",
+  "ceb": 4,
+  "hau": 36,
+  "kir": 26,
+  "mlt": 49,
+  "plt": 35,
+  "som": 27,
+  "zul": 13,
+  "ALL_TARGET": 190
+ },
+ "corr__quality-rt__none__b10__s2": {
+  "subset": "audit/results/crossmodel/llama-3.1-8b/c2/c2b/subsets/corr__quality-rt__none__b10__s2.jsonl",
+  "n_rows": 3709,
+  "ids_sha": "0c1a447da458e287",
+  "b6_sha": "0c1a447da458e287",
+  "ceb": 8,
+  "hau": 43,
+  "kir": 26,
+  "mlt": 54,
+  "plt": 42,
+  "som": 40,
+  "zul": 10,
+  "ALL_TARGET": 223
+ },
+ "file_order__proportional": {
+  "n": 3709,
+  "ids_sha": "f93a2ad7b950eed2",
+  "b6_sha": "f93a2ad7b950eed2",
+  "crossmodel_subset": "audit/results/crossmodel/subsets/quality__lang__proportional__s0.jsonl",
+  "crossmodel_sha": "f93a2ad7b950eed2"
+ },
+ "corr__quality-rt__proportional__b10__s0": {
+  "subset": "audit/results/crossmodel/llama-3.1-8b/c2/c2b/subsets/corr__quality-rt__proportional__b10__s0.jsonl",
+  "n_rows": 3709,
+  "ids_sha": "ab409817420edb7c",
+  "b6_sha": "ab409817420edb7c",
+  "ceb": 110,
+  "hau": 110,
+  "kir": 110,
+  "mlt": 110,
+  "plt": 110,
+  "som": 110,
+  "zul": 110,
+  "ALL_TARGET": 770
+ },
+ "corr__quality-rt__proportional__b10__s1": {
+  "subset": "audit/results/crossmodel/llama-3.1-8b/c2/c2b/subsets/corr__quality-rt__proportional__b10__s1.jsonl",
+  "n_rows": 3709,
+  "ids_sha": "0edb29e7933031a2",
+  "b6_sha": "0edb29e7933031a2",
+  "ceb": 110,
+  "hau": 110,
+  "kir": 110,
+  "mlt": 110,
+  "plt": 110,
+  "som": 110,
+  "zul": 110,
+  "ALL_TARGET": 770
+ },
+ "corr__quality-rt__proportional__b10__s2": {
+  "subset": "audit/results/crossmodel/llama-3.1-8b/c2/c2b/subsets/corr__quality-rt__proportional__b10__s2.jsonl",
+  "n_rows": 3709,
+  "ids_sha": "1020ceb06f0b54ab",
+  "b6_sha": "1020ceb06f0b54ab",
+  "ceb": 110,
+  "hau": 110,
+  "kir": 110,
+  "mlt": 110,
+  "plt": 110,
+  "som": 110,
+  "zul": 110,
+  "ALL_TARGET": 770
+ },
+ "checks": {
+  "sizes_equal_k": true,
+  "selection_equals_b6": true,
+  "tie_orders_differ": true,
+  "file_order_equals_b6_pool_order": true,
+  "file_order_equals_crossmodel_subset": true
+ }
+}

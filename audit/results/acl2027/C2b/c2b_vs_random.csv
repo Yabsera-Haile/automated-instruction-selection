@@ -1,0 +1,6 @@
+cell,n,Target ppl ↓,Control ppl ↓,chrF++ eng→xx,Belebele,Target ppl ↓ minus Random (Welch p),Control ppl ↓ minus Random (Welch p),chrF++ eng→xx minus Random (Welch p),Belebele minus Random (Welch p),share of no-floor erosion recovered
+Random @10% (C2),3,27.647 ± 0.364,18.643 ± 0.098,25.045 ± 0.072,0.372 ± 0.011,reference,reference,reference,reference,
+"Judge, random ties, none",3,30.495 ± 0.150,19.542 ± 0.277,26.739 ± 0.118,0.381 ± 0.008,+2.85 (p=0.0019),+0.90 (p=0.021),+1.69 (p=0.00012),+0.010 (p=0.3),
+"Judge, file order, none",3,32.080 ± 0.284,19.700 ± 0.068,MISSING,MISSING,+4.43 (p=0.00011),+1.06 (p=0.00022),MISSING,MISSING,
+"Judge, random ties, proportional",3,28.744 ± 0.448,19.657 ± 0.424,26.315 ± 0.374,0.386 ± 0.004,+1.10 (p=0.032),+1.01 (p=0.047),+1.27 (p=0.024),+0.014 (p=0.16),61%
+"Judge, file order, proportional",3,28.758 ± 0.065,19.236 ± 0.097,MISSING,MISSING,+1.11 (p=0.031),+0.59 (p=0.0017),MISSING,MISSING,75%

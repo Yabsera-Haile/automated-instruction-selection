@@ -1,0 +1,13 @@
+job,group,gpu,start_utc,end_utc,seconds,status
+train:corr__quality-rt__none__b10__s1,C2b,2,2026-12-17 21:59:01,2026-12-17 23:53:01,6840,OK
+train:corr__quality-rt__none__b10__s0,C2b,1,2026-12-17 21:59:01,2026-12-17 23:54:21,6920,OK
+eval:corr__quality-rt__none__b10__s0,C2b,1,2026-12-17 23:54:31,2026-12-18 01:37:31,6180,OK
+eval:corr__quality-rt__none__b10__s1,C2b,2,2026-12-17 23:53:11,2026-12-18 01:41:21,6490,OK
+train:corr__quality-rt__none__b10__s2,C2b,1,2026-12-18 01:37:41,2026-12-18 03:31:51,6850,OK
+train:corr__quality-rt__proportional__b10__s0,C2b,2,2026-12-18 01:41:31,2026-12-18 03:38:41,7030,OK
+eval:corr__quality-rt__none__b10__s2,C2b,1,2026-12-18 03:32:01,2026-12-18 05:17:01,6300,OK
+eval:corr__quality-rt__proportional__b10__s0,C2b,2,2026-12-18 03:38:51,2026-12-18 05:39:21,7230,OK
+train:corr__quality-rt__proportional__b10__s1,C2b,1,2026-12-18 05:17:11,2026-12-18 07:12:31,6920,OK
+train:corr__quality-rt__proportional__b10__s2,C2b,2,2026-12-18 05:39:31,2026-12-18 07:35:11,6940,OK
+eval:corr__quality-rt__proportional__b10__s1,C2b,1,2026-12-18 07:12:41,2026-12-18 09:05:41,6780,OK
+eval:corr__quality-rt__proportional__b10__s2,C2b,2,2026-12-18 07:35:21,2026-12-18 09:19:31,6250,OK

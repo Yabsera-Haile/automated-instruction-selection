@@ -1,0 +1,3 @@
+floor,n file order,n random ties,Target ppl ↓: file order minus random ties (Welch p),Control ppl ↓: file order minus random ties (Welch p),chrF++ eng→xx: file order minus random ties (Welch p),Belebele: file order minus random ties (Welch p)
+none,3,3,+1.58 (p=0.0032),+0.16 (p=0.43),MISSING,MISSING
+proportional,3,3,+0.01 (p=0.96),-0.42 (p=0.22),MISSING,MISSING
