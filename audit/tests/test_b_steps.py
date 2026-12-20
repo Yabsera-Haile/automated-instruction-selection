@@ -453,3 +453,56 @@ def test_c2b_delta_and_format():
     assert B.delta([], [1.0, 2.0]) == (None, None) and B.fd(None, None) == "MISSING"
     assert B.fd(1.234, 0.031) == "+1.23 (p=0.031)"
     assert B.cell_name("proportional", 2) == "corr__quality-rt__proportional__b10__s2"
+
+
+# --------------------------------------------------------------------------- B4b
+def _fake_adapter(d):
+    d.mkdir(parents=True)
+    (d / "adapter_config.json").write_text("{}")
+
+
+def test_b4b_plan_resolves_and_jobs(tmp_path, monkeypatch):
+    import audit.experiments.run_b4b as B
+    monkeypatch.chdir(tmp_path)
+    for s in (0, 1, 2):
+        _fake_adapter(tmp_path / B.B2_CK / f"quality__language__ccs__b10__s{s}")
+        _fake_adapter(tmp_path / B.B6_CK / f"quality-rt__language__absolute__b10__s{s}")
+    for sel, fl in B.LLAMA_CELLS:
+        for s in (0, 1, 2, 3):                                       # every seed on disk is picked up
+            _fake_adapter(tmp_path / B.LLAMA_ROOT / "checkpoints" / f"{sel}__ifeval__{fl}__s{s}")
+    _fake_adapter(tmp_path / B.LLAMA_ROOT / "old" / "perplexity-low__ifeval__absolute__s0")   # duplicate elsewhere
+    ad = B.plan()
+    assert len(ad) == 6 + 4 * 4 and all(p["adapter"] for p in ad)
+    dup = [p for p in ad if p["tag"] == "llama__perplexity-low__ifeval__absolute__s0"][0]
+    assert "/checkpoints/" in dup["adapter"].replace("\\", "/") and dup["n_hits"] == 2
+    jobs = B.build_jobs(ad)
+    assert len(jobs) == 6 * 2 + 16                                   # Gemma GSM8K + IFEval, Llama IFEval only
+    assert not any(k.startswith("gsm8k:llama__") for k in jobs)
+    g = jobs["ifeval:quality__language__ccs__s0"]["margs"]
+    l = jobs["ifeval:llama__perplexity-high__ifeval__proportional__s1"]["margs"]
+    assert "add_bos_token=True" in g and "gemma-3-4b-pt" in g
+    assert l.startswith("pretrained=meta-llama/Llama-3.1-8B,") and "add_bos_token" not in l and "eager" not in l
+    assert list(jobs)[0].endswith("quality__language__ccs__s0")       # Gemma first (paper VERIFY flags), Llama last
+
+
+def test_b4b_contrasts(monkeypatch):
+    import audit.experiments.run_b4b as B
+    rows = []
+    for s, (c, a) in enumerate([(0.36, 0.15), (0.38, 0.14), (0.37, 0.16)]):
+        rows.append(dict(cell="Judge, CCS", seed=s, gsm8k_full=c, gsm8k_200=c, ifeval_full=0.2, ifeval_200=0.2))
+        rows.append(dict(cell="Judge, absolute language floor", seed=s, ifeval_full=a, ifeval_200=a))
+    for s, (p, q) in enumerate([(0.30, 0.33), (0.29, 0.34), (0.31, 0.32)]):
+        rows.append(dict(cell="Llama PPL-low, proportional IF floor", seed=s, ifeval_full=p, ifeval_200=p))
+        rows.append(dict(cell="Llama PPL-low, absolute IF floor", seed=s, ifeval_full=q, ifeval_200=q))
+    monkeypatch.setattr(B, "b4_judge_none", lambda: [dict(seed=s, gsm8k_full=0.42, gsm8k_200=0.42 + s / 100,
+                                                          ifeval_full=0.35 + s / 100, ifeval_200=0.31) for s in range(3)])
+    monkeypatch.setattr(B, "base_ifeval", lambda: {("full", "no template"): 0.198, ("200", "no template"): 0.155})
+    c = {(r["contrast"], r["benchmark"], r["items"], r["b"]): r for r in B.contrasts(rows)}
+    r = c[("CCS vs Judge none", "IFEval", "full", "Judge, none (B4)")]
+    assert abs(r["a_minus_b"] - (0.2 - 0.36)) < 1e-9 and r["p"] < 0.01
+    r = c[("absolute language floor vs base", "IFEval", "full", "Gemma base (no template)")]
+    assert abs(r["a_minus_b"] - (0.15 - 0.198)) < 1e-9 and r["p"] is not None
+    assert c[("absolute language floor vs base", "IFEval", "full", "Gemma base (with template)")]["p"] is None   # base MISSING
+    r = c[("Llama PPL-low: absolute vs proportional", "IFEval", "full", "proportional IF floor")]
+    assert abs(r["a_minus_b"] - 0.03) < 1e-9
+    assert c[("Llama PPL-high: absolute vs proportional", "IFEval", "full", "proportional IF floor")]["a_minus_b"] is None
