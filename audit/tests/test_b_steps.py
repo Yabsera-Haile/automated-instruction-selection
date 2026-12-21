@@ -515,3 +515,55 @@ def test_quality_bucket_means_accepts_label_tiers():
     print_bucket_means({0: 4.0, 1: 3.0, 2: 5.0, 3: 2.0}, md)          # C1 crashed here: int('unidentified')
     md["resource_bucket"] = [1, 2, 5, 5]
     print_bucket_means({0: 4.0, 1: 3.0, 2: 5.0, 3: 2.0}, md)          # numeric tiers still work
+
+
+# --------------------------------------------------------------------------- C4
+def test_c4_chatml_template_is_prefix_additive_and_qwen3_only():
+    import jinja2
+    from types import SimpleNamespace
+    from audit.common import CHATML_CHAT_TEMPLATE, ensure_chat_template
+    t = jinja2.Environment().from_string(CHATML_CHAT_TEMPLATE)
+    msgs = [dict(role="user", content="Hi "), dict(role="assistant", content="Hello"), dict(role="user", content="Q2"),
+            dict(role="assistant", content="A2")]
+    rend = [t.render(messages=msgs[:i], add_generation_prompt=False) for i in range(len(msgs) + 1)]
+    assert all(rend[i + 1].startswith(rend[i]) for i in range(len(msgs)))          # per-turn masking needs this
+    assert "<think>" not in rend[-1] and rend[2].endswith("<|im_start|>assistant\nHello<|im_end|>\n")
+    assert t.render(messages=msgs[:1], add_generation_prompt=True).endswith("<|im_start|>assistant\n")
+    q3 = ensure_chat_template(SimpleNamespace(chat_template="{{ shipped }}"), "Qwen/Qwen3-8B-Base")
+    assert q3.chat_template == CHATML_CHAT_TEMPLATE                                  # Qwen3: always replaced
+    q25 = ensure_chat_template(SimpleNamespace(chat_template="{{ shipped }}"), "Qwen/Qwen2.5-7B")
+    assert q25.chat_template == "{{ shipped }}"                                      # others: never overridden
+
+
+def test_c4_gate_decision_and_jobs():
+    import audit.experiments.run_c4 as C4
+    def res(accs):
+        return {f"belebele_{C4.ISO_TO_FLORES[l]}": {"acc,none": a, "acc_stderr,none": 0.0160} for l, a in accs.items()}
+    base = {l: 0.20 for l in C4.CANDIDATES + C4.CONTROL}
+    # 0.2764 - 1.645*0.016 = 0.25008 > 0.25 passes; 0.2763 fails
+    rows = C4.gate_table(res(dict(base, ceb=0.40, hau=0.2764, kir=0.2763, mlt=0.5, bod=0.6, eng=0.7)))
+    d = C4.gate_decision(rows)
+    assert d["passing_targets"] == ["ceb", "hau", "mlt"] and not d["proceed"]       # bod passes but is no target
+    assert "bod" in d["candidates_passing"] and d["controls_passing"] == ["eng"]
+    d = C4.gate_decision(C4.gate_table(res(dict(base, ceb=.4, hau=.4, mlt=.4, zul=.4))))
+    assert d["proceed"] and d["n_passing_targets"] == 4
+    r = res(dict(base, ceb=.4, hau=.4, mlt=.4, zul=.4, plt=.4))
+    r.pop("belebele_som_Latn")
+    d = C4.gate_decision(C4.gate_table(r))
+    assert not d["proceed"] and d["missing_targets"] == ["som"]                     # a missing target blocks
+    cells = [dict(name=f"lang__{s}__b10__s{k}", selector=s, seed=k, subset="x") for s in C4.SELECTORS for k in C4.SEEDS]
+    jobs = C4.build_jobs(cells, ["ceb", "mlt"])
+    assert len(jobs) == 1 + 9 * 2 and jobs["eval:base"]["deps"] == []
+    assert jobs["eval:lang__quality-rt__b10__s2"]["deps"] == ["train:lang__quality-rt__b10__s2"]
+    assert all(j["langs"] == ["ceb", "mlt"] for k, j in jobs.items() if k.startswith("eval:"))
+    assert "/qwen3-8b-base/c4/checkpoints/" in jobs["train:lang__random__b10__s0"]["out"]
+
+
+def test_c4_macros_use_passing_languages():
+    import audit.experiments.run_c4 as C4
+    r = {f"ppl_{l}": float(i) for i, l in enumerate(C4.DECISIVE + C4.CONTROL)}
+    r.update(belebele_ceb=0.5, belebele_mlt=0.7, chrf_eng_ceb=20.0, chrf_eng_mlt=30.0)
+    m = C4.macros(r, ["ceb", "mlt"])
+    assert m["target_ppl"] == (0 + 3) / 2 and m["target_ppl_all7"] == 3.0 and m["control_ppl"] == 8.5
+    assert m["belebele"] == 0.6 and m["chrf_eng_to_xx"] == 25.0
+    assert C4.macros(r, ["ceb", "hau"])["belebele"] is None                          # hau Belebele missing

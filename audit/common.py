@@ -97,14 +97,31 @@ LLAMA3_CHAT_TEMPLATE = (
 )
 
 
+# Qwen ChatML turn structure (<|im_start|>role\n ... <|im_end|>\n), with no default system prompt and
+# no reasoning block. Used for Qwen3 bases: Qwen3's shipped template inserts an empty
+# <think>\n\n</think> block into the LAST assistant turn only and drops it from earlier turns, so it is
+# not prefix-additive -- the per-turn label masking in train_one_cell.encode_for_sft needs
+# render(messages[:i]) to be a prefix of render(messages[:i+1]). Same special tokens as Qwen2.5/Qwen3.
+CHATML_CHAT_TEMPLATE = (
+    "{% for message in messages %}"
+    "{{ '<|im_start|>' + message['role'] + '\n' + message['content'] | trim + '<|im_end|>\n' }}{% endfor %}"
+    "{% if add_generation_prompt %}{{ '<|im_start|>assistant\n' }}{% endif %}"
+)
+
+
 def ensure_chat_template(tok, model_id: str):
     """If the tokenizer has no chat template (Gemma `-pt` and Llama-3 `-pt` bases don't), supply
     the model family's official one so apply_chat_template works identically for train and eval.
     Returns the tokenizer. Only fills a MISSING template; never overrides an existing one (so an
-    instruct base like Aya keeps its own template)."""
+    instruct base like Aya keeps its own template) -- except Qwen3, whose shipped template is not
+    prefix-additive (see CHATML_CHAT_TEMPLATE) and is always replaced by plain ChatML, at train and
+    eval alike (the adapter saves the replaced template, and scoring re-applies it)."""
+    mid = model_id.lower()
+    if "qwen3" in mid:
+        tok.chat_template = CHATML_CHAT_TEMPLATE
+        return tok
     if getattr(tok, "chat_template", None):
         return tok
-    mid = model_id.lower()
     if "gemma" in mid:
         tok.chat_template = GEMMA_CHAT_TEMPLATE
     elif "llama" in mid:
