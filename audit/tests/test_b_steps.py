@@ -506,3 +506,12 @@ def test_b4b_contrasts(monkeypatch):
     r = c[("Llama PPL-low: absolute vs proportional", "IFEval", "full", "proportional IF floor")]
     assert abs(r["a_minus_b"] - 0.03) < 1e-9
     assert c[("Llama PPL-high: absolute vs proportional", "IFEval", "full", "proportional IF floor")]["a_minus_b"] is None
+
+
+def test_quality_bucket_means_accepts_label_tiers():
+    import pandas as pd
+    from audit.selectors.run_quality import print_bucket_means
+    md = pd.DataFrame({"pool_row_idx": [0, 1, 2, 3], "resource_bucket": ["1", "unidentified", "5", "unlisted"]})
+    print_bucket_means({0: 4.0, 1: 3.0, 2: 5.0, 3: 2.0}, md)          # C1 crashed here: int('unidentified')
+    md["resource_bucket"] = [1, 2, 5, 5]
+    print_bucket_means({0: 4.0, 1: 3.0, 2: 5.0, 3: 2.0}, md)          # numeric tiers still work

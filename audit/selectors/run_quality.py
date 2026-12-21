@@ -171,9 +171,9 @@ def print_bucket_means(scores: dict, meta_df: pd.DataFrame) -> None:
     sc = pd.DataFrame({"pool_row_idx": list(scores.keys()), "score": list(scores.values())})
     merged = sc.merge(meta_df[["pool_row_idx", "resource_bucket"]], on="pool_row_idx", how="left")
     logger.info("Mean quality score per resource_bucket (0=low ... 5=high):")
-    for b in sorted(merged["resource_bucket"].dropna().unique()):
-        sub = merged[merged["resource_bucket"] == b]["score"]
-        logger.info("  bucket %d: mean=%.3f  n=%d", int(b), sub.mean(), len(sub))
+    for b in sorted(merged["resource_bucket"].dropna().unique(), key=lambda x: (str(x).isdigit() is False, str(x))):
+        sub = merged[merged["resource_bucket"] == b]["score"]          # tiers may be labels ('unidentified', 'unlisted')
+        logger.info("  bucket %s: mean=%.3f  n=%d", b, sub.mean(), len(sub))
     logger.info("Overall mean=%.3f", merged["score"].mean())
 
 
