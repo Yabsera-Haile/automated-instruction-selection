@@ -1,0 +1,7 @@
+model,cell,n seeds,GSM8K (200 items),"GSM8K (full, 1319)",GSM8K full − 200 (paired),GSM8K first 200 of full run (reproduction check),IFEval (200 items),"IFEval (full, 541)",IFEval full − 200 (paired),IFEval first 200 of full run (reproduction check)
+Gemma-3-4B,"Judge, CCS",3,0.370 ± 0.013 (n=3),0.388 ± 0.013 (n=3),0.018 ± 0.026 (n=3),0.373 ± 0.015 (n=3),0.198 ± 0.025 (n=3),0.253 ± 0.015 (n=3),0.054 ± 0.016 (n=3),0.193 ± 0.031 (n=3)
+Gemma-3-4B,"Judge, absolute language floor",3,0.342 ± 0.028 (n=3),0.351 ± 0.019 (n=3),0.009 ± 0.012 (n=3),0.337 ± 0.024 (n=3),0.147 ± 0.008 (n=3),0.189 ± 0.010 (n=3),0.042 ± 0.002 (n=3),0.143 ± 0.010 (n=3)
+Llama-3.1-8B,"Llama PPL-low, proportional IF floor",3,not run,not run,not run,not run,0.297 ± 0.008 (n=3),MISSING,MISSING,MISSING
+Llama-3.1-8B,"Llama PPL-low, absolute IF floor",3,not run,not run,not run,not run,0.327 ± 0.021 (n=3),MISSING,MISSING,MISSING
+Llama-3.1-8B,"Llama PPL-high, proportional IF floor",3,not run,not run,not run,not run,0.240 ± 0.018 (n=3),MISSING,MISSING,MISSING
+Llama-3.1-8B,"Llama PPL-high, absolute IF floor",3,not run,not run,not run,not run,0.328 ± 0.014 (n=3),MISSING,MISSING,MISSING
