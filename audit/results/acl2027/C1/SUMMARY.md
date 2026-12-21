@@ -23,16 +23,16 @@ The pool uses the 10,842 pool's recipe with every size multiplied by 10:
 - **Build time:** 735 s (reservoir 264 s, injection 320 s).
 - **1× construction check** (`construction_check_1x.json`): rerunning the injection at the original sizes against the 10,842 pool's own Tülu rows reproduces its quotas exactly (184 / 483 / 175). It recovers 814 of the 816 unique MURI-IT ids, with the same configs. The 10,842 pool's 26 repeated MURI-IT rows (bre 21, bod 3, bak 2) predate the rule that skips repeats.
 
-## Scoring (`scoring_runtime.csv`; one RTX A5000)
+## Scoring (one RTX A5000; `scoring_runtime.csv` as recorded, RDS+ and Judge from `scoring_runtime_reconstructed.csv`)
 
 | Selector | Model | Time | ms per row |
 |---|---|---|---|
 | Random (3 seeds) | – | 3 s | – |
 | PPL-high / low / mid (one pass) | Qwen2.5-1.5B | 6.76 h | 224 |
 | IFD | Qwen2.5-1.5B | 10.64 h | 353 |
-| RDS+ | Llama-2-7b-hf | MISSING (the 380 s recorded covers only the 2 query sets left after the disk-full crash; the index and 3 query sets ran before it) | MISSING |
+| RDS+ | Llama-2-7b-hf | 5.37 h, reconstructed: the pool index took 18,759 s, the 3 query sets up to the crash 194 s, and the 2 query sets plus selection after the restart 380 s. The crashed tydiqa attempt is excluded because its end time was not logged. | 178 |
 | SemDeDup | RDS+ embeddings | 976 s | 9.0 |
-| Judge (+ 3 random-tie variants) | Qwen2.5-7B-Instruct | MISSING (the 3 s recorded is the cached rerun after the logging crash; scoring itself ran before it) | MISSING |
+| Judge (+ 3 random-tie variants) | Qwen2.5-7B-Instruct | 9.43 h, reconstructed (from the end of SemDeDup to the scores file being written). This is an upper bound: it includes downloading the model (~15 GB) and loading it. The random-tie variants reuse the scores (3 s each). | ≤ 313 |
 
 ## Agreement of representation ratios, 10,842 → 100k (`agreement.csv`, `fig_rr_10k_vs_100k.png`)
 
@@ -94,7 +94,7 @@ Skills at 5%:
 1. **The audit's findings are not a small-pool artifact.** For every group with at least 50 examples, the 100k ratios rank like the 10,842 ratios (ρ 0.93 tiers, 0.94 skills), and about 9 in 10 points keep their class.
 2. **Every headline pattern survives the tenfold increase:** PPL-high and IFD amplify tiers 1–2; PPL-low, SemDeDup and Judge erode them; PPL-low keeps zero target-tier and instruction-following data. This holds at 5% and at 10%.
 3. **The least stable selector is RDS+,** the only one whose scores depend on external query sets. Its tier-1 erosion deepens at scale (0.73 → 0.60 at 10%).
-4. **Cost:** on one A5000, perplexity scoring takes 224 ms per row and IFD 353 ms per row (6.8 h and 10.6 h for 108,616 rows). RDS+ and Judge times are MISSING until they are reconstructed from the server log.
+4. **Cost:** scoring all 108,616 rows takes about 32.5 h on one A5000. Per row: perplexity 224 ms (6.8 h), IFD 353 ms (10.6 h), RDS+ 178 ms (5.4 h, mostly embedding the pool), Judge at most 313 ms (9.4 h, including the model download), SemDeDup 9 ms (on the RDS+ index).
 
 No paper edits were made in this step.
 
@@ -106,4 +106,5 @@ No paper edits were made in this step.
 - `rr_10k_vs_100k.csv`: the comparison, with classes and a small-group flag.
 - `rr_tier_10k_to_100k.csv`, `rr_skill_10k_to_100k.csv`: wide tables, "10k → 100k (Δ)".
 - `agreement.csv`, `fig_rr_10k_vs_100k.png`: agreement statistics and scatter.
-- `scoring_runtime.csv`: as recorded; see the RDS+ and Judge notes above.
+- `scoring_runtime.csv`: as recorded by the runner. Its RDS+ (380 s) and Judge (3 s) rows cover only the resumed runs.
+- `scoring_runtime_reconstructed.csv`: RDS+ and Judge times reconstructed from `c1.log` and file timestamps, with the derivation.
