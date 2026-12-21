@@ -1,0 +1,13 @@
+contrast,benchmark,items,a,a_mean_sd,b,b_mean_sd,a_minus_b,p,test
+CCS vs Judge none,GSM8K,full,"Judge, CCS",0.388 ± 0.013 (n=3),"Judge, none (B4)",0.419 ± 0.007 (n=3),-0.030831437958048935,0.03243462942782677,Welch t over seeds
+CCS vs Judge none,GSM8K,200,"Judge, CCS",0.370 ± 0.013 (n=3),"Judge, none (B4)",0.418 ± 0.010 (n=3),-0.04833333333333334,0.008771001089137314,Welch t over seeds
+CCS vs Judge none,IFEval,full,"Judge, CCS",0.253 ± 0.015 (n=3),"Judge, none (B4)",0.354 ± 0.018 (n=3),-0.10104744300677754,0.0018154031658656452,Welch t over seeds
+CCS vs Judge none,IFEval,200,"Judge, CCS",0.198 ± 0.025 (n=3),"Judge, none (B4)",0.312 ± 0.025 (n=3),-0.11333333333333337,0.005093676336510332,Welch t over seeds
+absolute language floor vs base,IFEval,full,"Judge, absolute language floor",0.189 ± 0.010 (n=3),Gemma base (no template),0.198 (single run),-0.009242144177449202,0.24335009154202147,one-sample t (base is one deterministic run)
+absolute language floor vs base,IFEval,full,"Judge, absolute language floor",0.189 ± 0.010 (n=3),Gemma base (with template),0.250 (single run),-0.060998151571164505,0.008461923045839431,one-sample t (base is one deterministic run)
+absolute language floor vs base,IFEval,200,"Judge, absolute language floor",0.147 ± 0.008 (n=3),Gemma base (no template),0.155 (single run),-0.008333333333333304,0.1993592309745652,one-sample t (base is one deterministic run)
+absolute language floor vs base,IFEval,200,"Judge, absolute language floor",0.147 ± 0.008 (n=3),Gemma base (with template),0.220 (single run),-0.0733333333333333,0.003596209952755737,one-sample t (base is one deterministic run)
+Llama PPL-low: absolute vs proportional,IFEval,full,absolute IF floor,MISSING,proportional IF floor,MISSING,,,Welch t over seeds
+Llama PPL-low: absolute vs proportional,IFEval,200,absolute IF floor,0.327 ± 0.021 (n=3),proportional IF floor,0.297 ± 0.008 (n=3),0.030000000000000027,0.11709361965044009,Welch t over seeds
+Llama PPL-high: absolute vs proportional,IFEval,full,absolute IF floor,MISSING,proportional IF floor,MISSING,,,Welch t over seeds
+Llama PPL-high: absolute vs proportional,IFEval,200,absolute IF floor,0.328 ± 0.014 (n=3),proportional IF floor,0.240 ± 0.018 (n=3),0.08833333333333337,0.0031711282522888374,Welch t over seeds
