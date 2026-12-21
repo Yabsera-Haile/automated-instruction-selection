@@ -1,0 +1,20 @@
+B4b: 12 jobs; adapters resolved 6/18
+  1  quality__language__ccs__s0                              expected path          audit/results/stagec/b2/checkpoints/quality__language__ccs__b10__s0
+  1  quality__language__ccs__s1                              expected path          audit/results/stagec/b2/checkpoints/quality__language__ccs__b10__s1
+  1  quality__language__ccs__s2                              expected path          audit/results/stagec/b2/checkpoints/quality__language__ccs__b10__s2
+  2  quality-rt__language__absolute__s0                      expected path          audit/results/stagec/b6/checkpoints/quality-rt__language__absolute__b10__s0
+  2  quality-rt__language__absolute__s1                      expected path          audit/results/stagec/b6/checkpoints/quality-rt__language__absolute__b10__s1
+  2  quality-rt__language__absolute__s2                      expected path          audit/results/stagec/b6/checkpoints/quality-rt__language__absolute__b10__s2
+  3  llama__perplexity-low__ifeval__proportional__s0         MISSING                
+  3  llama__perplexity-low__ifeval__proportional__s1         MISSING                
+  3  llama__perplexity-low__ifeval__proportional__s2         MISSING                
+  3  llama__perplexity-low__ifeval__absolute__s0             MISSING                
+  3  llama__perplexity-low__ifeval__absolute__s1             MISSING                
+  3  llama__perplexity-low__ifeval__absolute__s2             MISSING                
+  3  llama__perplexity-high__ifeval__proportional__s0        MISSING                
+  3  llama__perplexity-high__ifeval__proportional__s1        MISSING                
+  3  llama__perplexity-high__ifeval__proportional__s2        MISSING                
+  3  llama__perplexity-high__ifeval__absolute__s0            MISSING                
+  3  llama__perplexity-high__ifeval__absolute__s1            MISSING                
+  3  llama__perplexity-high__ifeval__absolute__s2            MISSING                
+MISSING (skipped, reported as MISSING): llama__perplexity-low__ifeval__proportional__s0, llama__perplexity-low__ifeval__proportional__s1, llama__perplexity-low__ifeval__proportional__s2, llama__perplexity-low__ifeval__absolute__s0, llama__perplexity-low__ifeval__absolute__s1, llama__perplexity-low__ifeval__absolute__s2, llama__perplexity-high__ifeval__proportional__s0, llama__perplexity-high__ifeval__proportional__s1, llama__perplexity-high__ifeval__proportional__s2, llama__perplexity-high__ifeval__absolute__s0, llama__perplexity-high__ifeval__absolute__s1, llama__perplexity-high__ifeval__absolute__s2
