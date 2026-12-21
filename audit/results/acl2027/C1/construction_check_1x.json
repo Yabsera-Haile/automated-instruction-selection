@@ -1,0 +1,64 @@
+{
+ "existing_joshi_0_2": {
+  "0": 316,
+  "1": 17,
+  "2": 325
+ },
+ "quotas": {
+  "0": 184,
+  "1": 483,
+  "2": 175
+ },
+ "achieved": {
+  "0": 184,
+  "1": 483,
+  "2": 175
+ },
+ "n_rebuilt": 842,
+ "n_rebuilt_unique": 842,
+ "n_in_10842_pool": 842,
+ "n_unique_in_10842_pool": 816,
+ "duplicate_rows_in_10842_pool_by_config": {
+  "bre": 21,
+  "bod": 3,
+  "bak": 2
+ },
+ "unique_10842_ids_reproduced": 814,
+ "unique_10842_ids_not_reproduced": [
+  "muri:10f6a16401cf572d23431e15",
+  "muri:d5340b57ca457916d3659ced"
+ ],
+ "same_ids": false,
+ "same_order": false,
+ "seconds": 327,
+ "rows_per_config_rebuilt": {
+  "aym": 150,
+  "bod": 150,
+  "bre": 150,
+  "ceb": 150,
+  "dzo": 60,
+  "gla": 11,
+  "jav": 2,
+  "mri": 1,
+  "orm": 2,
+  "pus": 1,
+  "que": 6,
+  "smo": 47,
+  "bak": 112
+ },
+ "rows_per_config_10842": {
+  "aym": 150,
+  "bod": 150,
+  "bre": 150,
+  "ceb": 150,
+  "bak": 113,
+  "dzo": 57,
+  "smo": 47,
+  "gla": 13,
+  "que": 6,
+  "jav": 2,
+  "orm": 2,
+  "mri": 1,
+  "pus": 1
+ }
+}

@@ -1,0 +1,766 @@
+selector,group,budget,rr_10k,n_seeds_10k,pool_unique_10k,kept_10k,rr_sd_10k,axis,rr_100k,n_seeds_100k,pool_unique_100k,kept_100k,rr_sd_100k,rr_diff_100k_minus_10k,class_10k,class_100k,same_class,small_group_10k,selector_name
+random,0,0.01,1.113,3,30,0.3333,1.927,resource_tier,1.042,3,224,2.333,0.5155,-0.07102,neutral,neutral,True,True,Random
+perplexity-high,0,0.01,0,1,30,0,,resource_tier,1.786,1,224,4,,1.786,eroded,amplified,False,True,PPL-high
+perplexity-low,0,0.01,0,1,30,0,,resource_tier,0,1,224,0,,0,eroded,eroded,True,True,PPL-low
+perplexity-mid,0,0.01,0,1,30,0,,resource_tier,1.786,1,224,4,,1.786,eroded,amplified,False,True,PPL-mid
+ifd,0,0.01,0,1,30,0,,resource_tier,0.8929,1,224,2,,0.8929,eroded,neutral,False,True,IFD
+semdedup,0,0.01,0,1,30,0,,resource_tier,1.339,1,224,3,,1.339,eroded,amplified,False,True,SemDeDup
+quality-rt,0,0.01,1.113,3,30,0.3333,1.927,resource_tier,0.8929,3,224,2,0.7733,-0.2198,neutral,neutral,True,True,Judge
+rdsplus,0,0.01,0,1,30,0,,resource_tier,0.8929,1,224,2,,0.8929,eroded,neutral,False,True,RDS+
+quality,0,0.01,0,1,30,0,,resource_tier,0,1,224,0,,0,eroded,eroded,True,True,"Judge, file order"
+random,1,0.01,0.9439,3,1061,10,0.1635,resource_tier,1.054,3,10625,112,0.05878,0.1103,neutral,neutral,True,False,Random
+perplexity-high,1,0.01,9.14,1,1061,78,,resource_tier,9.045,1,10625,961,,-0.0943,amplified,amplified,True,False,PPL-high
+perplexity-low,1,0.01,0,1,1061,0,,resource_tier,0.009412,1,10625,1,,0.009412,eroded,eroded,True,False,PPL-low
+perplexity-mid,1,0.01,1.982,1,1061,21,,resource_tier,1.694,1,10625,180,,-0.288,amplified,amplified,True,False,PPL-mid
+ifd,1,0.01,5.866,1,1061,61,,resource_tier,5.977,1,10625,635,,0.1104,amplified,amplified,True,False,IFD
+semdedup,1,0.01,0.2832,1,1061,3,,resource_tier,0.4047,1,10625,43,,0.1216,eroded,eroded,True,False,SemDeDup
+quality-rt,1,0.01,0.2202,3,1061,2.333,0.218,resource_tier,0.2667,3,10625,28.33,0.03563,0.04644,eroded,eroded,True,False,Judge
+rdsplus,1,0.01,1.321,1,1061,14,,resource_tier,1.995,1,10625,212,,0.674,amplified,amplified,True,False,RDS+
+quality,1,0.01,0,1,1061,0,,resource_tier,0.16,1,10625,17,,0.16,eroded,eroded,True,False,"Judge, file order"
+random,2,0.01,1.243,3,188,2.333,0.8137,resource_tier,1.159,3,1610,18.67,0.1435,-0.08348,neutral,neutral,True,False,Random
+perplexity-high,2,0.01,4.629,1,188,7,,resource_tier,5.031,1,1610,81,,0.4024,amplified,amplified,True,False,PPL-high
+perplexity-low,2,0.01,0,1,188,0,,resource_tier,0,1,1610,0,,0,eroded,eroded,True,False,PPL-low
+perplexity-mid,2,0.01,1.598,1,188,3,,resource_tier,1.739,1,1610,28,,0.1411,amplified,amplified,True,False,PPL-mid
+ifd,2,0.01,1.628,1,188,3,,resource_tier,1.304,1,1610,21,,-0.3238,amplified,amplified,True,False,IFD
+semdedup,2,0.01,0.5327,1,188,1,,resource_tier,0.4969,1,1610,8,,-0.03578,eroded,eroded,True,False,SemDeDup
+quality-rt,2,0.01,0.5327,3,188,1,0.5327,resource_tier,0.5176,3,1610,8.333,0.1293,-0.01507,eroded,eroded,True,False,Judge
+rdsplus,2,0.01,0,1,188,0,,resource_tier,0,1,1610,0,,0,eroded,eroded,True,False,RDS+
+quality,2,0.01,0.5327,1,188,1,,resource_tier,0.4348,1,1610,7,,-0.09789,eroded,eroded,True,False,"Judge, file order"
+random,3,0.01,1.009,3,397,4,0.2523,resource_tier,1.084,3,4488,48.67,0.1227,0.07539,neutral,neutral,True,False,Random
+perplexity-high,3,0.01,0,1,397,0,,resource_tier,0.04457,1,4488,2,,0.04457,eroded,eroded,True,False,PPL-high
+perplexity-low,3,0.01,0,1,397,0,,resource_tier,0.1783,1,4488,8,,0.1783,eroded,eroded,True,False,PPL-low
+perplexity-mid,3,0.01,2.018,1,397,8,,resource_tier,1.092,1,4488,49,,-0.9262,amplified,neutral,False,False,PPL-mid
+ifd,3,0.01,4.112,1,397,16,,resource_tier,4.367,1,4488,196,,0.2551,amplified,amplified,True,False,IFD
+semdedup,3,0.01,3.279,1,397,13,,resource_tier,2.05,1,4488,92,,-1.229,amplified,amplified,True,False,SemDeDup
+quality-rt,3,0.01,0.3363,3,397,1.333,0.3853,resource_tier,0.4679,3,4488,21,0.04457,0.1316,eroded,eroded,True,False,Judge
+rdsplus,3,0.01,2.27,1,397,9,,resource_tier,0.2005,1,4488,9,,-2.07,amplified,eroded,False,False,RDS+
+quality,3,0.01,0.7568,1,397,3,,resource_tier,0.4679,1,4488,21,,-0.2888,eroded,eroded,True,False,"Judge, file order"
+random,4,0.01,0.7364,3,408,3,0.2455,resource_tier,1.017,3,3999,40.67,0.01444,0.2806,eroded,neutral,False,False,Random
+perplexity-high,4,0.01,0,1,408,0,,resource_tier,0.07502,1,3999,3,,0.07502,eroded,eroded,True,False,PPL-high
+perplexity-low,4,0.01,0.2455,1,408,1,,resource_tier,0.15,1,3999,6,,-0.09541,eroded,eroded,True,False,PPL-low
+perplexity-mid,4,0.01,1.227,1,408,5,,resource_tier,1.05,1,3999,42,,-0.177,neutral,neutral,True,False,PPL-mid
+ifd,4,0.01,0.2501,1,408,1,,resource_tier,0.3001,1,3999,12,,0.05,eroded,eroded,True,False,IFD
+semdedup,4,0.01,8.591,1,408,35,,resource_tier,6.752,1,3999,270,,-1.839,amplified,amplified,True,False,SemDeDup
+quality-rt,4,0.01,1.064,3,408,4.333,0.511,resource_tier,0.992,3,3999,39.67,0.08782,-0.07169,neutral,neutral,True,False,Judge
+rdsplus,4,0.01,0,1,408,0,,resource_tier,0.07502,1,3999,3,,0.07502,eroded,eroded,True,False,RDS+
+quality,4,0.01,1.718,1,408,7,,resource_tier,1.225,1,3999,49,,-0.4928,amplified,neutral,False,False,"Judge, file order"
+random,5,0.01,1.02,3,8474,86.33,0.03611,resource_tier,0.987,3,84980,838.7,0.003783,-0.03335,neutral,neutral,True,False,Random
+perplexity-high,5,0.01,0,1,8474,0,,resource_tier,0.005884,1,84980,5,,0.005884,eroded,eroded,True,False,PPL-high
+perplexity-low,5,0.01,1.17,1,8474,99,,resource_tier,1.189,1,84980,1010,,0.01858,neutral,neutral,True,False,PPL-low
+perplexity-mid,5,0.01,0.8036,1,8474,68,,resource_tier,0.9026,1,84980,767,,0.09898,neutral,neutral,True,False,PPL-mid
+ifd,5,0.01,0.2529,1,8474,21,,resource_tier,0.2365,1,84980,201,,-0.01633,eroded,eroded,True,False,IFD
+semdedup,5,0.01,0.6146,1,8474,52,,resource_tier,0.719,1,84980,611,,0.1045,eroded,eroded,True,False,SemDeDup
+quality-rt,5,0.01,1.154,3,8474,97.67,0.06509,resource_tier,1.134,3,84980,963.3,0.01481,-0.02058,neutral,neutral,True,False,Judge
+rdsplus,5,0.01,0.9691,1,8474,82,,resource_tier,0.9744,1,84980,828,,0.00531,neutral,neutral,True,False,RDS+
+quality,5,0.01,1.146,1,8474,97,,resource_tier,1.14,1,84980,969,,-0.006032,neutral,neutral,True,False,"Judge, file order"
+random,unlisted,0.01,0,3,22,0,0,resource_tier,0.9593,3,278,2.667,0.4154,0.9593,eroded,neutral,False,True,Random
+perplexity-high,unlisted,0.01,0,1,22,0,,resource_tier,3.238,1,278,9,,3.238,eroded,amplified,False,True,PPL-high
+perplexity-low,unlisted,0.01,0,1,22,0,,resource_tier,0,1,278,0,,0,eroded,eroded,True,True,PPL-low
+perplexity-mid,unlisted,0.01,0,1,22,0,,resource_tier,0.3597,1,278,1,,0.3597,eroded,eroded,True,True,PPL-mid
+ifd,unlisted,0.01,0,1,22,0,,resource_tier,1.439,1,278,4,,1.439,eroded,amplified,False,True,IFD
+semdedup,unlisted,0.01,4.552,1,22,1,,resource_tier,2.518,1,278,7,,-2.034,amplified,amplified,True,True,SemDeDup
+quality-rt,unlisted,0.01,0,3,22,0,0,resource_tier,0.4796,3,278,1.333,0.2077,0.4796,eroded,eroded,True,True,Judge
+rdsplus,unlisted,0.01,0,1,22,0,,resource_tier,1.439,1,278,4,,1.439,eroded,amplified,False,True,RDS+
+quality,unlisted,0.01,0,1,22,0,,resource_tier,1.079,1,278,3,,1.079,eroded,neutral,False,True,"Judge, file order"
+random,unidentified,0.01,0.8487,3,236,2,1.123,resource_tier,0.9295,3,2403,22.33,0.1338,0.08074,neutral,neutral,True,False,Random
+perplexity-high,unidentified,0.01,1.054,1,236,2,,resource_tier,0.874,1,2403,21,,-0.1796,neutral,neutral,True,False,PPL-high
+perplexity-low,unidentified,0.01,3.395,1,236,8,,resource_tier,2.539,1,2403,61,,-0.8562,amplified,amplified,True,False,PPL-low
+perplexity-mid,unidentified,0.01,1.273,1,236,3,,resource_tier,0.6243,1,2403,15,,-0.6488,amplified,eroded,False,False,PPL-mid
+ifd,unidentified,0.01,1.729,1,236,4,,resource_tier,0.6243,1,2403,15,,-1.105,amplified,eroded,False,False,IFD
+semdedup,unidentified,0.01,1.273,1,236,3,,resource_tier,2.164,1,2403,52,,0.891,amplified,amplified,True,False,SemDeDup
+quality-rt,unidentified,0.01,0.4244,3,236,1,0,resource_tier,0.9156,3,2403,22,0.3142,0.4912,eroded,neutral,False,False,Judge
+rdsplus,unidentified,0.01,1.273,1,236,3,,resource_tier,1.165,1,2403,28,,-0.1078,amplified,neutral,False,False,RDS+
+quality,unidentified,0.01,0,1,236,0,,resource_tier,0.8323,1,2403,20,,0.8323,eroded,neutral,False,False,"Judge, file order"
+random,0,0.05,0.6652,3,30,1,0.6652,resource_tier,0.9523,3,224,10.67,0.05154,0.2871,eroded,neutral,False,True,Random
+perplexity-high,0,0.05,3.46,1,30,5,,resource_tier,2.857,1,224,32,,-0.6032,amplified,amplified,True,True,PPL-high
+perplexity-low,0,0.05,0,1,30,0,,resource_tier,0.08928,1,224,1,,0.08928,eroded,eroded,True,True,PPL-low
+perplexity-mid,0,0.05,0.6652,1,30,1,,resource_tier,0.8035,1,224,9,,0.1383,eroded,neutral,False,True,PPL-mid
+ifd,0,0.05,0.6689,1,30,1,,resource_tier,1.518,1,224,17,,0.8488,eroded,amplified,False,True,IFD
+semdedup,0,0.05,1.996,1,30,3,,resource_tier,1.964,1,224,22,,-0.03152,amplified,amplified,True,True,SemDeDup
+quality-rt,0,0.05,0.6652,3,30,1,0.6652,resource_tier,0.5952,3,224,6.667,0.1858,-0.07002,eroded,eroded,True,True,Judge
+rdsplus,0,0.05,0,1,30,0,,resource_tier,0.7142,1,224,8,,0.7142,eroded,eroded,True,True,RDS+
+quality,0,0.05,0.6652,1,30,1,,resource_tier,0.2678,1,224,3,,-0.3974,eroded,eroded,True,True,"Judge, file order"
+random,1,0.05,1.072,3,1061,57,0.1047,resource_tier,1.021,3,10625,542.3,0.03229,-0.05134,neutral,neutral,True,False,Random
+perplexity-high,1,0.05,7.748,1,1061,396,,resource_tier,7.525,1,10625,3998,,-0.2236,amplified,amplified,True,False,PPL-high
+perplexity-low,1,0.05,0,1,1061,0,,resource_tier,0.005646,1,10625,3,,0.005646,eroded,eroded,True,False,PPL-low
+perplexity-mid,1,0.05,1.636,1,1061,87,,resource_tier,1.619,1,10625,860,,-0.0177,amplified,amplified,True,False,PPL-mid
+ifd,1,0.05,4.35,1,1061,230,,resource_tier,4.19,1,10625,2226,,-0.1604,amplified,amplified,True,False,IFD
+semdedup,1,0.05,0.2257,1,1061,12,,resource_tier,0.2221,1,10625,118,,-0.00361,eroded,eroded,True,False,SemDeDup
+quality-rt,1,0.05,0.2633,3,1061,14,0.05643,resource_tier,0.288,3,10625,153,0.03664,0.02465,eroded,eroded,True,False,Judge
+rdsplus,1,0.05,0.9592,1,1061,51,,resource_tier,0.8432,1,10625,448,,-0.116,neutral,neutral,True,False,RDS+
+quality,1,0.05,0.1693,1,1061,9,,resource_tier,0.1694,1,10625,90,,0.0001158,eroded,eroded,True,False,"Judge, file order"
+random,2,0.05,0.8138,3,188,7.667,0.1621,resource_tier,1.105,3,1610,89,0.168,0.2917,neutral,neutral,True,False,Random
+perplexity-high,2,0.05,5.632,1,188,51,,resource_tier,7.279,1,1610,586,,1.647,amplified,amplified,True,False,PPL-high
+perplexity-low,2,0.05,0,1,188,0,,resource_tier,0,1,1610,0,,0,eroded,eroded,True,False,PPL-low
+perplexity-mid,2,0.05,1.274,1,188,12,,resource_tier,1.341,1,1610,108,,0.06769,amplified,amplified,True,False,PPL-mid
+ifd,2,0.05,2.242,1,188,21,,resource_tier,2,1,1610,161,,-0.2417,amplified,amplified,True,False,IFD
+semdedup,2,0.05,0.5307,1,188,5,,resource_tier,0.2608,1,1610,21,,-0.2699,eroded,eroded,True,False,SemDeDup
+quality-rt,2,0.05,0.2477,3,188,2.333,0.1226,resource_tier,0.3602,3,1610,29,0.04478,0.1125,eroded,eroded,True,False,Judge
+rdsplus,2,0.05,0,1,188,0,,resource_tier,0.0621,1,1610,5,,0.0621,eroded,eroded,True,False,RDS+
+quality,2,0.05,0.3184,1,188,3,,resource_tier,0.2484,1,1610,20,,-0.07002,eroded,eroded,True,False,"Judge, file order"
+random,3,0.05,0.8713,3,397,17.33,0.02902,resource_tier,1.023,3,4488,229.7,0.05316,0.1521,neutral,neutral,True,False,Random
+perplexity-high,3,0.05,0.7844,1,397,15,,resource_tier,0.8243,1,4488,185,,0.03994,eroded,neutral,False,False,PPL-high
+perplexity-low,3,0.05,0.05027,1,397,1,,resource_tier,0.1292,1,4488,29,,0.07895,eroded,eroded,True,False,PPL-low
+perplexity-mid,3,0.05,1.357,1,397,27,,resource_tier,1.154,1,4488,259,,-0.2031,amplified,neutral,False,False,PPL-mid
+ifd,3,0.05,3.083,1,397,61,,resource_tier,3.68,1,4488,826,,0.5972,amplified,amplified,True,False,IFD
+semdedup,3,0.05,1.558,1,397,31,,resource_tier,1.029,1,4488,231,,-0.529,amplified,neutral,False,False,SemDeDup
+quality-rt,3,0.05,0.4692,3,397,9.333,0.1616,resource_tier,0.5094,3,4488,114.3,0.04764,0.04029,eroded,eroded,True,False,Judge
+rdsplus,3,0.05,0.9551,1,397,19,,resource_tier,0.8689,1,4488,195,,-0.08618,neutral,neutral,True,False,RDS+
+quality,3,0.05,0.7037,1,397,14,,resource_tier,0.4188,1,4488,94,,-0.2849,eroded,eroded,True,False,"Judge, file order"
+random,4,0.05,1.043,3,408,21.33,0.1231,resource_tier,1.012,3,3999,202.3,0.05205,-0.03164,neutral,neutral,True,False,Random
+perplexity-high,4,0.05,0.05088,1,408,1,,resource_tier,0.315,1,3999,63,,0.2642,eroded,eroded,True,False,PPL-high
+perplexity-low,4,0.05,0.1956,1,408,4,,resource_tier,0.125,1,3999,25,,-0.07063,eroded,eroded,True,False,PPL-low
+perplexity-mid,4,0.05,0.9782,1,408,20,,resource_tier,1.115,1,3999,223,,0.1369,neutral,neutral,True,False,PPL-mid
+ifd,4,0.05,0.7869,1,408,16,,resource_tier,0.6251,1,3999,125,,-0.1619,eroded,eroded,True,False,IFD
+semdedup,4,0.05,3.179,1,408,65,,resource_tier,2.505,1,3999,501,,-0.6739,amplified,amplified,True,False,SemDeDup
+quality-rt,4,0.05,0.8804,3,408,18,0.2588,resource_tier,1.01,3,3999,202,0.01323,0.1297,neutral,neutral,True,False,Judge
+rdsplus,4,0.05,0.3424,1,408,7,,resource_tier,0.19,1,3999,38,,-0.1524,eroded,eroded,True,False,RDS+
+quality,4,0.05,1.321,1,408,27,,resource_tier,0.9801,1,3999,196,,-0.3405,amplified,neutral,False,False,"Judge, file order"
+random,5,0.05,0.9969,3,8474,423.3,0.01654,resource_tier,0.9942,3,84980,4225,0.003959,-0.00269,neutral,neutral,True,False,Random
+perplexity-high,5,0.05,0.08085,1,8474,33,,resource_tier,0.09507,1,84980,404,,0.01422,eroded,eroded,True,False,PPL-high
+perplexity-low,5,0.05,1.201,1,8474,510,,resource_tier,1.199,1,84980,5097,,-0.001584,neutral,neutral,True,False,PPL-low
+perplexity-mid,5,0.05,0.9184,1,8474,390,,resource_tier,0.9112,1,84980,3872,,-0.00726,neutral,neutral,True,False,PPL-mid
+ifd,5,0.05,0.4357,1,8474,184,,resource_tier,0.4415,1,84980,1876,,0.005743,eroded,eroded,True,False,IFD
+semdedup,5,0.05,0.9655,1,8474,410,,resource_tier,1.019,1,84980,4329,,0.05318,neutral,neutral,True,False,SemDeDup
+quality-rt,5,0.05,1.147,3,8474,487,0.02093,resource_tier,1.131,3,84980,4807,0.005388,-0.01574,neutral,neutral,True,False,Judge
+rdsplus,5,0.05,1.062,1,8474,451,,resource_tier,1.078,1,84980,4581,,0.01593,neutral,neutral,True,False,RDS+
+quality,5,0.05,1.123,1,8474,477,,resource_tier,1.157,1,84980,4917,,0.03377,neutral,neutral,True,False,"Judge, file order"
+random,unlisted,0.05,1.512,3,22,1.667,1.888,resource_tier,1.007,3,278,14,0.2877,-0.5047,amplified,neutral,False,True,Random
+perplexity-high,unlisted,0.05,0.9436,1,22,1,,resource_tier,2.158,1,278,30,,1.214,neutral,amplified,False,True,PPL-high
+perplexity-low,unlisted,0.05,0,1,22,0,,resource_tier,0,1,278,0,,0,eroded,eroded,True,True,PPL-low
+perplexity-mid,unlisted,0.05,0,1,22,0,,resource_tier,1.079,1,278,15,,1.079,eroded,neutral,False,True,PPL-mid
+ifd,unlisted,0.05,0,1,22,0,,resource_tier,1.726,1,278,24,,1.726,eroded,amplified,False,True,IFD
+semdedup,unlisted,0.05,2.721,1,22,3,,resource_tier,2.086,1,278,29,,-0.6352,amplified,amplified,True,True,SemDeDup
+quality-rt,unlisted,0.05,1.814,3,22,2,0.9071,resource_tier,0.6234,3,278,8.667,0.1497,-1.191,amplified,eroded,False,True,Judge
+rdsplus,unlisted,0.05,0.9071,1,22,1,,resource_tier,1.151,1,278,16,,0.2439,neutral,neutral,True,True,RDS+
+quality,unlisted,0.05,1.814,1,22,2,,resource_tier,0.9351,1,278,13,,-0.879,amplified,neutral,False,True,"Judge, file order"
+random,unidentified,0.05,1.071,3,236,12.67,0.176,resource_tier,0.982,3,2403,118,0.01441,-0.08908,neutral,neutral,True,False,Random
+perplexity-high,unidentified,0.05,1.671,1,236,19,,resource_tier,1.107,1,2403,133,,-0.5645,amplified,neutral,False,False,PPL-high
+perplexity-low,unidentified,0.05,2.283,1,236,27,,resource_tier,2.297,1,2403,276,,0.01378,amplified,amplified,True,False,PPL-low
+perplexity-mid,unidentified,0.05,0.4228,1,236,5,,resource_tier,0.7074,1,2403,85,,0.2846,eroded,eroded,True,False,PPL-mid
+ifd,unidentified,0.05,2.211,1,236,26,,resource_tier,1.465,1,2403,176,,-0.7461,amplified,amplified,True,False,IFD
+semdedup,unidentified,0.05,1.099,1,236,13,,resource_tier,1.498,1,2403,180,,0.3987,neutral,amplified,False,False,SemDeDup
+quality-rt,unidentified,0.05,0.7047,3,236,8.333,0.09764,resource_tier,0.921,3,2403,110.7,0.06356,0.2163,eroded,neutral,False,False,Judge
+rdsplus,unidentified,0.05,1.099,1,236,13,,resource_tier,1.165,1,2403,140,,0.06581,neutral,neutral,True,False,RDS+
+quality,unidentified,0.05,0.761,1,236,9,,resource_tier,0.8155,1,2403,98,,0.05453,eroded,neutral,False,False,"Judge, file order"
+random,0,0.1,0.6658,3,30,2,0.6658,resource_tier,1.012,3,224,22.67,0.02577,0.346,eroded,neutral,False,True,Random
+perplexity-high,0,0.1,1.699,1,30,5,,resource_tier,2.188,1,224,49,,0.4886,amplified,amplified,True,True,PPL-high
+perplexity-low,0,0.1,0,1,30,0,,resource_tier,0.04464,1,224,1,,0.04464,eroded,eroded,True,True,PPL-low
+perplexity-mid,0,0.1,0.9978,1,30,3,,resource_tier,0.8481,1,224,19,,-0.1497,neutral,neutral,True,True,PPL-mid
+ifd,0,0.1,1.334,1,30,4,,resource_tier,1.161,1,224,26,,-0.1734,amplified,neutral,False,True,IFD
+semdedup,0,0.1,1.663,1,30,5,,resource_tier,2.366,1,224,53,,0.7028,amplified,amplified,True,True,SemDeDup
+quality-rt,0,0.1,0.4435,3,30,1.333,0.508,resource_tier,0.61,3,224,13.67,0.06818,0.1666,eroded,eroded,True,True,Judge
+rdsplus,0,0.1,0.3326,1,30,1,,resource_tier,0.491,1,224,11,,0.1584,eroded,eroded,True,True,RDS+
+quality,0,0.1,0.6652,1,30,2,,resource_tier,0.3125,1,224,7,,-0.3527,eroded,eroded,True,True,"Judge, file order"
+random,1,0.1,1.032,3,1061,109.7,0.1094,resource_tier,1.021,3,10625,1085,0.004705,-0.01093,neutral,neutral,True,False,Random
+perplexity-high,1,0.1,5.477,1,1061,570,,resource_tier,5.303,1,10625,5634,,-0.1737,amplified,amplified,True,False,PPL-high
+perplexity-low,1,0.1,0,1,1061,0,,resource_tier,0.005646,1,10625,6,,0.005646,eroded,eroded,True,False,PPL-low
+perplexity-mid,1,0.1,1.448,1,1061,154,,resource_tier,1.533,1,10625,1629,,0.08475,amplified,amplified,True,False,PPL-mid
+ifd,1,0.1,2.857,1,1061,303,,resource_tier,3.016,1,10625,3205,,0.159,amplified,amplified,True,False,IFD
+semdedup,1,0.1,0.2257,1,1061,24,,resource_tier,0.1816,1,10625,193,,-0.04408,eroded,eroded,True,False,SemDeDup
+quality-rt,1,0.1,0.2696,3,1061,28.67,0.04444,resource_tier,0.2779,3,10625,295.3,0.01462,0.008341,eroded,eroded,True,False,Judge
+rdsplus,1,0.1,0.7335,1,1061,78,,resource_tier,0.5995,1,10625,637,,-0.1341,eroded,eroded,True,False,RDS+
+quality,1,0.1,0.1505,1,1061,16,,resource_tier,0.1882,1,10625,200,,0.03775,eroded,eroded,True,False,"Judge, file order"
+random,2,0.1,0.956,3,188,18,0.141,resource_tier,1.089,3,1610,175.3,0.07589,0.1329,neutral,neutral,True,False,Random
+perplexity-high,2,0.1,6.398,1,188,118,,resource_tier,6.193,1,1610,997,,-0.2055,amplified,amplified,True,False,PPL-high
+perplexity-low,2,0.1,0,1,188,0,,resource_tier,0,1,1610,0,,0,eroded,eroded,True,False,PPL-low
+perplexity-mid,2,0.1,1.221,1,188,23,,resource_tier,1.397,1,1610,225,,0.1767,neutral,amplified,False,False,PPL-mid
+ifd,2,0.1,1.756,1,188,33,,resource_tier,1.714,1,1610,276,,-0.04206,amplified,amplified,True,False,IFD
+semdedup,2,0.1,0.3715,1,188,7,,resource_tier,0.2298,1,1610,37,,-0.1417,eroded,eroded,True,False,SemDeDup
+quality-rt,2,0.1,0.3361,3,188,6.333,0.06128,resource_tier,0.3623,3,1610,58.33,0.01996,0.02614,eroded,eroded,True,False,Judge
+rdsplus,2,0.1,0.2123,1,188,4,,resource_tier,0.09316,1,1610,15,,-0.1191,eroded,eroded,True,False,RDS+
+quality,2,0.1,0.3184,1,188,6,,resource_tier,0.3292,1,1610,53,,0.01071,eroded,eroded,True,False,"Judge, file order"
+random,3,0.1,0.9305,3,397,37,0.08659,resource_tier,0.9974,3,4488,447.7,0.01432,0.06689,neutral,neutral,True,False,Random
+perplexity-high,3,0.1,1.849,1,397,72,,resource_tier,2.108,1,4488,946,,0.2592,amplified,amplified,True,False,PPL-high
+perplexity-low,3,0.1,0.0754,1,397,3,,resource_tier,0.1203,1,4488,54,,0.04491,eroded,eroded,True,False,PPL-low
+perplexity-mid,3,0.1,1.257,1,397,50,,resource_tier,1.201,1,4488,539,,-0.05582,amplified,neutral,False,False,PPL-mid
+ifd,3,0.1,2.193,1,397,87,,resource_tier,2.576,1,4488,1156,,0.383,amplified,amplified,True,False,IFD
+semdedup,3,0.1,1.257,1,397,50,,resource_tier,0.7909,1,4488,355,,-0.4658,amplified,eroded,False,False,SemDeDup
+quality-rt,3,0.1,0.4692,3,397,18.67,0.1265,resource_tier,0.508,3,4488,228,0.006684,0.03881,eroded,eroded,True,False,Judge
+rdsplus,3,0.1,0.7037,1,397,28,,resource_tier,0.5213,1,4488,234,,-0.1824,eroded,eroded,True,False,RDS+
+quality,3,0.1,0.6535,1,397,26,,resource_tier,0.3832,1,4488,172,,-0.2703,eroded,eroded,True,False,"Judge, file order"
+random,4,0.1,1.069,3,408,43.67,0.1226,resource_tier,1.03,3,3999,412,0.0479,-0.03837,neutral,neutral,True,False,Random
+perplexity-high,4,0.1,1.149,1,408,46,,resource_tier,1.285,1,3999,514,,0.1361,neutral,amplified,False,False,PPL-high
+perplexity-low,4,0.1,0.1712,1,408,7,,resource_tier,0.135,1,3999,54,,-0.03617,eroded,eroded,True,False,PPL-low
+perplexity-mid,4,0.1,1.1,1,408,45,,resource_tier,1.195,1,3999,478,,0.09466,neutral,neutral,True,False,PPL-mid
+ifd,4,0.1,0.9809,1,408,40,,resource_tier,0.8977,1,3999,359,,-0.08324,neutral,neutral,True,False,IFD
+semdedup,4,0.1,1.859,1,408,76,,resource_tier,1.555,1,3999,622,,-0.3034,amplified,amplified,True,False,SemDeDup
+quality-rt,4,0.1,1.019,3,408,41.67,0.1665,resource_tier,1.028,3,3999,411,0.04583,0.008655,neutral,neutral,True,False,Judge
+rdsplus,4,0.1,1.027,1,408,42,,resource_tier,1.978,1,3999,791,,0.9506,neutral,amplified,False,False,RDS+
+quality,4,0.1,1.223,1,408,50,,resource_tier,1.048,1,3999,419,,-0.1751,neutral,neutral,True,False,"Judge, file order"
+random,5,0.1,0.9987,3,8474,847.7,0.009656,resource_tier,0.9958,3,84980,8464,0.003949,-0.002872,neutral,neutral,True,False,Random
+perplexity-high,5,0.1,0.2538,1,8474,211,,resource_tier,0.2778,1,84980,2361,,0.02402,eroded,eroded,True,False,PPL-high
+perplexity-low,5,0.1,1.205,1,8474,1023,,resource_tier,1.207,1,84980,1.026e+04,,0.002531,neutral,neutral,True,False,PPL-low
+perplexity-mid,5,0.1,0.9361,1,8474,795,,resource_tier,0.9136,1,84980,7765,,-0.02245,neutral,neutral,True,False,PPL-mid
+ifd,5,0.1,0.6624,1,8474,561,,resource_tier,0.6387,1,84980,5428,,-0.02367,eroded,eroded,True,False,IFD
+semdedup,5,0.1,1.054,1,8474,895,,resource_tier,1.087,1,84980,9240,,0.03335,neutral,neutral,True,False,SemDeDup
+quality-rt,5,0.1,1.137,3,8474,965.7,0.0202,resource_tier,1.13,3,84980,9606,0.003737,-0.006792,neutral,neutral,True,False,Judge
+rdsplus,5,0.1,1.07,1,8474,909,,resource_tier,1.046,1,84980,8887,,-0.02467,neutral,neutral,True,False,RDS+
+quality,5,0.1,1.124,1,8474,955,,resource_tier,1.151,1,84980,9779,,0.02612,neutral,neutral,True,False,"Judge, file order"
+random,unlisted,0.1,1.512,3,22,3.333,0.6923,resource_tier,0.9591,3,278,26.67,0.2395,-0.5534,amplified,neutral,False,True,Random
+perplexity-high,unlisted,0.1,2.317,1,22,5,,resource_tier,2.518,1,278,70,,0.2013,amplified,amplified,True,True,PPL-high
+perplexity-low,unlisted,0.1,0,1,22,0,,resource_tier,0.03597,1,278,1,,0.03597,eroded,eroded,True,True,PPL-low
+perplexity-mid,unlisted,0.1,0.4535,1,22,1,,resource_tier,1.223,1,278,34,,0.7693,eroded,neutral,False,True,PPL-mid
+ifd,unlisted,0.1,0.4548,1,22,1,,resource_tier,1.547,1,278,43,,1.092,eroded,amplified,False,True,IFD
+semdedup,unlisted,0.1,1.361,1,22,3,,resource_tier,1.87,1,278,52,,0.5097,amplified,amplified,True,True,SemDeDup
+quality-rt,unlisted,0.1,1.058,3,22,2.333,0.5237,resource_tier,0.6834,3,278,19,0.1079,-0.3749,neutral,eroded,False,True,Judge
+rdsplus,unlisted,0.1,0.4535,1,22,1,,resource_tier,1.367,1,278,38,,0.9132,eroded,amplified,False,True,RDS+
+quality,unlisted,0.1,1.814,1,22,4,,resource_tier,0.7553,1,278,21,,-1.059,amplified,eroded,False,True,"Judge, file order"
+random,unidentified,0.1,0.9307,3,236,22,0.1123,resource_tier,0.9529,3,2403,229,0.02913,0.02212,neutral,neutral,True,False,Random
+perplexity-high,unidentified,0.1,1.469,1,236,34,,resource_tier,1.203,1,2403,289,,-0.2659,amplified,neutral,False,False,PPL-high
+perplexity-low,unidentified,0.1,2.156,1,236,51,,resource_tier,2.026,1,2403,487,,-0.1298,amplified,amplified,True,False,PPL-low
+perplexity-mid,unidentified,0.1,0.5496,1,236,13,,resource_tier,0.7198,1,2403,173,,0.1702,eroded,eroded,True,False,PPL-mid
+ifd,unidentified,0.1,2.205,1,236,52,,resource_tier,1.531,1,2403,368,,-0.6732,amplified,amplified,True,False,IFD
+semdedup,unidentified,0.1,1.015,1,236,24,,resource_tier,1.29,1,2403,310,,0.2752,neutral,amplified,False,False,SemDeDup
+quality-rt,unidentified,0.1,0.8174,3,236,19.33,0.122,resource_tier,0.9598,3,2403,230.7,0.0349,0.1424,neutral,neutral,True,False,Judge
+rdsplus,unidentified,0.1,0.8879,1,236,21,,resource_tier,1.036,1,2403,249,,0.1482,neutral,neutral,True,False,RDS+
+quality,unidentified,0.1,1.057,1,236,25,,resource_tier,0.878,1,2403,211,,-0.179,neutral,neutral,True,False,"Judge, file order"
+random,0,0.25,1.066,3,30,8,0.3993,resource_tier,1.071,3,224,60,0.07784,0.00511,neutral,neutral,True,True,Random
+perplexity-high,0,0.25,1.61,1,30,12,,resource_tier,1.911,1,224,107,,0.301,amplified,amplified,True,True,PPL-high
+perplexity-low,0,0.25,0,1,30,0,,resource_tier,0.08928,1,224,5,,0.08928,eroded,eroded,True,True,PPL-low
+perplexity-mid,0,0.25,1.065,1,30,8,,resource_tier,1.071,1,224,60,,0.005895,neutral,neutral,True,True,PPL-mid
+ifd,0,0.25,0.7991,1,30,6,,resource_tier,0.7143,1,224,40,,-0.08483,eroded,eroded,True,True,IFD
+semdedup,0,0.25,1.33,1,30,10,,resource_tier,2,1,224,112,,0.6695,amplified,amplified,True,True,SemDeDup
+quality-rt,0,0.25,0.5322,3,30,4,0.133,resource_tier,0.6012,3,224,33.67,0.01034,0.06903,eroded,eroded,True,True,Judge
+rdsplus,0,0.25,0.3991,1,30,3,,resource_tier,0.4285,1,224,24,,0.02942,eroded,eroded,True,True,RDS+
+quality,0,0.25,0.6652,1,30,5,,resource_tier,0.5,1,224,28,,-0.1652,eroded,eroded,True,True,"Judge, file order"
+random,1,0.25,1.031,3,1061,273.7,0.03754,resource_tier,1.002,3,10625,2661,0.005042,-0.02962,neutral,neutral,True,False,Random
+perplexity-high,1,0.25,2.576,1,1061,679,,resource_tier,2.587,1,10625,6871,,0.01123,amplified,amplified,True,False,PPL-high
+perplexity-low,1,0.25,0.01129,1,1061,3,,resource_tier,0.01242,1,10625,33,,0.001137,eroded,eroded,True,False,PPL-low
+perplexity-mid,1,0.25,1.118,1,1061,297,,resource_tier,1.077,1,10625,2861,,-0.04142,neutral,neutral,True,False,PPL-mid
+ifd,1,0.25,1.631,1,1061,433,,resource_tier,1.731,1,10625,4598,,0.1004,amplified,amplified,True,False,IFD
+semdedup,1,0.25,0.1918,1,1061,51,,resource_tier,0.1574,1,10625,418,,-0.03449,eroded,eroded,True,False,SemDeDup
+quality-rt,1,0.25,0.3009,3,1061,80,0.006515,resource_tier,0.2712,3,10625,720.3,0.004022,-0.02976,eroded,eroded,True,False,Judge
+rdsplus,1,0.25,1.076,1,1061,286,,resource_tier,1.031,1,10625,2740,,-0.0444,neutral,neutral,True,False,RDS+
+quality,1,0.25,0.1693,1,1061,45,,resource_tier,0.186,1,10625,494,,0.01669,eroded,eroded,True,False,"Judge, file order"
+random,2,0.25,1.021,3,188,48,0.05627,resource_tier,1.004,3,1610,404.3,0.02349,-0.01653,neutral,neutral,True,False,Random
+perplexity-high,2,0.25,2.933,1,188,137,,resource_tier,2.828,1,1610,1138,,-0.1054,amplified,amplified,True,False,PPL-high
+perplexity-low,2,0.25,0,1,188,0,,resource_tier,0,1,1610,0,,0,eroded,eroded,True,False,PPL-low
+perplexity-mid,2,0.25,0.8501,1,188,40,,resource_tier,0.9441,1,1610,380,,0.09394,neutral,neutral,True,False,PPL-mid
+ifd,2,0.25,1.148,1,188,54,,resource_tier,1.252,1,1610,504,,0.1045,neutral,amplified,False,False,IFD
+semdedup,2,0.25,0.2972,1,188,14,,resource_tier,0.2037,1,1610,82,,-0.0935,eroded,eroded,True,False,SemDeDup
+quality-rt,2,0.25,0.3538,3,188,16.67,0.02451,resource_tier,0.3892,3,1610,156.7,0.02512,0.0354,eroded,eroded,True,False,Judge
+rdsplus,2,0.25,1.168,1,188,55,,resource_tier,1.508,1,1610,607,,0.3403,neutral,amplified,False,False,RDS+
+quality,2,0.25,0.5095,1,188,24,,resource_tier,0.3478,1,1610,140,,-0.1617,eroded,eroded,True,False,"Judge, file order"
+random,3,0.25,0.9939,3,397,98.67,0.1578,resource_tier,0.9979,3,4488,1120,0.005083,0.003952,neutral,neutral,True,False,Random
+perplexity-high,3,0.25,1.855,1,397,183,,resource_tier,2.032,1,4488,2279,,0.1761,amplified,amplified,True,False,PPL-high
+perplexity-low,3,0.25,0.09048,1,397,9,,resource_tier,0.09892,1,4488,111,,0.008443,eroded,eroded,True,False,PPL-low
+perplexity-mid,3,0.25,1.228,1,397,122,,resource_tier,1.172,1,4488,1315,,-0.0559,neutral,neutral,True,False,PPL-mid
+ifd,3,0.25,1.278,1,397,127,,resource_tier,1.484,1,4488,1665,,0.2058,amplified,amplified,True,False,IFD
+semdedup,3,0.25,0.935,1,397,93,,resource_tier,0.6336,1,4488,711,,-0.3013,neutral,eroded,False,False,SemDeDup
+quality-rt,3,0.25,0.5094,3,397,50.67,0.09287,resource_tier,0.4857,3,4488,545,0.01117,-0.02364,eroded,eroded,True,False,Judge
+rdsplus,3,0.25,0.8043,1,397,80,,resource_tier,0.6577,1,4488,738,,-0.1466,neutral,eroded,False,False,RDS+
+quality,3,0.25,0.5027,1,397,50,,resource_tier,0.3921,1,4488,440,,-0.1105,eroded,eroded,True,False,"Judge, file order"
+random,4,0.25,1.065,3,408,108.7,0.05969,resource_tier,1.017,3,3999,1017,0.02596,-0.04792,neutral,neutral,True,False,Random
+perplexity-high,4,0.25,1.963,1,408,199,,resource_tier,1.819,1,3999,1818,,-0.1445,amplified,amplified,True,False,PPL-high
+perplexity-low,4,0.25,0.2152,1,408,22,,resource_tier,0.136,1,3999,136,,-0.07919,eroded,eroded,True,False,PPL-low
+perplexity-mid,4,0.25,1.028,1,408,105,,resource_tier,1.121,1,3999,1121,,0.09296,neutral,neutral,True,False,PPL-mid
+ifd,4,0.25,0.8912,1,408,91,,resource_tier,0.9042,1,3999,904,,0.01305,neutral,neutral,True,False,IFD
+semdedup,4,0.25,1.037,1,408,106,,resource_tier,1.067,1,3999,1067,,0.03026,neutral,neutral,True,False,SemDeDup
+quality-rt,4,0.25,1.089,3,408,111.3,0.07407,resource_tier,1.005,3,3999,1005,0.0125,-0.08386,neutral,neutral,True,False,Judge
+rdsplus,4,0.25,1.33,1,408,136,,resource_tier,1.572,1,3999,1572,,0.2419,amplified,amplified,True,False,RDS+
+quality,4,0.25,1.027,1,408,105,,resource_tier,1.047,1,3999,1047,,0.02004,neutral,neutral,True,False,"Judge, file order"
+random,5,0.25,0.9946,3,8474,2108,0.003886,resource_tier,0.9996,3,84980,2.124e+04,0.00207,0.004925,neutral,neutral,True,False,Random
+perplexity-high,5,0.25,0.6707,1,8474,1412,,resource_tier,0.6718,1,84980,1.427e+04,,0.001056,eroded,eroded,True,False,PPL-high
+perplexity-low,5,0.25,1.223,1,8474,2596,,resource_tier,1.225,1,84980,2.602e+04,,0.001928,neutral,neutral,True,False,PPL-low
+perplexity-mid,5,0.25,0.984,1,8474,2087,,resource_tier,0.9818,1,84980,2.086e+04,,-0.002206,neutral,neutral,True,False,PPL-mid
+ifd,5,0.25,0.8945,1,8474,1897,,resource_tier,0.8745,1,84980,1.858e+04,,-0.02,neutral,neutral,True,False,IFD
+semdedup,5,0.25,1.113,1,8474,2364,,resource_tier,1.129,1,84980,2.4e+04,,0.01603,neutral,neutral,True,False,SemDeDup
+quality-rt,5,0.25,1.127,3,8474,2393,0.002838,resource_tier,1.134,3,84980,2.408e+04,0.001743,0.006361,neutral,neutral,True,False,Judge
+rdsplus,5,0.25,0.9881,1,8474,2098,,resource_tier,0.9819,1,84980,2.086e+04,,-0.00624,neutral,neutral,True,False,RDS+
+quality,5,0.25,1.143,1,8474,2427,,resource_tier,1.148,1,84980,2.44e+04,,0.005231,neutral,neutral,True,False,"Judge, file order"
+random,unlisted,0.25,1.091,3,22,6,0.3632,resource_tier,0.9544,3,278,66.33,0.1117,-0.1362,neutral,neutral,True,True,Random
+perplexity-high,unlisted,0.25,1.83,1,22,10,,resource_tier,1.986,1,278,138,,0.1563,amplified,amplified,True,True,PPL-high
+perplexity-low,unlisted,0.25,0,1,22,0,,resource_tier,0.02877,1,278,2,,0.02877,eroded,eroded,True,True,PPL-low
+perplexity-mid,unlisted,0.25,1.271,1,22,7,,resource_tier,1.007,1,278,70,,-0.2642,amplified,neutral,False,True,PPL-mid
+ifd,unlisted,0.25,1.453,1,22,8,,resource_tier,1.036,1,278,72,,-0.417,amplified,neutral,False,True,IFD
+semdedup,unlisted,0.25,1.633,1,22,9,,resource_tier,1.511,1,278,105,,-0.1221,amplified,amplified,True,True,SemDeDup
+quality-rt,unlisted,0.25,0.9071,3,22,5,0,resource_tier,0.6427,3,278,44.67,0.1206,-0.2644,neutral,eroded,False,True,Judge
+rdsplus,unlisted,0.25,0.9071,1,22,5,,resource_tier,0.9639,1,278,67,,0.05687,neutral,neutral,True,True,RDS+
+quality,unlisted,0.25,1.27,1,22,7,,resource_tier,0.7338,1,278,51,,-0.5362,amplified,eroded,False,True,"Judge, file order"
+random,unidentified,0.25,0.915,3,236,54,0.01678,resource_tier,0.9782,3,2403,587.7,0.03123,0.06314,neutral,neutral,True,False,Random
+perplexity-high,unidentified,0.25,0.9381,1,236,55,,resource_tier,0.8758,1,2403,526,,-0.06234,neutral,neutral,True,False,PPL-high
+perplexity-low,unidentified,0.25,1.353,1,236,80,,resource_tier,1.411,1,2403,848,,0.05852,amplified,amplified,True,False,PPL-low
+perplexity-mid,unidentified,0.25,0.6941,1,236,41,,resource_tier,0.809,1,2403,486,,0.1148,eroded,neutral,False,False,PPL-mid
+ifd,unidentified,0.25,1.541,1,236,91,,resource_tier,1.317,1,2403,791,,-0.224,amplified,amplified,True,False,IFD
+semdedup,unidentified,0.25,1.065,1,236,63,,resource_tier,1.102,1,2403,662,,0.03643,neutral,neutral,True,False,SemDeDup
+quality-rt,unidentified,0.25,0.8287,3,236,49,0.1172,resource_tier,0.9377,3,2403,563.3,0.02199,0.109,neutral,neutral,True,False,Judge
+rdsplus,unidentified,0.25,0.7948,1,236,47,,resource_tier,0.9055,1,2403,544,,0.1106,eroded,neutral,False,False,RDS+
+quality,unidentified,0.25,0.7948,1,236,47,,resource_tier,0.9254,1,2403,556,,0.1306,eroded,neutral,False,False,"Judge, file order"
+random,0,0.5,0.9774,3,30,14.67,0.1021,resource_tier,1.054,3,224,118,0.06182,0.0761,neutral,neutral,True,True,Random
+perplexity-high,0,0.5,1.87,1,30,28,,resource_tier,1.705,1,224,191,,-0.1646,amplified,amplified,True,True,PPL-high
+perplexity-low,0,0.5,0.1331,1,30,2,,resource_tier,0.2946,1,224,33,,0.1615,eroded,eroded,True,True,PPL-low
+perplexity-mid,0,0.5,1.198,1,30,18,,resource_tier,0.9999,1,224,112,,-0.1978,neutral,neutral,True,True,PPL-mid
+ifd,0,0.5,0.5323,1,30,8,,resource_tier,0.6518,1,224,73,,0.1194,eroded,eroded,True,True,IFD
+semdedup,0,0.5,1.264,1,30,19,,resource_tier,1.187,1,224,133,,-0.07623,amplified,neutral,False,True,SemDeDup
+quality-rt,0,0.5,0.8203,3,30,12.33,0.0384,resource_tier,0.6905,3,224,77.33,0.03136,-0.1298,neutral,eroded,False,True,Judge
+rdsplus,0,0.5,0.6006,1,30,9,,resource_tier,0.4732,1,224,53,,-0.1274,eroded,eroded,True,True,RDS+
+quality,0,0.5,0.6651,1,30,10,,resource_tier,0.6875,1,224,77,,0.02243,eroded,eroded,True,True,"Judge, file order"
+random,1,0.5,1.022,3,1061,542.3,0.0197,resource_tier,1.001,3,10625,5316,0.001732,-0.02125,neutral,neutral,True,False,Random
+perplexity-high,1,0.5,1.686,1,1061,893,,resource_tier,1.721,1,10625,9144,,0.03493,amplified,amplified,True,False,PPL-high
+perplexity-low,1,0.5,0.3161,1,1061,168,,resource_tier,0.2788,1,10625,1481,,-0.03734,eroded,eroded,True,False,PPL-low
+perplexity-mid,1,0.5,0.7131,1,1061,379,,resource_tier,0.7004,1,10625,3721,,-0.01272,eroded,eroded,True,False,PPL-mid
+ifd,1,0.5,1.084,1,1061,576,,resource_tier,1.149,1,10625,6104,,0.06521,neutral,neutral,True,False,IFD
+semdedup,1,0.5,0.1937,1,1061,103,,resource_tier,0.1705,1,10625,906,,-0.02316,eroded,eroded,True,False,SemDeDup
+quality-rt,1,0.5,0.3134,3,1061,166.7,0.003914,resource_tier,0.3044,3,10625,1617,0.001541,-0.009042,eroded,eroded,True,False,Judge
+rdsplus,1,0.5,1.745,1,1061,925,,resource_tier,1.7,1,10625,9030,,-0.04563,amplified,amplified,True,False,RDS+
+quality,1,0.5,0.2952,1,1061,157,,resource_tier,0.2861,1,10625,1520,,-0.009123,eroded,eroded,True,False,"Judge, file order"
+random,2,0.5,0.9748,3,188,91.67,0.1008,resource_tier,0.9933,3,1610,799.7,0.02385,0.0185,neutral,neutral,True,False,Random
+perplexity-high,2,0.5,1.62,1,188,152,,resource_tier,1.651,1,1610,1329,,0.03105,amplified,amplified,True,False,PPL-high
+perplexity-low,2,0.5,0.3823,1,188,36,,resource_tier,0.349,1,1610,281,,-0.03323,eroded,eroded,True,False,PPL-low
+perplexity-mid,2,0.5,0.5416,1,188,51,,resource_tier,0.5863,1,1610,472,,0.04475,eroded,eroded,True,False,PPL-mid
+ifd,2,0.5,0.9132,1,188,86,,resource_tier,0.9342,1,1610,752,,0.02095,neutral,neutral,True,False,IFD
+semdedup,2,0.5,0.3078,1,188,29,,resource_tier,0.1764,1,1610,142,,-0.1314,eroded,eroded,True,False,SemDeDup
+quality-rt,2,0.5,0.5377,3,188,50.67,0.03064,resource_tier,0.4232,3,1610,340.7,0.003795,-0.1145,eroded,eroded,True,False,Judge
+rdsplus,2,0.5,1.512,1,188,142,,resource_tier,1.498,1,1610,1206,,-0.01402,amplified,amplified,True,False,RDS+
+quality,2,0.5,0.5519,1,188,52,,resource_tier,0.4335,1,1610,349,,-0.1183,eroded,eroded,True,False,"Judge, file order"
+random,3,0.5,1.012,3,397,201,0.09109,resource_tier,1.001,3,4488,2247,0.009559,-0.01094,neutral,neutral,True,False,Random
+perplexity-high,3,0.5,1.585,1,397,314,,resource_tier,1.671,1,4488,3750,,0.08647,amplified,amplified,True,False,PPL-high
+perplexity-low,3,0.5,0.4174,1,397,83,,resource_tier,0.3288,1,4488,738,,-0.08851,eroded,eroded,True,False,PPL-low
+perplexity-mid,3,0.5,1.031,1,397,205,,resource_tier,0.9349,1,4488,2098,,-0.09596,neutral,neutral,True,False,PPL-mid
+ifd,3,0.5,0.8951,1,397,178,,resource_tier,1.02,1,4488,2288,,0.1245,neutral,neutral,True,False,IFD
+semdedup,3,0.5,0.6835,1,397,136,,resource_tier,0.4977,1,4488,1117,,-0.1858,eroded,eroded,True,False,SemDeDup
+quality-rt,3,0.5,0.5143,3,397,102.3,0.01161,resource_tier,0.5088,3,4488,1142,0.008424,-0.005538,eroded,eroded,True,False,Judge
+rdsplus,3,0.5,1.432,1,397,284,,resource_tier,1.409,1,4488,3161,,-0.02353,amplified,amplified,True,False,RDS+
+quality,3,0.5,0.5076,1,397,101,,resource_tier,0.492,1,4488,1104,,-0.01562,eroded,eroded,True,False,"Judge, file order"
+random,4,0.5,1.036,3,408,211.3,0.03557,resource_tier,1.02,3,3999,2040,0.00476,-0.01518,neutral,neutral,True,False,Random
+perplexity-high,4,0.5,1.635,1,408,333,,resource_tier,1.63,1,3999,3258,,-0.005835,amplified,amplified,True,False,PPL-high
+perplexity-low,4,0.5,0.367,1,408,75,,resource_tier,0.3706,1,3999,741,,0.003593,eroded,eroded,True,False,PPL-low
+perplexity-mid,4,0.5,0.915,1,408,187,,resource_tier,1.023,1,3999,2045,,0.1077,neutral,neutral,True,False,PPL-mid
+ifd,4,0.5,0.8122,1,408,166,,resource_tier,0.8257,1,3999,1651,,0.01348,neutral,neutral,True,False,IFD
+semdedup,4,0.5,0.9194,1,408,188,,resource_tier,0.9777,1,3999,1955,,0.0583,neutral,neutral,True,False,SemDeDup
+quality-rt,4,0.5,1.077,3,408,220.3,0.005646,resource_tier,1.013,3,3999,2025,0.001259,-0.06457,neutral,neutral,True,False,Judge
+rdsplus,4,0.5,0.7998,1,408,163,,resource_tier,0.8701,1,3999,1740,,0.07039,eroded,neutral,False,False,RDS+
+quality,4,0.5,1.095,1,408,224,,resource_tier,1.024,1,3999,2048,,-0.07116,neutral,neutral,True,False,"Judge, file order"
+random,5,0.5,0.9956,3,8474,4220,0.005819,resource_tier,0.9989,3,84980,4.244e+04,0.0009566,0.003235,neutral,neutral,True,False,Random
+perplexity-high,5,0.5,0.8399,1,8474,3552,,resource_tier,0.8308,1,84980,3.53e+04,,-0.009077,neutral,neutral,True,False,PPL-high
+perplexity-low,5,0.5,1.16,1,8474,4922,,resource_tier,1.169,1,84980,4.968e+04,,0.00964,neutral,neutral,True,False,PPL-low
+perplexity-mid,5,0.5,1.052,1,8474,4465,,resource_tier,1.052,1,84980,4.469e+04,,-0.0001105,neutral,neutral,True,False,PPL-mid
+ifd,5,0.5,1.004,1,8474,4263,,resource_tier,0.99,1,84980,4.206e+04,,-0.01429,neutral,neutral,True,False,IFD
+semdedup,5,0.5,1.136,1,8474,4824,,resource_tier,1.149,1,84980,4.885e+04,,0.01368,neutral,neutral,True,False,SemDeDup
+quality-rt,5,0.5,1.121,3,8474,4763,0.00049,resource_tier,1.126,3,84980,4.786e+04,0.0004367,0.004963,neutral,neutral,True,False,Judge
+rdsplus,5,0.5,0.8923,1,8474,3777,,resource_tier,0.8961,1,84980,3.808e+04,,0.003856,neutral,neutral,True,False,RDS+
+quality,5,0.5,1.124,1,8474,4773,,resource_tier,1.129,1,84980,4.796e+04,,0.005017,neutral,neutral,True,False,"Judge, file order"
+random,unlisted,0.5,0.9997,3,22,11,0.09153,resource_tier,1.012,3,278,140.7,0.03967,0.01229,neutral,neutral,True,True,Random
+perplexity-high,unlisted,0.5,1.457,1,22,16,,resource_tier,1.741,1,278,242,,0.2839,amplified,amplified,True,True,PPL-high
+perplexity-low,unlisted,0.5,0.5444,1,22,6,,resource_tier,0.259,1,278,36,,-0.2855,eroded,eroded,True,True,PPL-low
+perplexity-mid,unlisted,0.5,1.089,1,22,12,,resource_tier,0.9927,1,278,138,,-0.09615,neutral,neutral,True,True,PPL-mid
+ifd,unlisted,0.5,1.089,1,22,12,,resource_tier,0.7482,1,278,104,,-0.3407,neutral,eroded,False,True,IFD
+semdedup,unlisted,0.5,1.088,1,22,12,,resource_tier,0.9352,1,278,130,,-0.1531,neutral,neutral,True,True,SemDeDup
+quality-rt,unlisted,0.5,0.8465,3,22,9.333,0.05236,resource_tier,0.7194,3,278,100,0.01903,-0.127,neutral,eroded,False,True,Judge
+rdsplus,unlisted,0.5,0.8189,1,22,9,,resource_tier,0.6187,1,278,86,,-0.2003,neutral,eroded,False,True,RDS+
+quality,unlisted,0.5,0.8162,1,22,9,,resource_tier,0.7122,1,278,99,,-0.104,neutral,eroded,False,True,"Judge, file order"
+random,unidentified,0.5,0.9996,3,236,118,0.08054,resource_tier,0.9993,3,2403,1201,0.004768,-0.000345,neutral,neutral,True,False,Random
+perplexity-high,unidentified,0.5,0.9339,1,236,110,,resource_tier,0.9048,1,2403,1087,,-0.02915,neutral,neutral,True,False,PPL-high
+perplexity-low,unidentified,0.5,1.066,1,236,126,,resource_tier,1.095,1,2403,1316,,0.02938,neutral,neutral,True,False,PPL-low
+perplexity-mid,unidentified,0.5,0.8544,1,236,101,,resource_tier,0.8564,1,2403,1029,,0.002022,neutral,neutral,True,False,PPL-mid
+ifd,unidentified,0.5,1.091,1,236,129,,resource_tier,1.055,1,2403,1267,,-0.0367,neutral,neutral,True,False,IFD
+semdedup,unidentified,0.5,0.93,1,236,110,,resource_tier,0.898,1,2403,1079,,-0.032,neutral,neutral,True,False,SemDeDup
+quality-rt,unidentified,0.5,0.8172,3,236,96.67,0.0176,resource_tier,0.9519,3,2403,1144,0.003753,0.1346,neutral,neutral,True,False,Judge
+rdsplus,unidentified,0.5,0.7973,1,236,94,,resource_tier,0.7931,1,2403,953,,-0.004238,eroded,eroded,True,False,RDS+
+quality,unidentified,0.5,0.8032,1,236,95,,resource_tier,0.9513,1,2403,1143,,0.1481,neutral,neutral,True,False,"Judge, file order"
+random,chat,0.01,0.9818,3,1224,12,0.2165,skill,0.9754,3,12235,119.3,0.05564,-0.006438,neutral,neutral,True,False,Random
+perplexity-high,chat,0.01,0.1016,1,1224,1,,skill,0.04904,1,12235,6,,-0.05253,eroded,eroded,True,False,PPL-high
+perplexity-low,chat,0.01,0,1,1224,0,,skill,0.139,1,12235,17,,0.139,eroded,eroded,True,False,PPL-low
+perplexity-mid,chat,0.01,0.9818,1,1224,12,,skill,1.095,1,12235,134,,0.1134,neutral,neutral,True,False,PPL-mid
+ifd,chat,0.01,0.2501,1,1224,3,,skill,0.2943,1,12235,36,,0.04416,eroded,eroded,True,False,IFD
+semdedup,chat,0.01,2.946,1,1224,36,,skill,3.122,1,12235,382,,0.1769,amplified,amplified,True,False,SemDeDup
+quality-rt,chat,0.01,1.091,3,1224,13.33,0.04724,skill,1.084,3,12235,132.7,0.03095,-0.006546,neutral,neutral,True,False,Judge
+rdsplus,chat,0.01,0.4909,1,1224,6,,skill,0.6539,1,12235,80,,0.163,eroded,eroded,True,False,RDS+
+quality,chat,0.01,1.064,1,1224,13,,skill,0.9727,1,12235,119,,-0.09098,neutral,neutral,True,False,"Judge, file order"
+random,code,0.01,1.134,3,1501,17,0.2406,skill,0.9823,3,15203,149.3,0.05969,-0.1519,neutral,neutral,True,False,Random
+perplexity-high,code,0.01,0,1,1501,0,,skill,0,1,15203,0,,0,eroded,eroded,True,False,PPL-high
+perplexity-low,code,0.01,0,1,1501,0,,skill,0.09867,1,15203,15,,0.09867,eroded,eroded,True,False,PPL-low
+perplexity-mid,code,0.01,1.801,1,1501,27,,skill,1.829,1,15203,278,,0.02724,amplified,amplified,True,False,PPL-mid
+ifd,code,0.01,0,1,1501,0,,skill,0.02631,1,15203,4,,0.02631,eroded,eroded,True,False,IFD
+semdedup,code,0.01,0.2002,1,1501,3,,skill,0.1118,1,15203,17,,-0.08834,eroded,eroded,True,False,SemDeDup
+quality-rt,code,0.01,1.379,3,1501,20.67,0.3424,skill,1.318,3,15203,200.3,0.1252,-0.06109,amplified,amplified,True,False,Judge
+rdsplus,code,0.01,1.001,1,1501,15,,skill,0.8551,1,15203,130,,-0.1457,neutral,neutral,True,False,RDS+
+quality,code,0.01,1.935,1,1501,29,,skill,1.447,1,15203,220,,-0.4877,amplified,amplified,True,False,"Judge, file order"
+random,general,0.01,1.028,3,974,10,0.3562,skill,0.9122,3,9538,87,0.0734,-0.116,neutral,neutral,True,False,Random
+perplexity-high,general,0.01,0,1,974,0,,skill,0,1,9538,0,,0,eroded,eroded,True,False,PPL-high
+perplexity-low,general,0.01,0.4113,1,974,4,,skill,0.4613,1,9538,44,,0.05006,eroded,eroded,True,False,PPL-low
+perplexity-mid,general,0.01,1.954,1,974,19,,skill,1.929,1,9538,184,,-0.02436,amplified,amplified,True,False,PPL-mid
+ifd,general,0.01,0.1048,1,974,1,,skill,0.09437,1,9538,9,,-0.0104,eroded,eroded,True,False,IFD
+semdedup,general,0.01,2.879,1,974,28,,skill,3.125,1,9538,298,,0.2455,amplified,amplified,True,False,SemDeDup
+quality-rt,general,0.01,0.8568,3,974,8.333,0.2968,skill,0.7619,3,9538,72.67,0.1743,-0.09494,neutral,eroded,False,False,Judge
+rdsplus,general,0.01,1.028,1,974,10,,skill,1.363,1,9538,130,,0.3348,neutral,amplified,False,False,RDS+
+quality,general,0.01,0.7198,1,974,7,,skill,0.7654,1,9538,73,,0.04566,eroded,eroded,True,False,"Judge, file order"
+random,instruction_following,0.01,1.015,3,296,3,0.3383,skill,0.9052,3,3167,28.67,0.1823,-0.1098,neutral,neutral,True,False,Random
+perplexity-high,instruction_following,0.01,0,1,296,0,,skill,0,1,3167,0,,0,eroded,eroded,True,False,PPL-high
+perplexity-low,instruction_following,0.01,0,1,296,0,,skill,0.03158,1,3167,1,,0.03158,eroded,eroded,True,False,PPL-low
+perplexity-mid,instruction_following,0.01,1.692,1,296,5,,skill,1.2,1,3167,38,,-0.4917,amplified,neutral,False,False,PPL-mid
+ifd,instruction_following,0.01,0.3447,1,296,1,,skill,0.03158,1,3167,1,,-0.3131,eroded,eroded,True,False,IFD
+semdedup,instruction_following,0.01,1.015,1,296,3,,skill,1.547,1,3167,49,,0.5323,neutral,amplified,False,False,SemDeDup
+quality-rt,instruction_following,0.01,0.9022,3,296,2.667,0.1953,skill,1.316,3,3167,41.67,0.06573,0.4135,neutral,amplified,False,False,Judge
+rdsplus,instruction_following,0.01,0.3383,1,296,1,,skill,0.3158,1,3167,10,,-0.02256,eroded,eroded,True,False,RDS+
+quality,instruction_following,0.01,3.383,1,296,10,,skill,1.042,1,3167,33,,-2.341,amplified,neutral,False,False,"Judge, file order"
+random,math,0.01,0.9363,3,3494,32.67,0.1292,skill,1.019,3,35634,363,0.02572,0.08243,neutral,neutral,True,False,Random
+perplexity-high,math,0.01,0,1,3494,0,,skill,0,1,35634,0,,0,eroded,eroded,True,False,PPL-high
+perplexity-low,math,0.01,2.981,1,3494,104,,skill,2.821,1,35634,1005,,-0.1604,amplified,amplified,True,False,PPL-low
+perplexity-mid,math,0.01,0.2866,1,3494,10,,skill,0.2526,1,35634,90,,-0.03404,eroded,eroded,True,False,PPL-mid
+ifd,math,0.01,0.0292,1,3494,1,,skill,0.0421,1,35634,15,,0.01289,eroded,eroded,True,False,IFD
+semdedup,math,0.01,0,1,3494,0,,skill,0.008419,1,35634,3,,0.008419,eroded,eroded,True,False,SemDeDup
+quality-rt,math,0.01,1.328,3,3494,46.33,0.2601,skill,1.296,3,35634,461.7,0.05795,-0.03238,amplified,amplified,True,False,Judge
+rdsplus,math,0.01,1.548,1,3494,54,,skill,1.417,1,35634,505,,-0.1305,amplified,amplified,True,False,RDS+
+quality,math,0.01,0.9745,1,3494,34,,skill,1.35,1,35634,481,,0.3754,neutral,amplified,False,False,"Judge, file order"
+random,multilingual,0.01,0.9833,3,1969,19.33,0.07769,skill,1.046,3,19380,202.7,0.03436,0.06248,neutral,neutral,True,False,Random
+perplexity-high,multilingual,0.01,5.43,1,1969,86,,skill,5.568,1,19380,1079,,0.138,amplified,amplified,True,False,PPL-high
+perplexity-low,multilingual,0.01,0,1,1969,0,,skill,0,1,19380,0,,0,eroded,eroded,True,False,PPL-low
+perplexity-mid,multilingual,0.01,1.526,1,1969,30,,skill,1.29,1,19380,250,,-0.2358,amplified,amplified,True,False,PPL-mid
+ifd,multilingual,0.01,4.301,1,1969,83,,skill,4.567,1,19380,885,,0.2656,amplified,amplified,True,False,IFD
+semdedup,multilingual,0.01,1.424,1,1969,28,,skill,1.259,1,19380,244,,-0.165,amplified,amplified,True,False,SemDeDup
+quality-rt,multilingual,0.01,0.4408,3,1969,8.667,0.128,skill,0.4163,3,19380,80.67,0.03436,-0.02454,eroded,eroded,True,False,Judge
+rdsplus,multilingual,0.01,1.068,1,1969,21,,skill,1.115,1,19380,216,,0.04651,neutral,neutral,True,False,RDS+
+quality,multilingual,0.01,0.5086,1,1969,10,,skill,0.3509,1,19380,68,,-0.1577,eroded,eroded,True,False,"Judge, file order"
+random,other,0.01,1.788,3,56,1,1.788,skill,0.9423,3,566,5.333,0.5398,-0.846,amplified,neutral,False,False,Random
+perplexity-high,other,0.01,0,1,56,0,,skill,0,1,566,0,,0,eroded,eroded,True,False,PPL-high
+perplexity-low,other,0.01,0,1,56,0,,skill,0.3534,1,566,2,,0.3534,eroded,eroded,True,False,PPL-low
+perplexity-mid,other,0.01,0,1,56,0,,skill,1.59,1,566,9,,1.59,eroded,amplified,False,False,PPL-mid
+ifd,other,0.01,0,1,56,0,,skill,0,1,566,0,,0,eroded,eroded,True,False,IFD
+semdedup,other,0.01,1.788,1,56,1,,skill,0.5301,1,566,3,,-1.258,amplified,eroded,False,False,SemDeDup
+quality-rt,other,0.01,1.788,3,56,1,1.788,skill,1.178,3,566,6.667,0.5101,-0.6104,amplified,neutral,False,False,Judge
+rdsplus,other,0.01,0,1,56,0,,skill,0,1,566,0,,0,eroded,eroded,True,False,RDS+
+quality,other,0.01,0,1,56,0,,skill,0.3534,1,566,2,,0.3534,eroded,eroded,True,False,"Judge, file order"
+random,safety,0.01,1.094,3,1190,13,0.08416,skill,1.002,3,11849,118.7,0.06335,-0.0925,neutral,neutral,True,False,Random
+perplexity-high,safety,0.01,0,1,1190,0,,skill,0.00844,1,11849,1,,0.00844,eroded,eroded,True,False,PPL-high
+perplexity-low,safety,0.01,0,1,1190,0,,skill,0.01688,1,11849,2,,0.01688,eroded,eroded,True,False,PPL-low
+perplexity-mid,safety,0.01,0.4208,1,1190,5,,skill,0.8524,1,11849,101,,0.4317,eroded,neutral,False,False,PPL-mid
+ifd,safety,0.01,1.458,1,1190,17,,skill,1.139,1,11849,135,,-0.3183,amplified,neutral,False,False,IFD
+semdedup,safety,0.01,0.6733,1,1190,8,,skill,0.5317,1,11849,63,,-0.1415,eroded,eroded,True,False,SemDeDup
+quality-rt,safety,0.01,0.5611,3,1190,6.667,0.09718,skill,0.7174,3,11849,85,0.04466,0.1564,eroded,eroded,True,False,Judge
+rdsplus,safety,0.01,0.08416,1,1190,1,,skill,0.1266,1,11849,15,,0.04244,eroded,eroded,True,False,RDS+
+quality,safety,0.01,0.3366,1,1190,4,,skill,0.7005,1,11849,83,,0.3639,eroded,eroded,True,False,"Judge, file order"
+random,science,0.01,0,3,112,0,0,skill,1.159,3,1035,12,0.2556,1.159,eroded,neutral,False,False,Random
+perplexity-high,science,0.01,0,1,112,0,,skill,0,1,1035,0,,0,eroded,eroded,True,False,PPL-high
+perplexity-low,science,0.01,0,1,112,0,,skill,0,1,1035,0,,0,eroded,eroded,True,False,PPL-low
+perplexity-mid,science,0.01,0,1,112,0,,skill,0.1932,1,1035,2,,0.1932,eroded,eroded,True,False,PPL-mid
+ifd,science,0.01,0,1,112,0,,skill,0.09662,1,1035,1,,0.09662,eroded,eroded,True,False,IFD
+semdedup,science,0.01,0.8942,1,112,1,,skill,2.609,1,1035,27,,1.715,neutral,amplified,False,False,SemDeDup
+quality-rt,science,0.01,0.2981,3,112,0.3333,0.5163,skill,0.4509,3,1035,4.667,0.1476,0.1529,eroded,eroded,True,False,Judge
+rdsplus,science,0.01,0,1,112,0,,skill,0,1,1035,0,,0,eroded,eroded,True,False,RDS+
+quality,science,0.01,0.8942,1,112,1,,skill,0.6764,1,1035,7,,-0.2178,neutral,eroded,False,False,"Judge, file order"
+random,chat,0.05,1.022,3,1224,62.67,0.04981,skill,0.9807,3,12235,600,0.004324,-0.04102,neutral,neutral,True,False,Random
+perplexity-high,chat,0.05,0.3223,1,1224,19,,skill,0.2501,1,12235,153,,-0.07218,eroded,eroded,True,False,PPL-high
+perplexity-low,chat,0.05,0,1,1224,0,,skill,0.0523,1,12235,32,,0.0523,eroded,eroded,True,False,PPL-low
+perplexity-mid,chat,0.05,1.125,1,1224,69,,skill,1.182,1,12235,723,,0.05676,neutral,neutral,True,False,PPL-mid
+ifd,chat,0.05,0.7377,1,1224,45,,skill,0.7682,1,12235,470,,0.03045,eroded,eroded,True,False,IFD
+semdedup,chat,0.05,2.967,1,1224,182,,skill,2.795,1,12235,1710,,-0.1723,amplified,amplified,True,False,SemDeDup
+quality-rt,chat,0.05,0.9945,3,1224,61,0.03261,skill,0.9834,3,12235,601.7,0.048,-0.01112,neutral,neutral,True,False,Judge
+rdsplus,chat,0.05,0.6195,1,1224,38,,skill,0.5786,1,12235,354,,-0.04094,eroded,eroded,True,False,RDS+
+quality,chat,0.05,0.9945,1,1224,61,,skill,0.9839,1,12235,602,,-0.01058,neutral,neutral,True,False,"Judge, file order"
+random,code,0.05,0.8775,3,1501,66,0.1401,skill,0.962,3,15203,731.3,0.02106,0.08451,neutral,neutral,True,False,Random
+perplexity-high,code,0.05,0,1,1501,0,,skill,0,1,15203,0,,0,eroded,eroded,True,False,PPL-high
+perplexity-low,code,0.05,0.09306,1,1501,7,,skill,0.08681,1,15203,66,,-0.00625,eroded,eroded,True,False,PPL-low
+perplexity-mid,code,0.05,1.954,1,1501,147,,skill,1.838,1,15203,1397,,-0.1168,amplified,amplified,True,False,PPL-mid
+ifd,code,0.05,0.1337,1,1501,10,,skill,0.146,1,15203,111,,0.01232,eroded,eroded,True,False,IFD
+semdedup,code,0.05,0.3324,1,1501,25,,skill,0.4104,1,15203,312,,0.07802,eroded,eroded,True,False,SemDeDup
+quality-rt,code,0.05,1.347,3,1501,101.3,0.08123,skill,1.408,3,15203,1071,0.06805,0.06111,amplified,amplified,True,False,Judge
+rdsplus,code,0.05,0.5584,1,1501,42,,skill,0.5564,1,15203,423,,-0.001985,eroded,eroded,True,False,RDS+
+quality,code,0.05,1.542,1,1501,116,,skill,1.476,1,15203,1122,,-0.06637,amplified,amplified,True,False,"Judge, file order"
+random,general,0.05,1.011,3,974,49.33,0.1859,skill,0.9826,3,9538,468.7,0.08442,-0.02814,neutral,neutral,True,False,Random
+perplexity-high,general,0.05,0,1,974,0,,skill,0.03564,1,9538,17,,0.03564,eroded,eroded,True,False,PPL-high
+perplexity-low,general,0.05,0.2663,1,974,13,,skill,0.3942,1,9538,188,,0.1278,eroded,eroded,True,False,PPL-low
+perplexity-mid,general,0.05,1.762,1,974,86,,skill,1.801,1,9538,859,,0.039,amplified,amplified,True,False,PPL-mid
+ifd,general,0.05,0.1236,1,974,6,,skill,0.1006,1,9538,48,,-0.02298,eroded,eroded,True,False,IFD
+semdedup,general,0.05,2.643,1,974,129,,skill,2.604,1,9538,1242,,-0.039,amplified,amplified,True,False,SemDeDup
+quality-rt,general,0.05,0.7239,3,974,35.33,0.1743,skill,0.6653,3,9538,317.3,0.03609,-0.0586,eroded,eroded,True,False,Judge
+rdsplus,general,0.05,1.024,1,974,50,,skill,0.9749,1,9538,465,,-0.04949,neutral,neutral,True,False,RDS+
+quality,general,0.05,0.6966,1,974,34,,skill,0.6793,1,9538,324,,-0.0173,eroded,eroded,True,False,"Judge, file order"
+random,instruction_following,0.05,1.034,3,296,15.33,0.346,skill,1.073,3,3167,170,0.07172,0.0397,neutral,neutral,True,False,Random
+perplexity-high,instruction_following,0.05,0.2104,1,296,3,,skill,0.2084,1,3167,33,,-0.002032,eroded,eroded,True,False,PPL-high
+perplexity-low,instruction_following,0.05,0,1,296,0,,skill,0.02526,1,3167,4,,0.02526,eroded,eroded,True,False,PPL-low
+perplexity-mid,instruction_following,0.05,1.551,1,296,23,,skill,1.402,1,3167,222,,-0.1488,amplified,amplified,True,False,PPL-mid
+ifd,instruction_following,0.05,0.4068,1,296,6,,skill,0.2968,1,3167,47,,-0.11,eroded,eroded,True,False,IFD
+semdedup,instruction_following,0.05,3.775,1,296,56,,skill,4.186,1,3167,663,,0.411,amplified,amplified,True,False,SemDeDup
+quality-rt,instruction_following,0.05,1.281,3,296,19,0.2023,skill,1.379,3,3167,218.3,0.01314,0.09769,amplified,amplified,True,False,Judge
+rdsplus,instruction_following,0.05,0.2697,1,296,4,,skill,0.2463,1,3167,39,,-0.02341,eroded,eroded,True,False,RDS+
+quality,instruction_following,0.05,2.157,1,296,32,,skill,1.427,1,3167,226,,-0.7303,amplified,amplified,True,False,"Judge, file order"
+random,math,0.05,1.024,3,3494,179.3,0.02638,skill,1.002,3,35634,1786,0.01006,-0.02177,neutral,neutral,True,False,Random
+perplexity-high,math,0.05,0,1,3494,0,,skill,0,1,35634,0,,0,eroded,eroded,True,False,PPL-high
+perplexity-low,math,0.05,2.981,1,3494,522,,skill,2.879,1,35634,5131,,-0.1019,amplified,amplified,True,False,PPL-low
+perplexity-mid,math,0.05,0.2056,1,3494,36,,skill,0.2492,1,35634,444,,0.04356,eroded,eroded,True,False,PPL-mid
+ifd,math,0.05,0.5226,1,3494,91,,skill,0.4518,1,35634,805,,-0.07087,eroded,eroded,True,False,IFD
+semdedup,math,0.05,0.01142,1,3494,2,,skill,0.006734,1,35634,12,,-0.004689,eroded,eroded,True,False,SemDeDup
+quality-rt,math,0.05,1.344,3,3494,235.3,0.07432,skill,1.313,3,35634,2340,0.03525,-0.03108,amplified,amplified,True,False,Judge
+rdsplus,math,0.05,1.725,1,3494,302,,skill,1.701,1,35634,3031,,-0.02387,amplified,amplified,True,False,RDS+
+quality,math,0.05,1.171,1,3494,205,,skill,1.319,1,35634,2351,,0.1485,neutral,amplified,False,False,"Judge, file order"
+random,multilingual,0.05,1.01,3,1969,99.67,0.1209,skill,1.028,3,19380,996.3,0.008776,0.01797,neutral,neutral,True,False,Random
+perplexity-high,multilingual,0.05,5.208,1,1969,494,,skill,5.334,1,19380,5169,,0.1253,amplified,amplified,True,False,PPL-high
+perplexity-low,multilingual,0.05,0,1,1969,0,,skill,0.001032,1,19380,1,,0.001032,eroded,eroded,True,False,PPL-low
+perplexity-mid,multilingual,0.05,1.297,1,1969,128,,skill,1.235,1,19380,1197,,-0.06213,amplified,neutral,False,False,PPL-mid
+ifd,multilingual,0.05,3.312,1,1969,325,,skill,3.439,1,19380,3333,,0.127,amplified,amplified,True,False,IFD
+semdedup,multilingual,0.05,0.6892,1,1969,68,,skill,0.582,1,19380,564,,-0.1072,eroded,eroded,True,False,SemDeDup
+quality-rt,multilingual,0.05,0.4223,3,1969,41.67,0.02926,skill,0.4282,3,19380,415,0.01341,0.005936,eroded,eroded,True,False,Judge
+rdsplus,multilingual,0.05,0.9932,1,1969,98,,skill,1.049,1,19380,1017,,0.05618,neutral,neutral,True,False,RDS+
+quality,multilingual,0.05,0.4561,1,1969,45,,skill,0.3446,1,19380,334,,-0.1114,eroded,eroded,True,False,"Judge, file order"
+random,other,0.05,0.7127,3,56,2,0,skill,0.8833,3,566,25,0.154,0.1706,eroded,neutral,False,False,Random
+perplexity-high,other,0.05,0,1,56,0,,skill,0,1,566,0,,0,eroded,eroded,True,False,PPL-high
+perplexity-low,other,0.05,0,1,56,0,,skill,0.212,1,566,6,,0.212,eroded,eroded,True,False,PPL-low
+perplexity-mid,other,0.05,0.3564,1,56,1,,skill,1.837,1,566,52,,1.481,eroded,amplified,False,False,PPL-mid
+ifd,other,0.05,0,1,56,0,,skill,0,1,566,0,,0,eroded,eroded,True,False,IFD
+semdedup,other,0.05,1.425,1,56,4,,skill,0.53,1,566,15,,-0.8954,amplified,eroded,False,False,SemDeDup
+quality-rt,other,0.05,1.307,3,56,3.667,0.4115,skill,0.7891,3,566,22.33,0.2834,-0.5176,amplified,eroded,False,False,Judge
+rdsplus,other,0.05,0.3564,1,56,1,,skill,0.07066,1,566,2,,-0.2857,eroded,eroded,True,False,RDS+
+quality,other,0.05,0.7127,1,56,2,,skill,0.742,1,566,21,,0.02926,eroded,eroded,True,False,"Judge, file order"
+random,safety,0.05,1.034,3,1190,61.67,0.05391,skill,1.009,3,11849,598,0.01946,-0.02487,neutral,neutral,True,False,Random
+perplexity-high,safety,0.05,0.03489,1,1190,2,,skill,0.03375,1,11849,20,,-0.001137,eroded,eroded,True,False,PPL-high
+perplexity-low,safety,0.05,0,1,1190,0,,skill,0.005063,1,11849,3,,0.005063,eroded,eroded,True,False,PPL-low
+perplexity-mid,safety,0.05,0.8385,1,1190,50,,skill,0.8928,1,11849,529,,0.05432,neutral,neutral,True,False,PPL-mid
+ifd,safety,0.05,0.9443,1,1190,56,,skill,1.031,1,11849,611,,0.08687,neutral,neutral,True,False,IFD
+semdedup,safety,0.05,0.9559,1,1190,57,,skill,1.239,1,11849,734,,0.2829,neutral,neutral,True,False,SemDeDup
+quality-rt,safety,0.05,0.7155,3,1190,42.67,0.06777,skill,0.719,3,11849,426,0.01547,0.003463,eroded,eroded,True,False,Judge
+rdsplus,safety,0.05,0.1174,1,1190,7,,skill,0.1688,1,11849,100,,0.05138,eroded,eroded,True,False,RDS+
+quality,safety,0.05,0.7211,1,1190,43,,skill,0.719,1,11849,426,,-0.002127,eroded,eroded,True,False,"Judge, file order"
+random,science,0.05,1.069,3,112,6,0.1782,skill,1.069,3,1035,55.33,0.09531,5.878e-05,neutral,neutral,True,False,Random
+perplexity-high,science,0.05,0.5561,1,112,3,,skill,0.7535,1,1035,39,,0.1975,eroded,eroded,True,False,PPL-high
+perplexity-low,science,0.05,0,1,112,0,,skill,0,1,1035,0,,0,eroded,eroded,True,False,PPL-low
+perplexity-mid,science,0.05,0.3564,1,112,2,,skill,0.1546,1,1035,8,,-0.2018,eroded,eroded,True,False,PPL-mid
+ifd,science,0.05,0,1,112,0,,skill,0.1159,1,1035,6,,0.1159,eroded,eroded,True,False,IFD
+semdedup,science,0.05,3.385,1,112,19,,skill,3.459,1,1035,179,,0.07318,amplified,amplified,True,False,SemDeDup
+quality-rt,science,0.05,0.3564,3,112,2,0.1782,skill,0.3864,3,1035,20,0.05112,0.03008,eroded,eroded,True,False,Judge
+rdsplus,science,0.05,0,1,112,0,,skill,0,1,1035,0,,0,eroded,eroded,True,False,RDS+
+quality,science,0.05,0.7127,1,112,4,,skill,0.483,1,1035,25,,-0.2297,eroded,eroded,True,False,"Judge, file order"
+random,chat,0.1,0.9951,3,1224,122,0.03687,skill,0.985,3,12235,1205,0.01637,-0.01009,neutral,neutral,True,False,Random
+perplexity-high,chat,0.1,0.6496,1,1224,78,,skill,0.7217,1,12235,883,,0.07212,eroded,eroded,True,False,PPL-high
+perplexity-low,chat,0.1,0,1,1224,0,,skill,0.05312,1,12235,65,,0.05312,eroded,eroded,True,False,PPL-low
+perplexity-mid,chat,0.1,1.182,1,1224,145,,skill,1.184,1,12235,1449,,0.002148,neutral,neutral,True,False,PPL-mid
+ifd,chat,0.1,1.128,1,1224,138,,skill,1.074,1,12235,1314,,-0.05414,neutral,neutral,True,False,IFD
+semdedup,chat,0.1,2.568,1,1224,315,,skill,2.599,1,12235,3180,,0.03096,amplified,amplified,True,False,SemDeDup
+quality-rt,chat,0.1,1.046,3,1224,128.3,0.05726,skill,0.9842,3,12235,1204,0.02994,-0.06194,neutral,neutral,True,False,Judge
+rdsplus,chat,0.1,0.7174,1,1224,88,,skill,1.027,1,12235,1257,,0.3099,eroded,neutral,False,False,RDS+
+quality,chat,0.1,0.9864,1,1224,121,,skill,0.9995,1,12235,1223,,0.0131,neutral,neutral,True,False,"Judge, file order"
+random,code,0.1,1.011,3,1501,152,0.1379,skill,0.9914,3,15203,1507,0.01283,-0.01972,neutral,neutral,True,False,Random
+perplexity-high,code,0.1,0,1,1501,0,,skill,0.001973,1,15203,3,,0.001973,eroded,eroded,True,False,PPL-high
+perplexity-low,code,0.1,0.1263,1,1501,19,,skill,0.146,1,15203,222,,0.0197,eroded,eroded,True,False,PPL-low
+perplexity-mid,code,0.1,1.888,1,1501,284,,skill,1.849,1,15203,2812,,-0.03847,amplified,amplified,True,False,PPL-mid
+ifd,code,0.1,0.3266,1,1501,49,,skill,0.3249,1,15203,494,,-0.001703,eroded,eroded,True,False,IFD
+semdedup,code,0.1,0.5517,1,1501,83,,skill,0.6439,1,15203,979,,0.09213,eroded,eroded,True,False,SemDeDup
+quality-rt,code,0.1,1.361,3,1501,204.7,0.01535,skill,1.421,3,15203,2161,0.02158,0.06052,amplified,amplified,True,False,Judge
+rdsplus,code,0.1,0.472,1,1501,71,,skill,0.4742,1,15203,721,,0.002221,eroded,eroded,True,False,RDS+
+quality,code,0.1,1.489,1,1501,224,,skill,1.49,1,15203,2265,,0.0006249,amplified,amplified,True,False,"Judge, file order"
+random,general,0.1,0.8918,3,974,87,0.134,skill,0.99,3,9538,944.3,0.04274,0.09821,neutral,neutral,True,False,Random
+perplexity-high,general,0.1,0.3559,1,974,34,,skill,0.4215,1,9538,402,,0.06565,eroded,eroded,True,False,PPL-high
+perplexity-low,general,0.1,0.2971,1,974,29,,skill,0.3281,1,9538,313,,0.03104,eroded,eroded,True,False,PPL-low
+perplexity-mid,general,0.1,1.742,1,974,170,,skill,1.808,1,9538,1725,,0.06682,amplified,amplified,True,False,PPL-mid
+ifd,general,0.1,0.08218,1,974,8,,skill,0.07234,1,9538,69,,-0.009841,eroded,eroded,True,False,IFD
+semdedup,general,0.1,2.336,1,974,228,,skill,2.236,1,9538,2133,,-0.09963,amplified,amplified,True,False,SemDeDup
+quality-rt,general,0.1,0.7376,3,974,72,0.1488,skill,0.6398,3,9538,610.3,0.0333,-0.09776,eroded,eroded,True,False,Judge
+rdsplus,general,0.1,1.096,1,974,107,,skill,0.9959,1,9538,950,,-0.1002,neutral,neutral,True,False,RDS+
+quality,general,0.1,0.6966,1,974,68,,skill,0.6783,1,9538,647,,-0.01835,eroded,eroded,True,False,"Judge, file order"
+random,instruction_following,0.1,0.9219,3,296,27.33,0.0701,skill,1.021,3,3167,323.3,0.06481,0.09888,neutral,neutral,True,False,Random
+perplexity-high,instruction_following,0.1,0.4477,1,296,13,,skill,0.4737,1,3167,150,,0.02595,eroded,eroded,True,False,PPL-high
+perplexity-low,instruction_following,0.1,0,1,296,0,,skill,0.01894,1,3167,6,,0.01894,eroded,eroded,True,False,PPL-low
+perplexity-mid,instruction_following,0.1,1.82,1,296,54,,skill,1.465,1,3167,464,,-0.3554,amplified,amplified,True,False,PPL-mid
+ifd,instruction_following,0.1,0.4732,1,296,14,,skill,0.3252,1,3167,103,,-0.148,eroded,eroded,True,False,IFD
+semdedup,instruction_following,0.1,4.416,1,296,131,,skill,4.786,1,3167,1516,,0.3704,amplified,amplified,True,False,SemDeDup
+quality-rt,instruction_following,0.1,1.483,3,296,44,0.2759,skill,1.391,3,3167,440.7,0.06991,-0.09193,amplified,amplified,True,False,Judge
+rdsplus,instruction_following,0.1,0.2023,1,296,6,,skill,0.1957,1,3167,62,,-0.006508,eroded,eroded,True,False,RDS+
+quality,instruction_following,0.1,1.888,1,296,56,,skill,1.446,1,3167,458,,-0.4417,amplified,amplified,True,False,"Judge, file order"
+random,math,0.1,0.9915,3,3494,347,0.01832,skill,0.9945,3,35634,3544,0.004089,0.002993,neutral,neutral,True,False,Random
+perplexity-high,math,0.1,0,1,3494,0,,skill,0,1,35634,0,,0,eroded,eroded,True,False,PPL-high
+perplexity-low,math,0.1,2.956,1,3494,1035,,skill,2.872,1,35634,1.024e+04,,-0.08347,amplified,amplified,True,False,PPL-low
+perplexity-mid,math,0.1,0.2085,1,3494,73,,skill,0.2452,1,35634,874,,0.03677,eroded,eroded,True,False,PPL-mid
+ifd,math,0.1,0.9335,1,3494,326,,skill,0.8649,1,35634,3082,,-0.06867,neutral,neutral,True,False,IFD
+semdedup,math,0.1,0.01428,1,3494,5,,skill,0.006734,1,35634,24,,-0.007544,eroded,eroded,True,False,SemDeDup
+quality-rt,math,0.1,1.283,3,3494,449.3,0.02699,skill,1.313,3,35634,4681,0.01834,0.03022,amplified,amplified,True,False,Judge
+rdsplus,math,0.1,1.765,1,3494,618,,skill,1.752,1,35634,6244,,-0.01278,amplified,amplified,True,False,RDS+
+quality,math,0.1,1.294,1,3494,453,,skill,1.303,1,35634,4644,,0.009456,amplified,amplified,True,False,"Judge, file order"
+random,multilingual,0.1,1.029,3,1969,203,0.09278,skill,1.027,3,19380,1990,0.007229,-0.002464,neutral,neutral,True,False,Random
+perplexity-high,multilingual,0.1,4.711,1,1969,910,,skill,4.673,1,19380,9056,,-0.03821,amplified,amplified,True,False,PPL-high
+perplexity-low,multilingual,0.1,0,1,1969,0,,skill,0.002064,1,19380,4,,0.002064,eroded,eroded,True,False,PPL-low
+perplexity-mid,multilingual,0.1,1.191,1,1969,235,,skill,1.212,1,19380,2349,,0.02107,neutral,neutral,True,False,PPL-mid
+ifd,multilingual,0.1,2.282,1,1969,449,,skill,2.485,1,19380,4816,,0.2034,amplified,amplified,True,False,IFD
+semdedup,multilingual,0.1,0.5524,1,1969,109,,skill,0.4251,1,19380,824,,-0.1272,eroded,eroded,True,False,SemDeDup
+quality-rt,multilingual,0.1,0.4426,3,1969,87.33,0.025,skill,0.4291,3,19380,831.7,0.004202,-0.01347,eroded,eroded,True,False,Judge
+rdsplus,multilingual,0.1,0.8919,1,1969,176,,skill,0.7455,1,19380,1445,,-0.1464,neutral,eroded,False,False,RDS+
+quality,multilingual,0.1,0.4257,1,1969,84,,skill,0.3524,1,19380,683,,-0.07328,eroded,eroded,True,False,"Judge, file order"
+random,other,0.1,0.7725,3,56,4.333,0.1025,skill,0.8892,3,566,50.33,0.1253,0.1166,eroded,neutral,False,False,Random
+perplexity-high,other,0.1,0.3641,1,56,2,,skill,0.08834,1,566,5,,-0.2757,eroded,eroded,True,False,PPL-high
+perplexity-low,other,0.1,0.1782,1,56,1,,skill,0.2297,1,566,13,,0.05148,eroded,eroded,True,False,PPL-low
+perplexity-mid,other,0.1,1.604,1,56,9,,skill,1.555,1,566,88,,-0.049,amplified,amplified,True,False,PPL-mid
+ifd,other,0.1,0,1,56,0,,skill,0.01767,1,566,1,,0.01767,eroded,eroded,True,False,IFD
+semdedup,other,0.1,1.425,1,56,8,,skill,0.5476,1,566,31,,-0.8778,amplified,eroded,False,False,SemDeDup
+quality-rt,other,0.1,1.366,3,56,7.667,0.2722,skill,0.6419,3,566,36.33,0.1253,-0.7242,amplified,eroded,False,False,Judge
+rdsplus,other,0.1,0.3564,1,56,2,,skill,0.159,1,566,9,,-0.1974,eroded,eroded,True,False,RDS+
+quality,other,0.1,0.3564,1,56,2,,skill,0.7243,1,566,41,,0.3679,eroded,eroded,True,False,"Judge, file order"
+random,safety,0.1,1.066,3,1190,127,0.0304,skill,1.006,3,11849,1192,0.01888,-0.05993,neutral,neutral,True,False,Random
+perplexity-high,safety,0.1,0.1628,1,1190,19,,skill,0.2557,1,11849,303,,0.09297,eroded,eroded,True,False,PPL-high
+perplexity-low,safety,0.1,0,1,1190,0,,skill,0.002532,1,11849,3,,0.002532,eroded,eroded,True,False,PPL-low
+perplexity-mid,safety,0.1,0.9307,1,1190,111,,skill,0.9122,1,11849,1081,,-0.0185,neutral,neutral,True,False,PPL-mid
+ifd,safety,0.1,0.8156,1,1190,97,,skill,0.822,1,11849,974,,0.006409,neutral,neutral,True,False,IFD
+semdedup,safety,0.1,1.383,1,1190,165,,skill,1.537,1,11849,1822,,0.154,amplified,amplified,True,False,SemDeDup
+quality-rt,safety,0.1,0.7267,3,1190,86.67,0.03174,skill,0.7223,3,11849,856,0.004219,-0.004342,eroded,eroded,True,False,Judge
+rdsplus,safety,0.1,0.1342,1,1190,16,,skill,0.1468,1,11849,174,,0.01267,eroded,eroded,True,False,RDS+
+quality,safety,0.1,0.6037,1,1190,72,,skill,0.7266,1,11849,861,,0.1229,eroded,eroded,True,False,"Judge, file order"
+random,science,0.1,1.218,3,112,13.67,0.2717,skill,1.014,3,1035,105,0.06033,-0.2038,neutral,neutral,True,False,Random
+perplexity-high,science,0.1,0.4551,1,112,5,,skill,0.5604,1,1035,58,,0.1053,eroded,eroded,True,False,PPL-high
+perplexity-low,science,0.1,0,1,112,0,,skill,0,1,1035,0,,0,eroded,eroded,True,False,PPL-low
+perplexity-mid,science,0.1,0.2673,1,112,3,,skill,0.1932,1,1035,20,,-0.07405,eroded,eroded,True,False,PPL-mid
+ifd,science,0.1,0,1,112,0,,skill,0.07729,1,1035,8,,0.07729,eroded,eroded,True,False,IFD
+semdedup,science,0.1,3.564,1,112,40,,skill,3.41,1,1035,353,,-0.1533,amplified,amplified,True,False,SemDeDup
+quality-rt,science,0.1,0.3564,3,112,4,0.3086,skill,0.3993,3,1035,41.33,0.03393,0.04296,eroded,eroded,True,False,Judge
+rdsplus,science,0.1,0,1,112,0,,skill,0,1,1035,0,,0,eroded,eroded,True,False,RDS+
+quality,science,0.1,0.3564,1,112,4,,skill,0.3864,1,1035,40,,0.03008,eroded,eroded,True,False,"Judge, file order"
+random,chat,0.25,1.035,3,1224,316.7,0.06518,skill,0.9961,3,12235,3047,0.01444,-0.03852,neutral,neutral,True,False,Random
+perplexity-high,chat,0.25,1.634,1,1224,497,,skill,1.62,1,12235,4953,,-0.01483,amplified,amplified,True,False,PPL-high
+perplexity-low,chat,0.25,0.06848,1,1224,21,,skill,0.08303,1,12235,254,,0.01456,eroded,eroded,True,False,PPL-low
+perplexity-mid,chat,0.25,1.247,1,1224,382,,skill,1.226,1,12235,3751,,-0.02072,neutral,neutral,True,False,PPL-mid
+ifd,chat,0.25,1.165,1,1224,357,,skill,1.107,1,12235,3387,,-0.05807,neutral,neutral,True,False,IFD
+semdedup,chat,0.25,2.188,1,1224,671,,skill,2.134,1,12235,6527,,-0.05425,amplified,amplified,True,False,SemDeDup
+quality-rt,chat,0.25,1.029,3,1224,315.7,0.01796,skill,0.9935,3,12235,3039,0.00905,-0.03578,neutral,neutral,True,False,Judge
+rdsplus,chat,0.25,0.6945,1,1224,213,,skill,0.7336,1,12235,2244,,0.03903,eroded,eroded,True,False,RDS+
+quality,chat,0.25,0.9913,1,1224,304,,skill,1.002,1,12235,3065,,0.0107,neutral,neutral,True,False,"Judge, file order"
+random,code,0.25,0.968,3,1501,363.3,0.08671,skill,0.999,3,15203,3797,0.005952,0.03098,neutral,neutral,True,False,Random
+perplexity-high,code,0.25,0.1716,1,1501,64,,skill,0.2084,1,15203,792,,0.03679,eroded,eroded,True,False,PPL-high
+perplexity-low,code,0.25,0.5345,1,1501,201,,skill,0.5662,1,15203,2152,,0.0317,eroded,eroded,True,False,PPL-low
+perplexity-mid,code,0.25,1.839,1,1501,691,,skill,1.835,1,15203,6974,,-0.004582,amplified,amplified,True,False,PPL-mid
+ifd,code,0.25,0.6522,1,1501,245,,skill,0.6378,1,15203,2424,,-0.01441,eroded,eroded,True,False,IFD
+semdedup,code,0.25,1.09,1,1501,410,,skill,1.08,1,15203,4106,,-0.009962,neutral,neutral,True,False,SemDeDup
+quality-rt,code,0.25,1.396,3,1501,525,0.02619,skill,1.422,3,15203,5406,0.01013,0.02644,amplified,amplified,True,False,Judge
+rdsplus,code,0.25,0.4494,1,1501,169,,skill,0.4117,1,15203,1565,,-0.03764,eroded,eroded,True,False,RDS+
+quality,code,0.25,1.521,1,1501,572,,skill,1.45,1,15203,5513,,-0.07056,amplified,amplified,True,False,"Judge, file order"
+random,general,0.25,0.9635,3,974,234.7,0.03595,skill,1.001,3,9538,2388,0.01035,0.03791,neutral,neutral,True,False,Random
+perplexity-high,general,0.25,1.137,1,974,275,,skill,1.127,1,9538,2687,,-0.009409,neutral,neutral,True,False,PPL-high
+perplexity-low,general,0.25,0.25,1,974,61,,skill,0.2675,1,9538,638,,0.01758,eroded,eroded,True,False,PPL-low
+perplexity-mid,general,0.25,1.698,1,974,414,,skill,1.675,1,9538,3994,,-0.02341,amplified,amplified,True,False,PPL-mid
+ifd,general,0.25,0.07384,1,974,18,,skill,0.05829,1,9538,139,,-0.01555,eroded,eroded,True,False,IFD
+semdedup,general,0.25,1.918,1,974,468,,skill,1.821,1,9538,4343,,-0.09652,amplified,amplified,True,False,SemDeDup
+quality-rt,general,0.25,0.7007,3,974,171,0.03909,skill,0.653,3,9538,1557,0.00452,-0.04775,eroded,eroded,True,False,Judge
+rdsplus,general,0.25,0.9671,1,974,236,,skill,0.9574,1,9538,2283,,-0.009699,neutral,neutral,True,False,RDS+
+quality,general,0.25,0.6966,1,974,170,,skill,0.6764,1,9538,1613,,-0.02021,eroded,eroded,True,False,"Judge, file order"
+random,instruction_following,0.25,0.9998,3,296,74,0.08255,skill,1,3,3167,792,0.02127,0.0004824,neutral,neutral,True,False,Random
+perplexity-high,instruction_following,0.25,0.9111,1,296,67,,skill,0.9235,1,3167,731,,0.01233,neutral,neutral,True,False,PPL-high
+perplexity-low,instruction_following,0.25,0.02697,1,296,2,,skill,0.03284,1,3167,26,,0.005869,eroded,eroded,True,False,PPL-low
+perplexity-mid,instruction_following,0.25,1.822,1,296,135,,skill,1.649,1,3167,1306,,-0.1729,amplified,amplified,True,False,PPL-mid
+ifd,instruction_following,0.25,0.6344,1,296,47,,skill,0.5052,1,3167,400,,-0.1292,eroded,eroded,True,False,IFD
+semdedup,instruction_following,0.25,3.398,1,296,252,,skill,3.66,1,3167,2898,,0.2621,amplified,amplified,True,False,SemDeDup
+quality-rt,instruction_following,0.25,1.578,3,296,117,0.01348,skill,1.418,3,3167,1122,0.05876,-0.1601,amplified,amplified,True,False,Judge
+rdsplus,instruction_following,0.25,0.1618,1,296,12,,skill,0.2033,1,3167,161,,0.04153,eroded,eroded,True,False,RDS+
+quality,instruction_following,0.25,1.497,1,296,111,,skill,1.409,1,3167,1116,,-0.08726,amplified,amplified,True,False,"Judge, file order"
+random,math,0.25,1.009,3,3494,881.3,0.01195,skill,1.001,3,35634,8919,0.005272,-0.007565,neutral,neutral,True,False,Random
+perplexity-high,math,0.25,0,1,3494,0,,skill,0.0001123,1,35634,1,,0.0001123,eroded,eroded,True,False,PPL-high
+perplexity-low,math,0.25,2.765,1,3494,2421,,skill,2.693,1,35634,2.399e+04,,-0.07231,amplified,amplified,True,False,PPL-low
+perplexity-mid,math,0.25,0.311,1,3494,272,,skill,0.3742,1,35634,3334,,0.06319,eroded,eroded,True,False,PPL-mid
+ifd,math,0.25,1.371,1,3494,1199,,skill,1.331,1,35634,1.186e+04,,-0.04004,amplified,amplified,True,False,IFD
+semdedup,math,0.25,0.02856,1,3494,25,,skill,0.04018,1,35634,358,,0.01163,eroded,eroded,True,False,SemDeDup
+quality-rt,math,0.25,1.28,3,3494,1120,0.01534,skill,1.308,3,35634,1.166e+04,0.004667,0.02854,amplified,amplified,True,False,Judge
+rdsplus,math,0.25,1.767,1,3494,1547,,skill,1.771,1,35634,1.578e+04,,0.003968,amplified,amplified,True,False,RDS+
+quality,math,0.25,1.298,1,3494,1136,,skill,1.319,1,35634,1.175e+04,,0.02122,amplified,amplified,True,False,"Judge, file order"
+random,multilingual,0.25,1.02,3,1969,502,0.01344,skill,1,3,19380,4846,0.0009125,-0.01941,neutral,neutral,True,False,Random
+perplexity-high,multilingual,0.25,2.672,1,1969,1307,,skill,2.673,1,19380,1.295e+04,,0.001471,amplified,amplified,True,False,PPL-high
+perplexity-low,multilingual,0.25,0.004054,1,1969,2,,skill,0.007223,1,19380,35,,0.003169,eroded,eroded,True,False,PPL-low
+perplexity-mid,multilingual,0.25,0.9497,1,1969,468,,skill,0.9197,1,19380,4456,,-0.03001,neutral,neutral,True,False,PPL-mid
+ifd,multilingual,0.25,1.327,1,1969,654,,skill,1.456,1,19380,7053,,0.1286,amplified,amplified,True,False,IFD
+semdedup,multilingual,0.25,0.4115,1,1969,203,,skill,0.3488,1,19380,1690,,-0.06269,eroded,eroded,True,False,SemDeDup
+quality-rt,multilingual,0.25,0.4628,3,1969,228.3,0.01287,skill,0.4234,3,19380,2051,0.006588,-0.03945,eroded,eroded,True,False,Judge
+rdsplus,multilingual,0.25,0.9871,1,1969,487,,skill,0.9762,1,19380,4730,,-0.01096,neutral,neutral,True,False,RDS+
+quality,multilingual,0.25,0.3993,1,1969,197,,skill,0.3589,1,19380,1739,,-0.04042,eroded,eroded,True,False,"Judge, file order"
+random,other,0.25,0.8332,3,56,11.67,0.08293,skill,0.9446,3,566,133.7,0.06679,0.1114,neutral,neutral,True,False,Random
+perplexity-high,other,0.25,0.7907,1,56,11,,skill,0.4736,1,566,67,,-0.3171,eroded,eroded,True,False,PPL-high
+perplexity-low,other,0.25,0.1425,1,56,2,,skill,0.3463,1,566,49,,0.2037,eroded,eroded,True,False,PPL-low
+perplexity-mid,other,0.25,1.641,1,56,23,,skill,1.866,1,566,264,,0.2246,amplified,amplified,True,False,PPL-mid
+ifd,other,0.25,0.07135,1,56,1,,skill,0.02827,1,566,4,,-0.04308,eroded,eroded,True,False,IFD
+semdedup,other,0.25,1.283,1,56,18,,skill,1.095,1,566,155,,-0.1876,amplified,neutral,False,False,SemDeDup
+quality-rt,other,0.25,1.212,3,56,17,0.07127,skill,0.6266,3,566,88.67,0.02484,-0.585,neutral,eroded,False,False,Judge
+rdsplus,other,0.25,0.7127,1,56,10,,skill,0.2968,1,566,42,,-0.4159,eroded,eroded,True,False,RDS+
+quality,other,0.25,0.4989,1,56,7,,skill,0.5936,1,566,84,,0.0947,eroded,eroded,True,False,"Judge, file order"
+random,safety,0.25,0.9801,3,1190,291.7,0.02429,skill,1.003,3,11849,2972,0.004074,0.0232,neutral,neutral,True,False,Random
+perplexity-high,safety,0.25,1.377,1,1190,407,,skill,1.481,1,11849,4387,,0.1046,amplified,amplified,True,False,PPL-high
+perplexity-low,safety,0.25,0,1,1190,0,,skill,0.002025,1,11849,6,,0.002025,eroded,eroded,True,False,PPL-low
+perplexity-mid,safety,0.25,1.044,1,1190,311,,skill,0.9968,1,11849,2953,,-0.04739,neutral,neutral,True,False,PPL-mid
+ifd,safety,0.25,0.6245,1,1190,186,,skill,0.6319,1,11849,1872,,0.007429,eroded,eroded,True,False,IFD
+semdedup,safety,0.25,1.912,1,1190,570,,skill,2.125,1,11849,6295,,0.2132,amplified,amplified,True,False,SemDeDup
+quality-rt,safety,0.25,0.6943,3,1190,207,0.01462,skill,0.72,3,11849,2133,0.005862,0.02579,eroded,eroded,True,False,Judge
+rdsplus,safety,0.25,0.1174,1,1190,35,,skill,0.1178,1,11849,349,,0.0004195,eroded,eroded,True,False,RDS+
+quality,safety,0.25,0.6808,1,1190,203,,skill,0.7359,1,11849,2180,,0.05502,eroded,eroded,True,False,"Judge, file order"
+random,science,0.25,1.047,3,112,29.33,0.07465,skill,0.997,3,1035,258,0.03067,-0.05033,neutral,neutral,True,False,Random
+perplexity-high,science,0.25,2.12,1,112,59,,skill,2.234,1,1035,578,,0.1138,amplified,amplified,True,False,PPL-high
+perplexity-low,science,0.25,0,1,112,0,,skill,0,1,1035,0,,0,eroded,eroded,True,False,PPL-low
+perplexity-mid,science,0.25,0.3924,1,112,11,,skill,0.4676,1,1035,121,,0.07519,eroded,eroded,True,False,PPL-mid
+ifd,science,0.25,0,1,112,0,,skill,0.05797,1,1035,15,,0.05797,eroded,eroded,True,False,IFD
+semdedup,science,0.25,3.314,1,112,93,,skill,3.022,1,1035,782,,-0.2921,amplified,amplified,True,False,SemDeDup
+quality-rt,science,0.25,0.3088,3,112,8.667,0.1029,skill,0.3852,3,1035,99.67,0.01828,0.07634,eroded,eroded,True,False,Judge
+rdsplus,science,0.25,0.03564,1,112,1,,skill,0.003864,1,1035,1,,-0.03177,eroded,eroded,True,False,RDS+
+quality,science,0.25,0.3564,1,112,10,,skill,0.3633,1,1035,94,,0.006903,eroded,eroded,True,False,"Judge, file order"
+random,chat,0.5,1.009,3,1224,617.7,0.02694,skill,1.003,3,12235,6136,0.01022,-0.005943,neutral,neutral,True,False,Random
+perplexity-high,chat,0.5,1.662,1,1224,1015,,skill,1.659,1,12235,1.015e+04,,-0.002421,amplified,amplified,True,False,PPL-high
+perplexity-low,chat,0.5,0.3409,1,1224,209,,skill,0.341,1,12235,2086,,8.776e-05,eroded,eroded,True,False,PPL-low
+perplexity-mid,chat,0.5,1.151,1,1224,706,,skill,1.149,1,12235,7028,,-0.002704,neutral,neutral,True,False,PPL-mid
+ifd,chat,0.5,1.024,1,1224,628,,skill,1.021,1,12235,6249,,-0.002764,neutral,neutral,True,False,IFD
+semdedup,chat,0.5,1.508,1,1224,925,,skill,1.4,1,12235,8566,,-0.1077,amplified,amplified,True,False,SemDeDup
+quality-rt,chat,0.5,1.064,3,1224,653,0.005883,skill,1.022,3,12235,6253,0.00445,-0.04229,neutral,neutral,True,False,Judge
+rdsplus,chat,0.5,0.4579,1,1224,280,,skill,0.4982,1,12235,3048,,0.04026,eroded,eroded,True,False,RDS+
+quality,chat,0.5,1.061,1,1224,651,,skill,1.024,1,12235,6267,,-0.03675,neutral,neutral,True,False,"Judge, file order"
+random,code,0.5,0.9963,3,1501,748,0.0227,skill,1.003,3,15203,7626,0.003744,0.006855,neutral,neutral,True,False,Random
+perplexity-high,code,0.5,0.6274,1,1501,470,,skill,0.6619,1,15203,5031,,0.03449,eroded,eroded,True,False,PPL-high
+perplexity-low,code,0.5,1.371,1,1501,1031,,skill,1.338,1,15203,1.017e+04,,-0.03317,amplified,amplified,True,False,PPL-low
+perplexity-mid,code,0.5,1.644,1,1501,1236,,skill,1.613,1,15203,1.226e+04,,-0.03126,amplified,amplified,True,False,PPL-mid
+ifd,code,0.5,1.043,1,1501,784,,skill,1.021,1,15203,7761,,-0.02174,neutral,neutral,True,False,IFD
+semdedup,code,0.5,1.397,1,1501,1051,,skill,1.383,1,15203,1.051e+04,,-0.01453,amplified,amplified,True,False,SemDeDup
+quality-rt,code,0.5,1.421,3,1501,1069,0.007032,skill,1.414,3,15203,1.075e+04,0.001645,-0.007136,amplified,amplified,True,False,Judge
+rdsplus,code,0.5,0.5601,1,1501,420,,skill,0.5313,1,15203,4039,,-0.02885,eroded,eroded,True,False,RDS+
+quality,code,0.5,1.414,1,1501,1064,,skill,1.414,1,15203,1.075e+04,,0.0001229,amplified,amplified,True,False,"Judge, file order"
+random,general,0.5,0.9634,3,974,469.3,0.03384,skill,0.9963,3,9538,4751,0.002285,0.03291,neutral,neutral,True,False,Random
+perplexity-high,general,0.5,1.38,1,974,671,,skill,1.364,1,9538,6503,,-0.01666,amplified,amplified,True,False,PPL-high
+perplexity-low,general,0.5,0.621,1,974,303,,skill,0.6363,1,9538,3035,,0.01532,eroded,eroded,True,False,PPL-low
+perplexity-mid,general,0.5,1.306,1,974,637,,skill,1.303,1,9538,6213,,-0.002889,amplified,amplified,True,False,PPL-mid
+ifd,general,0.5,0.06354,1,974,31,,skill,0.06437,1,9538,307,,0.0008359,eroded,eroded,True,False,IFD
+semdedup,general,0.5,1.512,1,974,738,,skill,1.367,1,9538,6519,,-0.1449,amplified,amplified,True,False,SemDeDup
+quality-rt,general,0.5,0.7252,3,974,354,0.008929,skill,0.6875,3,9538,3279,0.001473,-0.03767,eroded,eroded,True,False,Judge
+rdsplus,general,0.5,0.7954,1,974,387,,skill,0.8267,1,9538,3943,,0.03133,eroded,neutral,False,False,RDS+
+quality,general,0.5,0.7436,1,974,363,,skill,0.689,1,9538,3286,,-0.05457,eroded,eroded,True,False,"Judge, file order"
+random,instruction_following,0.5,1.015,3,296,150.3,0.05462,skill,0.991,3,3167,1569,0.01268,-0.02439,neutral,neutral,True,False,Random
+perplexity-high,instruction_following,0.5,1.746,1,296,258,,skill,1.765,1,3167,2794,,0.01812,amplified,amplified,True,False,PPL-high
+perplexity-low,instruction_following,0.5,0.2563,1,296,38,,skill,0.2355,1,3167,373,,-0.02075,eroded,eroded,True,False,PPL-low
+perplexity-mid,instruction_following,0.5,1.531,1,296,227,,skill,1.522,1,3167,2410,,-0.009106,amplified,amplified,True,False,PPL-mid
+ifd,instruction_following,0.5,0.8902,1,296,132,,skill,0.8866,1,3167,1404,,-0.00361,neutral,neutral,True,False,IFD
+semdedup,instruction_following,0.5,1.982,1,296,294,,skill,1.95,1,3167,3088,,-0.03177,amplified,amplified,True,False,SemDeDup
+quality-rt,instruction_following,0.5,1.526,3,296,226.3,0.02167,skill,1.411,3,3167,2234,0.004655,-0.1146,amplified,amplified,True,False,Judge
+rdsplus,instruction_following,0.5,0.2232,1,296,33,,skill,0.2526,1,3167,400,,0.0294,eroded,eroded,True,False,RDS+
+quality,instruction_following,0.5,1.503,1,296,223,,skill,1.425,1,3167,2256,,-0.07846,amplified,amplified,True,False,"Judge, file order"
+random,math,0.5,0.9972,3,3494,1743,0.01423,skill,0.9986,3,35634,1.779e+04,0.001409,0.001406,neutral,neutral,True,False,Random
+perplexity-high,math,0.5,0.01434,1,3494,25,,skill,0.01998,1,35634,356,,0.005646,eroded,eroded,True,False,PPL-high
+perplexity-low,math,0.5,1.982,1,3494,3469,,skill,1.98,1,35634,3.528e+04,,-0.00217,amplified,amplified,True,False,PPL-low
+perplexity-mid,math,0.5,0.6131,1,3494,1073,,skill,0.6532,1,35634,1.164e+04,,0.04015,eroded,eroded,True,False,PPL-mid
+ifd,math,0.5,1.459,1,3494,2554,,skill,1.409,1,35634,2.51e+04,,-0.05043,amplified,amplified,True,False,IFD
+semdedup,math,0.5,0.4328,1,3494,758,,skill,0.6031,1,35634,1.075e+04,,0.1702,eroded,eroded,True,False,SemDeDup
+quality-rt,math,0.5,1.243,3,3494,2177,0.004463,skill,1.273,3,35634,2.268e+04,0.0007296,0.02995,neutral,amplified,False,False,Judge
+rdsplus,math,0.5,1.569,1,3494,2738,,skill,1.562,1,35634,2.783e+04,,-0.00679,amplified,amplified,True,False,RDS+
+quality,math,0.5,1.244,1,3494,2178,,skill,1.276,1,35634,2.273e+04,,0.0319,neutral,amplified,False,False,"Judge, file order"
+random,multilingual,0.5,1.018,3,1969,1003,0.02697,skill,1.001,3,19380,9697,0.004638,-0.0174,neutral,neutral,True,False,Random
+perplexity-high,multilingual,0.5,1.733,1,1969,1703,,skill,1.772,1,19380,1.717e+04,,0.03875,amplified,amplified,True,False,PPL-high
+perplexity-low,multilingual,0.5,0.2697,1,1969,266,,skill,0.2284,1,19380,2213,,-0.04133,eroded,eroded,True,False,PPL-low
+perplexity-mid,multilingual,0.5,0.6692,1,1969,660,,skill,0.6599,1,19380,6395,,-0.009238,eroded,eroded,True,False,PPL-mid
+ifd,multilingual,0.5,0.9226,1,1969,910,,skill,0.999,1,19380,9680,,0.07634,neutral,neutral,True,False,IFD
+semdedup,multilingual,0.5,0.3952,1,1969,390,,skill,0.3364,1,19380,3260,,-0.05879,eroded,eroded,True,False,SemDeDup
+quality-rt,multilingual,0.5,0.4948,3,1969,488.3,0.003559,skill,0.4498,3,19380,4359,0.0008777,-0.04503,eroded,eroded,True,False,Judge
+rdsplus,multilingual,0.5,1.468,1,1969,1444,,skill,1.448,1,19380,1.403e+04,,-0.02033,amplified,amplified,True,False,RDS+
+quality,multilingual,0.5,0.4833,1,1969,477,,skill,0.4381,1,19380,4245,,-0.04527,eroded,eroded,True,False,"Judge, file order"
+random,other,0.5,0.9997,3,56,28,0.1078,skill,0.9752,3,566,276,0.02665,-0.02445,neutral,neutral,True,False,Random
+perplexity-high,other,0.5,1.395,1,56,39,,skill,1.279,1,566,362,,-0.1162,amplified,amplified,True,False,PPL-high
+perplexity-low,other,0.5,0.606,1,56,17,,skill,0.7208,1,566,204,,0.1148,eroded,eroded,True,False,PPL-low
+perplexity-mid,other,0.5,1.533,1,56,43,,skill,1.59,1,566,450,,0.05712,amplified,amplified,True,False,PPL-mid
+ifd,other,0.5,0.0713,1,56,2,,skill,0.02473,1,566,7,,-0.04656,eroded,eroded,True,False,IFD
+semdedup,other,0.5,1.532,1,56,43,,skill,1.247,1,566,353,,-0.2848,amplified,neutral,False,False,SemDeDup
+quality-rt,other,0.5,0.9145,3,56,25.67,0.05442,skill,0.6195,3,566,175.3,0.00204,-0.2949,neutral,eroded,False,False,Judge
+rdsplus,other,0.5,0.572,1,56,16,,skill,0.4558,1,566,129,,-0.1162,eroded,eroded,True,False,RDS+
+quality,other,0.5,0.8907,1,56,25,,skill,0.6254,1,566,177,,-0.2653,neutral,eroded,False,False,"Judge, file order"
+random,safety,0.5,0.994,3,1190,591.7,0.02727,skill,1.002,3,11849,5937,0.008693,0.008055,neutral,neutral,True,False,Random
+perplexity-high,safety,0.5,1.864,1,1190,1107,,skill,1.843,1,11849,1.092e+04,,-0.02145,amplified,amplified,True,False,PPL-high
+perplexity-low,safety,0.5,0.1392,1,1190,83,,skill,0.1576,1,11849,934,,0.0184,eroded,eroded,True,False,PPL-low
+perplexity-mid,safety,0.5,1.314,1,1190,783,,skill,1.258,1,11849,7456,,-0.05512,amplified,amplified,True,False,PPL-mid
+ifd,safety,0.5,0.6308,1,1190,376,,skill,0.6338,1,11849,3755,,0.003037,eroded,eroded,True,False,IFD
+semdedup,safety,0.5,1.866,1,1190,1113,,skill,1.747,1,11849,1.035e+04,,-0.1188,amplified,amplified,True,False,SemDeDup
+quality-rt,safety,0.5,0.6813,3,1190,406.3,0.005888,skill,0.7368,3,11849,4365,0.00304,0.05554,eroded,eroded,True,False,Judge
+rdsplus,safety,0.5,0.1413,1,1190,84,,skill,0.1477,1,11849,875,,0.006372,eroded,eroded,True,False,RDS+
+quality,safety,0.5,0.6992,1,1190,417,,skill,0.7403,1,11849,4386,,0.04115,eroded,eroded,True,False,"Judge, file order"
+random,science,0.5,1.065,3,112,59.67,0.07148,skill,1.007,3,1035,521.3,0.03909,-0.05768,neutral,neutral,True,False,Random
+perplexity-high,science,0.5,1.968,1,112,110,,skill,1.975,1,1035,1022,,0.007118,amplified,amplified,True,False,PPL-high
+perplexity-low,science,0.5,0.03565,1,112,2,,skill,0.02512,1,1035,13,,-0.01053,eroded,eroded,True,False,PPL-low
+perplexity-mid,science,0.5,0.9447,1,112,53,,skill,0.883,1,1035,457,,-0.06165,neutral,neutral,True,False,PPL-mid
+ifd,science,0.5,0.01782,1,112,1,,skill,0.07729,1,1035,40,,0.05947,eroded,eroded,True,False,IFD
+semdedup,science,0.5,1.942,1,112,109,,skill,1.764,1,1035,913,,-0.1777,amplified,amplified,True,False,SemDeDup
+quality-rt,science,0.5,0.38,3,112,21.33,0.02057,skill,0.4026,3,1035,208.3,0.006786,0.02253,eroded,eroded,True,False,Judge
+rdsplus,science,0.5,0.01787,1,112,1,,skill,0.02512,1,1035,13,,0.007245,eroded,eroded,True,False,RDS+
+quality,science,0.5,0.4097,1,112,23,,skill,0.4,1,1035,207,,-0.009733,eroded,eroded,True,False,"Judge, file order"

@@ -1,0 +1,37 @@
+axis,scope,selector,n_points,pearson_r,spearman_rho,mean_abs_diff,median_abs_diff,mean_diff,same_class_share
+resource_tier,all groups,all 8 selectors,320,0.921,0.796,0.232,0.089,0.043,0.816
+resource_tier,all groups,Random,40,0.191,0.206,0.119,0.050,0.031,0.850
+resource_tier,all groups,PPL-high,40,0.950,0.814,0.344,0.160,0.202,0.825
+resource_tier,all groups,PPL-low,40,0.984,0.933,0.066,0.029,-0.020,1.000
+resource_tier,all groups,PPL-mid,40,0.459,0.550,0.228,0.103,0.065,0.725
+resource_tier,all groups,IFD,40,0.904,0.662,0.330,0.160,0.086,0.750
+resource_tier,all groups,SemDeDup,40,0.929,0.875,0.366,0.137,-0.103,0.825
+resource_tier,all groups,Judge,40,0.755,0.871,0.132,0.070,-0.010,0.825
+resource_tier,all groups,RDS+,40,0.508,0.668,0.270,0.113,0.090,0.725
+resource_tier,"groups with >= 50 rows in the 10,842 pool",all 8 selectors,240,0.969,0.928,0.150,0.064,-0.021,0.887
+resource_tier,"groups with >= 50 rows in the 10,842 pool",Random,30,0.268,0.235,0.060,0.032,0.027,0.967
+resource_tier,"groups with >= 50 rows in the 10,842 pool",PPL-high,30,0.990,0.985,0.177,0.090,0.040,0.867
+resource_tier,"groups with >= 50 rows in the 10,842 pool",PPL-low,30,0.985,0.957,0.063,0.016,-0.032,1.000
+resource_tier,"groups with >= 50 rows in the 10,842 pool",PPL-mid,30,0.775,0.798,0.142,0.094,-0.028,0.800
+resource_tier,"groups with >= 50 rows in the 10,842 pool",IFD,30,0.970,0.917,0.203,0.107,-0.055,0.933
+resource_tier,"groups with >= 50 rows in the 10,842 pool",SemDeDup,30,0.971,0.930,0.279,0.113,-0.143,0.833
+resource_tier,"groups with >= 50 rows in the 10,842 pool",Judge,30,0.943,0.962,0.072,0.037,0.042,0.933
+resource_tier,"groups with >= 50 rows in the 10,842 pool",RDS+,30,0.629,0.799,0.201,0.081,-0.017,0.767
+skill,all groups,all 8 selectors,360,0.967,0.938,0.104,0.040,-0.001,0.919
+skill,all groups,Random,45,-0.311,0.164,0.093,0.033,0.005,0.911
+skill,all groups,PPL-high,45,0.998,0.982,0.048,0.017,0.007,1.000
+skill,all groups,PPL-low,45,0.996,0.868,0.050,0.020,0.026,1.000
+skill,all groups,PPL-mid,45,0.817,0.822,0.154,0.054,0.051,0.889
+skill,all groups,IFD,45,0.994,0.945,0.067,0.044,-0.002,0.978
+skill,all groups,SemDeDup,45,0.943,0.912,0.236,0.142,-0.021,0.844
+skill,all groups,Judge,45,0.873,0.864,0.115,0.045,-0.056,0.822
+skill,all groups,RDS+,45,0.975,0.969,0.069,0.031,-0.014,0.911
+skill,"groups with >= 50 rows in the 10,842 pool",all 8 selectors,360,0.967,0.938,0.104,0.040,-0.001,0.919
+skill,"groups with >= 50 rows in the 10,842 pool",Random,45,-0.311,0.164,0.093,0.033,0.005,0.911
+skill,"groups with >= 50 rows in the 10,842 pool",PPL-high,45,0.998,0.982,0.048,0.017,0.007,1.000
+skill,"groups with >= 50 rows in the 10,842 pool",PPL-low,45,0.996,0.868,0.050,0.020,0.026,1.000
+skill,"groups with >= 50 rows in the 10,842 pool",PPL-mid,45,0.817,0.822,0.154,0.054,0.051,0.889
+skill,"groups with >= 50 rows in the 10,842 pool",IFD,45,0.994,0.945,0.067,0.044,-0.002,0.978
+skill,"groups with >= 50 rows in the 10,842 pool",SemDeDup,45,0.943,0.912,0.236,0.142,-0.021,0.844
+skill,"groups with >= 50 rows in the 10,842 pool",Judge,45,0.873,0.864,0.115,0.045,-0.056,0.822
+skill,"groups with >= 50 rows in the 10,842 pool",RDS+,45,0.975,0.969,0.069,0.031,-0.014,0.911

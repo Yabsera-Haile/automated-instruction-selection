@@ -1,0 +1,88 @@
+{
+ "recipe": {
+  "n_tulu": 100000,
+  "target_per_bucket": 5000,
+  "per_config_cap": 1500,
+  "muri_n": 20000,
+  "max_scan": 2000000
+ },
+ "recipe_1x": {
+  "n_tulu": 10000,
+  "target_per_bucket": 500,
+  "per_config_cap": 150,
+  "muri_n": 2000,
+  "max_scan": 200000
+ },
+ "seed": 42,
+ "tulu_revision": "b14afda60f1bbebe55d5d2fa1e4df5042f97f8be",
+ "muri_revision": "4987fc82a54145caf778efec6a682863591be1f2",
+ "glotlid": "v3 (pinned, audit/configs/glotlid_pin.json)",
+ "labels": "lang2tax_muri_config_flagged",
+ "tulu_rows": 100000,
+ "muri_rows": 8616,
+ "pool_rows": 108616,
+ "unique_ids": 108607,
+ "existing_joshi_0_2": {
+  "0": 3256,
+  "1": 200,
+  "2": 2928
+ },
+ "quotas": {
+  "0": 1744,
+  "1": 4800,
+  "2": 2072
+ },
+ "achieved": {
+  "0": 1744,
+  "1": 4800,
+  "2": 2072
+ },
+ "quotas_met": {
+  "0": true,
+  "1": true,
+  "2": true
+ },
+ "muri_rows_per_config": {
+  "aym": 1500,
+  "bod": 1500,
+  "bre": 1500,
+  "ceb": 1500,
+  "dzo": 451,
+  "gla": 103,
+  "jav": 2,
+  "mri": 1,
+  "orm": 2,
+  "pus": 1,
+  "que": 6,
+  "smo": 47,
+  "bak": 1500,
+  "bel": 503
+ },
+ "tiers_unique": {
+  "5": 84980,
+  "1": 10625,
+  "3": 4488,
+  "4": 3999,
+  "unidentified": 2403,
+  "2": 1610,
+  "unlisted": 278,
+  "0": 224
+ },
+ "skills_unique": {
+  "math": 35634,
+  "multilingual": 19380,
+  "code": 15203,
+  "chat": 12235,
+  "safety": 11849,
+  "general": 9538,
+  "instruction_following": 3167,
+  "science": 1035,
+  "other": 566
+ },
+ "ids_sha": "8ea243288ee153ad",
+ "seconds": {
+  "tulu_reservoir": 264,
+  "injection": 320,
+  "total": 735
+ }
+}
