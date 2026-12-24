@@ -1,0 +1,36 @@
+{
+ "model": "Qwen/Qwen3-8B-Base",
+ "rule": "base Belebele acc - 1.645 * stderr > 0.25 (one-sided 95%), 900 items, 0-shot, no chat template",
+ "passing_targets": [
+  "ceb",
+  "plt",
+  "som",
+  "kir",
+  "hau",
+  "mlt",
+  "zul"
+ ],
+ "n_passing_targets": 7,
+ "missing_targets": [],
+ "candidates_passing": [
+  "ceb",
+  "plt",
+  "bod",
+  "yor",
+  "tsn",
+  "som",
+  "kir",
+  "hau",
+  "wol",
+  "mlt",
+  "zul"
+ ],
+ "controls_passing": [
+  "eng",
+  "spa",
+  "cmn",
+  "arb"
+ ],
+ "min_targets_to_continue": 4,
+ "proceed": true
+}

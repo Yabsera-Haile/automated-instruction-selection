@@ -1,0 +1,17 @@
+iso,role,acc,stderr,lower_bound,passes
+ceb,target,0.6989,0.0153,0.6737,True
+plt,target,0.3756,0.0162,0.3490,True
+bod,candidate (not a target),0.3078,0.0154,0.2825,True
+yor,candidate (not a target),0.3278,0.0157,0.3020,True
+tsn,candidate (not a target),0.3322,0.0157,0.3064,True
+som,target,0.2922,0.0152,0.2673,True
+kir,target,0.6544,0.0159,0.6284,True
+fuv,candidate (not a target),0.2700,0.0148,0.2456,False
+hau,target,0.3089,0.0154,0.2835,True
+wol,candidate (not a target),0.2933,0.0152,0.2684,True
+mlt,target,0.6589,0.0158,0.6329,True
+zul,target,0.3356,0.0157,0.3096,True
+eng,control,0.9111,0.0095,0.8955,True
+spa,control,0.8700,0.0112,0.8515,True
+cmn,control,0.8622,0.0115,0.8433,True
+arb,control,0.8500,0.0119,0.8304,True

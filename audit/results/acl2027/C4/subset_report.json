@@ -1,0 +1,82 @@
+{
+ "lang__random__b10__s0": {
+  "subset": "audit/results/stageb/gemma-3-4b-pt/round4/subsets/random__b0.1__s0.jsonl",
+  "source": "R4 subset",
+  "exists": true,
+  "n_rows": 2446,
+  "ids_sha": "2ce933da6acf1e47",
+  "expected": 2448
+ },
+ "lang__random__b10__s1": {
+  "subset": "audit/results/stageb/gemma-3-4b-pt/round4/subsets/random__b0.1__s1.jsonl",
+  "source": "R4 subset",
+  "exists": true,
+  "n_rows": 2445,
+  "ids_sha": "6b509d49e4905c94",
+  "expected": 2448
+ },
+ "lang__random__b10__s2": {
+  "subset": "audit/results/stageb/gemma-3-4b-pt/round4/subsets/random__b0.1__s2.jsonl",
+  "source": "R4 subset",
+  "exists": true,
+  "n_rows": 2447,
+  "ids_sha": "941930d42036f053",
+  "expected": 2448
+ },
+ "lang__perplexity-low__b10__s0": {
+  "subset": "audit/results/stageb/gemma-3-4b-pt/round4/subsets/perplexity-low__b0.1__s0.jsonl",
+  "source": "R4 subset (deterministic; seed = training seed)",
+  "exists": true,
+  "n_rows": 2448,
+  "ids_sha": "5ec490a563603d2b",
+  "expected": 2448
+ },
+ "lang__perplexity-low__b10__s1": {
+  "subset": "audit/results/stageb/gemma-3-4b-pt/round4/subsets/perplexity-low__b0.1__s0.jsonl",
+  "source": "R4 subset (deterministic; seed = training seed)",
+  "exists": true,
+  "n_rows": 2448,
+  "ids_sha": "5ec490a563603d2b",
+  "expected": 2448
+ },
+ "lang__perplexity-low__b10__s2": {
+  "subset": "audit/results/stageb/gemma-3-4b-pt/round4/subsets/perplexity-low__b0.1__s0.jsonl",
+  "source": "R4 subset (deterministic; seed = training seed)",
+  "exists": true,
+  "n_rows": 2448,
+  "ids_sha": "5ec490a563603d2b",
+  "expected": 2448
+ },
+ "lang__quality-rt__b10__s0": {
+  "subset": "audit/results/crossmodel/llama-3.1-8b/c2/subsets/quality-rt__b0.1__s0.jsonl",
+  "source": "R4Pool random ties (B6 rule)",
+  "exists": true,
+  "n_rows": 2447,
+  "ids_sha": "1dad5945431e21fc",
+  "expected": 2448
+ },
+ "lang__quality-rt__b10__s1": {
+  "subset": "audit/results/crossmodel/llama-3.1-8b/c2/subsets/quality-rt__b0.1__s1.jsonl",
+  "source": "R4Pool random ties (B6 rule)",
+  "exists": true,
+  "n_rows": 2448,
+  "ids_sha": "da23a2e8b9f754c5",
+  "expected": 2448
+ },
+ "lang__quality-rt__b10__s2": {
+  "subset": "audit/results/crossmodel/llama-3.1-8b/c2/subsets/quality-rt__b0.1__s2.jsonl",
+  "source": "R4Pool random ties (B6 rule)",
+  "exists": true,
+  "n_rows": 2448,
+  "ids_sha": "fb54991cfcb44708",
+  "expected": 2448
+ },
+ "checks": {
+  "all_subsets_exist": true,
+  "sizes_within_5_of_expected": true,
+  "random_draws_differ": true,
+  "judge_tie_orders_differ": true,
+  "judge_selection_equals_b6": true,
+  "ppl_low_one_subset": true
+ }
+}
