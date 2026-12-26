@@ -1,0 +1,10 @@
+21:42:42 lang__random__b10__s0               2446 rows  sha 2ce933da6acf1e47  [R4 subset]  audit/results/stageb/gemma-3-4b-pt/round4/subsets/random__b0.1__s0.jsonl
+21:42:42 lang__random__b10__s1               2445 rows  sha 6b509d49e4905c94  [R4 subset]  audit/results/stageb/gemma-3-4b-pt/round4/subsets/random__b0.1__s1.jsonl
+21:42:42 lang__random__b10__s2               2447 rows  sha 941930d42036f053  [R4 subset]  audit/results/stageb/gemma-3-4b-pt/round4/subsets/random__b0.1__s2.jsonl
+21:42:42 lang__perplexity-low__b10__s0       2448 rows  sha 5ec490a563603d2b  [R4 subset (deterministic; seed = training seed)]  audit/results/stageb/gemma-3-4b-pt/round4/subsets/perplexity-low__b0.1__s0.jsonl
+21:42:42 lang__perplexity-low__b10__s1       2448 rows  sha 5ec490a563603d2b  [R4 subset (deterministic; seed = training seed)]  audit/results/stageb/gemma-3-4b-pt/round4/subsets/perplexity-low__b0.1__s0.jsonl
+21:42:42 lang__perplexity-low__b10__s2       2448 rows  sha 5ec490a563603d2b  [R4 subset (deterministic; seed = training seed)]  audit/results/stageb/gemma-3-4b-pt/round4/subsets/perplexity-low__b0.1__s0.jsonl
+21:42:42 lang__quality-rt__b10__s0           2447 rows  sha 1dad5945431e21fc  [R4Pool random ties (B6 rule)]  audit/results/crossmodel/llama-3.1-8b/c2/subsets/quality-rt__b0.1__s0.jsonl
+21:42:42 lang__quality-rt__b10__s1           2448 rows  sha da23a2e8b9f754c5  [R4Pool random ties (B6 rule)]  audit/results/crossmodel/llama-3.1-8b/c2/subsets/quality-rt__b0.1__s1.jsonl
+21:42:42 lang__quality-rt__b10__s2           2448 rows  sha fb54991cfcb44708  [R4Pool random ties (B6 rule)]  audit/results/crossmodel/llama-3.1-8b/c2/subsets/quality-rt__b0.1__s2.jsonl
+21:42:42 checks: {'all_subsets_exist': True, 'sizes_within_5_of_expected': True, 'random_draws_differ': True, 'judge_tie_orders_differ': True, 'judge_selection_equals_b6': True, 'ppl_low_one_subset': True}
