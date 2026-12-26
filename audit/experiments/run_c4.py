@@ -19,6 +19,15 @@ Adapters are kept (WORK/checkpoints) -- do not delete until the paper is decided
     python -m audit.experiments.run_c4 --dry_run          # subset checks only
     python -m audit.experiments.run_c4 --gpus 0,1,2       # gate, then (if it passes) train + eval
     python -m audit.experiments.run_c4 --report_only
+    python -m audit.experiments.run_c4 --flores_cap --gpus 0,1,2   # chrF rerun with the 256-token cap enforced
+
+chrF cap. The FLORES task files set max_gen_toks 256, but Qwen3-8B-Base's generation_config.json carries its own
+max_new_tokens, which transformers lets override the max_length lm-eval passes. The first C4 FLORES run therefore
+generated far past 256 tokens (repetition loops of 4-10k characters, 16-18 h per cell). --flores_cap reruns FLORES for
+the base and the 9 adapters with --gen_kwargs max_new_tokens=256, i.e. the documented protocol, into
+eval/metrics/lm_eval/<cell>/flores_cap256 (the uncapped run is kept and reported as chrf_uncapped_*). A probe on
+8 base hau items must show every output <= 256 tokens before the queue starts. chrF in all C4 tables comes from the
+capped run only (MISSING until it exists).
 
 Results -> audit/results/acl2027/C4/: gate.csv, gate.json, subset_report.json, c4_per_seed.csv,
 qwen3_language_pool_table.csv, language_pool_models.csv, run_times.csv.
@@ -54,6 +63,11 @@ SELECTORS = ["random", "perplexity-low", "quality-rt"]
 LABEL = C2.LABEL
 GATE_DIR = f"{WORK}/gate/belebele"
 LLAMA_PER_SEED = "audit/results/acl2027/C2/c2_per_seed.csv"
+CAP = 256
+FLORES_CAPPED = f"flores_cap{CAP}"
+CAP_ARGS = ["--gen_kwargs", f"max_new_tokens={CAP}"]
+PROBE_DIR = f"{WORK}/probe_cap{CAP}"
+GEN_CONFIG_MODELS = [MODEL, "meta-llama/Llama-3.1-8B", "google/gemma-3-4b-pt"]
 GEMMA_TABLE = C2.GEMMA_TABLE
 log = C2.log
 
@@ -179,10 +193,71 @@ def do_eval(j):
                     include_path="audit/configs/flores_tasks")
 
 
+def do_flores_cap(j):
+    from audit.experiments.run_stagec_eval import run_lm_eval
+    work = f"{WORK}/eval/metrics/lm_eval/{j['cell']}"
+    if glob.glob(os.path.join(work, FLORES_CAPPED, "**", "results*.json"), recursive=True):
+        log(f"skip {j['cell']} ({FLORES_CAPPED} exists)")
+        return
+    run_lm_eval(margs(j["adapter"]), [f"flores_eng_{l}" for l in j["langs"]], f"{work}/{FLORES_CAPPED}", 4, 200,
+                j["adapter"] is not None, include_path="audit/configs/flores_tasks", extra=CAP_ARGS + ["--log_samples"])
+
+
+def build_flores_cap_jobs(cells, langs):
+    jobs = {"flores256:base": dict(kind="flores_cap", cell="base", adapter=None, langs=langs, deps=[], group="C4-chrF")}
+    for c in cells:
+        n = c["name"]
+        jobs[f"flores256:{n}"] = dict(kind="flores_cap", cell=n, adapter=f"{WORK}/checkpoints/{n}", langs=langs,
+                                      deps=[], group="C4-chrF")
+    return jobs
+
+
+def gen_config_caps():
+    """max_new_tokens / max_length each model's generation_config.json sets (None = not set)."""
+    from transformers import GenerationConfig
+    out = {}
+    for m in GEN_CONFIG_MODELS:
+        try:
+            g = GenerationConfig.from_pretrained(m)
+            out[m] = dict(max_new_tokens=getattr(g, "max_new_tokens", None), max_length=getattr(g, "max_length", None))
+        except Exception as e:                                              # not cached / gated
+            out[m] = dict(error=type(e).__name__)
+    return out
+
+
+def token_lengths(texts, tok):
+    return [len(tok(t, add_special_tokens=False)["input_ids"]) for t in texts]
+
+
+def probe_ok(lengths, cap=CAP):
+    return bool(lengths) and max(lengths) <= cap
+
+
+def run_probe(gpu):
+    """8 base hau items with the cap; every output must be <= CAP tokens."""
+    from transformers import AutoTokenizer
+    from audit.experiments.run_stagec_eval import run_lm_eval
+    env_before = os.environ.get("CUDA_VISIBLE_DEVICES")
+    os.environ["CUDA_VISIBLE_DEVICES"] = gpu
+    try:
+        if not glob.glob(f"{PROBE_DIR}/**/samples_*.jsonl", recursive=True):
+            run_lm_eval(margs(), ["flores_eng_hau"], PROBE_DIR, 4, 8, False,
+                        include_path="audit/configs/flores_tasks", extra=CAP_ARGS + ["--log_samples"])
+    finally:
+        if env_before is None:
+            os.environ.pop("CUDA_VISIBLE_DEVICES", None)
+        else:
+            os.environ["CUDA_VISIBLE_DEVICES"] = env_before
+    f = sorted(glob.glob(f"{PROBE_DIR}/**/samples_*.jsonl", recursive=True), key=os.path.getmtime)[-1]
+    texts = [json.loads(l)["resps"][0][0] for l in open(f, encoding="utf-8")]
+    lens = token_lengths(texts, AutoTokenizer.from_pretrained(MODEL))
+    return lens
+
+
 def worker(job_id):
     os.environ.pop("USE_TORCH", None)
     j = json.load(open(f"{WORK}/jobs.json"))[job_id]
-    {"train": do_train, "eval": do_eval}[j["kind"]](j)
+    {"train": do_train, "eval": do_eval, "flores_cap": do_flores_cap}[j["kind"]](j)
 
 
 # --------------------------------------------------------------------------- report
@@ -194,10 +269,12 @@ def collect_cell(cell, langs, root=f"{WORK}/eval"):
         for l in DECISIVE + CONTROL:
             r[f"ppl_{l}"] = (L.get(l) or {}).get("ppl")
     bel = C2._latest(GATE_DIR if cell == "base" else f"{root}/metrics/lm_eval/{cell}/belebele")
-    flo = C2._latest(f"{root}/metrics/lm_eval/{cell}/flores")
+    flo = C2._latest(f"{root}/metrics/lm_eval/{cell}/{FLORES_CAPPED}")      # the 256-token protocol
+    unc = C2._latest(f"{root}/metrics/lm_eval/{cell}/flores")               # first run, cap not enforced
     for l in langs:
         r[f"belebele_{l}"] = (bel.get(f"belebele_{ISO_TO_FLORES[l]}") or {}).get("acc,none")
         r[f"chrf_eng_{l}"] = (flo.get(f"flores_eng_{l}") or {}).get("chrf,none")
+        r[f"chrf_uncapped_eng_{l}"] = (unc.get(f"flores_eng_{l}") or {}).get("chrf,none")
     r.update(macros(r, langs))
     return r
 
@@ -206,7 +283,8 @@ def macros(r, langs):
     m = lambda pre, ls: float(np.mean([r[f"{pre}{l}"] for l in ls])) if ls and all(
         r.get(f"{pre}{l}") is not None for l in ls) else None
     return dict(target_ppl=m("ppl_", langs), target_ppl_all7=m("ppl_", DECISIVE), control_ppl=m("ppl_", CONTROL),
-                chrf_eng_to_xx=m("chrf_eng_", langs), belebele=m("belebele_", langs))
+                chrf_eng_to_xx=m("chrf_eng_", langs), belebele=m("belebele_", langs),
+                chrf_uncapped_eng_to_xx=m("chrf_uncapped_eng_", langs))
 
 
 COLS = [("target_ppl", "Held-out ppl ↓"), ("chrf_eng_to_xx", "chrF++ eng→xx"), ("belebele", "Belebele"),
@@ -277,11 +355,15 @@ def main():
     ap.add_argument("--gpus", default="0,1,2")
     ap.add_argument("--dry_run", action="store_true")
     ap.add_argument("--report_only", action="store_true")
+    ap.add_argument("--flores_cap", action="store_true", help="rerun FLORES chrF with the 256-token cap enforced")
     a = ap.parse_args()
     os.environ.pop("USE_TORCH", None)
     os.makedirs(OUT, exist_ok=True)
     if a.report_only:
         report()
+        return
+    if a.flores_cap:
+        flores_cap(a)
         return
     cells, rep = plan(write=True)
     for k, v in rep.items():
@@ -307,6 +389,33 @@ def main():
         return
     from audit.experiments.gpu_queue import run_queue
     run_queue(build_jobs(cells, dec["passing_targets"]), gpus, "audit.experiments.run_c4", WORK, OUT,
+              on_group_done=lambda grp, ok, failed: report())
+    report()
+
+
+def flores_cap(a):
+    gpus = [g.strip() for g in a.gpus.split(",") if g.strip()]
+    caps = gen_config_caps()
+    for m, v in caps.items():
+        log(f"generation_config {m}: {v}")
+    lens = run_probe(gpus[0])
+    ok = probe_ok(lens)
+    json.dump(dict(cap=CAP, gen_kwargs=CAP_ARGS[1], generation_configs=caps, probe_lang="hau", probe_items=len(lens),
+                   probe_token_lengths=lens, probe_ok=ok), open(f"{OUT}/flores_cap_probe.json", "w"), indent=1)
+    log(f"probe: {len(lens)} outputs, token lengths {lens} -> {'OK' if ok else 'CAP NOT ENFORCED'}")
+    if not ok:
+        log(f"ABORT: an output exceeds {CAP} tokens -- see C4/flores_cap_probe.json")
+        return
+    if a.dry_run:
+        return
+    dec = json.load(open(f"{OUT}/gate.json", encoding="utf-8"))
+    cells, _ = plan(write=False)
+    missing = [c["name"] for c in cells if not os.path.exists(f"{WORK}/checkpoints/{c['name']}/adapter_config.json")]
+    if missing:
+        log(f"ABORT: adapters missing {missing}")
+        return
+    from audit.experiments.gpu_queue import run_queue
+    run_queue(build_flores_cap_jobs(cells, dec["passing_targets"]), gpus, "audit.experiments.run_c4", WORK, OUT,
               on_group_done=lambda grp, ok, failed: report())
     report()
 

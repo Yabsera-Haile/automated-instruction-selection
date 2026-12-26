@@ -567,3 +567,27 @@ def test_c4_macros_use_passing_languages():
     assert m["target_ppl"] == (0 + 3) / 2 and m["target_ppl_all7"] == 3.0 and m["control_ppl"] == 8.5
     assert m["belebele"] == 0.6 and m["chrf_eng_to_xx"] == 25.0
     assert C4.macros(r, ["ceb", "hau"])["belebele"] is None                          # hau Belebele missing
+
+
+def test_c4_flores_cap_jobs_probe_and_capped_source(tmp_path, monkeypatch):
+    import audit.experiments.run_c4 as C4
+    assert C4.CAP_ARGS == ["--gen_kwargs", "max_new_tokens=256"]
+    assert C4.probe_ok([12, 256, 40]) and not C4.probe_ok([12, 257]) and not C4.probe_ok([])
+    cells = [dict(name=f"lang__{s}__b10__s{k}", selector=s, seed=k, subset="x") for s in C4.SELECTORS for k in C4.SEEDS]
+    jobs = C4.build_flores_cap_jobs(cells, ["ceb", "hau"])
+    assert len(jobs) == 10 and jobs["flores256:base"]["adapter"] is None
+    assert all(j["kind"] == "flores_cap" and j["deps"] == [] and j["group"] == "C4-chrF" for j in jobs.values())
+    assert jobs["flores256:lang__random__b10__s1"]["adapter"].endswith("/c4/checkpoints/lang__random__b10__s1")
+    # chrF comes from flores_cap256 only; the uncapped run is kept as chrf_uncapped_*
+    import json, os
+    root = tmp_path / "eval"
+    def put(sub, v):
+        d = root / "metrics" / "lm_eval" / "lang__random__b10__s0" / sub / "m"
+        os.makedirs(d, exist_ok=True)
+        json.dump({"results": {"flores_eng_ceb": {"chrf,none": v}}}, open(d / "results_x.json", "w"))
+    put("flores", 3.0)
+    r = C4.collect_cell("lang__random__b10__s0", ["ceb"], root=str(root))
+    assert r["chrf_eng_ceb"] is None and r["chrf_uncapped_eng_ceb"] == 3.0 and r["chrf_eng_to_xx"] is None
+    put(C4.FLORES_CAPPED, 21.0)
+    r = C4.collect_cell("lang__random__b10__s0", ["ceb"], root=str(root))
+    assert r["chrf_eng_ceb"] == 21.0 and r["chrf_uncapped_eng_to_xx"] == 3.0

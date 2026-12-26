@@ -77,7 +77,7 @@ def parse_cond(cond: str):
 
 
 def run_lm_eval(margs, tasks, workdir, batch_size, limit, apply_ct, include_path=None,
-                num_fewshot=None):
+                num_fewshot=None, extra=None):
     os.makedirs(workdir, exist_ok=True)
     cmd = [sys.executable, "-m", "lm_eval", "--model", "hf", "--model_args", margs,
            "--tasks", ",".join(tasks), "--batch_size", str(batch_size),
@@ -90,6 +90,7 @@ def run_lm_eval(margs, tasks, workdir, batch_size, limit, apply_ct, include_path
         cmd += ["--num_fewshot", str(num_fewshot)]
     if limit and limit > 0:
         cmd += ["--limit", str(limit)]
+    cmd += list(extra or [])                  # e.g. ["--gen_kwargs", "max_new_tokens=256", "--log_samples"]
     print("  $ " + " ".join(cmd), flush=True)
     subprocess.run(cmd, check=True)
 
