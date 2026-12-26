@@ -21,10 +21,13 @@ Adapters are kept (WORK/checkpoints) -- do not delete until the paper is decided
     python -m audit.experiments.run_c4 --report_only
     python -m audit.experiments.run_c4 --flores_cap --gpus 0,1,2   # chrF rerun with the 256-token cap enforced
 
-chrF cap. The FLORES task files set max_gen_toks 256, but Qwen3-8B-Base's generation_config.json carries its own
-max_new_tokens, which transformers lets override the max_length lm-eval passes. The first C4 FLORES run therefore
-generated far past 256 tokens (repetition loops of 4-10k characters, 16-18 h per cell). --flores_cap reruns FLORES for
-the base and the 9 adapters with --gen_kwargs max_new_tokens=256, i.e. the documented protocol, into
+chrF cap. The FLORES task files set max_gen_toks 256 (lm-eval passes max_length = context + 256), but
+Qwen3-8B-Base's generation_config.json sets max_new_tokens 2048, which transformers prefers over max_length. The first
+C4 FLORES run therefore generated up to 2048 tokens (repetition loops, 16-18 h per cell); Llama-3.1-8B and
+gemma-3-4b-pt set no max_new_tokens, so their 256 cap held. `--gen_kwargs max_new_tokens=256` did NOT help (the
+probe still saw 2048-token outputs). --flores_cap therefore evaluates against a local view of the same snapshot
+(every file symlinked, identical weights and tokenizer) whose generation_config.json has max_new_tokens removed --
+exactly the Llama/Gemma situation -- and reruns FLORES for the base and the 9 adapters into
 eval/metrics/lm_eval/<cell>/flores_cap256 (the uncapped run is kept and reported as chrf_uncapped_*). A probe on
 8 base hau items must show every output <= 256 tokens before the queue starts. chrF in all C4 tables comes from the
 capped run only (MISSING until it exists).
@@ -65,16 +68,37 @@ GATE_DIR = f"{WORK}/gate/belebele"
 LLAMA_PER_SEED = "audit/results/acl2027/C2/c2_per_seed.csv"
 CAP = 256
 FLORES_CAPPED = f"flores_cap{CAP}"
-CAP_ARGS = ["--gen_kwargs", f"max_new_tokens={CAP}"]
-PROBE_DIR = f"{WORK}/probe_cap{CAP}"
+CAP_ARGS = []                     # the cap comes from the task's max_gen_toks once max_new_tokens is gone (see above)
+PROBE_DIR = f"{WORK}/probe_cap{CAP}_nogencap"   # probe_cap256 holds the failed --gen_kwargs probe
+NOCAP_BASE = f"{WORK}/qwen3-8b-base-nogencap"
 GEN_CONFIG_MODELS = [MODEL, "meta-llama/Llama-3.1-8B", "google/gemma-3-4b-pt"]
 GEMMA_TABLE = C2.GEMMA_TABLE
 log = C2.log
 
 
 # --------------------------------------------------------------------------- (a) gate
-def margs(adapter=None):
-    return f"pretrained={MODEL},dtype=bfloat16" + (f",peft={adapter},tokenizer={adapter}" if adapter else "")
+def margs(adapter=None, pretrained=MODEL):
+    return f"pretrained={pretrained},dtype=bfloat16" + (f",peft={adapter},tokenizer={adapter}" if adapter else "")
+
+
+def strip_gen_cap(gc: dict) -> dict:
+    return {k: v for k, v in gc.items() if k != "max_new_tokens"}
+
+
+def make_nocap_base(dst=NOCAP_BASE, src=None):
+    """A local view of the cached MODEL snapshot: every file symlinked except generation_config.json, which is
+    rewritten without max_new_tokens. Weights and tokenizer are byte-identical (same blobs)."""
+    if src is None:
+        from huggingface_hub import snapshot_download
+        src = snapshot_download(MODEL, local_files_only=True)
+    os.makedirs(dst, exist_ok=True)
+    for f in os.listdir(src):
+        s_, d_ = os.path.join(src, f), os.path.join(dst, f)
+        if f == "generation_config.json":
+            json.dump(strip_gen_cap(json.load(open(s_, encoding="utf-8"))), open(d_, "w"), indent=2)
+        elif not os.path.lexists(d_):
+            os.symlink(os.path.realpath(s_), d_)
+    return dst
 
 
 def gate_tasks():
@@ -199,7 +223,7 @@ def do_flores_cap(j):
     if glob.glob(os.path.join(work, FLORES_CAPPED, "**", "results*.json"), recursive=True):
         log(f"skip {j['cell']} ({FLORES_CAPPED} exists)")
         return
-    run_lm_eval(margs(j["adapter"]), [f"flores_eng_{l}" for l in j["langs"]], f"{work}/{FLORES_CAPPED}", 4, 200,
+    run_lm_eval(margs(j["adapter"], NOCAP_BASE), [f"flores_eng_{l}" for l in j["langs"]], f"{work}/{FLORES_CAPPED}", 4, 200,
                 j["adapter"] is not None, include_path="audit/configs/flores_tasks", extra=CAP_ARGS + ["--log_samples"])
 
 
@@ -241,7 +265,7 @@ def run_probe(gpu):
     os.environ["CUDA_VISIBLE_DEVICES"] = gpu
     try:
         if not glob.glob(f"{PROBE_DIR}/**/samples_*.jsonl", recursive=True):
-            run_lm_eval(margs(), ["flores_eng_hau"], PROBE_DIR, 4, 8, False,
+            run_lm_eval(margs(None, NOCAP_BASE), ["flores_eng_hau"], PROBE_DIR, 4, 8, False,
                         include_path="audit/configs/flores_tasks", extra=CAP_ARGS + ["--log_samples"])
     finally:
         if env_before is None:
@@ -396,11 +420,13 @@ def main():
 def flores_cap(a):
     gpus = [g.strip() for g in a.gpus.split(",") if g.strip()]
     caps = gen_config_caps()
+    make_nocap_base()
+    caps[NOCAP_BASE] = json.load(open(f"{NOCAP_BASE}/generation_config.json", encoding="utf-8"))
     for m, v in caps.items():
         log(f"generation_config {m}: {v}")
     lens = run_probe(gpus[0])
     ok = probe_ok(lens)
-    json.dump(dict(cap=CAP, gen_kwargs=CAP_ARGS[1], generation_configs=caps, probe_lang="hau", probe_items=len(lens),
+    json.dump(dict(cap=CAP, eval_base=NOCAP_BASE, generation_configs=caps, probe_lang="hau", probe_items=len(lens),
                    probe_token_lengths=lens, probe_ok=ok), open(f"{OUT}/flores_cap_probe.json", "w"), indent=1)
     log(f"probe: {len(lens)} outputs, token lengths {lens} -> {'OK' if ok else 'CAP NOT ENFORCED'}")
     if not ok:

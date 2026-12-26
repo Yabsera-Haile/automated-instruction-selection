@@ -570,8 +570,20 @@ def test_c4_macros_use_passing_languages():
 
 
 def test_c4_flores_cap_jobs_probe_and_capped_source(tmp_path, monkeypatch):
+    import json, os
     import audit.experiments.run_c4 as C4
-    assert C4.CAP_ARGS == ["--gen_kwargs", "max_new_tokens=256"]
+    assert C4.CAP_ARGS == [] and C4.PROBE_DIR.endswith("_nogencap")
+    src, dst = tmp_path / "snap", tmp_path / "view"
+    os.makedirs(src)
+    json.dump({"max_new_tokens": 2048, "eos_token_id": 7, "max_length": 20}, open(src / "generation_config.json", "w"))
+    (src / "model.safetensors").write_text("w")
+    try:
+        C4.make_nocap_base(str(dst), str(src))
+        assert json.load(open(dst / "generation_config.json")) == {"eos_token_id": 7, "max_length": 20}
+        assert (dst / "model.safetensors").read_text() == "w"
+    except OSError:                       # no symlink privilege (Windows): still check the rewrite
+        assert C4.strip_gen_cap({"max_new_tokens": 1, "a": 2}) == {"a": 2}
+    assert C4.margs(None, "X").startswith("pretrained=X,") and "peft=A" in C4.margs("A", "X")
     assert C4.probe_ok([12, 256, 40]) and not C4.probe_ok([12, 257]) and not C4.probe_ok([])
     cells = [dict(name=f"lang__{s}__b10__s{k}", selector=s, seed=k, subset="x") for s in C4.SELECTORS for k in C4.SEEDS]
     jobs = C4.build_flores_cap_jobs(cells, ["ceb", "hau"])
@@ -579,7 +591,6 @@ def test_c4_flores_cap_jobs_probe_and_capped_source(tmp_path, monkeypatch):
     assert all(j["kind"] == "flores_cap" and j["deps"] == [] and j["group"] == "C4-chrF" for j in jobs.values())
     assert jobs["flores256:lang__random__b10__s1"]["adapter"].endswith("/c4/checkpoints/lang__random__b10__s1")
     # chrF comes from flores_cap256 only; the uncapped run is kept as chrf_uncapped_*
-    import json, os
     root = tmp_path / "eval"
     def put(sub, v):
         d = root / "metrics" / "lm_eval" / "lang__random__b10__s0" / sub / "m"
