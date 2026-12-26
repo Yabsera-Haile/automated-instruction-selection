@@ -1,0 +1,31 @@
+{
+ "cap": 256,
+ "gen_kwargs": "max_new_tokens=256",
+ "generation_configs": {
+  "Qwen/Qwen3-8B-Base": {
+   "max_new_tokens": 2048,
+   "max_length": 20
+  },
+  "meta-llama/Llama-3.1-8B": {
+   "max_new_tokens": null,
+   "max_length": 20
+  },
+  "google/gemma-3-4b-pt": {
+   "max_new_tokens": null,
+   "max_length": 20
+  }
+ },
+ "probe_lang": "hau",
+ "probe_items": 8,
+ "probe_token_lengths": [
+  2048,
+  44,
+  2048,
+  2048,
+  2048,
+  2048,
+  16,
+  2048
+ ],
+ "probe_ok": false
+}
