@@ -1,0 +1,82 @@
+period,step,model,kind,jobs,gpu_hours,status,basis
+W7 tally (to Dec 4),Stage B R2,Qwen2.5-1.5B,fine-tuning,13,5.900,logged,W7/gpu_hours_by_step.csv: training JSON log (runtime_s)
+W7 tally (to Dec 4),Stage B R3,Gemma-3-4B,fine-tuning,13,9.680,logged,W7/gpu_hours_by_step.csv: training JSON log (runtime_s)
+W7 tally (to Dec 4),Round 4 pilot (plt dose),Gemma-3-4B,fine-tuning,4,26.340,logged,W7/gpu_hours_by_step.csv: training JSON log (runtime_s)
+W7 tally (to Dec 4),Round 4 matrix,Gemma-3-4B,fine-tuning,17,52.100,logged,W7/gpu_hours_by_step.csv: training JSON log (runtime_s)
+W7 tally (to Dec 4),Cross-model,Aya-Expanse-8B,fine-tuning,18,41.630,logged,W7/gpu_hours_by_step.csv: training JSON log (runtime_s)
+W7 tally (to Dec 4),Cross-model,Llama-3.1-8B,fine-tuning,42,84.200,logged,W7/gpu_hours_by_step.csv: JSON + per-cell trainer logs
+W7 tally (to Dec 4),Round 4 seed completion,Gemma-3-4B,fine-tuning,10,44.990,logged,W7/gpu_hours_by_step.csv: per-cell trainer logs
+W7 tally (to Dec 4),Stage C Phase 1,Gemma-3-4B,fine-tuning,7,14.770,logged,W7/gpu_hours_by_step.csv: per-cell trainer logs
+W7 tally (to Dec 4),Stage C Phase 1,Gemma-3-4B,fine-tuning,16,51.790,estimated,"W7/gpu_hours_by_step.csv: Gemma fit: -16 s + 42.9 s/step (n=34), steps from subset size"
+W7 tally (to Dec 4),Stage C gate ablation (noised),Gemma-3-4B,fine-tuning,6,12.420,estimated,"W7/gpu_hours_by_step.csv: Gemma fit: -16 s + 42.9 s/step (n=34), steps from subset size"
+W7 tally (to Dec 4),Stage C Phase 2 matrix,Gemma-3-4B,fine-tuning,1,1.870,logged,W7/gpu_hours_by_step.csv: per-cell trainer logs
+W7 tally (to Dec 4),Stage C Phase 2 matrix,Gemma-3-4B,fine-tuning,44,80.880,estimated,"W7/gpu_hours_by_step.csv: Gemma fit: -16 s + 42.9 s/step (n=34), steps from subset size"
+W7 tally (to Dec 4),Stage C necessity armA_langtight,Gemma-3-4B,fine-tuning,3,1.420,logged,W7/gpu_hours_by_step.csv: per-cell trainer logs
+W7 tally (to Dec 4),Stage C necessity armA_langtight,Gemma-3-4B,fine-tuning,6,7.160,estimated,"W7/gpu_hours_by_step.csv: Gemma fit: -16 s + 42.9 s/step (n=34), steps from subset size"
+W7 tally (to Dec 4),Stage C necessity armB_kir_isolated,Gemma-3-4B,fine-tuning,3,5.790,logged,W7/gpu_hours_by_step.csv: per-cell trainer logs
+W7 tally (to Dec 4),Stage C necessity armB_kir_isolated,Gemma-3-4B,fine-tuning,6,10.270,estimated,"W7/gpu_hours_by_step.csv: Gemma fit: -16 s + 42.9 s/step (n=34), steps from subset size"
+W7 tally (to Dec 4),Stage C necessity armC_if_skill,Gemma-3-4B,fine-tuning,3,7.090,logged,W7/gpu_hours_by_step.csv: per-cell trainer logs
+W7 tally (to Dec 4),Stage C necessity armC_if_skill,Gemma-3-4B,fine-tuning,6,12.420,estimated,"W7/gpu_hours_by_step.csv: Gemma fit: -16 s + 42.9 s/step (n=34), steps from subset size"
+W7 tally (to Dec 4),Stage C Phase 2 reseed (rerun of perplexity-high|skill|absolute s1),Gemma-3-4B,fine-tuning,1,2.070,estimated,"W7/gpu_hours_by_step.csv: known rerun, no log; Gemma fit"
+W7 tally (to Dec 4),Part B (code / safety),Gemma-3-4B,fine-tuning,3,7.080,logged,W7/gpu_hours_by_step.csv: per-cell trainer logs
+W7 tally (to Dec 4),Part B (code / safety),Gemma-3-4B,fine-tuning,36,74.520,estimated,"W7/gpu_hours_by_step.csv: Gemma fit: -16 s + 42.9 s/step (n=34), steps from subset size"
+W7 tally (to Dec 4),Stage B R1,Qwen2.5-7B,fine-tuning,9,8.790,estimated,"W7/gpu_hours_by_step.csv: 8B-class fit (Llama + Aya logs): -1401 s + 53.8 s/step; steps from budget x 10,842"
+W7 tally (to Dec 4),B3,Gemma-3-4B,evaluation,6,11.520,logged,W7/gpu_hours_by_step.csv: run_times.csv (0 failed jobs included)
+W7 tally (to Dec 4),B3,Gemma-3-4B,evaluation,3,2.340,logged,W7/gpu_hours_by_step.csv: run_times.csv (0 failed jobs included)
+W7 tally (to Dec 4),B3,Gemma-3-4B,fine-tuning,3,1.250,logged,W7/gpu_hours_by_step.csv: run_times.csv (0 failed jobs included)
+W7 tally (to Dec 4),B6,Gemma-3-4B,evaluation,24,68.530,logged,W7/gpu_hours_by_step.csv: run_times.csv (0 failed jobs included)
+W7 tally (to Dec 4),B6,Gemma-3-4B,evaluation,6,9.830,logged,W7/gpu_hours_by_step.csv: run_times.csv (0 failed jobs included)
+W7 tally (to Dec 4),B6,Gemma-3-4B,evaluation,24,18.410,logged,W7/gpu_hours_by_step.csv: run_times.csv (0 failed jobs included)
+W7 tally (to Dec 4),B6,Gemma-3-4B,fine-tuning,30,53.320,logged,W7/gpu_hours_by_step.csv: run_times.csv (0 failed jobs included)
+W7 tally (to Dec 4),B6b,Gemma-3-4B,evaluation,8,23.010,logged,W7/gpu_hours_by_step.csv: run_times.csv (0 failed jobs included)
+W7 tally (to Dec 4),B6b,Gemma-3-4B,evaluation,8,6.270,logged,W7/gpu_hours_by_step.csv: run_times.csv (0 failed jobs included)
+W7 tally (to Dec 4),B6b,Gemma-3-4B,fine-tuning,8,9.700,logged,W7/gpu_hours_by_step.csv: run_times.csv (0 failed jobs included)
+W7 tally (to Dec 4),Stage B R1,Qwen2.5-7B,evaluation,10,32.760,estimated,W7/gpu_hours_by_step.csv: proxy: R4 eval x2 for 7B (Belebele + MMLU + skills); not measured
+W7 tally (to Dec 4),Stage B R2,Qwen2.5-1.5B,evaluation,14,22.930,estimated,W7/gpu_hours_by_step.csv: proxy: R4 eval rate (Belebele / MMLU / skills); not measured
+W7 tally (to Dec 4),Stage B R3,Gemma-3-4B,evaluation,14,22.930,estimated,W7/gpu_hours_by_step.csv: proxy: R4 eval rate (Belebele / MMLU / skills); not measured
+W7 tally (to Dec 4),Round 4 matrix eval,Gemma-3-4B,evaluation,18,29.480,estimated,W7/gpu_hours_by_step.csv: measured twin: B6 r4eval (18 cell-seeds incl. base)
+W7 tally (to Dec 4),Round 4 seed completion eval,Gemma-3-4B,evaluation,10,16.380,estimated,W7/gpu_hours_by_step.csv: measured twin: B6 r4eval
+W7 tally (to Dec 4),Round 4 pilot eval,Gemma-3-4B,evaluation,5,2.040,estimated,W7/gpu_hours_by_step.csv: proxy: held-out ppl (7 langs) + Belebele
+W7 tally (to Dec 4),Stage C Phase 1 eval,Gemma-3-4B,evaluation,18,51.470,estimated,W7/gpu_hours_by_step.csv: measured twin: B6 lang eval
+W7 tally (to Dec 4),Stage C gate ablation eval,Gemma-3-4B,evaluation,7,2.280,estimated,W7/gpu_hours_by_step.csv: measured twin: B3 held-out-ppl-only job
+W7 tally (to Dec 4),Stage C Phase 2 matrix eval (language),Gemma-3-4B,evaluation,37,105.800,estimated,W7/gpu_hours_by_step.csv: measured twin: B6 lang eval
+W7 tally (to Dec 4),"Stage C Phase 2 matrix eval (SemDeDup W2, ppl only)",Gemma-3-4B,evaluation,9,2.940,estimated,W7/gpu_hours_by_step.csv: measured twin: B3 held-out-ppl-only job
+W7 tally (to Dec 4),Stage C Phase 2 matrix eval (skills),Gemma-3-4B,evaluation,46,35.510,estimated,W7/gpu_hours_by_step.csv: measured twin: B6 skill eval
+W7 tally (to Dec 4),Stage C necessity arms A/B eval,Gemma-3-4B,evaluation,20,6.530,estimated,W7/gpu_hours_by_step.csv: measured twin: B3 held-out-ppl-only job
+W7 tally (to Dec 4),Stage C necessity arm C + GSM8K checks,Gemma-3-4B,evaluation,13,3.340,estimated,W7/gpu_hours_by_step.csv: proxy: one benchmark = 1/3 of a skill eval
+W7 tally (to Dec 4),Part B eval (code),Gemma-3-4B,evaluation,40,30.880,estimated,W7/gpu_hours_by_step.csv: proxy: skill-eval rate (HumanEval + MBPP)
+W7 tally (to Dec 4),"Part B eval (safety, XSTest)",Gemma-3-4B,evaluation,40,10.290,estimated,W7/gpu_hours_by_step.csv: proxy: 1/3 of a skill eval
+W7 tally (to Dec 4),Movability check,Gemma-3-4B,evaluation,2,1.540,estimated,W7/gpu_hours_by_step.csv: proxy: skill-eval rate
+W7 tally (to Dec 4),Cross-model eval,Aya-Expanse-8B,evaluation,19,12.400,estimated,"W7/gpu_hours_by_step.csv: proxy: held-out ppl only, x2 for 8B"
+W7 tally (to Dec 4),Cross-model eval,Llama-3.1-8B,evaluation,43,72.330,estimated,"W7/gpu_hours_by_step.csv: proxy: ppl + GSM8K + IFEval, x2 for 8B"
+since W7,B2,Gemma-3-4B,evaluation,56,98.211,logged,B2/run_times.csv
+since W7,B2,Gemma-3-4B,fine-tuning,29,57.496,logged,"B2/run_times.csv; includes 1 failed job(s), 2.01 h"
+since W7,B2b,Gemma-3-4B,evaluation,6,11.047,logged,B2b/run_times.csv
+since W7,B2b,Gemma-3-4B,fine-tuning,3,5.803,logged,B2b/run_times.csv
+since W7,B4,Gemma-3-4B,evaluation,55,135.335,logged,B4/run_times.csv
+since W7,B4b,Gemma-3-4B,evaluation,12,16.173,logged,B4b/run_times.csv
+since W7,B8,Gemma-3-4B,evaluation,9,13.094,logged,B8/run_times.csv
+since W7,B8,Gemma-3-4B,fine-tuning,3,5.550,logged,B8/run_times.csv
+since W7,C2,Llama-3.1-8B,evaluation,13,22.161,logged,C2/run_times.csv
+since W7,C2,Llama-3.1-8B,fine-tuning,12,18.811,logged,C2/run_times.csv
+since W7,C2b,Llama-3.1-8B,evaluation,6,10.897,logged,C2b/run_times.csv
+since W7,C2b,Llama-3.1-8B,fine-tuning,6,11.528,logged,C2b/run_times.csv
+since W7,C4,Qwen3-8B-Base,evaluation,10,152.159,logged,C4/run_times.csv
+since W7,C4,Qwen3-8B-Base,fine-tuning,9,14.439,logged,C4/run_times.csv
+before W7 (not counted by W7),"audit pool 10,842: response loss (PPL-high/low/mid)",Qwen2.5-1.5B,selector scoring,1,0.572,logged,selection meta runtime_s (audit/stageb/data/sel/perplexity-high__b0.01__s0.json)
+before W7 (not counted by W7),"audit pool 10,842: judge",Qwen2.5-7B-Instruct,selector scoring,1,0.950,logged,selection meta runtime_s (audit/stageb/data/sel/quality__b0.01__s0.json)
+before W7 (not counted by W7),"audit pool 10,842: IFD",Qwen2.5-1.5B,selector scoring,1,0.898,"reported, log not in repo",value printed in main.tex Appendix E; no committed timing file found
+before W7 (not counted by W7),"audit pool 10,842: RDS+ embeddings",Llama-2-7B,selector scoring,1,0.601,"reported, log not in repo",value printed in main.tex Appendix E; no committed timing file found
+before W7 (not counted by W7),"correction pool 37,090: response loss",Qwen2.5-1.5B,selector scoring,1,2.268,logged,selection meta runtime_s (audit/results/acl2027/A2/files/audit/results/stagec/phase1/selections/perplexity-high__b0.1__s0.json)
+before W7 (not counted by W7),"correction pool 37,090: judge",Qwen2.5-7B-Instruct,selector scoring,1,2.441,logged,selection meta runtime_s (audit/results/acl2027/A2/files/audit/results/stagec/phase2/stage_a/selections/quality__b0.1__s0.json)
+before W7 (not counted by W7),"language pool 24,477: response loss and judge",,selector scoring,0,,MISSING,no timing logged; not estimated
+before W7 (not counted by W7),"correction pool 37,090: IFD, RDS+, SemDeDup",,selector scoring,0,,MISSING,no timing logged; not estimated
+before W7 (not counted by W7),GlotLID language labelling (all pools),,selector scoring,0,,MISSING,no timing logged; not estimated
+since W7,B1 single-source pool (aya),Qwen2.5-1.5B / Qwen2.5-7B-Instruct / Llama-2-7B,selector scoring,9,0.651,logged,B1/aya/scoring_runtime.csv (all selectors)
+since W7,B1 single-source pool (muri),Qwen2.5-1.5B / Qwen2.5-7B-Instruct / Llama-2-7B,selector scoring,9,1.088,logged,B1/muri/scoring_runtime.csv (all selectors)
+since W7,"B9 identical FLORES content (6,000 examples)",Qwen2.5-1.5B / Qwen2.5-7B-Instruct,selector scoring,3,0.455,logged,B9/scoring_runtime.csv
+since W7,"C1 ten-times pool 108,616: PPL, IFD, SemDeDup, Random",Qwen2.5-1.5B / RDS+ index,selector scoring,4,17.671,logged,C1/scoring_runtime.csv (RDS+ and judge rows replaced by the reconstruction)
+since W7,"C1 ten-times pool 108,616: rdsplus",meta-llama/Llama-2-7b-hf,selector scoring,1,5.370,logged (reconstructed from log timestamps),C1/scoring_runtime_reconstructed.csv: reconstructed (two runs; crashed attempt excluded)
+since W7,"C1 ten-times pool 108,616: quality (Judge scoring)",Qwen/Qwen2.5-7B-Instruct,selector scoring,1,9.434,logged (reconstructed from log timestamps),C1/scoring_runtime_reconstructed.csv: reconstructed (upper bound: includes model download)
+since W7,"C4 gate (Belebele, 16 languages, base model)",Qwen3-8B-Base,evaluation,0,,MISSING,ran before the job queue; not in C4/run_times.csv
+since W7,C4 chrF++ rerun with the 256-token cap,Qwen3-8B-Base,evaluation,0,,MISSING,did not finish (server outage); no timing; the probe and the two 5-item diagnostics are not logged either

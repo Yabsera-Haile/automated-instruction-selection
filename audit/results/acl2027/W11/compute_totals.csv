@@ -1,0 +1,11 @@
+kind,period,logged,reported_not_in_repo,estimated,total,missing_items
+fine-tuning,W7 tally (to Dec 4),367.13,0.0,260.32,627.45,
+fine-tuning,since W7,113.63,0.0,0.0,113.63,
+fine-tuning,all,480.76,0.0,260.32,741.08,
+evaluation,W7 tally (to Dec 4),139.91,0.0,461.83,601.74,
+evaluation,since W7,459.08,0.0,0.0,459.08,
+evaluation,all,598.99,0.0,461.83,1060.82,"C4 gate (Belebele, 16 languages, base model); C4 chrF++ rerun with the 256-token cap"
+selector scoring,before W7 (not counted by W7),6.23,1.5,0.0,7.73,
+selector scoring,since W7,34.67,0.0,0.0,34.67,
+selector scoring,all,40.9,1.5,0.0,42.4,"language pool 24,477: response loss and judge; correction pool 37,090: IFD, RDS+, SemDeDup; GlotLID language labelling (all pools)"
+all three,all,1120.65,1.5,722.15,1844.3,"language pool 24,477: response loss and judge; correction pool 37,090: IFD, RDS+, SemDeDup; GlotLID language labelling (all pools); C4 gate (Belebele, 16 languages, base model); C4 chrF++ rerun with the 256-token cap"
