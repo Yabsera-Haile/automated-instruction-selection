@@ -1,5 +1,9 @@
-Selector,Target ppl ↓,chrF++,Belebele,Control ppl ↓
-Base,33.29,22.48,0.367,20.67
-Random,26.26 ± 0.34,23.37 ± 1.52,0.374 ± 0.007,18.53 ± 0.38
-PPL-low,40.20 ± 0.91,20.06 ± 1.23,0.322 ± 0.002,23.64 ± 0.39
-Judge,28.77 ± 0.37,25.64 ± 0.49,0.384 ± 0.002,19.29 ± 0.13
+Model,Selector,Target ppl ↓,chrF++ eng→xx,chrF++ xx→eng,Belebele,Control ppl ↓,n seeds
+Gemma-3 4B,Base,39.31,17.13,47.48,0.392,MISSING,1
+Gemma-3 4B,Random,27.94 ± 0.01,30.78 ± 0.51,50.18 ± 0.24,0.422 ± 0.016,MISSING,3
+Gemma-3 4B,PPL-low,37.31 ± 0.88,30.09 ± 1.43,50.07 ± 0.56,0.397 ± 0.001,MISSING,3
+Gemma-3 4B,Judge,30.46 ± 0.11,32.26 ± 0.75,51.08 ± 0.20,0.427 ± 0.015,MISSING,3
+Llama-3.1 8B,Base,33.294,22.477,MISSING,0.367,20.671,1
+Llama-3.1 8B,Random,26.259 ± 0.344,23.374 ± 1.523,MISSING,0.374 ± 0.007,18.530 ± 0.380,3
+Llama-3.1 8B,PPL-low,40.204 ± 0.912,20.060 ± 1.228,MISSING,0.322 ± 0.002,23.640 ± 0.389,3
+Llama-3.1 8B,Judge,28.772 ± 0.372,25.644 ± 0.490,MISSING,0.384 ± 0.002,19.287 ± 0.131,3

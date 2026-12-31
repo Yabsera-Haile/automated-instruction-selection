@@ -602,3 +602,23 @@ def test_c4_flores_cap_jobs_probe_and_capped_source(tmp_path, monkeypatch):
     put(C4.FLORES_CAPPED, 21.0)
     r = C4.collect_cell("lang__random__b10__s0", ["ceb"], root=str(root))
     assert r["chrf_eng_ceb"] == 21.0 and r["chrf_uncapped_eng_to_xx"] == 3.0
+
+
+def test_freeze_family_contrasts_and_llama_parse(tmp_path):
+    import pandas as pd
+    from audit.paper import tables as T
+    src = tmp_path / "m.csv"
+    pd.DataFrame({"model": ["Qwen3-8B-Base"] * 4 + ["Gemma-3-4B-pt (paper table)"] * 4,
+                  "selector": ["Base", "Random", "PPL-low", "Judge"] * 2,
+                  "Held-out ppl ↓": ["65.021", "47.325 ± 0.506", "70.176 ± 0.477", "51.794 ± 0.348",
+                                     "39.31", "27.94 ± 0.01", "37.31 ± 0.88", "30.46 ± 0.11"]}).to_csv(src, index=False)
+    f = T.family_contrasts(str(src)).set_index("Family")
+    assert list(f.index) == ["Gemma-3", "Qwen3"]                                   # paper order
+    q, g = f.loc["Qwen3"], f.loc["Gemma-3"]
+    assert abs(q["Judge minus Random (%)"].roles["main"] - 100 * (51.794 / 47.325 - 1)) < 1e-9 and str(q["Judge minus Random (%)"]) == "9.4"
+    assert str(q["Random gain over base (%)"]) == "27.2" and str(q["PPL-low minus Random (%)"]) == "48.3"
+    assert str(q["PPL-low minus base (ppl)"]) == "5.16" and str(g["PPL-low minus base (ppl)"]) == "-2.00"
+    assert T.parse_pm("26.259 ± 0.344").roles == {"main": 26.259, "sd": 0.344}
+    assert T.parse_pm("not run (C2 scope)") == T.MISSING
+    from audit.paper.table_diff import label_map
+    assert label_map()["tab:llama"] == ["tab_llama", "tab_llama_only"] and label_map()["tab:families"] == ["tab_families"]

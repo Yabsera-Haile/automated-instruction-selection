@@ -24,6 +24,7 @@ import argparse
 import glob
 import json
 import os
+import re
 
 import numpy as np
 import pandas as pd
@@ -1221,23 +1222,78 @@ def tab_allocation(summ=None):
                   "Target ex.": "B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows"})
 
 
+# --------------------------------------------------------------------------- FREEZE: the two newest paper tables
+C4 = "audit/results/acl2027/C4"
+LLAMA_VS_GEMMA = C2 + "/language_pool_gemma_vs_llama.csv"
+FAMILIES_SRC = C4 + "/language_pool_models.csv"
+FAMILY = {"Gemma-3-4B-pt (paper table)": "Gemma-3", "Gemma-3-4B-pt": "Gemma-3", "Llama-3.1-8B (C2)": "Llama-3.1",
+          "Llama-3.1-8B": "Llama-3.1", "Qwen3-8B-Base": "Qwen3"}
+
+
+def parse_pm(v, table="", row="", col=""):
+    """'26.259 ± 0.344' / '33.294' -> Num(main[, sd]) at the printed precision; anything else -> MISSING."""
+    m = re.fullmatch(r"\s*([-+]?\d+(?:\.\d+)?)\s*(?:±\s*(\d+(?:\.\d+)?))?\s*", str(v))
+    if not m:
+        _missing.append(dict(table=table, row=row, column=col, reason=f"source cell is '{v}'"))
+        return MISSING
+    mean, sd = float(m.group(1)), (float(m.group(2)) if m.group(2) else None)
+    return Num(str(v).strip(), main=mean, sd=sd)
+
+
 def tab_llama():
-    ps = pd.read_csv(P(C2, "c2_per_seed.csv"))
+    """tab:llama from C2/language_pool_gemma_vs_llama.csv: Gemma-3-4B and Llama-3.1-8B on the language pool at 10%.
+    Registered twice: tab_llama (both models, row key model | selector) and tab_llama_only (Llama rows, key selector),
+    so a Llama-only or a two-model layout in the paper both match without ambiguity."""
+    d = pd.read_csv(P(LLAMA_VS_GEMMA), dtype=str)
+    cols = [("Held-out ppl ↓", "Target ppl ↓"), ("chrF++ eng→xx", "chrF++ eng→xx"), ("chrF++ xx→eng", "chrF++ xx→eng"),
+            ("Belebele", "Belebele"), ("Control ppl ↓", "Control ppl ↓")]
     rows = []
-    for sel in ("base", "random", "perplexity-low", "quality-rt"):
-        g = ps[(ps.selector == sel) & ps.pool.isin(["lang", "-"])]
-        r = {"Selector": "Base" if sel == "base" else SEL[sel]}
-        for k, lab, dec in (("target_ppl", "Target ppl ↓", 2), ("chrf_eng_to_xx", "chrF++", 2), ("belebele", "Belebele", 3),
-                            ("control_ppl", "Control ppl ↓", 2)):
-            r[lab] = fmt(*stats(g[k]), dec, "tab_llama", sel, lab)
-        rows.append(r)
-    write("tab_llama", pd.DataFrame(rows), source=C2 + "/c2_per_seed.csv")
+    for _, rr in d.iterrows():
+        out = {"Model": FAMILY.get(rr["model"], rr["model"]) + (" 4B" if "Gemma" in rr["model"] else " 8B"),
+               "Selector": rr["selector"]}
+        for src, lab in cols:
+            out[lab] = parse_pm(rr[src], "tab_llama", f"{rr['model']} {rr['selector']}", lab)
+        out["n seeds"] = int(rr["n seeds"])
+        rows.append(out)
+    df = pd.DataFrame(rows)
+    write("tab_llama", df, keys=["Model", "Selector"], source=LLAMA_VS_GEMMA)
+    write("tab_llama_only", df[df.Model.str.startswith("Llama")].drop(columns="Model"), keys=["Selector"],
+          source=LLAMA_VS_GEMMA)
+
+
+def family_contrasts(src=None) -> pd.DataFrame:
+    """Per family, from the held-out-ppl means in C4/language_pool_models.csv (all 7 targets pass on every family):
+    Random gain over base = (base - Random) / base; Judge / PPL-low minus Random relative = sel / Random - 1;
+    PPL-low minus base in ppl points. Percentages in %."""
+    d = pd.read_csv(P(src or FAMILIES_SRC), dtype=str)
+    col = "Held-out ppl ↓"
+    rows = []
+    for model, g in d.groupby("model", sort=False):
+        m = {r["selector"]: parse_pm(r[col], "tab_families", f"{model} {r['selector']}", col) for _, r in g.iterrows()}
+        get = lambda k: m[k].roles["main"] if k in m and isinstance(m[k], Num) else None
+        b, rnd, low, jud = get("Base"), get("Random"), get("PPL-low"), get("Judge")
+        fam = FAMILY.get(model, model)
+        num = lambda v, dec, lab: (_n(v, dec) if v is not None else
+                                   fmt(np.nan, np.nan, 0, table="tab_families", row=fam, col=lab))
+        rows.append({"Family": fam,
+                     "Random gain over base (%)": num(100 * (b - rnd) / b if b and rnd else None, 1, "Random gain"),
+                     "Judge minus Random (%)": num(100 * (jud / rnd - 1) if jud and rnd else None, 1, "Judge minus Random"),
+                     "PPL-low minus Random (%)": num(100 * (low / rnd - 1) if low and rnd else None, 1, "PPL-low minus Random"),
+                     "PPL-low minus base (ppl)": num(low - b if low is not None and b is not None else None, 2,
+                                                     "PPL-low minus base")})
+    order = {"Gemma-3": 0, "Llama-3.1": 1, "Qwen3": 2}
+    return pd.DataFrame(rows).sort_values("Family", key=lambda s: s.map(order)).reset_index(drop=True)
+
+
+def tab_families():
+    write("tab_families", family_contrasts(), source=FAMILIES_SRC + " (held-out ppl means over the 7 target languages)")
 
 
 PAPER_TABLES = {"tab:pools": "tab_pools", "tab:rr": "tab_rr", "tab:ci": "tab_ci", "tab:lang": "tab_lang", "tab:skill": "tab_skill",
                 "tab:recovery": "tab_recovery", "tab:allocation": "tab_allocation", "tab:source": "tab_source",
                 "tab:singlesource": "singlesource", "tab:flores": "flores", "tab:poolcomp": "tab_poolcomp",
-                "tab:trainrr": "tab_trainrr", "tab:languages": "tab_languages", "tab:llama": "tab_llama"}
+                "tab:trainrr": "tab_trainrr", "tab:languages": "tab_languages",
+                "tab:llama": ["tab_llama", "tab_llama_only"], "tab:families": "tab_families"}
 
 
 # --------------------------------------------------------------------------- Stage C row reconciliation
@@ -1287,7 +1343,8 @@ TABLES = {"pools": table_pools, "audit_rr5": table_audit_rr5, "language_downstre
           "singlesource": table_singlesource, "flores": table_flores, "llama": table_llama,
           "tab_pools": tab_pools, "tab_rr": tab_rr, "tab_ci": tab_ci, "tab_lang": tab_lang, "tab_skill": tab_skill,
           "tab_recovery": tab_recovery, "tab_allocation": tab_allocation, "tab_source": tab_source,
-          "tab_poolcomp": tab_poolcomp, "tab_trainrr": tab_trainrr, "tab_languages": tab_languages, "tab_llama": tab_llama}
+          "tab_poolcomp": tab_poolcomp, "tab_trainrr": tab_trainrr, "tab_languages": tab_languages, "tab_llama": tab_llama,
+          "tab_families": tab_families}
 SUMM_TABLES = ("skills", "floor_recovery", "gate_ablation", "target_languages", "skills_fullset", "tab_recovery", "tab_allocation")
 
 

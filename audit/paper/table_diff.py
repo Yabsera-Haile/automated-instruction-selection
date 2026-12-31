@@ -36,7 +36,7 @@ TEX = "paper/main.tex"
 # are matched automatically. Tables without numbers to check are skipped.
 def label_map() -> dict:
     from audit.paper.tables import PAPER_TABLES
-    return {k: [v] for k, v in PAPER_TABLES.items()}
+    return {k: (list(v) if isinstance(v, (list, tuple)) else [v]) for k, v in PAPER_TABLES.items()}
 
 
 LABEL_MAP: dict | None = None
