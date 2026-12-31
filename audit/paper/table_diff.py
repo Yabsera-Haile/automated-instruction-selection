@@ -40,7 +40,7 @@ def label_map() -> dict:
 
 
 LABEL_MAP: dict | None = None
-SKIP = {"tab:selectors"}        # model names only (Qwen2.5-1.5B etc.), no results
+SKIP = {"tab:selectors", "tab:licenses"}   # model names / license ids only (Qwen2.5-1.5B, CC-BY-4.0), no results
 BOLD_RULE = {"tab_rr": "ratio of 0.10 or less", "tab_ci": "interval excludes 1", "singlesource": "bootstrap interval excludes 1"}
 # paper header / row text -> regenerated column / row text (normalised forms), filled in once main.tex is read
 COL_ALIAS: dict[str, dict[str, str]] = {}

@@ -12,8 +12,23 @@ table defines it: `tab:rr` (≤ 0.10), `tab:ci` and `tab:singlesource` (interval
 `tab:source` is checked as "95% interval excludes 0". A planted-error run caught a removed bold and a removed
 star.
 
-**Result: 828 cells in 14 tables (every numeric table except `tab:selectors`, which has none). 823 match,
-5 mismatch, 0 unmatched.** Bold and stars all agree.
+## FREEZE re-run (Dec 31 main.tex, commit tagged `acl2027-freeze`)
+
+**Result: 840 cells in 15 numeric tables. All 840 match: 0 mismatches, 0 unmatched, bold and stars all agree.**
+`mismatches.csv` is empty (header only).
+
+- **Skipped tables.** `tab:selectors` and `tab:licenses` are skipped; they hold model names and license ids, not results.
+- **New generators.** `tab:llama` (16 cells) is now regenerated from `C2/language_pool_gemma_vs_llama.csv`, and
+  `tab:families` (12 cells) from `C4/language_pool_models.csv` (held-out ppl means).
+  - `tab:families` is printed transposed: its rows are the four contrasts and its columns the three families.
+  - Its percentages compare the rounded paper value with the full-precision ratio. For example, Gemma's 29% is 28.9%,
+    and its +34% is 33.5%.
+- **The five double-rounding values of the Dec 18 run are corrected in the paper.** They were the 4 `tab:rr` cells and
+  `tab:allocation` Judge, UniMax grouped, Control ppl.
+
+## Dec 18 run (superseded)
+
+828 cells in 14 tables: 823 matched and 5 were mismatches, all from double rounding:
 
 | table | row | column | paper | regenerated | source |
 |---|---|---|---|---|---|
@@ -23,10 +38,8 @@ star.
 | tab:rr | RDS+ | tier 3 | 0.95 | 0.96 (0.9551) | same |
 | tab:allocation | Judge, UniMax grouped | Control ppl | 27.70 | 27.69 (27.6949) | `B2/b2_per_seed.csv` |
 
-**All five have one cause: double rounding.** The paper took these values from 3-decimal intermediate files
-(`W5/rr5_paper_layout.csv`: 0.035, 3.385, 1.425, 0.955; `B2/b2_comparison.csv`: 27.695). Each of those ends in
-5, and the true values lie on the other side of the rounding boundary. Use the regenerated values. The text
-repeats one of them: §4 says "science (3.38)", which should be 3.39. PPL-high Safety stays bold at 0.03.
+The paper had taken these five from 3-decimal intermediate files whose values ended in 5. All are corrected in the
+Dec 31 paper.
 
 Files: `table_diff.csv` (one row per checked cell: table, row, column, paper value, regenerated value, source,
-status, detail), `mismatches.csv` (the 5 rows).
+status, detail) and `mismatches.csv` (the non-matching rows; none in the FREEZE run).

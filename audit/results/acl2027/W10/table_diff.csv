@@ -53,7 +53,7 @@ tab:rr,PPL-high,Skill Math,0.00,0.00,tables/audit_rr5_long.csv (pilot_selections
 tab:rr,PPL-high,Skill Multi.,5.21,5.21,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-high,Skill Multi.
 tab:rr,PPL-high,Skill Code,0.00,0.00,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-high,Skill Code
 tab:rr,PPL-high,Skill Chat,0.32,0.32,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-high,Skill Chat
-tab:rr,PPL-high,Skill Safety,0.04,0.03,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),MISMATCH,main: paper 0.04 vs regenerated 0.0348909,tab_rr,PPL-high,Skill Safety
+tab:rr,PPL-high,Skill Safety,0.03,0.03,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-high,Skill Safety
 tab:rr,PPL-high,Skill Gen.,0.00,0.00,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-high,Skill Gen.
 tab:rr,PPL-high,Skill IF,0.21,0.21,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-high,Skill IF
 tab:rr,PPL-high,Skill Sci.,0.56,0.56,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,PPL-high,Skill Sci.
@@ -120,8 +120,8 @@ tab:rr,SemDeDup,Skill Chat,2.97,2.97,tables/audit_rr5_long.csv (pilot_selections
 tab:rr,SemDeDup,Skill Safety,0.96,0.96,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,SemDeDup,Skill Safety
 tab:rr,SemDeDup,Skill Gen.,2.64,2.64,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,SemDeDup,Skill Gen.
 tab:rr,SemDeDup,Skill IF,3.78,3.78,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,SemDeDup,Skill IF
-tab:rr,SemDeDup,Skill Sci.,3.38,3.39,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),MISMATCH,main: paper 3.38 vs regenerated 3.38535,tab_rr,SemDeDup,Skill Sci.
-tab:rr,SemDeDup,Skill Other,1.42,1.43,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),MISMATCH,main: paper 1.42 vs regenerated 1.42541,tab_rr,SemDeDup,Skill Other
+tab:rr,SemDeDup,Skill Sci.,3.39,3.39,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,SemDeDup,Skill Sci.
+tab:rr,SemDeDup,Skill Other,1.43,1.43,tables/audit_rr5_long.csv (pilot_selections; Judge = W5 random ties),match,,tab_rr,SemDeDup,Skill Other
 tab:rr,Judge,Resource tier (0 = lowest) 0,0.67,0.67,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Judge,Resource tier (0 = lowest) 0
 tab:rr,Judge,Resource tier (0 = lowest) 1,0.26,0.26,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Judge,Resource tier (0 = lowest) 1
 tab:rr,Judge,Resource tier (0 = lowest) 2,0.25,0.25,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,Judge,Resource tier (0 = lowest) 2
@@ -141,7 +141,7 @@ tab:rr,Judge,Skill Other,1.31,1.31,tables/audit_rr5_long.csv (pilot_selections; 
 tab:rr,RDS+,Resource tier (0 = lowest) 0,0.00,0.00,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,RDS+,Resource tier (0 = lowest) 0
 tab:rr,RDS+,Resource tier (0 = lowest) 1,0.96,0.96,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,RDS+,Resource tier (0 = lowest) 1
 tab:rr,RDS+,Resource tier (0 = lowest) 2,0.00,0.00,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,RDS+,Resource tier (0 = lowest) 2
-tab:rr,RDS+,Resource tier (0 = lowest) 3,0.95,0.96,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,MISMATCH,main: paper 0.95 vs regenerated 0.95506,tab_rr,RDS+,Resource tier (0 = lowest) 3
+tab:rr,RDS+,Resource tier (0 = lowest) 3,0.96,0.96,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,RDS+,Resource tier (0 = lowest) 3
 tab:rr,RDS+,Resource tier (0 = lowest) 4,0.34,0.34,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,RDS+,Resource tier (0 = lowest) 4
 tab:rr,RDS+,Resource tier (0 = lowest) 5,1.06,1.06,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,RDS+,Resource tier (0 = lowest) 5
 tab:rr,RDS+,Resource tier (0 = lowest) Unid.,1.10,1.10,tables/audit_rr5_long.csv; Judge rating: W5/judge_by_tier.csv,match,,tab_rr,RDS+,Resource tier (0 = lowest) Unid.
@@ -749,7 +749,7 @@ tab:allocation,"Judge UniMax, grouped",Target ppl ↓,27.00,27.00,B2/b2_per_seed
 tab:allocation,"Judge UniMax, grouped",Target Belebele,0.388,0.388,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | UniMax, grouped",Target Belebele
 tab:allocation,"Judge UniMax, grouped",GSM8K,0.328,0.328,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | UniMax, grouped",GSM8K
 tab:allocation,"Judge UniMax, grouped",IFEval,0.182,0.182,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | UniMax, grouped",IFEval
-tab:allocation,"Judge UniMax, grouped",Control ppl ↓,27.70,27.69,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,MISMATCH,main: paper 27.70 vs regenerated 27.6949,tab_allocation,"Judge | UniMax, grouped",Control ppl ↓
+tab:allocation,"Judge UniMax, grouped",Control ppl ↓,27.69,27.69,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,"Judge | UniMax, grouped",Control ppl ↓
 tab:allocation,Judge CCS,Target ex.,"[1,068, 1,087]","[1,068, 1,087]","B2, B2b, B6 selection_counts.csv; B2/dry_run_allocation.csv (PPL-low Stage C cells); Random: 10% of the pool's target rows",match,,tab_allocation,Judge | CCS,Target ex.
 tab:allocation,Judge CCS,Target ppl ↓,29.56,29.56,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | CCS,Target ppl ↓
 tab:allocation,Judge CCS,Target Belebele,0.437,0.437,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Judge | CCS,Target Belebele
@@ -811,19 +811,31 @@ tab:allocation,Random,Target Belebele,0.458,0.458,B2/b2_per_seed.csv + B2b/b2b_p
 tab:allocation,Random,GSM8K,0.372,0.372,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Random | --,GSM8K
 tab:allocation,Random,IFEval,0.225,0.225,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Random | --,IFEval
 tab:allocation,Random,Control ppl ↓,27.98,27.98,B2/b2_per_seed.csv + B2b/b2b_per_seed.csv (GSM8K: B2/b2_results.csv); none/proportional/absolute: audit/results/stagec/phase2/results.parquet + B6/B6b,match,,tab_allocation,Random | --,Control ppl ↓
-tab:llama,Base,Target ppl ↓,33.29,33.29,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Base,Target ppl ↓
-tab:llama,Base,chrF++,22.48,22.48,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Base,chrF++
-tab:llama,Base,Belebele,0.367,0.367,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Base,Belebele
-tab:llama,Base,Control ppl ↓,20.67,20.67,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Base,Control ppl ↓
-tab:llama,Random,Target ppl ↓,26.26 ± .34,26.26 ± 0.34,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Random,Target ppl ↓
-tab:llama,Random,chrF++,23.37 ± 1.52,23.37 ± 1.52,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Random,chrF++
-tab:llama,Random,Belebele,0.374,0.374 ± 0.007,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Random,Belebele
-tab:llama,Random,Control ppl ↓,18.53,18.53 ± 0.38,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Random,Control ppl ↓
-tab:llama,PPL-low,Target ppl ↓,40.20 ± .91,40.20 ± 0.91,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,PPL-low,Target ppl ↓
-tab:llama,PPL-low,chrF++,20.06 ± 1.23,20.06 ± 1.23,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,PPL-low,chrF++
-tab:llama,PPL-low,Belebele,0.322,0.322 ± 0.002,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,PPL-low,Belebele
-tab:llama,PPL-low,Control ppl ↓,23.64,23.64 ± 0.39,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,PPL-low,Control ppl ↓
-tab:llama,Judge,Target ppl ↓,28.77 ± .37,28.77 ± 0.37,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Judge,Target ppl ↓
-tab:llama,Judge,chrF++,25.64 ± .49,25.64 ± 0.49,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Judge,chrF++
-tab:llama,Judge,Belebele,0.384,0.384 ± 0.002,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Judge,Belebele
-tab:llama,Judge,Control ppl ↓,19.29,19.29 ± 0.13,audit/results/acl2027/C2/c2_per_seed.csv,match,,tab_llama,Judge,Control ppl ↓
+tab:llama,Base,Target ppl ↓,33.29,33.294,audit/results/acl2027/C2/language_pool_gemma_vs_llama.csv,match,,tab_llama_only,Base,Target ppl ↓
+tab:llama,Base,chrF++,22.48,22.477,audit/results/acl2027/C2/language_pool_gemma_vs_llama.csv,match,,tab_llama_only,Base,chrF++ eng→xx
+tab:llama,Base,Belebele,0.367,0.367,audit/results/acl2027/C2/language_pool_gemma_vs_llama.csv,match,,tab_llama_only,Base,Belebele
+tab:llama,Base,Control ppl ↓,20.67,20.671,audit/results/acl2027/C2/language_pool_gemma_vs_llama.csv,match,,tab_llama_only,Base,Control ppl ↓
+tab:llama,Random,Target ppl ↓,26.26 ± .34,26.259 ± 0.344,audit/results/acl2027/C2/language_pool_gemma_vs_llama.csv,match,,tab_llama_only,Random,Target ppl ↓
+tab:llama,Random,chrF++,23.37 ± 1.52,23.374 ± 1.523,audit/results/acl2027/C2/language_pool_gemma_vs_llama.csv,match,,tab_llama_only,Random,chrF++ eng→xx
+tab:llama,Random,Belebele,0.374,0.374 ± 0.007,audit/results/acl2027/C2/language_pool_gemma_vs_llama.csv,match,,tab_llama_only,Random,Belebele
+tab:llama,Random,Control ppl ↓,18.53,18.530 ± 0.380,audit/results/acl2027/C2/language_pool_gemma_vs_llama.csv,match,,tab_llama_only,Random,Control ppl ↓
+tab:llama,PPL-low,Target ppl ↓,40.20 ± .91,40.204 ± 0.912,audit/results/acl2027/C2/language_pool_gemma_vs_llama.csv,match,,tab_llama_only,PPL-low,Target ppl ↓
+tab:llama,PPL-low,chrF++,20.06 ± 1.23,20.060 ± 1.228,audit/results/acl2027/C2/language_pool_gemma_vs_llama.csv,match,,tab_llama_only,PPL-low,chrF++ eng→xx
+tab:llama,PPL-low,Belebele,0.322,0.322 ± 0.002,audit/results/acl2027/C2/language_pool_gemma_vs_llama.csv,match,,tab_llama_only,PPL-low,Belebele
+tab:llama,PPL-low,Control ppl ↓,23.64,23.640 ± 0.389,audit/results/acl2027/C2/language_pool_gemma_vs_llama.csv,match,,tab_llama_only,PPL-low,Control ppl ↓
+tab:llama,Judge,Target ppl ↓,28.77 ± .37,28.772 ± 0.372,audit/results/acl2027/C2/language_pool_gemma_vs_llama.csv,match,,tab_llama_only,Judge,Target ppl ↓
+tab:llama,Judge,chrF++,25.64 ± .49,25.644 ± 0.490,audit/results/acl2027/C2/language_pool_gemma_vs_llama.csv,match,,tab_llama_only,Judge,chrF++ eng→xx
+tab:llama,Judge,Belebele,0.384,0.384 ± 0.002,audit/results/acl2027/C2/language_pool_gemma_vs_llama.csv,match,,tab_llama_only,Judge,Belebele
+tab:llama,Judge,Control ppl ↓,19.29,19.287 ± 0.131,audit/results/acl2027/C2/language_pool_gemma_vs_llama.csv,match,,tab_llama_only,Judge,Control ppl ↓
+tab:families,Random gain over base,Gemma-3,29%,28.9,audit/results/acl2027/C4/language_pool_models.csv (held-out ppl means over the 7 target languages),match,,tab_families,Gemma-3,Random gain over base
+tab:families,Random gain over base,Llama-3.1,21%,21.1,audit/results/acl2027/C4/language_pool_models.csv (held-out ppl means over the 7 target languages),match,,tab_families,Llama-3.1,Random gain over base
+tab:families,Random gain over base,Qwen3,27%,27.2,audit/results/acl2027/C4/language_pool_models.csv (held-out ppl means over the 7 target languages),match,,tab_families,Qwen3,Random gain over base
+tab:families,Judge vs. Random,Gemma-3,+9.0%,9.0,audit/results/acl2027/C4/language_pool_models.csv (held-out ppl means over the 7 target languages),match,,tab_families,Gemma-3,Judge vs. Random
+tab:families,Judge vs. Random,Llama-3.1,+9.6%,9.6,audit/results/acl2027/C4/language_pool_models.csv (held-out ppl means over the 7 target languages),match,,tab_families,Llama-3.1,Judge vs. Random
+tab:families,Judge vs. Random,Qwen3,+9.4%,9.4,audit/results/acl2027/C4/language_pool_models.csv (held-out ppl means over the 7 target languages),match,,tab_families,Qwen3,Judge vs. Random
+tab:families,PPL-low vs. Random,Gemma-3,+34%,33.5,audit/results/acl2027/C4/language_pool_models.csv (held-out ppl means over the 7 target languages),match,,tab_families,Gemma-3,PPL-low vs. Random
+tab:families,PPL-low vs. Random,Llama-3.1,+53%,53.1,audit/results/acl2027/C4/language_pool_models.csv (held-out ppl means over the 7 target languages),match,,tab_families,Llama-3.1,PPL-low vs. Random
+tab:families,PPL-low vs. Random,Qwen3,+48%,48.3,audit/results/acl2027/C4/language_pool_models.csv (held-out ppl means over the 7 target languages),match,,tab_families,Qwen3,PPL-low vs. Random
+tab:families,PPL-low vs. base (points),Gemma-3,-2.00,-2.00,audit/results/acl2027/C4/language_pool_models.csv (held-out ppl means over the 7 target languages),match,,tab_families,Gemma-3,PPL-low vs. base (points)
+tab:families,PPL-low vs. base (points),Llama-3.1,+6.91,6.91,audit/results/acl2027/C4/language_pool_models.csv (held-out ppl means over the 7 target languages),match,,tab_families,Llama-3.1,PPL-low vs. base (points)
+tab:families,PPL-low vs. base (points),Qwen3,+5.16,5.16,audit/results/acl2027/C4/language_pool_models.csv (held-out ppl means over the 7 target languages),match,,tab_families,Qwen3,PPL-low vs. base (points)

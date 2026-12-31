@@ -615,9 +615,9 @@ def test_freeze_family_contrasts_and_llama_parse(tmp_path):
     f = T.family_contrasts(str(src)).set_index("Family")
     assert list(f.index) == ["Gemma-3", "Qwen3"]                                   # paper order
     q, g = f.loc["Qwen3"], f.loc["Gemma-3"]
-    assert abs(q["Judge minus Random (%)"].roles["main"] - 100 * (51.794 / 47.325 - 1)) < 1e-9 and str(q["Judge minus Random (%)"]) == "9.4"
-    assert str(q["Random gain over base (%)"]) == "27.2" and str(q["PPL-low minus Random (%)"]) == "48.3"
-    assert str(q["PPL-low minus base (ppl)"]) == "5.16" and str(g["PPL-low minus base (ppl)"]) == "-2.00"
+    assert abs(q["Judge vs. Random"].roles["main"] - 100 * (51.794 / 47.325 - 1)) < 1e-9 and str(q["Judge vs. Random"]) == "9.4"
+    assert str(q["Random gain over base"]) == "27.2" and str(q["PPL-low vs. Random"]) == "48.3"
+    assert str(q["PPL-low vs. base (points)"]) == "5.16" and str(g["PPL-low vs. base (points)"]) == "-2.00"
     assert T.parse_pm("26.259 ± 0.344").roles == {"main": 26.259, "sd": 0.344}
     assert T.parse_pm("not run (C2 scope)") == T.MISSING
     from audit.paper.table_diff import label_map

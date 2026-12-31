@@ -1276,10 +1276,10 @@ def family_contrasts(src=None) -> pd.DataFrame:
         num = lambda v, dec, lab: (_n(v, dec) if v is not None else
                                    fmt(np.nan, np.nan, 0, table="tab_families", row=fam, col=lab))
         rows.append({"Family": fam,
-                     "Random gain over base (%)": num(100 * (b - rnd) / b if b and rnd else None, 1, "Random gain"),
-                     "Judge minus Random (%)": num(100 * (jud / rnd - 1) if jud and rnd else None, 1, "Judge minus Random"),
-                     "PPL-low minus Random (%)": num(100 * (low / rnd - 1) if low and rnd else None, 1, "PPL-low minus Random"),
-                     "PPL-low minus base (ppl)": num(low - b if low is not None and b is not None else None, 2,
+                     "Random gain over base": num(100 * (b - rnd) / b if b and rnd else None, 1, "Random gain"),
+                     "Judge vs. Random": num(100 * (jud / rnd - 1) if jud and rnd else None, 1, "Judge minus Random"),
+                     "PPL-low vs. Random": num(100 * (low / rnd - 1) if low and rnd else None, 1, "PPL-low minus Random"),
+                     "PPL-low vs. base (points)": num(low - b if low is not None and b is not None else None, 2,
                                                      "PPL-low minus base")})
     order = {"Gemma-3": 0, "Llama-3.1": 1, "Qwen3": 2}
     return pd.DataFrame(rows).sort_values("Family", key=lambda s: s.map(order)).reset_index(drop=True)
