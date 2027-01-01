@@ -14,10 +14,18 @@
              listed (one per line) in audit/release/identity_terms.local.txt. That file is
              git-ignored so the terms themselves are never committed or shipped.
 
+  --tag T    build from a git tag: code, configs, selections and paper tables come from `git archive T`
+             (LF, the tag's bytes); every other input the builder reads must equal the tag in the working
+             tree (checked); the 16 release modules whose code had drifted from the repo are replaced.
+             Adds the subset id lists and inventory (audit/release/subset_ids.py), replaces the stale
+             August results/ exports with the paper tables, writes SHA256SUMS.txt, and backs up the
+             previous package to dist/release_backup/ before changing it.
+
 Dry run by default: nothing is copied or written except the report.
 
     python -m audit.release.build_release                  # dry run -> dist/release_report/
     python -m audit.release.build_release --apply          # sync + write the zip (after review)
+    python -m audit.release.build_release --tag acl2027-freeze --stage --apply
 """
 from __future__ import annotations
 
@@ -49,8 +57,27 @@ PATTERNS = {
     "hf_token": r"hf_[A-Za-z0-9]{30,}",
     "generic_secret": r"(?i)(api[_-]?key|secret|token)\s*[:=]\s*['\"][^'\"]{12,}",
     "shell_prompt_user_host": r"[A-Za-z0-9._-]+@[A-Za-z0-9._-]+:~",
+    "any_code_host_url": r"(?:github\.com|githubusercontent\.com|gitlab\.com|bitbucket\.org)[^\s'\")]*",
+    "hf_account_url": r"huggingface\.co/[A-Za-z0-9_.-]+",
+    "server_path": r"(?<![A-Za-z0-9_.])/(?:mnt|scratch|data|project|projects|work|storage|nfs|shared|srv|opt)/[A-Za-z0-9._-]+",
+    "tilde_path": r"~/[A-Za-z0-9._-]+",
+    "windows_drive_path": r"(?<![A-Za-z0-9])[A-Za-z]:[\\/](?![/\\])[A-Za-z0-9._-]+",
+    "internal_hostname": r"\b[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.(?:edu|ac\.[a-z]{2}|local|lan|internal|intra)\b",
+    "ipv4": r"\b(?:\d{1,3}\.){3}\d{1,3}\b",
+    "ssh_command": r"\b(?:ssh|scp|rsync)\s+(?:-\S+\s+)*[A-Za-z0-9._-]+@",
+    "anonymous_repo_url": r"anonymous\.4open\.science[^\s'\")]*",
 }
-DATA_FILES = re.compile(r"(^|/)data/|\.jsonl$")      # third-party text: flags there are reported apart
+# Hits reviewed by hand as not identifying: (pattern, file suffix, exact match or None = any). They stay
+# in flags.csv (reviewed=yes) but do not block the zip.
+REVIEWED = [("tilde_path", "audit/labels/relabel.py", "~/.cache"),   # generic Hugging Face cache path (GlotLID)
+            ("tilde_path", ".png", None)]                           # chance bytes in compressed image data
+
+
+def reviewed(f: dict) -> bool:
+    return any(f["pattern"] == p and f["file"].endswith(sfx) and (m is None or f["match"] == m) for p, sfx, m in REVIEWED)
+
+
+DATA_FILES = re.compile(r"\.jsonl$")     # third-party text (no longer shipped); every other flag blocks the zip
 
 
 def local_terms() -> list[str]:
@@ -143,7 +170,7 @@ def pd_read(p):
     return pd.read_parquet(p)
 
 
-def stage_release(apply: bool) -> list[str]:
+def stage_release(apply: bool, export: str | None = None) -> list[str]:
     """Ship id lists + the rebuild script instead of pool text; bring in audit/labels + A5c configs;
     rebuild the metadata with lang2tax tiers; splice the resource-tier section into the README."""
     from audit.metadata.rebuild_pools import write_id_list
@@ -163,14 +190,15 @@ def stage_release(apply: bool) -> list[str]:
             os.makedirs(os.path.dirname(mdst), exist_ok=True)
             md.to_parquet(mdst, index=False)
         log.append(f"metadata {os.path.relpath(mdst, RELEASE)}: tiers {md.drop_duplicates('id').resource_bucket.value_counts().to_dict()}")
+    src_root = export or ROOT
     for f in COPY_FILES:
         if apply:
             os.makedirs(os.path.dirname(os.path.join(RELEASE, f)), exist_ok=True)
-            shutil.copy2(os.path.join(ROOT, f), os.path.join(RELEASE, f))
+            shutil.copy2(os.path.join(src_root, f), os.path.join(RELEASE, f))
         log.append(f"copy     {f}")
     for d in COPY_DIRS:
         if apply:
-            shutil.copytree(os.path.join(ROOT, d), os.path.join(RELEASE, d), dirs_exist_ok=True)
+            shutil.copytree(os.path.join(src_root, d), os.path.join(RELEASE, d), dirs_exist_ok=True)
         log.append(f"copy     {d}/")
     for f in DROP_FILES:
         p = os.path.join(RELEASE, f)
@@ -183,6 +211,13 @@ def stage_release(apply: bool) -> list[str]:
     if apply:
         readme_update()
     log.append("readme   resource-tier section, layout and Stage A commands")
+    if export:
+        stale = sorted(f for f in os.listdir(os.path.join(RELEASE, "results"))
+                       if os.path.isfile(os.path.join(RELEASE, "results", f))) if os.path.isdir(os.path.join(RELEASE, "results")) else []
+        for f in stale:
+            if apply:
+                os.remove(os.path.join(RELEASE, "results", f))
+            log.append(f"remove   results/{f} (August export, not in the tag; superseded by results/tables/)")
     return log
 
 
@@ -225,6 +260,38 @@ def readme_update():
          "To regenerate the selection JSONs from scratch, first rebuild the pool text\n"
          "(`python -m audit.metadata.rebuild_pools --pool controlled`; every row is checked against its\n"
          "checksum), then run every selector on the controlled pool."),
+        ("  metadata/                      the same labels for the language and correction pools\n"
+         "  selections/                    cached selection outputs (selector x budget) for the audit\n",
+         "  metadata/                      the same labels for the language and correction pools\n"
+         "  selections/                    selector outputs on the controlled pool (selector x budget x seed);\n"
+         "                                 quality = the judge with pool-order ties (as first released),\n"
+         "                                 quality-randtie = the judge with random ties (tie seeds 0-2)\n"
+         "  selections_language_24477/     selector outputs on the language pool\n"
+         "  subset_ids/<pool>/<sha>.txt    example ids of each trained subset available for release, one per line\n"
+         "  subsets.csv                    every trained subset: step, pool, cell, seed, base models, rows, id hash\n"
+         "                                 (sha256 of the sorted ids, first 16 hex), shipped file or MISSING\n"),
+        ("results/                         reference numbers behind each table/figure\n"
+         "  audit_representation_ratio_N10842.csv   full RR table (all selectors x axes x budgets)\n"
+         "  fig1_rr_skill_b0.05.csv                 Figure 2 data (skill axis, 5%)\n"
+         "  fig2_rr_resource_b0.05.csv              Figure 1 data (resource tier, 5%)\n"
+         "  table2_quality_judge_by_tier.csv        Table 2 (mean judge rating by tier)\n"
+         "  table3_language_downstream.csv          Table 3 (language-axis downstream)\n"
+         "  table5_metric_blindness.csv             Table 5 (three measurements, same comparison)\n"
+         "  above_chance_gate.csv                   per-language base accuracy + gate verdict\n"
+         "  code_recovery.csv, safety_calibration.csv  Part B (code HumanEval, safety XSTest)\n"
+         "  crossmodel_results.parquet              cross-model replication (§6.6)\n",
+         "results/tables/                  the numbers behind every table and figure of the paper (.csv, with\n"
+         "                                 the LaTeX .tex and long-format _long.csv); README.md maps files to\n"
+         "                                 tables, MISSING.csv lists values that could not be recomputed\n"
+         "\nSHA256SUMS.txt                   sha256 of every other file in the release\n"),
+        ("  them. `data/selections/` contains the resulting selection JSONs for the audit.\n",
+         "  them. `data/selections/` and `data/selections_language_24477/` contain the resulting selection\n"
+         "  JSONs, and `data/subset_ids/` the ids of the trained subsets (see `data/subsets.csv`; subsets\n"
+         "  marked MISSING there are regenerated by the materialize scripts from the rebuilt pools).\n"),
+        ("`results/` holds the exact numbers behind every table and figure so the reported values can be\n"
+         "checked without rerunning training.\n",
+         "`results/tables/` holds the exact numbers behind every table and figure so the reported values can\n"
+         "be checked without rerunning training.\n"),
     ]
     # The resource-tier section: drop every copy an earlier stage run wrote, then insert the current one.
     start, end = "## Resource tiers\n", "---\n\n## Reproducing the results\n"
@@ -238,13 +305,16 @@ def readme_update():
             continue                                  # already applied
         assert a in s, f"README anchor not found: {a[:60]!r}"
         s = s.replace(a, b, 1)
-    open(p, "w", encoding="utf-8").write(s)
+    open(p, "w", encoding="utf-8", newline="\n").write(s.replace("\r\n", "\n"))
 
 
 # --------------------------------------------------------------------------- 2. zip
-def zip_members() -> list[tuple[str, str]]:
+SUMS = "SHA256SUMS.txt"
+
+
+def zip_members(tables: str = TABLES) -> list[tuple[str, str]]:
     out = []
-    for base, arc in ((RELEASE, "rarity-aware-selection"), (TABLES, "rarity-aware-selection/results/tables")):
+    for base, arc in ((RELEASE, "rarity-aware-selection"), (tables, "rarity-aware-selection/results/tables")):
         for dp, _, fs in os.walk(base):
             for f in fs:
                 p = os.path.join(dp, f)
@@ -253,20 +323,139 @@ def zip_members() -> list[tuple[str, str]]:
     return out
 
 
+def write_sums(members) -> None:
+    import hashlib
+    rows = sorted((n.split("/", 1)[1], hashlib.sha256(open(s, "rb").read()).hexdigest())
+                  for s, n in members if not n.endswith("/" + SUMS))
+    with open(os.path.join(RELEASE, SUMS), "w", encoding="utf-8", newline="\n") as f:
+        f.writelines(f"{h}  {n}\n" for n, h in rows)
+
+
+def write_zip(members, path) -> None:
+    """Deterministic: sorted names, fixed timestamps and permissions."""
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for s, n in sorted(members, key=lambda m: m[1]):
+            zi = zipfile.ZipInfo(n, date_time=(2027, 1, 1, 0, 0, 0))
+            zi.compress_type, zi.external_attr = zipfile.ZIP_DEFLATED, 0o644 << 16
+            z.writestr(zi, open(s, "rb").read())
+
+
+# --------------------------------------------------------------------------- 0. tag
+TAG_EXPORT = os.path.join(ROOT, "dist", "tag_export")
+BACKUP = os.path.join(ROOT, "dist", "release_backup")
+# everything the builder reads from the working tree (metadata staging, subset ids, selections)
+TAG_INPUTS = ["audit/labels", "audit/metadata", "audit/metrics", "audit/configs", "audit/selectors", "audit/stagec",
+              "audit/stageb", "audit/experiments", "audit/common.py", "audit/__init__.py", "audit/release",
+              *[f"audit/results/acl2027/{d}" for d in ("A2", "A2b", "A5c", "B2", "B2b", "B3", "B6", "B6b", "B8", "C2", "C2b",
+                                                       "C4", "tables")],
+              "audit/results/pilot_selections", "audit/results/stageb", "audit/results/stagec", "audit/results/crossmodel"]
+
+
+def git(*a) -> str:
+    import subprocess
+    return subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True, check=True).stdout
+
+
+def check_clean(tag: str) -> list[str]:
+    """Tracked inputs must equal the tag in the working tree (builder tooling itself excepted)."""
+    changed = [l for l in git("diff", "--name-only", tag, "--", *TAG_INPUTS).splitlines()
+               if not l.startswith("audit/release/") and not l.startswith("audit/tests/")]
+    if changed:
+        raise SystemExit(f"working tree differs from {tag} in {len(changed)} input files, e.g. {changed[:5]}")
+    return [f"clean    tracked inputs equal {tag} ({git('rev-parse', '--short', tag + '^{commit}').strip()})"]
+
+
+def export_tag(tag: str) -> str:
+    import io
+    import subprocess
+    import tarfile
+    if os.path.isdir(TAG_EXPORT):                            # OneDrive can refuse rmdir: empty it instead
+        for dp, _, fs in os.walk(TAG_EXPORT):
+            for f in fs:
+                os.remove(os.path.join(dp, f))
+    # autocrlf off: the tag's own (LF) bytes, not the Windows checkout conversion
+    data = subprocess.run(["git", "-C", ROOT, "-c", "core.autocrlf=false", "-c", "core.eol=lf", "archive", "--format=tar",
+                           tag, "audit"], capture_output=True, check=True).stdout
+    with tarfile.open(fileobj=io.BytesIO(data)) as t:
+        t.extractall(TAG_EXPORT)
+    return TAG_EXPORT
+
+
+def refresh_code(export: str, apply: bool) -> list[dict]:
+    """Every file of the release's audit/ package + SYNC_DIRS + the audit.* import closure, from the tag."""
+    want = set()
+    for dp, _, fs in os.walk(os.path.join(RELEASE, "audit")):
+        for f in fs:
+            p = os.path.join(dp, f)
+            if not EXCLUDE.search(p.replace("\\", "/")):
+                want.add(os.path.relpath(p, RELEASE).replace("\\", "/"))
+    for d in SYNC_DIRS:
+        want |= {f"{d}/{f}" for f in os.listdir(os.path.join(export, d)) if f.endswith(".py") and f not in SKIP_SYNC}
+    want |= set(COPY_FILES)
+    todo = [f for f in want if f.endswith(".py")]
+    while todo:
+        f = todo.pop()
+        for m in audit_imports(os.path.join(export, f)):
+            p = module_file(export, m)
+            if p is None:
+                continue
+            r = os.path.relpath(p, export).replace("\\", "/")
+            parts = r.split("/")
+            for q in ["/".join(parts[:i]) + "/__init__.py" for i in range(1, len(parts))] + [r]:
+                if q not in want and os.path.exists(os.path.join(export, q)):
+                    want.add(q)
+                    todo.append(q)
+    rows = []
+    for f in sorted(want):
+        src, dst = os.path.join(export, f), os.path.join(RELEASE, f)
+        if not os.path.exists(src):
+            rows.append(dict(file=f, status="not in tag (kept)"))
+            continue
+        status = "added from tag" if not os.path.exists(dst) else (
+            "identical" if filecmp.cmp(src, dst, shallow=False) else "replaced by tag version")
+        if apply and status != "identical":
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copyfile(src, dst)
+        rows.append(dict(file=f, status=status))
+    return rows
+
+
 # --------------------------------------------------------------------------- 3. scan
+def _lines(src: str):
+    """Text files line by line; parquet as its schema metadata + every string cell; other binaries as
+    their raw bytes (latin-1), so strings embedded in images or archives are seen too."""
+    ext = os.path.splitext(src)[1].lower()
+    if ext in TEXT_EXT:
+        with open(src, encoding="utf-8", errors="replace") as fh:
+            yield from enumerate(fh, 1)
+    elif ext == ".parquet":
+        import pyarrow.parquet as pq
+        t = pq.read_table(src)
+        meta = t.schema.metadata or {}
+        yield 0, " ".join(f"{k.decode('latin-1')}={v.decode('latin-1')}" for k, v in meta.items()) + " " + " ".join(t.column_names)
+        for c in t.column_names:
+            col = t.column(c).to_pandas()
+            if col.dtype == object:
+                for i, v in enumerate(col.astype(str).unique()):
+                    yield f"{c}[{i}]", v
+    else:
+        yield 0, open(src, "rb").read().decode("latin-1")
+
+
 def scan(members, terms) -> list[dict]:
     pats = {k: re.compile(v) for k, v in PATTERNS.items()}
-    pats.update({f"term:{t}": re.compile(r"\b" + re.escape(t) + r"\b") for t in terms})   # case-sensitive, whole word
+    # whole word, any case (a username or host may appear capitalised or in lower case)
+    pats.update({f"term:{i}": re.compile(r"(?<![A-Za-z0-9])" + re.escape(t) + r"(?![A-Za-z0-9])", re.I)
+                 for i, t in enumerate(terms, 1)})
     flags = []
     for src, arc in members:
-        if os.path.splitext(src)[1].lower() not in TEXT_EXT:
-            continue
         kind = "data" if DATA_FILES.search(arc) else "code/docs/results"
-        with open(src, encoding="utf-8", errors="replace") as fh:
-            for ln, line in enumerate(fh, 1):
-                for name, p in pats.items():
-                    for m in p.finditer(line):
-                        flags.append(dict(kind=kind, file=arc, line=ln, pattern=name, match=m.group(0)[:80]))
+        for ln, line in _lines(src):
+            for name, p in pats.items():
+                for m in p.finditer(line):
+                    flags.append(dict(kind=kind, file=arc, line=ln, pattern=name, match=m.group(0)[:80]))
+    for f in flags:
+        f["reviewed"] = "yes" if reviewed(f) else "no"
     return flags
 
 
@@ -277,14 +466,37 @@ def main():
                     help="update the release package: id lists + rebuild script instead of pool text, "
                          "audit/labels + A5c configs, A5c metadata, README resource-tier section")
     ap.add_argument("--zip_name", default="supplementary_what_gets_left_behind.zip")
+    ap.add_argument("--tag", default=None, help="build from this git tag (see above)")
     a = ap.parse_args()
     os.makedirs(REPORT, exist_ok=True)
-    for line in stage_release(apply=a.stage):
+    export, tables, inventory = None, TABLES, []
+    if a.tag:
+        for line in check_clean(a.tag):
+            print(line)
+        export = export_tag(a.tag)
+        tables = os.path.join(export, os.path.relpath(TABLES, ROOT))
+        if a.stage and a.apply:
+            if os.path.isdir(BACKUP):                        # never overwrite: it holds the pre-rebuild package
+                print(f"backup   {BACKUP} exists, kept")
+            else:
+                shutil.copytree(RELEASE, BACKUP, ignore=shutil.ignore_patterns("__pycache__"))
+                print(f"backup   {BACKUP}")
+    for line in stage_release(apply=a.stage, export=export):
         print(("STAGED  " if a.stage else "would stage  ") + line)
-    sync = plan_sync()
+    if export:
+        from audit.release import subset_ids
+        sync = refresh_code(export, apply=a.stage)
+        log, inventory = subset_ids.write_release(RELEASE, export, apply=a.stage)
+        for line in log:
+            print(("STAGED  " if a.stage else "would stage  ") + line)
+    else:
+        sync = plan_sync()
+        if a.apply:
+            apply_sync(sync)
+    members = zip_members(tables)
     if a.apply:
-        apply_sync(sync)
-    members = zip_members()
+        write_sums(members)
+        members = zip_members(tables)
     terms = local_terms()
     flags = scan(members, terms)
     for name, rows in (("sync_plan.csv", sync), ("zip_manifest.csv", [dict(src=s, arcname=n, bytes=os.path.getsize(s)) for s, n in members]),
@@ -295,19 +507,20 @@ def main():
             w.writeheader()
             w.writerows(rows)
     if a.apply:
-        if [f for f in flags if f["kind"] != "data"]:
+        if [f for f in flags if f["kind"] != "data" and f["reviewed"] != "yes"]:
             raise SystemExit("identifying strings in code/docs/results: resolve flags.csv before writing the zip")
+        bad = [n for _, n in members if re.search(r"\.jsonl$|safetensors|adapter_|checkpoint|\.bin$|\.pt$", n)]
+        if bad:
+            raise SystemExit(f"pool text / model weights in the zip: {bad[:5]}")
         zp = os.path.join(ROOT, "dist", a.zip_name)
-        with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
-            for s, n in members:
-                z.write(s, n)
+        write_zip(members, zp)
         print(f"wrote {zp}")
     import collections
     print(f"{'APPLY' if a.apply else 'DRY RUN'}: release = {RELEASE}")
     print("sync:", dict(collections.Counter(r["status"] for r in sync)))
     for r in sync:
         if r["status"] != "identical":
-            print(f"  {r['status']:24s} {r['file']}" + (f"   needs: {r['imports_missing_in_release']}" if r["imports_missing_in_release"] else ""))
+            print(f"  {r['status']:24s} {r['file']}" + (f"   needs: {r['imports_missing_in_release']}" if r.get("imports_missing_in_release") else ""))
     print(f"zip: {len(members)} files, {sum(os.path.getsize(s) for s, _ in members) / 1e6:.1f} MB")
     print(f"scan: {len(flags)} flags ({len(terms)} local terms)")
     c = collections.Counter((f["kind"], f["pattern"]) for f in flags)

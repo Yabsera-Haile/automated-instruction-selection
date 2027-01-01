@@ -622,3 +622,33 @@ def test_freeze_family_contrasts_and_llama_parse(tmp_path):
     assert T.parse_pm("not run (C2 scope)") == T.MISSING
     from audit.paper.table_diff import label_map
     assert label_map()["tab:llama"] == ["tab_llama", "tab_llama_only"] and label_map()["tab:families"] == ["tab_families"]
+
+
+# --------------------------------------------------------------------------- RELEASE: subset ids + anonymity scan
+def test_release_subset_inventory_hashes():
+    """Every shipped subset whose id hash was recorded at training time matches it; MISSING rows ship no file."""
+    import collections
+    from audit.release import subset_ids as S
+    local = S.local_id_lists()
+    inv, _ = S.build_inventory(local)
+    for r in inv:
+        if r["status"] == "SHIPPED" and r["ids_sha_recorded"]:
+            assert r["ids_sha"] == r["ids_sha_recorded"], r
+        if r["status"] == "MISSING":
+            assert r["file"] is None and r["ids_sha"] is None
+        if r["ids_sha"]:
+            assert S.ids_sha(local[r["ids_sha"]]["ids"]) == r["ids_sha"] and local[r["ids_sha"]]["pool"] == r["pool"]
+    c = collections.Counter(r["step"] for r in inv if r["status"] == "SHIPPED")
+    assert c["R4"] == 19 and c["C2b"] == 6 and c["C2"] == 6 and c["C4"] == 6 and c["B6"] == 6
+    assert S.ids_sha(["b", "a"]) == S.ids_sha(["a", "b"])
+
+
+def test_release_scan_catches_probes_and_reviews_only_listed_hits(tmp_path):
+    from audit.release.build_release import scan
+    p = tmp_path / "f.py"
+    p.write_text("x = 'someone@example.org'\ny = '/home/alice/run'\nz = 'Zed-Host'\nw = '~/.cache/hf'\nv = '~/work'\n", encoding="utf-8")
+    fl = scan([(str(p), "rel/audit/labels/relabel.py")], ["zed-host"])
+    got = {(f["pattern"], f["match"], f["reviewed"]) for f in fl}
+    assert ("email", "someone@example.org", "no") in got and ("unix_home_path", "/home/alice", "no") in got
+    assert ("term:1", "Zed-Host", "no") in got                                   # local terms match in any case
+    assert ("tilde_path", "~/.cache", "yes") in got and ("tilde_path", "~/work", "no") in got

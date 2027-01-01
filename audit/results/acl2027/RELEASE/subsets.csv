@@ -1,0 +1,294 @@
+step,pool,cell,seed,models,n_rows_recorded,ids_sha_recorded,n_rows,ids_sha,file,check,status,note
+R4,language_24477,full__b1.0,0,gemma-3-4b-pt,,,24440,646b25e3149e34db,data/subset_ids/language_24477/646b25e3149e34db.txt,training file,SHIPPED,
+R4,language_24477,perplexity-high__b0.1,0,gemma-3-4b-pt,,,2427,3b8ba20482f11321,data/subset_ids/language_24477/3b8ba20482f11321.txt,training file,SHIPPED,
+R4,language_24477,perplexity-high__b0.25,0,gemma-3-4b-pt,,,6096,30e164d232ab4c01,data/subset_ids/language_24477/30e164d232ab4c01.txt,training file,SHIPPED,
+R4,language_24477,perplexity-high__b0.5,0,gemma-3-4b-pt,,,12210,253f73791b4bfcd4,data/subset_ids/language_24477/253f73791b4bfcd4.txt,training file,SHIPPED,
+R4,language_24477,perplexity-low__b0.1,0,gemma-3-4b-pt,,,2448,5ec490a563603d2b,data/subset_ids/language_24477/5ec490a563603d2b.txt,training file,SHIPPED,
+R4,language_24477,perplexity-low__b0.25,0,gemma-3-4b-pt,,,6116,b7c062b5f374a3f9,data/subset_ids/language_24477/b7c062b5f374a3f9.txt,training file,SHIPPED,
+R4,language_24477,perplexity-low__b0.5,0,gemma-3-4b-pt,,,12229,a6bc03127e3cca6e,data/subset_ids/language_24477/a6bc03127e3cca6e.txt,training file,SHIPPED,
+R4,language_24477,quality__b0.1,0,gemma-3-4b-pt,,,2448,d4c9737ded5e9c0c,data/subset_ids/language_24477/d4c9737ded5e9c0c.txt,training file,SHIPPED,
+R4,language_24477,quality__b0.25,0,gemma-3-4b-pt,,,6118,ed6cd6ccabefb901,data/subset_ids/language_24477/ed6cd6ccabefb901.txt,training file,SHIPPED,
+R4,language_24477,quality__b0.5,0,gemma-3-4b-pt,,,12234,3314bc4f446bae26,data/subset_ids/language_24477/3314bc4f446bae26.txt,training file,SHIPPED,
+R4,language_24477,random__b0.1,0,gemma-3-4b-pt,,,2446,2ce933da6acf1e47,data/subset_ids/language_24477/2ce933da6acf1e47.txt,training file,SHIPPED,
+R4,language_24477,random__b0.1,1,gemma-3-4b-pt,,,2445,6b509d49e4905c94,data/subset_ids/language_24477/6b509d49e4905c94.txt,training file,SHIPPED,
+R4,language_24477,random__b0.1,2,gemma-3-4b-pt,,,2447,941930d42036f053,data/subset_ids/language_24477/941930d42036f053.txt,training file,SHIPPED,
+R4,language_24477,random__b0.25,0,gemma-3-4b-pt,,,6114,173fb7f4f1fd5c30,data/subset_ids/language_24477/173fb7f4f1fd5c30.txt,training file,SHIPPED,
+R4,language_24477,random__b0.25,1,gemma-3-4b-pt,,,6109,6eadffa1eda71d3a,data/subset_ids/language_24477/6eadffa1eda71d3a.txt,training file,SHIPPED,
+R4,language_24477,random__b0.25,2,gemma-3-4b-pt,,,6115,700c4e4e4539fd3e,data/subset_ids/language_24477/700c4e4e4539fd3e.txt,training file,SHIPPED,
+R4,language_24477,random__b0.5,0,gemma-3-4b-pt,,,12218,d7bf1e23069a5633,data/subset_ids/language_24477/d7bf1e23069a5633.txt,training file,SHIPPED,
+R4,language_24477,random__b0.5,1,gemma-3-4b-pt,,,12213,0ae86094408080eb,data/subset_ids/language_24477/0ae86094408080eb.txt,training file,SHIPPED,
+R4,language_24477,random__b0.5,2,gemma-3-4b-pt,,,12222,daec51b102213f17,data/subset_ids/language_24477/daec51b102213f17.txt,training file,SHIPPED,
+C2,language_24477,random__b10,0,llama-3.1-8b,2446,2ce933da6acf1e47,2446,2ce933da6acf1e47,data/subset_ids/language_24477/2ce933da6acf1e47.txt,recorded id hash matches the shipped list,SHIPPED,R4 subset
+C2,language_24477,random__b10,1,llama-3.1-8b,2445,6b509d49e4905c94,2445,6b509d49e4905c94,data/subset_ids/language_24477/6b509d49e4905c94.txt,recorded id hash matches the shipped list,SHIPPED,R4 subset
+C2,language_24477,random__b10,2,llama-3.1-8b,2447,941930d42036f053,2447,941930d42036f053,data/subset_ids/language_24477/941930d42036f053.txt,recorded id hash matches the shipped list,SHIPPED,R4 subset
+C2,language_24477,perplexity-low__b10,0,llama-3.1-8b,2448,5ec490a563603d2b,2448,5ec490a563603d2b,data/subset_ids/language_24477/5ec490a563603d2b.txt,recorded id hash matches the shipped list,SHIPPED,R4 subset (deterministic; seed = training seed)
+C2,language_24477,perplexity-low__b10,1,llama-3.1-8b,2448,5ec490a563603d2b,2448,5ec490a563603d2b,data/subset_ids/language_24477/5ec490a563603d2b.txt,recorded id hash matches the shipped list,SHIPPED,R4 subset (deterministic; seed = training seed)
+C2,language_24477,perplexity-low__b10,2,llama-3.1-8b,2448,5ec490a563603d2b,2448,5ec490a563603d2b,data/subset_ids/language_24477/5ec490a563603d2b.txt,recorded id hash matches the shipped list,SHIPPED,R4 subset (deterministic; seed = training seed)
+C2,language_24477,quality-rt__b10,0,llama-3.1-8b,2447,1dad5945431e21fc,,,,recorded id hash; ids only on the server,MISSING,R4Pool random ties (B6 rule)
+C2,language_24477,quality-rt__b10,1,llama-3.1-8b,2448,da23a2e8b9f754c5,,,,recorded id hash; ids only on the server,MISSING,R4Pool random ties (B6 rule)
+C2,language_24477,quality-rt__b10,2,llama-3.1-8b,2448,fb54991cfcb44708,,,,recorded id hash; ids only on the server,MISSING,R4Pool random ties (B6 rule)
+C2,correction_37090,random__b10,0,llama-3.1-8b,3709,325c362bfc2189b1,,,,recorded id hash; ids only on the server,MISSING,Phase-1 subset
+C2,correction_37090,random__b10,1,llama-3.1-8b,3709,6fc74fa7b654fcf2,,,,recorded id hash; ids only on the server,MISSING,Phase-1 subset
+C2,correction_37090,random__b10,2,llama-3.1-8b,3709,afb268d077b99b56,,,,recorded id hash; ids only on the server,MISSING,Phase-1 subset
+C4,language_24477,random__b10,0,qwen3-8b-base,2446,2ce933da6acf1e47,2446,2ce933da6acf1e47,data/subset_ids/language_24477/2ce933da6acf1e47.txt,recorded id hash matches the shipped list,SHIPPED,R4 subset
+C4,language_24477,random__b10,1,qwen3-8b-base,2445,6b509d49e4905c94,2445,6b509d49e4905c94,data/subset_ids/language_24477/6b509d49e4905c94.txt,recorded id hash matches the shipped list,SHIPPED,R4 subset
+C4,language_24477,random__b10,2,qwen3-8b-base,2447,941930d42036f053,2447,941930d42036f053,data/subset_ids/language_24477/941930d42036f053.txt,recorded id hash matches the shipped list,SHIPPED,R4 subset
+C4,language_24477,perplexity-low__b10,0,qwen3-8b-base,2448,5ec490a563603d2b,2448,5ec490a563603d2b,data/subset_ids/language_24477/5ec490a563603d2b.txt,recorded id hash matches the shipped list,SHIPPED,R4 subset (deterministic; seed = training seed)
+C4,language_24477,perplexity-low__b10,1,qwen3-8b-base,2448,5ec490a563603d2b,2448,5ec490a563603d2b,data/subset_ids/language_24477/5ec490a563603d2b.txt,recorded id hash matches the shipped list,SHIPPED,R4 subset (deterministic; seed = training seed)
+C4,language_24477,perplexity-low__b10,2,qwen3-8b-base,2448,5ec490a563603d2b,2448,5ec490a563603d2b,data/subset_ids/language_24477/5ec490a563603d2b.txt,recorded id hash matches the shipped list,SHIPPED,R4 subset (deterministic; seed = training seed)
+C4,language_24477,quality-rt__b10,0,qwen3-8b-base,2447,1dad5945431e21fc,,,,recorded id hash; ids only on the server,MISSING,R4Pool random ties (B6 rule)
+C4,language_24477,quality-rt__b10,1,qwen3-8b-base,2448,da23a2e8b9f754c5,,,,recorded id hash; ids only on the server,MISSING,R4Pool random ties (B6 rule)
+C4,language_24477,quality-rt__b10,2,qwen3-8b-base,2448,fb54991cfcb44708,,,,recorded id hash; ids only on the server,MISSING,R4Pool random ties (B6 rule)
+C2b,correction_37090,quality-rt__none__b10,0,llama-3.1-8b,3709,dcefff126c81dc85,3709,dcefff126c81dc85,data/subset_ids/correction_37090/dcefff126c81dc85.txt,recorded id hash matches the shipped list,SHIPPED,
+C2b,correction_37090,quality-rt__none__b10,1,llama-3.1-8b,3709,22e6fa084a3bd2a5,3709,22e6fa084a3bd2a5,data/subset_ids/correction_37090/22e6fa084a3bd2a5.txt,recorded id hash matches the shipped list,SHIPPED,
+C2b,correction_37090,quality-rt__none__b10,2,llama-3.1-8b,3709,0c1a447da458e287,3709,0c1a447da458e287,data/subset_ids/correction_37090/0c1a447da458e287.txt,recorded id hash matches the shipped list,SHIPPED,
+C2b,correction_37090,quality-rt__proportional__b10,0,llama-3.1-8b,3709,ab409817420edb7c,3709,ab409817420edb7c,data/subset_ids/correction_37090/ab409817420edb7c.txt,recorded id hash matches the shipped list,SHIPPED,
+C2b,correction_37090,quality-rt__proportional__b10,1,llama-3.1-8b,3709,0edb29e7933031a2,3709,0edb29e7933031a2,data/subset_ids/correction_37090/0edb29e7933031a2.txt,recorded id hash matches the shipped list,SHIPPED,
+C2b,correction_37090,quality-rt__proportional__b10,2,llama-3.1-8b,3709,1020ceb06f0b54ab,3709,1020ceb06f0b54ab,data/subset_ids/correction_37090/1020ceb06f0b54ab.txt,recorded id hash matches the shipped list,SHIPPED,
+B6,language_24477,quality-rt__b0.1,0,gemma-3-4b-pt,2447,eab6e3af249d2755,,,,recorded id hash; ids only on the server,MISSING,
+B6,language_24477,quality-rt__b0.1,1,gemma-3-4b-pt,2448,da23a2e8b9f754c5,,,,recorded id hash; ids only on the server,MISSING,
+B6,language_24477,quality-rt__b0.1,2,gemma-3-4b-pt,2448,fb54991cfcb44708,,,,recorded id hash; ids only on the server,MISSING,
+B6,language_24477,quality-rt__b0.25,0,gemma-3-4b-pt,6118,d64253591b00949f,,,,recorded id hash; ids only on the server,MISSING,
+B6,language_24477,quality-rt__b0.25,1,gemma-3-4b-pt,6118,35d5dc53d1a29012,,,,recorded id hash; ids only on the server,MISSING,
+B6,language_24477,quality-rt__b0.25,2,gemma-3-4b-pt,6118,0ad99c525c9e735d,,,,recorded id hash; ids only on the server,MISSING,
+B6,correction_37090,quality-rt__none__b10,0,gemma-3-4b-pt,3709,dcefff126c81dc85,3709,dcefff126c81dc85,data/subset_ids/correction_37090/dcefff126c81dc85.txt,recorded id hash matches the shipped list,SHIPPED,
+B6,correction_37090,quality-rt__none__b10,1,gemma-3-4b-pt,3709,22e6fa084a3bd2a5,3709,22e6fa084a3bd2a5,data/subset_ids/correction_37090/22e6fa084a3bd2a5.txt,recorded id hash matches the shipped list,SHIPPED,
+B6,correction_37090,quality-rt__none__b10,2,gemma-3-4b-pt,3709,0c1a447da458e287,3709,0c1a447da458e287,data/subset_ids/correction_37090/0c1a447da458e287.txt,recorded id hash matches the shipped list,SHIPPED,
+B6,correction_37090,quality-rt__none__b02,0,gemma-3-4b-pt,742,cde95d3c160e2f98,,,,recorded id hash; ids only on the server,MISSING,
+B6,correction_37090,quality-rt__none__b02,1,gemma-3-4b-pt,742,0f98e24d8a3ce4d1,,,,recorded id hash; ids only on the server,MISSING,
+B6,correction_37090,quality-rt__none__b02,2,gemma-3-4b-pt,742,655bc169a760c7bb,,,,recorded id hash; ids only on the server,MISSING,
+B6,correction_37090,quality-rt__language__proportional__b10,0,gemma-3-4b-pt,3709,ab409817420edb7c,3709,ab409817420edb7c,data/subset_ids/correction_37090/ab409817420edb7c.txt,recorded id hash matches the shipped list,SHIPPED,
+B6,correction_37090,quality-rt__language__proportional__b10,1,gemma-3-4b-pt,3709,0edb29e7933031a2,3709,0edb29e7933031a2,data/subset_ids/correction_37090/0edb29e7933031a2.txt,recorded id hash matches the shipped list,SHIPPED,
+B6,correction_37090,quality-rt__language__proportional__b10,2,gemma-3-4b-pt,3709,1020ceb06f0b54ab,3709,1020ceb06f0b54ab,data/subset_ids/correction_37090/1020ceb06f0b54ab.txt,recorded id hash matches the shipped list,SHIPPED,
+B6,correction_37090,quality-rt__language__absolute__b10,0,gemma-3-4b-pt,3709,19d71d1e2819f75b,,,,recorded id hash; ids only on the server,MISSING,
+B6,correction_37090,quality-rt__language__absolute__b10,1,gemma-3-4b-pt,3709,902c07b4ac7a0ee9,,,,recorded id hash; ids only on the server,MISSING,
+B6,correction_37090,quality-rt__language__absolute__b10,2,gemma-3-4b-pt,3709,1b3fca45ece28b5a,,,,recorded id hash; ids only on the server,MISSING,
+B6,correction_37090,quality-rt__skill__proportional__b10,0,gemma-3-4b-pt,3709,eaca92be4c32d57e,,,,recorded id hash; ids only on the server,MISSING,
+B6,correction_37090,quality-rt__skill__proportional__b10,1,gemma-3-4b-pt,3709,71e61d8c5b013b06,,,,recorded id hash; ids only on the server,MISSING,
+B6,correction_37090,quality-rt__skill__proportional__b10,2,gemma-3-4b-pt,3709,c8cd0f0b584924f3,,,,recorded id hash; ids only on the server,MISSING,
+B6,correction_37090,quality-rt__skill__absolute__b10,0,gemma-3-4b-pt,3709,b7d600d63b081968,,,,recorded id hash; ids only on the server,MISSING,
+B6,correction_37090,quality-rt__skill__absolute__b10,1,gemma-3-4b-pt,3709,9e0e5c601f7b8969,,,,recorded id hash; ids only on the server,MISSING,
+B6,correction_37090,quality-rt__skill__absolute__b10,2,gemma-3-4b-pt,3709,b0f30406bd525671,,,,recorded id hash; ids only on the server,MISSING,
+B6,correction_37090,quality-rt__language__proportional__b02,0,gemma-3-4b-pt,742,cac3b9eb273a3190,,,,recorded id hash; ids only on the server,MISSING,
+B6,correction_37090,quality-rt__language__proportional__b02,1,gemma-3-4b-pt,742,a5d797baa48926b3,,,,recorded id hash; ids only on the server,MISSING,
+B6,correction_37090,quality-rt__language__proportional__b02,2,gemma-3-4b-pt,742,5d5ae6fcd579f1c5,,,,recorded id hash; ids only on the server,MISSING,
+B6,correction_37090,quality-rt__language__absolute__b02,0,gemma-3-4b-pt,3500,2384966bf21fecba,,,,recorded id hash; ids only on the server,MISSING,
+B6,correction_37090,quality-rt__language__absolute__b02,1,gemma-3-4b-pt,3500,08905d4ee88be604,,,,recorded id hash; ids only on the server,MISSING,
+B6,correction_37090,quality-rt__language__absolute__b02,2,gemma-3-4b-pt,3500,c2e2c0f3bb8dc7c8,,,,recorded id hash; ids only on the server,MISSING,
+B2,correction_37090,quality__language__T-all__b10,0,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,quality__language__T-all__b10,1,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,quality__language__T-all__b10,2,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,quality__language__U-all__b10,0,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,quality__language__U-all__b10,1,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,quality__language__U-all__b10,2,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,perplexity-low__language__T-all__b10,0,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,perplexity-low__language__T-all__b10,1,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,perplexity-low__language__T-all__b10,2,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,perplexity-low__language__U-all__b10,0,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,perplexity-low__language__U-all__b10,1,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,perplexity-low__language__U-all__b10,2,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,quality__language__T-grouped__b10,0,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,quality__language__T-grouped__b10,1,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,quality__language__T-grouped__b10,2,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,quality__language__U-grouped__b10,0,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,quality__language__U-grouped__b10,1,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,quality__language__U-grouped__b10,2,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,perplexity-low__language__T-grouped__b10,0,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,perplexity-low__language__T-grouped__b10,1,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,perplexity-low__language__T-grouped__b10,2,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,perplexity-low__language__U-grouped__b10,0,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,perplexity-low__language__U-grouped__b10,1,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,perplexity-low__language__U-grouped__b10,2,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,quality__language__ccs__b10,0,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,quality__language__ccs__b10,1,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2,correction_37090,quality__language__ccs__b10,2,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2b,correction_37090,perplexity-low__language__ccs__b10,0,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2b,correction_37090,perplexity-low__language__ccs__b10,1,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B2b,correction_37090,perplexity-low__language__ccs__b10,2,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B6b,correction_37090,quality-rt__language__proportional__b10,3,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B6b,correction_37090,quality-rt__language__proportional__b10,4,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B6b,correction_37090,random__b10,3,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B6b,correction_37090,random__b10,4,gemma-3-4b-pt,3709,,,,,no id hash recorded; ids only on the server,MISSING,
+B6b,correction_37090,quality-rt__none__b02,3,gemma-3-4b-pt,742,,,,,no id hash recorded; ids only on the server,MISSING,
+B6b,correction_37090,quality-rt__none__b02,4,gemma-3-4b-pt,742,,,,,no id hash recorded; ids only on the server,MISSING,
+B6b,correction_37090,random__b02,3,gemma-3-4b-pt,742,,,,,no id hash recorded; ids only on the server,MISSING,
+B6b,correction_37090,random__b02,4,gemma-3-4b-pt,742,,,,,no id hash recorded; ids only on the server,MISSING,
+B3,correction_37090,random__b02,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+B3,correction_37090,random__b02,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+B3,correction_37090,random__b02,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+B8,correction_37090,semdedup-mathswap__skill__absolute__b10,0,gemma-3-4b-pt,3709,fcdc3c61ab5de2ad,,,,recorded id hash; ids only on the server,MISSING,
+B8,correction_37090,semdedup-mathswap__skill__absolute__b10,1,gemma-3-4b-pt,3709,fcdc3c61ab5de2ad,,,,recorded id hash; ids only on the server,MISSING,
+B8,correction_37090,semdedup-mathswap__skill__absolute__b10,2,gemma-3-4b-pt,3709,fcdc3c61ab5de2ad,,,,recorded id hash; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-high__none__b10,0,gemma-3-4b-pt,,,3709,4162afd064fc3ff3,data/subset_ids/correction_37090/4162afd064fc3ff3.txt,"ids of the server training file, collected (A2)",SHIPPED,
+Phase2,correction_37090,perplexity-high__none__b10,1,gemma-3-4b-pt,,,3709,4162afd064fc3ff3,data/subset_ids/correction_37090/4162afd064fc3ff3.txt,"ids of the server training file, collected (A2)",SHIPPED,
+Phase2,correction_37090,perplexity-high__none__b10,2,gemma-3-4b-pt,,,3709,4162afd064fc3ff3,data/subset_ids/correction_37090/4162afd064fc3ff3.txt,"ids of the server training file, collected (A2)",SHIPPED,
+Phase2,correction_37090,perplexity-high__skill__absolute__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-high__skill__absolute__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-high__skill__absolute__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-high__skill__proportional__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-high__skill__proportional__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-high__skill__proportional__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,quality__language__absolute__b02,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,quality__language__absolute__b02,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,quality__language__absolute__b02,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,quality__language__absolute__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,quality__language__absolute__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,quality__language__absolute__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,quality__language__proportional__b02,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,quality__language__proportional__b02,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,quality__language__proportional__b02,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,quality__language__proportional__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,quality__language__proportional__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,quality__language__proportional__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,quality__none__b02,0,gemma-3-4b-pt,,,742,d328adabe310c070,data/subset_ids/correction_37090/d328adabe310c070.txt,"ids of the server training file, collected (A2)",SHIPPED,
+Phase2,correction_37090,quality__none__b02,1,gemma-3-4b-pt,,,742,d328adabe310c070,data/subset_ids/correction_37090/d328adabe310c070.txt,"ids of the server training file, collected (A2)",SHIPPED,
+Phase2,correction_37090,quality__none__b02,2,gemma-3-4b-pt,,,742,d328adabe310c070,data/subset_ids/correction_37090/d328adabe310c070.txt,"ids of the server training file, collected (A2)",SHIPPED,
+Phase2,correction_37090,quality__none__b10,0,gemma-3-4b-pt,,,3709,431457c919937a0b,data/subset_ids/correction_37090/431457c919937a0b.txt,"ids of the server training file, collected (A2)",SHIPPED,
+Phase2,correction_37090,quality__none__b10,1,gemma-3-4b-pt,,,3709,431457c919937a0b,data/subset_ids/correction_37090/431457c919937a0b.txt,"ids of the server training file, collected (A2)",SHIPPED,
+Phase2,correction_37090,quality__none__b10,2,gemma-3-4b-pt,,,3709,431457c919937a0b,data/subset_ids/correction_37090/431457c919937a0b.txt,"ids of the server training file, collected (A2)",SHIPPED,
+Phase2,correction_37090,quality__skill__absolute__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,quality__skill__absolute__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,quality__skill__absolute__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,quality__skill__proportional__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,quality__skill__proportional__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,quality__skill__proportional__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,random__skill__proportional__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,random__skill__proportional__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,random__skill__proportional__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,full__full__b100,0,gemma-3-4b-pt,,,,,data/pool_ids/correction_37090.csv,the whole pool (its id list),SHIPPED,
+Phase2,correction_37090,full__full__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__language__absolute__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__language__absolute__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__language__absolute__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__language__hybrid__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__language__hybrid__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__language__hybrid__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__none__b10,0,gemma-3-4b-pt,,,3709,a1552c1a5f841e54,data/subset_ids/correction_37090/a1552c1a5f841e54.txt,"ids of the server training file, collected (A2)",SHIPPED,
+Phase2,correction_37090,perplexity-low__language__proportional-nogate__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__language__proportional-nogate__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__language__proportional-nogate__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__language__proportional__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__language__proportional__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__language__proportional__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,random__random__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,random__random__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,random__random__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__language__absolute__b02,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__language__absolute__b02,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__language__absolute__b02,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__none__b02,0,gemma-3-4b-pt,,,742,c74a6aa4fd944a56,data/subset_ids/correction_37090/c74a6aa4fd944a56.txt,regenerated from saved scores (A2),SHIPPED,
+Phase2,correction_37090,perplexity-low__none__b02,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__none__b02,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__language__proportional__b02,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__language__proportional__b02,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__language__proportional__b02,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__skill__absolute__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__skill__absolute__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__skill__absolute__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__none__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__none__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__skill__proportional__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__skill__proportional__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,perplexity-low__skill__proportional__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,random__random__b02,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,random__random__b02,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+Phase2,correction_37090,random__random__b02,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-high__code__absolute__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-high__code__absolute__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-high__code__absolute__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-high__code__proportional__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-high__code__proportional__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-high__code__proportional__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-high__none__none__b10,0,gemma-3-4b-pt,,,3709,4162afd064fc3ff3,data/subset_ids/correction_37090/4162afd064fc3ff3.txt,"ids of the server training file, collected (A2)",SHIPPED,
+PartB,correction_37090,perplexity-high__none__none__b10,1,gemma-3-4b-pt,,,3709,4162afd064fc3ff3,data/subset_ids/correction_37090/4162afd064fc3ff3.txt,"ids of the server training file, collected (A2)",SHIPPED,
+PartB,correction_37090,perplexity-high__none__none__b10,2,gemma-3-4b-pt,,,3709,4162afd064fc3ff3,data/subset_ids/correction_37090/4162afd064fc3ff3.txt,"ids of the server training file, collected (A2)",SHIPPED,
+PartB,correction_37090,perplexity-high__safety__absolute__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-high__safety__absolute__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-high__safety__absolute__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-high__safety__proportional__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-high__safety__proportional__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-high__safety__proportional__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-low__code__absolute__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-low__code__absolute__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-low__code__absolute__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-low__code__proportional__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-low__code__proportional__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-low__code__proportional__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-low__none__none__b10,0,gemma-3-4b-pt,,,3709,a1552c1a5f841e54,data/subset_ids/correction_37090/a1552c1a5f841e54.txt,"ids of the server training file, collected (A2)",SHIPPED,
+PartB,correction_37090,perplexity-low__none__none__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-low__none__none__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-low__safety__absolute__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-low__safety__absolute__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-low__safety__absolute__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-low__safety__proportional__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-low__safety__proportional__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,perplexity-low__safety__proportional__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,semdedup__code__absolute__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,semdedup__code__absolute__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,semdedup__code__absolute__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,semdedup__code__proportional__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,semdedup__code__proportional__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,semdedup__code__proportional__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,semdedup__none__none__b10,0,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,semdedup__none__none__b10,1,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+PartB,correction_37090,semdedup__none__none__b10,2,gemma-3-4b-pt,,,,,,no id hash recorded; ids only on the server,MISSING,
+CrossModel,correction_37090,perplexity-low__lang__absolute__b10,0,Aya-Expanse-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__lang__absolute__b10,1,Aya-Expanse-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__lang__absolute__b10,2,Aya-Expanse-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__lang__proportional__b10,0,Aya-Expanse-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__lang__proportional__b10,1,Aya-Expanse-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__lang__proportional__b10,2,Aya-Expanse-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__none__none__b10,0,Aya-Expanse-8B,,,3709,a1552c1a5f841e54,data/subset_ids/correction_37090/a1552c1a5f841e54.txt,"ids of the server training file, collected (A2); same rule and scores as the Phase 2 cell (no hash recorded)",SHIPPED,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__none__none__b10,1,Aya-Expanse-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__none__none__b10,2,Aya-Expanse-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__lang__absolute__b10,0,Aya-Expanse-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__lang__absolute__b10,1,Aya-Expanse-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__lang__absolute__b10,2,Aya-Expanse-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__lang__proportional__b10,0,Aya-Expanse-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__lang__proportional__b10,1,Aya-Expanse-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__lang__proportional__b10,2,Aya-Expanse-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__none__none__b10,0,Aya-Expanse-8B,,,3709,431457c919937a0b,data/subset_ids/correction_37090/431457c919937a0b.txt,"ids of the server training file, collected (A2); same rule and scores as the Phase 2 cell (no hash recorded)",SHIPPED,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__none__none__b10,1,Aya-Expanse-8B,,,3709,431457c919937a0b,data/subset_ids/correction_37090/431457c919937a0b.txt,"ids of the server training file, collected (A2); same rule and scores as the Phase 2 cell (no hash recorded)",SHIPPED,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__none__none__b10,2,Aya-Expanse-8B,,,3709,431457c919937a0b,data/subset_ids/correction_37090/431457c919937a0b.txt,"ids of the server training file, collected (A2); same rule and scores as the Phase 2 cell (no hash recorded)",SHIPPED,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-high__ifeval__absolute__b10,0,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-high__ifeval__absolute__b10,1,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-high__ifeval__absolute__b10,2,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-high__ifeval__proportional__b10,0,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-high__ifeval__proportional__b10,1,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-high__ifeval__proportional__b10,2,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-high__math__absolute__b10,0,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-high__math__absolute__b10,1,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-high__math__absolute__b10,2,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-high__none__none__b10,0,Llama-3.1-8B,,,3709,4162afd064fc3ff3,data/subset_ids/correction_37090/4162afd064fc3ff3.txt,"ids of the server training file, collected (A2); same rule and scores as the Phase 2 cell (no hash recorded)",SHIPPED,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-high__none__none__b10,1,Llama-3.1-8B,,,3709,4162afd064fc3ff3,data/subset_ids/correction_37090/4162afd064fc3ff3.txt,"ids of the server training file, collected (A2); same rule and scores as the Phase 2 cell (no hash recorded)",SHIPPED,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-high__none__none__b10,2,Llama-3.1-8B,,,3709,4162afd064fc3ff3,data/subset_ids/correction_37090/4162afd064fc3ff3.txt,"ids of the server training file, collected (A2); same rule and scores as the Phase 2 cell (no hash recorded)",SHIPPED,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__ifeval__absolute__b10,0,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__ifeval__absolute__b10,1,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__ifeval__absolute__b10,2,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__ifeval__proportional__b10,0,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__ifeval__proportional__b10,1,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__ifeval__proportional__b10,2,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__lang__absolute__b10,0,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__lang__absolute__b10,1,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__lang__absolute__b10,2,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__lang__proportional__b10,0,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__lang__proportional__b10,1,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__lang__proportional__b10,2,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__none__none__b10,0,Llama-3.1-8B,,,3709,a1552c1a5f841e54,data/subset_ids/correction_37090/a1552c1a5f841e54.txt,"ids of the server training file, collected (A2); same rule and scores as the Phase 2 cell (no hash recorded)",SHIPPED,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__none__none__b10,1,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,perplexity-low__none__none__b10,2,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__ifeval__absolute__b10,0,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__ifeval__absolute__b10,1,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__ifeval__absolute__b10,2,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__ifeval__proportional__b10,0,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__ifeval__proportional__b10,1,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__ifeval__proportional__b10,2,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__lang__absolute__b10,0,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__lang__absolute__b10,1,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__lang__absolute__b10,2,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__lang__proportional__b10,0,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__lang__proportional__b10,1,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__lang__proportional__b10,2,Llama-3.1-8B,,,,,,no id hash recorded; ids only on the server,MISSING,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__none__none__b10,0,Llama-3.1-8B,,,3709,431457c919937a0b,data/subset_ids/correction_37090/431457c919937a0b.txt,"ids of the server training file, collected (A2); same rule and scores as the Phase 2 cell (no hash recorded)",SHIPPED,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__none__none__b10,1,Llama-3.1-8B,,,3709,431457c919937a0b,data/subset_ids/correction_37090/431457c919937a0b.txt,"ids of the server training file, collected (A2); same rule and scores as the Phase 2 cell (no hash recorded)",SHIPPED,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
+CrossModel,correction_37090,quality__none__none__b10,2,Llama-3.1-8B,,,3709,431457c919937a0b,data/subset_ids/correction_37090/431457c919937a0b.txt,"ids of the server training file, collected (A2); same rule and scores as the Phase 2 cell (no hash recorded)",SHIPPED,"materialize_crossmodel: 'none' = the selector's plain top-k, shared across purposes"
